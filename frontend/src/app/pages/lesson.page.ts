@@ -1,0 +1,112 @@
+import { Component, computed, inject, Input, OnChanges, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { ApiService } from '../core/api.service';
+import { Lesson, LessonListItem } from '../core/models';
+import { ProgressService } from '../core/progress.service';
+
+@Component({
+  selector: 'app-lesson',
+  standalone: true,
+  imports: [RouterLink],
+  template: `
+    @if (lesson(); as l) {
+      <article style="padding:38px 0 0;max-width:880px;margin:0 auto">
+        <div class="meta">
+          <a [routerLink]="['/track', l.trackSlug]" class="chip">← مسار {{ trackName() }}</a>
+          <span class="chip">{{ l.level }}</span>
+          <span>⏱ {{ l.minutes }} دقيقة</span>
+          @for (tag of l.tags; track tag) { <span class="chip green">{{ tag }}</span> }
+        </div>
+        <h1 style="font-size:36px;line-height:1.4">{{ l.title }}</h1>
+        <p style="color:var(--muted);font-size:19px">{{ l.summary }}</p>
+
+        <div class="lesson-body">
+          @for (paragraph of l.body; track $index) {
+            <p>{{ paragraph }}</p>
+          }
+        </div>
+
+        <div class="points">
+          <h3>📌 أهم النقاط</h3>
+          <ul>
+            @for (point of l.keyPoints; track $index) { <li>{{ point }}</li> }
+          </ul>
+        </div>
+
+        <div class="codeblock">
+          <div class="codeblock-head">
+            <span>💻 {{ l.codeTitle }}</span>
+            <button class="btn small ghost" (click)="copyCode()">{{ copied() ? '✔ اتنسخ' : 'نسخ الكود' }}</button>
+          </div>
+          <pre>{{ l.code }}</pre>
+        </div>
+
+        <div class="exercise">
+          <h3>🛠 تطبيق عملي</h3>
+          <p style="margin:0">{{ l.exercise }}</p>
+        </div>
+
+        <div style="text-align:center;margin:30px 0">
+          <button class="btn" [class.ghost]="progress.isCompleted(l.id)" (click)="progress.toggle(l.id)">
+            {{ progress.isCompleted(l.id) ? '✔ أنهيت هذا الدرس (اضغط للإلغاء)' : 'علّم الدرس كمكتمل' }}
+          </button>
+        </div>
+
+        <nav class="lesson-nav">
+          @if (prev(); as p) {
+            <a class="btn ghost" [routerLink]="['/lesson', p.slug]">→ السابق: {{ p.title }}</a>
+          } @else { <span></span> }
+          @if (next(); as n) {
+            <a class="btn" [routerLink]="['/lesson', n.slug]">التالي: {{ n.title }} ←</a>
+          }
+        </nav>
+      </article>
+    } @else if (notFound()) {
+      <div class="empty">الدرس غير موجود. <a routerLink="/" style="color:var(--accent-2)">ارجع للرئيسية</a></div>
+    } @else {
+      <div class="empty">جاري تحميل الدرس...</div>
+    }
+  `,
+})
+export class LessonPage implements OnChanges {
+  @Input() slug = '';
+
+  private api = inject(ApiService);
+  progress = inject(ProgressService);
+
+  lesson = signal<Lesson | null>(null);
+  notFound = signal(false);
+  copied = signal(false);
+  private siblings = signal<LessonListItem[]>([]);
+  trackName = signal('');
+
+  private index = computed(() =>
+    this.siblings().findIndex(l => l.slug === this.lesson()?.slug));
+  prev = computed(() => {
+    const i = this.index();
+    return i > 0 ? this.siblings()[i - 1] : null;
+  });
+  next = computed(() => {
+    const i = this.index();
+    return i >= 0 && i < this.siblings().length - 1 ? this.siblings()[i + 1] : null;
+  });
+
+  ngOnChanges(): void {
+    this.lesson.set(null);
+    this.notFound.set(false);
+    this.copied.set(false);
+    this.api.getLesson(this.slug).subscribe(lesson => {
+      if (!lesson) { this.notFound.set(true); return; }
+      this.lesson.set(lesson);
+      this.api.getLessons(lesson.trackSlug).subscribe(list => this.siblings.set(list));
+      this.api.getTracks().subscribe(tracks =>
+        this.trackName.set(tracks.find(t => t.slug === lesson.trackSlug)?.name ?? lesson.trackSlug));
+    });
+  }
+
+  copyCode(): void {
+    const code = this.lesson()?.code;
+    if (!code) return;
+    navigator.clipboard?.writeText(code).then(() => this.copied.set(true));
+  }
+}

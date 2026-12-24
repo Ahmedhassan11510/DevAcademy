@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>DevAcademy | منصة المطور الشاملة</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="منصة عربية شاملة لتعلم .NET وAngular وIonic وSQL والذكاء الاصطناعي والسيكيورتي، مع أمثلة عملية وأسئلة انترفيو حسب مستوى الخبرة">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+</head>
+<body>
+  <app-root>
+    <!-- رسالة تحميل ظاهرة + معالج أخطاء: أي فشل إقلاع يظهر كنص واضح، لا شاشة سودا صامتة -->
+    <div id="boot" style="font-family:system-ui,sans-serif;text-align:center;padding:60px 20px;color:#e8eaf6;background:#0b1020;min-height:100vh">
+      <div style="font-size:44px">🎓</div>
+      <p>جاري تحميل DevAcademy...</p>
+      <p id="boot-error" style="color:#ff8a8a;white-space:pre-wrap"></p>
+    </div>
+  </app-root>
+  <script>
+    window.addEventListener('error', function (e) {
+      var el = document.getElementById('boot-error');
+      if (el) el.textContent = 'حدث خطأ أثناء التحميل: ' + (e.message || e.type);
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      var el = document.getElementById('boot-error');
+      if (el) el.textContent = 'حدث خطأ أثناء التحميل: ' + (e.reason && e.reason.message ? e.reason.message : e.reason);
+    });
+  </script>
+</body>
+</html>

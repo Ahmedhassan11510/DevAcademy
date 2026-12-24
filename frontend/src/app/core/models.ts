@@ -1,0 +1,41 @@
+export interface Track {
+  slug: string; name: string; icon: string; color: string;
+  tagline: string; description: string; sortOrder: number; lessonCount?: number;
+}
+
+export interface LessonListItem {
+  id: number; trackSlug: string; slug: string; title: string; level: string;
+  minutes: number; summary: string; tags: string[]; sortOrder: number;
+}
+
+export interface Lesson extends LessonListItem {
+  body: string[]; keyPoints: string[]; codeTitle: string; code: string; exercise: string;
+}
+
+export interface InterviewQuestion {
+  id: number; topic: string; level: string; question: string; answer: string; tip: string;
+  sortOrder?: number;
+}
+
+export interface AiTool {
+  id: number; name: string; category: string; bestFor: string;
+  howToUse: string; promptExample: string; caution: string; sortOrder?: number;
+}
+
+export interface Stats {
+  tracks: number; lessons: number; questions: number; aiTools: number; totalMinutes: number;
+}
+
+export interface User { id: number; name: string; email: string; role: string; }
+
+export interface AuthResponse {
+  user: User; accessToken: string; accessTokenExpiresAtUtc: string;
+}
+
+/** شكل المحتوى الاحتياطي المدمج (نفس شكل ردود الـ API تقريبًا). */
+export interface ContentBundle {
+  tracks: Track[];
+  lessons: Lesson[];
+  questions: InterviewQuestion[];
+  aiTools: AiTool[];
+}
