@@ -1,3 +1,4 @@
+using System.Text.Json;
 using DevAcademy.Domain.Entities;
 
 namespace DevAcademy.Application.Dtos;
@@ -23,21 +24,43 @@ public record LessonListDto(int Id, string TrackSlug, string Slug, string Title,
             : value.Split(sep, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 }
 
+public record LessonSectionDto(string Title, string Explanation, string Example, string Mistake);
+public record ComparisonDto(string Title, IReadOnlyList<string> Headers,
+    IReadOnlyList<IReadOnlyList<string>> Rows);
+
 public record LessonDto(int Id, string TrackSlug, string Slug, string Title, string Level,
     int Minutes, string Summary, IReadOnlyList<string> Body, IReadOnlyList<string> KeyPoints,
-    string CodeTitle, string Code, string Exercise, IReadOnlyList<string> Tags, int SortOrder)
+    string CodeTitle, string Code, string Exercise, IReadOnlyList<string> Tags, int SortOrder,
+    IReadOnlyList<LessonSectionDto> Sections, ComparisonDto? Comparison)
 {
+    private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
+
     public static LessonDto From(Lesson l) => new(l.Id, l.TrackSlug, l.Slug, l.Title, l.Level,
         l.Minutes, l.Summary,
         l.Body.Split("\n\n", StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries),
         LessonListDto.Split(l.KeyPoints, '\n'),
-        l.CodeTitle, l.Code, l.Exercise, LessonListDto.Split(l.Tags, ','), l.SortOrder);
+        l.CodeTitle, l.Code, l.Exercise, LessonListDto.Split(l.Tags, ','), l.SortOrder,
+        Parse<List<LessonSectionDto>>(l.SectionsJson) ?? [],
+        Parse<ComparisonDto>(l.ComparisonJson));
+
+    private static T? Parse<T>(string json)
+    {
+        try { return JsonSerializer.Deserialize<T>(json, JsonOptions); }
+        catch (JsonException) { return default; }
+    }
 }
 
-public record QuestionDto(int Id, string Topic, string Level, string Question, string Answer, string Tip)
+public record QuestionDto(int Id, string Topic, string Level, string Question, string Answer,
+    string Detail, string Example, IReadOnlyList<string> FollowUps, string Tip)
 {
-    public static QuestionDto From(InterviewQuestion q) =>
-        new(q.Id, q.Topic, q.Level, q.Question, q.Answer, q.Tip);
+    public static QuestionDto From(InterviewQuestion q) => new(q.Id, q.Topic, q.Level,
+        q.Question, q.Answer, q.Detail, q.Example, ParseFollowUps(q.FollowUpsJson), q.Tip);
+
+    private static IReadOnlyList<string> ParseFollowUps(string json)
+    {
+        try { return JsonSerializer.Deserialize<List<string>>(json) ?? []; }
+        catch (JsonException) { return []; }
+    }
 }
 
 public record AiToolDto(int Id, string Name, string Category, string BestFor,

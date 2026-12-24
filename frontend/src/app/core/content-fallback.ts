@@ -49,13 +49,22 @@ export const FALLBACK_CONTENT: ContentBundle = {
       "sortOrder": 5
     },
     {
+      "slug": "architecture",
+      "name": "المعمارية والاختبارات",
+      "icon": "⬡",
+      "color": "#7c3aed",
+      "tagline": "Design Patterns وDDD وأنواع المعمارية والاختبارات وإزاي الكود بيشتغل",
+      "description": "من أنماط التصميم وDomain-Driven Design لأنواع المعمارية وهيكلة الكود، وأنواع الاختبارات والـ Mock، ورحلة الكود من الكتابة للتشغيل وأنواع الـ Runtime.",
+      "sortOrder": 6
+    },
+    {
       "slug": "security",
       "name": "السيكيورتي",
       "icon": "⬣",
       "color": "#f59e0b",
       "tagline": "JWT وRoles وحماية الباك والفرونت من أشهر الثغرات",
       "description": "Authentication وAuthorization صح، Refresh Token Rotation، حماية من SQL Injection وXSS وCSRF وIDOR، وChecklist عملية قبل أي Deploy.",
-      "sortOrder": 6
+      "sortOrder": 7
     }
   ],
   "lessons": [
@@ -85,6 +94,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "csharp",
         "aspnet-core"
       ],
+      "sections": [
+        {
+          "title": "ابدأ بـ C# وOOP قبل أي Framework",
+          "explanation": "أكبر غلطة بيقع فيها المبتدئ إنه يفتح ASP.NET Core على طول ويبدأ ينسخ Controllers وهو مش فاهم اللغة اللي بيكتب بيها. الـ Framework في الآخر مجرد مكتبات مكتوبة بـ C#، وكل حاجة هتقابلك فيه — الـ Dependency Injection، الـ async/await، الـ LINQ، الـ Generics — دي مفاهيم لغة أصلًا. لو أساسك في C# ضعيف، كل خطأ هيبقى لغز، وهتلاقي نفسك بتحفظ خطوات من غير ما تفهم ليه. الترتيب الصح: أساسيات C# (متغيرات، شروط، حلقات، Methods، Collections)، وبعدها OOP بجد: Classes وObjects وEncapsulation وInheritance وPolymorphism وInterfaces، لأن أي مشروع .NET محترم مبني على المفاهيم دي. بعدها ادخل على الـ Framework وهتلاقي كل حاجة منطقية: الـ Controller كلاس، الـ Service كلاس، الـ DbContext كلاس. امتى تختصر؟ لو جاي من Java أو C++ وعارف OOP كويس، عدّي بسرعة على فروق C# بس (Properties، Delegates، Events، LINQ). أما لو دي أول لغة ليك، ادي الأساسيات وقتها، أسبوعين تلاتة تأسيس بيوفروا عليك شهور توهان بعدين. خد بالك إن C# الحديثة فيها مميزات بتسهل الشغل جدًا زي Records وPattern Matching وNullable Reference Types، ودي هتقابلك في أي كود إنتاجي، فمتذاكرش نسخة قديمة من اللغة. ولو حاسس إن الأساسيات مملة، اربط كل مفهوم بمثال من مشروع نفسك تعمله، هتلاقي الحماس رجع والمعلومة ثبتت أسرع بكتير من الحفظ المجرد.",
+          "example": "// نفس الفكرة اللي هتشوفها في أي API: كلاس بيمثل بيانات، وInterface بيمثل عقد\npublic class Lesson\n{\n    public int Id { get; set; }\n    public string Title { get; set; } = \"\";\n    public bool IsPublished { get; set; }\n}\n\npublic interface ILessonService\n{\n    Task<List<Lesson>> GetPublishedAsync();\n}\n// لو فاهم الكود ده، إنت جاهز تبدأ ASP.NET Core",
+          "mistake": "الغلطة الشائعة: حفظ خطوات إنشاء API من فيديو من غير فهم OOP، فأول تعديل حقيقي يوقفك. الصح: افهم الكلاس والـ Interface الأول، وبعدها الـ Framework هيبقى تطبيق عليهم."
+        },
+        {
+          "title": "مشروع صغير بعد كل مرحلة أهم من 10 فيديوهات",
+          "explanation": "المشاهدة بتديلك إحساس كاذب بالفهم، لأنك بتتابع حد بيحل المشاكل من غير ما تواجهها بنفسك. التعلم الحقيقي بيحصل لما تكتب الكود بإيدك ويطلعلك خطأ وتدور على حله. عشان كده بعد كل مرحلة اعمل مشروع صغير بيطبق اللي اتعلمته بس: بعد C# اعمل Console App لإدارة مهام أو مكتبة كتب، بعد OOP اعمل نظام حسابات بنكية بسيط، بعد ASP.NET Core اعمل API لمنتجات بـ CRUD كامل، وبعد EF Core اربطه بداتابيز حقيقية. المشروع الصغير بيكشف فجوات فهمك فورًا: هتكتشف إنك مش عارف تربط كلاسين ببعض، أو إن الـ async بيتلخبط معاك، فترجع تذاكر النقطة دي بتركيز. كمان المشاريع دي بتبقى معرض أعمالك قدام أي شركة. القاعدة العملية: نسبة المشاهدة للتطبيق تكون 30/70 على الأقل. ومتستناش المشروع المثالي، مشروع صغير شغال أحسن من مشروع ضخم في دماغك بس. ونصيحة عملية: انشر كل مشروع صغير على GitHub حتى لو بسيط، واكتب README يشرح اتعلمت إيه. ده بيبني عادة التوثيق من بدري، وبيخلي تقدمك مرئي ليك ولأي حد بيقيمك. ولما ترجع لمشروع قديم بعد شهور وتشوف الفرق، دي أقوى دفعة معنوية ممكن تاخدها في رحلة التعلم.",
+          "example": "سيناريو عملي لخطة تطبيق:\n1) بعد C#: تطبيق Console لحساب درجات الطلاب وترتيبهم.\n2) بعد OOP: نفس التطبيق لكن بكلاسات Student وCourse وGradeBook.\n3) بعد ASP.NET Core: حوّله لـ API فيه GET وPOST للطلاب.\n4) بعد EF Core: خزّن البيانات في SQL Server بدل List في الذاكرة.\nكل خطوة مشروع واحد بيكبر، وده أقرب حاجة لشغل حقيقي.",
+          "mistake": "الغلطة الشائعة: تخلص كورس كامل 40 ساعة من غير ما تكتب سطر من عندك. الصح: وقّف بعد كل درس وطبّق الفكرة في مشروعك الصغير قبل ما تكمل."
+        },
+        {
+          "title": "افهم HTTP وJSON وREST قبل ما تكتب أول Controller",
+          "explanation": "الـ API في جوهره كلام بين برنامجين عبر HTTP، فلو مش فاهم البروتوكول نفسه هتتعامل مع الـ Controller كأنه سحر. لازم تعرف: الـ Request بيتكون من Method وURL وHeaders وBody، والـ Response فيه Status Code وBody. الـ Methods ليها معنى: GET للقراءة، POST للإنشاء، PUT/PATCH للتعديل، DELETE للحذف. والـ Status Codes لغة تواصل: 200 نجاح، 201 اتعمل، 400 طلب غلط، 401 مش مسجل دخول، 403 ممنوع، 404 مش موجود، 500 غلطة سيرفر. وJSON هي صيغة تبادل البيانات بين الفرونت والباك. أما REST فهو أسلوب تصميم: الموارد أسماء في الـ URL زي /api/lessons/5، والفعل في الـ Method، مش /api/getLessonById. فهم الحاجات دي بيخليك تقرأ أي توثيق API، وتفهم أخطاء Postman، وتصمم Endpoints نضيفة من أول مرة. دي معرفة بتنفعك مع أي لغة أو Framework، مش .NET بس. جرّب بنفسك بأداة Postman أو حتى من المتصفح: ابعت طلبات وشوف الردود والهيدرز بعينك قبل ما تكتب أي كود. لما تشوف الطلب والرد خام، الـ Controller بعدها بيبقى مجرد مكان بيستقبل اللي شفته وبيرد بنفس الشكل، والسحر بيختفي ويحل محله فهم حقيقي قابل للبناء عليه.",
+          "example": "// طلب HTTP حقيقي بيوصلك في الـ Controller:\n// GET /api/lessons/5 HTTP/1.1\n// Authorization: Bearer eyJ...\n// Accept: application/json\n\n[HttpGet(\"{id:int}\")]\npublic async Task<IActionResult> GetById(int id)\n{\n    var lesson = await _service.GetByIdAsync(id);\n    return lesson is null ? NotFound() : Ok(lesson); // 404 أو 200\n}",
+          "mistake": "الغلطة الشائعة: ترجيع 200 مع رسالة خطأ في الـ Body. الصح: استخدم Status Code الصح، لأن الفرونت وأدوات المراقبة بيعتمدوا عليه."
+        },
+        {
+          "title": "المعمارية النظيفة مرحلة أخيرة مش أول خطوة",
+          "explanation": "Clean Architecture ممتازة للمشاريع الكبيرة اللي هتعيش وتكبر، لكنها لو اتطبقت على أول مشروع ليك هتبقى عبء: طبقات كتير وInterfaces لكل حاجة وانت لسه بتتعلم الأساسيات، فهتكره الموضوع كله. المعمارية حل لمشكلة، ولازم تحس بالمشكلة الأول عشان تقدّر الحل. ابدأ بمشروع واحد منظم كويس: Controllers وServices وModels في فولدرات واضحة، وافصل منطق الشغل عن الـ Controller. لما المشروع يكبر وتحس إن التعديل بقى بيكسر حاجات تانية، وإن التيست صعب، ساعتها ادرس Clean Architecture وهتفهم كل طبقة بتحل إيه. المنصة دي نفسها مثال: بدأت كفكرة تعليمية، ولما كبرت لـ 35 درس وAuth وAdmin، الطبقات بقت ضرورة. القاعدة: التعقيد لازم يكون على قد حجم المشروع وفريق الشغل، لا أكتر ولا أقل. مشروع صغير بمعمارية ضخمة زي ما تبني عمارة 20 دور لعيلة واحدة. وعلامة إنك جاهز للمعمارية النظيفة إنك تقدر تشرح كل طبقة بتحل مشكلة إيه من غير ما ترجع لتعريفات محفوظة. لو الشرح طلع من تجربتك مع كود متلخبط صعب تعديله، يبقى التوقيت صح. أما لو بتطبقها لأنها الموضة، فغالبًا هتدفع تكلفة التعقيد من غير ما تاخد الفايدة.",
+          "example": "تدرج واقعي لحجم المشروع:\n- مشروع تعليمي صغير: مشروع واحد، فولدرات Controllers/Services/Models.\n- مشروع متوسط بفريق صغير: افصل طبقة Data عن الـ API.\n- منتج هيعيش سنين ويتعدل كتير: Clean Architecture كاملة بـ Domain وApplication وInfrastructure وAPI.\nاختار على قد احتياجك الحالي، مش على قد طموحك.",
+          "mistake": "الغلطة الشائعة: نسخ قالب Clean Architecture جاهز لأول مشروع فتتوه في الطبقات. الصح: ابدأ بسيط، ولما الألم يظهر طبّق المعمارية وانت فاهم ليه."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين التعلم بالمشاهدة والتعلم بالتطبيق",
+        "headers": [
+          "وجه المقارنة",
+          "مشاهدة فقط",
+          "تطبيق بمشاريع صغيرة"
+        ],
+        "rows": [
+          [
+            "الفهم",
+            "إحساس بالفهم يختفي عند أول مشكلة",
+            "فهم حقيقي لأنك واجهت الأخطاء وحليتها"
+          ],
+          [
+            "الاحتفاظ بالمعلومة",
+            "نسيان سريع بعد أيام",
+            "ثبات أطول لأن المعلومة مرتبطة بتجربة"
+          ],
+          [
+            "كشف الفجوات",
+            "متعرفش إيه اللي ناقصك",
+            "كل مشروع بيبين نقطة ضعفك بالضبط"
+          ],
+          [
+            "معرض الأعمال",
+            "لا شيء تعرضه في انترفيو",
+            "مشاريع حقيقية على GitHub"
+          ],
+          [
+            "السرعة الظاهرية",
+            "تبان أسرع في الأول",
+            "أبطأ في البداية وأسرع بكتير على المدى الطويل"
+          ]
+        ]
+      },
       "sortOrder": 1
     },
     {
@@ -113,6 +183,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "solid",
         "clean-code"
       ],
+      "sections": [
+        {
+          "title": "Interface = عقد، التنفيذ قابل للتبديل والتيست",
+          "explanation": "الـ Interface بيقول «إيه اللي هيتعمل» من غير ما يقول «إزاي». لما الـ Controller يعتمد على ILessonService بدل LessonService نفسه، بقى مربوط بالعقد مش بالتنفيذ، فتقدر تبدل التنفيذ في أي وقت: مرة بيقرأ من الداتابيز، مرة من كاش، مرة نسخة وهمية للتيست. ده قلب مبدأ Dependency Inversion من SOLID، وهو اللي بيخلي الـ Dependency Injection ممكن أصلًا. فايدة تانية ضخمة: التيست. تقدر تعمل Mock للـ Interface وتختبر منطق الـ Controller من غير داتابيز حقيقية. امتى تستخدمه؟ لأي خدمة ليها تنفيذ قابل للتبديل أو هتتختبر أو بتتعامل مع عالم خارجي (داتابيز، إيميل، دفع). امتى يبقى زيادة؟ لو الكلاس بسيط وثابت ومفيش أي احتمال لتبديله، زي كلاس حسابات رياضية، الـ Interface هيبقى طبقة بلا فايدة. القاعدة: Interface عند حدود النظام والخدمات، مش لكل كلاس في المشروع. في ASP.NET Core تسجيل العقد مع تنفيذه بيتم في مكان واحد وقت إقلاع التطبيق، وباقي الكود بيطلب الـ Interface بس. وده معناه إن تبديل مزود إيميل أو بوابة دفع بيبقى تغيير سطر تسجيل واحد بدل مطاردة كل أماكن الاستخدام في المشروع كله، ودي قيمة عملية هتحسها أول مرة تحتاج تبدل خدمة خارجية فعلًا.",
+          "example": "public interface IEmailSender\n{\n    Task SendAsync(string to, string subject, string body);\n}\n\n// تنفيذ حقيقي للإنتاج\npublic class SmtpEmailSender : IEmailSender { /* ... */ }\n\n// تنفيذ وهمي للتيست، بيخزن الرسائل في الذاكرة بس\npublic class FakeEmailSender : IEmailSender\n{\n    public List<string> Sent { get; } = new();\n    public Task SendAsync(string to, string s, string b)\n    { Sent.Add(to); return Task.CompletedTask; }\n}",
+          "mistake": "الغلطة الشائعة: عمل Interface لكل كلاس حتى الـ DTOs والكلاسات البسيطة. الصح: Interface بس لما فيه تبديل أو تيست أو اعتماد خارجي."
+        },
+        {
+          "title": "كلاس واحد = مسؤولية واحدة وسبب واحد للتغيير",
+          "explanation": "مبدأ Single Responsibility بيقول إن الكلاس يكون ليه سبب واحد بس للتغيير. لو عندك كلاس UserService بيسجل مستخدمين، وبيبعت إيميلات، وبيولد تقارير PDF، وبيحسب ضرائب، فأي تعديل في أي جزء ممكن يكسر الباقي، وكل الفريق هيعدل في نفس الملف. الحل تفصل المسؤوليات: AuthService للتسجيل والدخول، EmailService للإيميلات، ReportService للتقارير. علامة الخطر إنك تلاقي الكلاس عدّى 300-400 سطر، أو اسمه بقى غامض زي Manager أو Helper أو Utility، أو الـ Constructor بتاعه مليان Dependencies. الفايدة العملية: تعديل أأمن، تيست أسهل، وقراءة أسرع لأن كل كلاس بيعمل حاجة واحدة واضحة. خد بالك إن المسؤولية الواحدة مش معناها Method واحدة، الكلاس ممكن يكون فيه Methods كتير طالما كلها بتخدم نفس الغرض. في المنصة دي مثلًا AuthService مسؤول عن الهوية والتوكنات بس، وContentService مسؤول عن الدروس والمسارات بس. اختبار سريع لسلامة التقسيم: لو احتجت تشرح الكلاس في جملة واحدة وطلعت الجملة فيها كلمة «و» كتير، غالبًا الكلاس شايل أكتر من مسؤولية. ولو تغيير متطلبات بسيط لمس ملفات كتير مش مترابطة، دي علامة تانية. التقسيم الجيد بيخلي أثر التغيير محصور ومتوقع، وده جوهر قابلية الصيانة على المدى الطويل.",
+          "example": "// غلط: كلاس واحد بيعمل كل حاجة\npublic class UserManager\n{\n    public void Register() { }\n    public void SendWelcomeEmail() { }\n    public byte[] GeneratePdfReport() { }\n    public decimal CalculateTax() { }\n}\n\n// صح: كل مسؤولية في كلاسها\npublic class AuthService { /* تسجيل ودخول وتوكنات */ }\npublic class EmailService { /* إرسال إيميلات */ }\npublic class ReportService { /* تقارير */ }",
+          "mistake": "الغلطة الشائعة: كلاس اسمه Helper فيه دوال من كل نوع. الصح: وزّع الدوال على كلاسات متخصصة باسم يوضح مسؤوليتها."
+        },
+        {
+          "title": "ضيف Feature بكلاس جديد بدل تعديل كود مستقر (OCP)",
+          "explanation": "مبدأ Open/Closed بيقول الكود يكون مفتوح للإضافة ومقفول للتعديل. الفكرة إن الكود اللي شغال ومستقر ومختبَر، كل ما تلمسه فيه مخاطرة إنك تكسر حاجة. فبدل ما تعدّل فيه عشان تضيف حالة جديدة، صممه من الأول بحيث الإضافة تكون بكلاس جديد. المثال الكلاسيكي: حساب خصومات. بدل سلسلة if/else بتكبر مع كل نوع عميل جديد، اعمل Interface اسمه IDiscountStrategy وكل نوع خصم كلاس لوحده، وإضافة نوع جديد تبقى كلاس جديد من غير لمس القديم. نفس الفكرة في طرق الدفع، وطرق إرسال الإشعارات، وصيغ التصدير. امتى يفرق؟ لما تتوقع أنواع جديدة هتتضاف مع الوقت. امتى يبقى مبالغة؟ لو الحالات ثابتة ومش هتتغير، الـ if البسيطة أوضح وأسهل. المبدأ ده مش معناه ممنوع تعدّل كود أبدًا، معناه صمّم نقاط التمدد المتوقعة بحيث الإضافة متبقاش جراحة في كود شغال. المبدأ ده بيشتغل حلو مع الـ Dependency Injection: تسجل كل الاستراتيجيات والخدمة تختار المناسبة حسب النوع، أو تحقن قائمة بكل التنفيذات وتطبقها كلها بالترتيب. كده إضافة سلوك جديد بتبقى تسجيل كلاس جديد في الإقلاع، من غير ما تفتح كود مستقر وتخاطر بكسر سلوك شغال ومختبَر عند عملاء حقيقيين.",
+          "example": "public interface IDiscountStrategy\n{\n    decimal Apply(decimal total);\n}\n\npublic class StudentDiscount : IDiscountStrategy\n{\n    public decimal Apply(decimal total) => total * 0.8m;\n}\n\npublic class VipDiscount : IDiscountStrategy\n{\n    public decimal Apply(decimal total) => total * 0.7m;\n}\n// نوع خصم جديد؟ كلاس جديد، والكود القديم زي ما هو",
+          "mistake": "الغلطة الشائعة: سلسلة if/else طويلة بتكبر مع كل حالة جديدة لحد ما تبقى غير قابلة للصيانة. الصح: Strategy Pattern لما الحالات بتزيد مع الوقت."
+        },
+        {
+          "title": "لو الـ Constructor بقى فيه 8 Dependencies، الكلاس غالبًا بيعمل أكتر من حاجة",
+          "explanation": "عدد الـ Dependencies في الـ Constructor مؤشر صحي ممتاز على تصميم الكلاس. كل Dependency معناها حاجة الكلاس محتاجها عشان يشتغل، فلو لقيت 8 أو 10، ده غالبًا معناه إن الكلاس شايل مسؤوليات كتير ومحتاج يتقسم. مثلًا Controller بيحقن 6 Services مختلفة، ده دليل إنه بيجمع شغل مش بتاعه. الحل مش تخفي المشكلة بـ Service Locator أو تحقن IServiceProvider وتسحب منه، لأن كده الاعتماديات بقت مخفية وأصعب في التيست. الحل الحقيقي: اسأل نفسك إيه المسؤولية الواحدة للكلاس ده، وانقل الباقي لكلاسات متخصصة، أو اجمع عمليات مرتبطة في Service وسيط. الرقم المعقول غالبًا 3-5 Dependencies. الاستثناءات موجودة، زي كلاس تنسيق (Orchestrator) شغلته أصلًا يجمع خدمات كتير، بس ده يكون قرار واعي مش صدفة. في التيست كمان، كل Dependency زيادة معناها Mock زيادة وتجهيز أطول، فالكلاس الصغير المركز أسهل في كل حاجة. ولما تقسم كلاس مزدحم، ابدأ بنقل المسؤولية الأوضح حدودًا الأول واختبر، وبعدين كرر. التقسيم دفعة واحدة مخاطرة، أما خطوات صغيرة آمنة فبتوصلك لنفس النتيجة من غير ما توقف الشغل. ومع الوقت هتلاحظ إن أسماء الكلاسات بقت أوضح والـ Constructors أقصر والتيستات أسرع في الكتابة والتشغيل.",
+          "example": "// علامة خطر: Constructor مزدحم\npublic class OrdersController(\n    IOrderRepo orders, IProductRepo products, IEmailSender email,\n    IPaymentService payment, IInvoiceService invoices,\n    IStockService stock, ILogger<OrdersController> logger)\n{ }\n\n// الأفضل: Service واحد بينسق عملية إنشاء الطلب\npublic class OrdersController(IOrderService orderService)\n{ }\n// وOrderService نفسه متقسم داخليًا لمسؤوليات واضحة",
+          "mistake": "الغلطة الشائعة: حقن IServiceProvider وسحب الخدمات منه لإخفاء العدد. الصح: قسّم الكلاس، لأن المشكلة في التصميم مش في شكل الـ Constructor."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين Class وInterface",
+        "headers": [
+          "وجه المقارنة",
+          "Class",
+          "Interface"
+        ],
+        "rows": [
+          [
+            "الدور",
+            "تنفيذ فعلي فيه كود وحالة (بيانات)",
+            "عقد بيحدد إيه المطلوب من غير تنفيذ"
+          ],
+          [
+            "إنشاء Object",
+            "تقدر تعمل منه new مباشرة",
+            "مينفعش، لازم كلاس ينفذه"
+          ],
+          [
+            "الوراثة",
+            "كلاس واحد بس كأب (Single Inheritance)",
+            "الكلاس يقدر ينفذ Interfaces كتير"
+          ],
+          [
+            "الحالة والبيانات",
+            "بيخزن Fields وProperties بقيم",
+            "مفيش حالة، توقيعات Methods وProperties بس"
+          ],
+          [
+            "الاستخدام النموذجي",
+            "Entities وServices وDTOs",
+            "عقود الخدمات القابلة للتبديل والتيست"
+          ]
+        ]
+      },
       "sortOrder": 2
     },
     {
@@ -141,6 +272,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "ddd",
         "design"
       ],
+      "sections": [
+        {
+          "title": "Domain: Entities وقواعد بيزنس، صفر Packages خارجية",
+          "explanation": "طبقة الـ Domain هي قلب المشروع: فيها الـ Entities زي Lesson وUser وTrack، وقواعد البيزنس اللي مش بتتغير بتغير التكنولوجيا، زي إن الدرس المنشور بس هو اللي يظهر للطلاب، وإن كلمة السر متتخزنش نص صريح. الشرط الذهبي: الطبقة دي صفر Packages خارجية، مفيش EF Core ولا ASP.NET ولا أي مكتبة، C# نقي بس. ليه؟ لأن قواعد البيزنس هي أثمن ما في المشروع وأطولها عمرًا، فمينفعش تبقى رهينة مكتبة ممكن تتغير أو تتلغي. لو بكرة قررت تبدل SQL Server بـ PostgreSQL أو تنقل الـ API لحاجة تانية، الـ Domain يفضل زي ما هو. كمان التيست بيبقى سريع وسهل لأن مفيش اعتماديات خارجية. الغلطة اللي بتحصل كتير إن الـ Entity يبقى مجرد شنطة بيانات (Properties بس) وكل المنطق بره، وده اسمه Anemic Domain Model. الأفضل الـ Entity يحمي قواعده بنفسه: Methods زي Publish() وComplete() بتتحقق من الشروط قبل تغيير الحالة. كمان الـ Domain هو المكان الصح لقواعد زي حساب التقدم أو شروط النشر، لأنها قواعد بيزنس مش تفاصيل عرض أو تخزين. ولو القاعدة اتكتبت هنا مرة واحدة، كل القنوات اللي بتستخدمها، API أو Job أو تيست، هتاخد نفس السلوك بالضبط من غير تكرار ولا اختلافات صامتة بين الأماكن.",
+          "example": "// Domain نقي: مفيش using لأي مكتبة خارجية\npublic class Lesson\n{\n    public int Id { get; private set; }\n    public string Title { get; private set; } = \"\";\n    public bool IsPublished { get; private set; }\n\n    public void Publish()\n    {\n        if (string.IsNullOrWhiteSpace(Title))\n            throw new InvalidOperationException(\"لا يمكن نشر درس بلا عنوان\");\n        IsPublished = true;\n    }\n}",
+          "mistake": "الغلطة الشائعة: وضع Attributes بتاعة EF Core أو JSON على الـ Entity في الـ Domain. الصح: إعدادات EF في Fluent API داخل Infrastructure، والـ Domain نضيف."
+        },
+        {
+          "title": "Application: Services + Interfaces + DTOs",
+          "explanation": "طبقة Application هي المنسّق: فيها الـ Services اللي بتنفذ حالات الاستخدام (Use Cases) زي تسجيل مستخدم، إكمال درس، إضافة درس جديد. هي بتعرّف Interfaces للي محتاجاه من العالم الخارجي، زي ILessonRepository وICacheService وIJwtTokenService، لكنها متعرفش التنفيذ بيتم إزاي. وكمان فيها الـ DTOs: أشكال البيانات اللي بتدخل وتخرج، عشان الـ Entity الداخلي ميتعرضش للعالم بره ولا يتعدل من بره. اتجاه الاعتماد هنا هو السر: Application يعتمد على Domain بس، وInfrastructure هي اللي تعتمد على Application عشان تنفذ الـ Interfaces بتاعتها، يعني السهم مقلوب عن المعتاد وده اسمه Dependency Inversion. الفايدة إن منطق الشغل يفضل مستقل عن الداتابيز والويب، وتقدر تختبر الـ Services بـ Mocks للـ Interfaces من غير أي بنية تحتية. لو لقيت في Application أي using لـ EF Core أو HttpContext، يبقى فيه تسريب طبقات لازم يتصلح. لاحظ إن الـ DTOs هنا مش مجرد نسخ من الـ Entity، هي عقود مصممة على قد كل حالة استخدام: DTO للقائمة خفيف، وDTO للتفاصيل كامل، وDTO للإدخال فيه قواعد تحقق. التصميم ده بيحميك من تسريب حقول داخلية وبيخلي تغيير شكل الداتابيز ميكسرش الفرونت، لأن العقد الخارجي ثابت ومقصود.",
+          "example": "// Application يعرّف العقد، وInfrastructure تنفذه\npublic interface ILessonRepository\n{\n    Task<Lesson?> GetBySlugAsync(string slug, CancellationToken ct);\n    Task AddAsync(Lesson lesson, CancellationToken ct);\n}\n\npublic class ContentService(ILessonRepository lessons, ICacheService cache)\n{\n    public async Task<LessonDto?> GetLessonAsync(string slug, CancellationToken ct)\n    {\n        var lesson = await lessons.GetBySlugAsync(slug, ct);\n        return lesson is null ? null : LessonDto.From(lesson);\n    }\n}",
+          "mistake": "الغلطة الشائعة: إرجاع الـ Entity نفسه من الـ Service للـ Controller. الصح: DTO مخصص للعرض، عشان متسربش حقول داخلية ولا تربط الفرونت بشكل الداتابيز."
+        },
+        {
+          "title": "Infrastructure: EF Core + JWT + Cache + أي خدمة خارجية",
+          "explanation": "طبقة Infrastructure هي المكان اللي بتلمس فيه العالم الحقيقي: DbContext وإعدادات EF Core، تنفيذ الـ Repositories، توليد JWT والتحقق منه، MemoryCache أو Redis، إرسال الإيميلات، التعامل مع ملفات أو APIs خارجية. كل دي تفاصيل تقنية قابلة للتبديل، فمكانها هنا بعيد عن منطق البيزنس. هي بتعتمد على Application وDomain عشان تنفذ الـ Interfaces المعرفة هناك، والعكس ممنوع. الفايدة العملية تظهر وقت التغيير: عايز تبدل MemoryCache بـ Redis؟ تكتب تنفيذ جديد لـ ICacheService هنا وبس، وباقي المشروع ميحسش. عايز تبدل SQL Server؟ تعديلاتك محصورة هنا وفي الإعدادات. كمان أسرار الاتصال والمفاتيح بتتقرأ هنا من الإعدادات. لو المشروع صغير ممكن الطبقة دي تبقى رفيعة، وده طبيعي، المهم الحدود واضحة: أي كود بيكلم داتابيز أو شبكة أو قرص صلب مكانه Infrastructure، مش متناثر في الـ Services والـ Controllers. من أخطاء الطبقة دي الشائعة تسريب أنواع EF Core لبره، زي إرجاع IQueryable من Repository فيتأجل التنفيذ ويتلخبط مكان الاستعلام. الأصح الـ Repository يرجع نتائج منفذة أو DTOs، ويحتفظ بتفاصيل الاستعلام جواه. كده حدود الطبقة واضحة فعلًا مش مجرد أسماء فولدرات على الورق.",
+          "example": "// تنفيذ العقد داخل Infrastructure باستخدام EF Core\npublic class LessonRepository(AppDbContext db) : ILessonRepository\n{\n    public Task<Lesson?> GetBySlugAsync(string slug, CancellationToken ct) =>\n        db.Lessons.AsNoTracking()\n            .FirstOrDefaultAsync(l => l.Slug == slug, ct);\n\n    public async Task AddAsync(Lesson lesson, CancellationToken ct)\n    {\n        db.Lessons.Add(lesson);\n        await db.SaveChangesAsync(ct);\n    }\n}",
+          "mistake": "الغلطة الشائعة: كتابة استعلامات EF Core جوه الـ Controller أو الـ Service. الصح: الاستعلامات في Repository داخل Infrastructure، والـ Service يتعامل مع Interface بس."
+        },
+        {
+          "title": "API: Controllers رفيعة، مفيهاش منطق بيزنس",
+          "explanation": "طبقة API هي بوابة الدخول من الويب: Controllers بتستقبل HTTP Request، تتحقق من شكل المدخلات الأساسي، تنادي الـ Service المناسب، وترجع Response بالـ Status Code الصح. بس كده. أي منطق بيزنس، حسابات، شروط، استعلامات داتابيز، مكانه مش هنا. ليه الفصل ده مهم؟ لأن نفس منطق الشغل ممكن يتنادى من مكان تاني غير الويب، زي Background Job أو تطبيق موبايل أو تيست، فلو المنطق محبوس جوه Controller هيتكرر أو يستحيل إعادة استخدامه. وكمان الـ Controller الرفيع سهل القراءة: كل Endpoint كام سطر واضحين. علامة الخطر إن الـ Action عدّى 15-20 سطر أو فيه if متداخلة وحسابات. في الطبقة دي كمان بتعيش حاجات الويب الخاصة: Middleware، إعدادات CORS وRate Limiting، Swagger، وقراءة الـ Claims من التوكن وتمريرها للـ Service كقيم بسيطة زي userId، مش تمرير HttpContext نفسه لتحت. وفي التيست، الـ Controller الرفيع بيخلي اختبار الـ Service هو الأساس، واختبار الـ Controller مجرد تحقق من الربط والـ Status Codes. ولو احتجت تضيف قناة جديدة زي تطبيق موبايل أو واجهة تانية، نفس الـ Services بتتستخدم من غير نسخ منطق. دي القيمة الحقيقية لفصل البوابة عن الشغل نفسه.",
+          "example": "[ApiController]\n[Route(\"api/lessons\")]\npublic class LessonsController(ContentService content) : ControllerBase\n{\n    [HttpGet(\"{slug}\")]\n    public async Task<IActionResult> Get(string slug, CancellationToken ct)\n    {\n        var lesson = await content.GetLessonAsync(slug, ct);\n        return lesson is null ? NotFound() : Ok(lesson);\n    }\n}\n// استقبال، نداء Service، رد. مفيش منطق هنا",
+          "mistake": "الغلطة الشائعة: Controller فيه استعلامات EF وشروط بيزنس وحسابات. الصح: انقل المنطق لـ Service في Application وخلي الـ Controller بوابة بس."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين طبقات Clean Architecture الأربع",
+        "headers": [
+          "وجه المقارنة",
+          "Domain + Application",
+          "Infrastructure + API"
+        ],
+        "rows": [
+          [
+            "المحتوى",
+            "Entities وقواعد بيزنس وServices وInterfaces وDTOs",
+            "EF Core وJWT وكاش وControllers وMiddleware"
+          ],
+          [
+            "الاعتماد على مكتبات",
+            "صفر أو شبه صفر، C# نقي",
+            "كل المكتبات والخدمات الخارجية هنا"
+          ],
+          [
+            "اتجاه الاعتماد",
+            "الكل يعتمد عليها، وهي لا تعتمد على حد",
+            "تعتمد على الطبقات الداخلية وتنفذ عقودها"
+          ],
+          [
+            "معدل التغيير",
+            "بطيء، قواعد البيزنس ثابتة نسبيًا",
+            "سريع، التكنولوجيا والأدوات بتتغير"
+          ],
+          [
+            "التيست",
+            "سريع ومعزول بـ Mocks",
+            "يحتاج داتابيز أو بيئة حقيقية غالبًا"
+          ]
+        ]
+      },
       "sortOrder": 3
     },
     {
@@ -169,6 +361,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "aspnet-core",
         "lifetime"
       ],
+      "sections": [
+        {
+          "title": "Singleton: حالة مشتركة آمنة للقراءة أو Thread-Safe",
+          "explanation": "الـ Singleton بيتنشأ مرة واحدة بس طول عمر التطبيق، وكل الـ Requests بتشارك نفس النسخة. ده مناسب للحاجات الغالية في الإنشاء أو اللي حالتها ثابتة: إعدادات التطبيق، HttpClientFactory، كاش في الذاكرة، خدمة توليد التوكنات اللي بتقرأ مفتاح ثابت. الخطر الكبير إن الـ Requests بتشتغل بالتوازي على Threads مختلفة، فلو الـ Singleton بيخزن حالة قابلة للتعديل من غير حماية، هتحصل Race Conditions وبيانات مستخدم تتسرب لمستخدم تاني، ودي Bugs صامتة صعبة التكرار والاكتشاف. القاعدة: Singleton يا إما عديم حالة (Stateless) بيحسب ويرجع، يا إما حالته Thread-Safe باستخدام أدوات زي ConcurrentDictionary أو lock أو Interlocked. ومتخزنش فيه أبدًا بيانات خاصة بمستخدم أو Request. في المنصة دي خدمة الكاش Singleton لأنها بطبيعتها مشتركة، ومبنية على IMemoryCache اللي هو Thread-Safe أصلًا. قبل ما تسجل أي حاجة Singleton اسأل: هل مشاركة النسخة دي بين كل الطلبات آمنة تمامًا؟ فيه خدمات Singleton جاهزة في المنصة نفسها زي IMemoryCache وILoggerFactory، ودي مصممة أصلًا للمشاركة الآمنة. لما تسجل خدمتك Singleton، وثّق في تعليق ليه المشاركة آمنة، عشان اللي يعدل بعدك ميدخلش حالة قابلة للتعديل من غير ما ينتبه. تعليق صغير بيمنع Bug كبير صعب التتبع.",
+          "example": "// Singleton آمن: عديم حالة، بيقرأ إعدادات ثابتة بس\npublic class JwtTokenService(IOptions<JwtOptions> options)\n{\n    private readonly JwtOptions _options = options.Value;\n\n    public string CreateToken(int userId, string role)\n    {\n        // بيبني التوكن من المدخلات والإعدادات، من غير تخزين حالة\n        return BuildToken(userId, role, _options.Key);\n    }\n}\nbuilder.Services.AddSingleton<JwtTokenService>();",
+          "mistake": "الغلطة الشائعة: تخزين بيانات المستخدم الحالي في Singleton فتتخلط بين الطلبات. الصح: بيانات الطلب مكانها Scoped، والـ Singleton للحالة المشتركة الآمنة بس."
+        },
+        {
+          "title": "Scoped: DbContext وRepositories وServices الشغل",
+          "explanation": "الـ Scoped بيتنشأ مرة واحدة لكل Request، وكل اللي جوه نفس الطلب بيشارك نفس النسخة، وبعد ما الطلب يخلص النسخة بتترمي. ده الاختيار الطبيعي لأغلب خدمات الشغل: DbContext لأنه مصمم يشتغل على وحدة عمل واحدة ومش Thread-Safe، والـ Repositories اللي بتستخدمه، والـ Services اللي بتنسق العملية. مشاركة نفس الـ DbContext جوه الطلب مهمة: لو Service عدّل Entity وService تاني قرأه، الاتنين شايفين نفس النسخة المتعقبة، وSaveChanges واحدة بتحفظ كل التعديلات كوحدة واحدة. وبره الطلب مفيش تسريب حالة لطلب تاني لأن النسخة جديدة كل مرة. عشان كده AddDbContext بيسجل Scoped افتراضيًا. امتى متستخدمش Scoped؟ لو الخدمة غالية الإنشاء وثابتة الحالة، Singleton أوفر. ولو خفيفة جدًا وعديمة حالة، Transient ممكن. بس كقاعدة بداية: أي خدمة شغل بتتعامل مع داتابيز أو حالة طلب، سجلها Scoped وانت مطمئن. الـ Scope بيتحرر تلقائيًا في نهاية الطلب، فأي خدمة Scoped بتطبق IDisposable هتتنضف من غير تدخل منك. وده سبب إضافي متخزنش نسخ Scoped في أماكن تعيش أطول من الطلب، زي Fields في Singleton أو Static، لأنك كده بتكسر دورة الحياة المصممة وبتفتح باب تسريب موارد وبيانات.",
+          "example": "// التسجيل المعتاد لخدمات الشغل\nbuilder.Services.AddDbContext<AppDbContext>(opt =>\n    opt.UseSqlServer(connectionString)); // Scoped افتراضيًا\n\nbuilder.Services.AddScoped<ILessonRepository, LessonRepository>();\nbuilder.Services.AddScoped<ContentService>();\nbuilder.Services.AddScoped<AuthService>();\n// كل Request: نسخة جديدة، وجوه الطلب الكل بيشارك نفس DbContext",
+          "mistake": "الغلطة الشائعة: تسجيل DbContext كـ Singleton عشان الأداء. الصح: DbContext دايمًا Scoped، لأنه مش Thread-Safe وبيحتفظ بحالة متعقبة بتكبر مع الوقت."
+        },
+        {
+          "title": "Transient: خفيف وعديم حالة",
+          "explanation": "الـ Transient بيتنشأ نسخة جديدة في كل مرة بيتحقن أو بيتنادى، حتى لو جوه نفس الـ Request. ده مناسب للخدمات الخفيفة عديمة الحالة اللي إنشاؤها رخيص: Validators، محولات بيانات، خدمات حساب صغيرة، أو حاجة عايز كل مستخدم ليها نسخة مستقلة تمامًا. الميزة إن مفيش أي مشاركة حالة فمفيش مفاجآت، والعيب إن الإنشاء المتكرر ليه تكلفة لو الكلاس تقيل أو بيفتح اتصالات. خد بالك من فخ: لو Transient بيحقن Scoped زي DbContext، النسخ الكتير من الـ Transient هتشارك نفس الـ DbContext بتاع الطلب، وده طبيعي ومقصود. وفخ تاني: Transient قابل للـ Dispose بيتحرر مع نهاية الـ Scope اللي اتنشأ فيه، فمتخزنش نسخته في Singleton وإلا هتعيش طول عمر التطبيق وتتحول فعليًا لـ Singleton مقنّع. كقاعدة عملية، أغلب خدماتك هتكون Scoped، وTransient اختيار واعي لحالات خفيفة محددة، مش الاختيار الافتراضي لكل حاجة. فيه حالة Transient مهمة في الـ Middleware والـ Handlers الخفيفة اللي بتتنشأ لكل عملية، وبرضه في خدمات ممكن تحتفظ بحالة مؤقتة أثناء عملية واحدة بس. المعيار دايمًا: تكلفة الإنشاء صغيرة، والحالة لا تُشارك، والعمر قصير. لو شرط من دول اختل، راجع الاختيار قبل ما يتحول لمشكلة أداء أو سلوك غامض.",
+          "example": "// Transient مناسب: محوّل خفيف عديم حالة\npublic class LessonDtoMapper\n{\n    public LessonDto Map(Lesson lesson) => new(\n        lesson.Id, lesson.Title, lesson.Slug, lesson.IsPublished);\n}\n\nbuilder.Services.AddTransient<LessonDtoMapper>();\n// كل حقن = نسخة جديدة، ومفيش حالة مشتركة تخاف منها",
+          "mistake": "الغلطة الشائعة: تسجيل خدمة تقيلة أو صاحبة اتصالات كـ Transient فتتنشأ مئات المرات. الصح: Transient للخفيف عديم الحالة بس، والباقي Scoped أو Singleton."
+        },
+        {
+          "title": "ممنوع Singleton يعتمد على Scoped (Captive Dependency)",
+          "explanation": "دي أشهر غلطة Lifetimes وأخطرها لأنها صامتة: خدمة Singleton بتحقن خدمة Scoped زي DbContext أو Repository. اللي بيحصل إن الـ Singleton بيتنشأ مرة واحدة ويمسك نسخة الـ Scoped دي طول عمر التطبيق، فالـ DbContext اللي المفروض يعيش طلب واحد بس بقى عايش للأبد، بيشارك بين كل الطلبات بالتوازي وهو مش Thread-Safe، وذاكرته بتتملي Entities متعقبة، وبيانات قديمة بتظهر لمستخدمين تانيين. اسمها Captive Dependency لأن الـ Scoped بقى أسير عمر الـ Singleton. ASP.NET Core في بيئة Development بيرمي Exception واضح لو اكتشفها أثناء التحقق من الـ Scopes، وده سبب إضافي تشغّل دايمًا بـ Development محليًا. الحلول: يا تخلي الخدمة الأعلى Scoped هي كمان، يا لو لازم Singleton فعلًا، استخدم IServiceScopeFactory واعمل Scope جديد جوه كل عملية واخد الخدمة منه وحرره بعد ما تخلص. وده النمط المستخدم في Background Services اللي بتشتغل بره أي Request. وخد بالك إن نفس الخطر موجود بصورة أخف لما Singleton يمسك Transient صاحب حالة أو قابل للتحرير، لأنه هيعيش طول عمر التطبيق برضه. القاعدة العامة: الخدمة مينفعش تعتمد على خدمة عمرها أقصر منها لو هتحتفظ بيها. راجع شجرة الاعتماديات كلها مش العلاقة المباشرة بس، لأن الأسْر بيحصل عبر أي سلسلة.",
+          "example": "// غلط: Singleton ماسك DbContext Scoped طول العمر\npublic class CacheWarmer(AppDbContext db) { } // Captive Dependency!\n\n// صح: اعمل Scope جديد لكل عملية\npublic class CacheWarmer(IServiceScopeFactory scopeFactory)\n{\n    public async Task WarmAsync(CancellationToken ct)\n    {\n        using var scope = scopeFactory.CreateScope();\n        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();\n        var lessons = await db.Lessons.AsNoTracking().ToListAsync(ct);\n    }\n}",
+          "mistake": "الغلطة الشائعة: تجاهل Exception التحقق من الـ Scopes أو إطفاؤه. الصح: صلّح الـ Lifetime، لأن الخطأ ده بيحميك من تسريب بيانات بين المستخدمين."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين Singleton وScoped وTransient",
+        "headers": [
+          "وجه المقارنة",
+          "Singleton",
+          "Scoped / Transient"
+        ],
+        "rows": [
+          [
+            "عدد النسخ",
+            "نسخة واحدة طول عمر التطبيق",
+            "Scoped: نسخة لكل Request، Transient: نسخة لكل حقن"
+          ],
+          [
+            "الحالة المشتركة",
+            "مشتركة بين كل الطلبات، لازم Thread-Safe",
+            "Scoped معزولة لكل طلب، Transient معزولة لكل استخدام"
+          ],
+          [
+            "أمثلة نموذجية",
+            "كاش، إعدادات، HttpClientFactory",
+            "Scoped: DbContext وServices، Transient: Validators خفيفة"
+          ],
+          [
+            "الخطر الأساسي",
+            "تسريب حالة بين المستخدمين وRace Conditions",
+            "Scoped: نسيان تحرير الموارد، Transient: تكلفة إنشاء متكرر"
+          ],
+          [
+            "قاعدة الاعتماد",
+            "مينفعش يعتمد على Scoped أو Transient صاحب حالة",
+            "Scoped يعتمد على Singleton عادي، والعكس ممنوع"
+          ]
+        ]
+      },
       "sortOrder": 4
     },
     {
@@ -197,6 +450,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "linq",
         "performance"
       ],
+      "sections": [
+        {
+          "title": "I/O دايمًا async + CancellationToken",
+          "explanation": "أي عملية بتستنى عالم خارجي — استعلام داتابيز، نداء API، قراءة ملف، إرسال إيميل — دي I/O، ولازم تكون async. السبب إن الـ Thread اللي بيخدم الطلب لو وقف يستنى الداتابيز ثانية كاملة، الـ Thread ده محجوز ومش بيخدم حد تاني، ومع ضغط المستخدمين الـ Threads بتخلص والسيرفر يختنق رغم إن المعالج فاضي. مع async، الـ Thread بيتحرر أثناء الانتظار يخدم طلبات تانية، ويرجع يكمل لما الرد يوصل، فالسيرفر يقدر يخدم آلاف الطلبات المتزامنة بعدد Threads قليل. الشريك الإلزامي هو CancellationToken: بيوصلك من الـ Controller وبيتلغي لو المستخدم قفل الصفحة أو قطع الاتصال، فتمرره لحد آخر استعلام عشان توقف شغل ملوش لازمة وتوفر موارد الداتابيز. القاعدة: async من أول الـ Controller لحد آخر طبقة، من غير ما تخلط Sync في النص. أما الحسابات على المعالج نفسه (CPU-bound) فدي مش شغل async، مكانها Task.Run في حالات محسوبة أو Background Jobs. قياس الفرق بيبان تحت الحمل مش في طلب واحد: طلب منفرد زمنه شبه ثابت، لكن مئات الطلبات المتزامنة هي اللي بتكشف خنقة الـ Threads. عشان كده متستغربش لو الكود المتزامن بان شغال كويس في التجربة المحلية وانهار أول يوم إطلاق حقيقي، فالمشكلة بتظهر مع التزامن مش مع الوظيفة.",
+          "example": "[HttpGet(\"{slug}\")]\npublic async Task<IActionResult> Get(string slug, CancellationToken ct)\n{\n    // الـ ct بيتلغي تلقائيًا لو العميل قطع الاتصال\n    var lesson = await _content.GetLessonAsync(slug, ct);\n    return lesson is null ? NotFound() : Ok(lesson);\n}\n\n// وفي الـ Repository بيتمرر لحد الاستعلام نفسه\npublic Task<Lesson?> GetBySlugAsync(string slug, CancellationToken ct) =>\n    db.Lessons.AsNoTracking()\n        .FirstOrDefaultAsync(l => l.Slug == slug, ct);",
+          "mistake": "الغلطة الشائعة: كتابة async في الـ Controller واستخدام ToList() المتزامنة في الـ Repository. الصح: السلسلة كلها async لحد آخر عملية I/O."
+        },
+        {
+          "title": "ممنوع .Result و .Wait() و async void (إلا Event Handlers)",
+          "explanation": "استخدام .Result أو .Wait() على Task بيحجز الـ Thread الحالي لحد ما العملية تخلص، وده بيضيع فايدة async كلها، والأخطر إنه ممكن يعمل Deadlock: العملية المستنية محتاجة ترجع لنفس الـ Thread المحجوز عشان تكمل، فالاتنين يستنوا بعض للأبد والطلب يعلّق. في ASP.NET Core الـ Deadlock الكلاسيكي أقل حدوثًا لعدم وجود SynchronizationContext، لكن حجز الـ Threads لسه بيخنق السيرفر تحت الضغط، والاستثناءات بتتغلف في AggregateException بتخفي السبب الحقيقي. أما async void فمشكلتها إن محدش يقدر يستناها أو يمسك استثناءاتها، فالخطأ فيها ممكن يوقع العملية كلها، وعشان كده مسموحة بس في Event Handlers اللي توقيعها مفروض عليك. القاعدة الذهبية: async بيعدي لفوق، لو Method بتنادي عملية async خليها هي كمان async وارجع Task، لحد ما توصل للـ Controller. لو مضطر تنادي كود async من مكان متزامن فعلًا، دي علامة إن التصميم محتاج مراجعة مش حلول ترقيعية. فيه استثناء عملي وحيد يستحق الذكر: كود الإقلاع والتهيئة قبل ما السيرفر يبدأ يستقبل طلبات، وحتى ده الأفضل يتعمل async بشكل منظم. أما جوه مسار الطلب، فأي حظر متزامن خطأ تصميمي. ولو مكتبة خارجية مفيهاش نسخة async، فكر في بديلها قبل ما تلجأ لحلول حاجبة بتخنق السيرفر.",
+          "example": "// غلط: حجز Thread ومخاطرة تعليق\nvar lessons = _service.GetLessonsAsync().Result;\n_service.SaveAsync().Wait();\n\n// غلط: استثناءات ضائعة ومحدش يقدر يستنى\npublic async void RefreshCache() { await LoadAsync(); }\n\n// صح: async بيعدي لفوق لحد الـ Controller\npublic async Task<IActionResult> Get(CancellationToken ct)\n{\n    var lessons = await _service.GetLessonsAsync(ct);\n    return Ok(lessons);\n}",
+          "mistake": "الغلطة الشائعة: استخدام .Result عشان الكود يشتغل بسرعة في مكان متزامن. الصح: حوّل السلسلة كلها لـ async، فالحل الترقيعي بيتحول لبطء وتعليق تحت الضغط."
+        },
+        {
+          "title": "Select للـ Projection قبل ToListAsync",
+          "explanation": "لما تحتاج تعرض قائمة دروس فيها العنوان والرابط بس، مفيش معنى تجيب الـ Entity كامل بكل حقوله، خصوصًا لو فيه نصوص طويلة زي جسم الدرس وكود المثال. الـ Projection بـ Select بيقول لـ EF Core يولد SQL بيجيب الأعمدة المطلوبة بس، ويرجع DTO جاهز للعرض. الفوايد متراكمة: بيانات أقل على الشبكة بين الداتابيز والسيرفر، ذاكرة أقل، سرعة أعلى، ومفيش Tracking لأن الناتج مش Entity. النقطة الحاسمة هي الترتيب: Select قبل ToListAsync معناها الترجمة لـ SQL بتحصل في الداتابيز، أما ToListAsync الأول وبعدها Select فمعناها جبت كل حاجة للذاكرة وبعدين فلترت، وده إهدار كامل. نفس المنطق ينطبق على Where وOrderBy وSkip/Take للترقيم: كلها قبل التنفيذ عشان تتحول لـ SQL. القاعدة: صِف الاستعلام كامل بـ LINQ، ونفّذ مرة واحدة في الآخر بـ ToListAsync أو FirstOrDefaultAsync. نفس مبدأ الـ Projection ينطبق على التجميعات: Count وAny وSum تتحول لحسابات داخل الداتابيز بدل جلب الصفوف وعدّها في الذاكرة. وAny بالذات أسرع من Count لما سؤالك مجرد الوجود، لأن الداتابيز بتوقف عند أول تطابق. تفاصيل صغيرة زي دي بتفرق جدًا لما الجداول تكبر والطلبات تتزاحم.",
+          "example": "// صح: Projection يتحول لـ SQL بيجيب 3 أعمدة بس\nvar lessons = await db.Lessons\n    .AsNoTracking()\n    .Where(l => l.IsPublished)\n    .OrderBy(l => l.SortOrder)\n    .Select(l => new LessonListDto(l.Id, l.Title, l.Slug))\n    .ToListAsync(ct);\n\n// غلط: جاب كل الدروس بكل حقولها للذاكرة الأول\nvar all = await db.Lessons.ToListAsync(ct);\nvar titles = all.Select(l => l.Title).ToList();",
+          "mistake": "الغلطة الشائعة: ToListAsync بدري وبعدها فلترة وترتيب في الذاكرة. الصح: كل عمليات LINQ قبل التنفيذ عشان EF يترجمها لـ SQL."
+        },
+        {
+          "title": "AsNoTracking لأي قراءة مش هتعدل عليها",
+          "explanation": "افتراضيًا EF Core بيتتبع كل Entity بيجيبه: بيحتفظ بنسخة من قيمه الأصلية ويراقب أي تعديل عشان يعرف يولد UPDATE عند SaveChanges. التتبع ده له تكلفة ذاكرة ومعالجة، ولو العملية قراءة وعرض بس، فهو تكلفة بلا أي فايدة. AsNoTracking بيقول لـ EF: هات البيانات وانساها، فالاستعلام أسرع والذاكرة أخف، خصوصًا في القوائم الكبيرة والتقارير. فيه فايدة جانبية مهمة: مفيش خطر تعديل بالصدفة يتسجل ويتحفظ مع SaveChanges لاحقة في نفس الطلب. امتى متستخدمهاش؟ لما ناوي تعدل وتحفظ، لأن الـ Entity غير المتعقب تعديلاته مش هتتلقط تلقائيًا. في المنصة دي كل قراءات المحتوى AsNoTracking، والتعديل من لوحة الأدمن بيجيب الـ Entity بـ Tracking عشان يحفظ. خليها عادة: أي استعلام قراءة يبدأ بـ AsNoTracking، وشيلها بس لما التعديل مقصود. ولو بتقرأ وتعدل في نفس العملية على Entities مختلفة، امزج بحذر: القراءات المرجعية AsNoTracking، والهدف المعدل بـ Tracking. وبعد الحفظ، الـ Entities المتعقبة بتفضل في الذاكرة لحد نهاية الطلب، فمتجلبش كميات ضخمة بـ Tracking لمجرد إنك هتعدل واحد منها، اجلب الهدف لوحده وعدّله.",
+          "example": "// قراءة وعرض: من غير تتبع\nvar tracks = await db.Tracks\n    .AsNoTracking()\n    .OrderBy(t => t.SortOrder)\n    .ToListAsync(ct);\n\n// تعديل وحفظ: تتبع مطلوب\nvar lesson = await db.Lessons.FirstAsync(l => l.Id == id, ct);\nlesson.Publish();\nawait db.SaveChangesAsync(ct); // EF عارف إيه اتغير",
+          "mistake": "الغلطة الشائعة: تعديل Entity جاي بـ AsNoTracking وتوقع إنه يتحفظ. الصح: للتعديل هات الـ Entity بـ Tracking أو اعمل Update صريح."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين الكود المتزامن وAsync في عمليات I/O",
+        "headers": [
+          "وجه المقارنة",
+          "Sync مثل ToList()",
+          "Async مثل ToListAsync()"
+        ],
+        "rows": [
+          [
+            "الـ Thread أثناء الانتظار",
+            "محجوز ومش بيخدم طلبات تانية",
+            "بيتحرر يخدم طلبات تانية ويرجع عند الرد"
+          ],
+          [
+            "تحمل الضغط",
+            "الـ Threads تخلص بسرعة والسيرفر يختنق",
+            "آلاف الطلبات المتزامنة بعدد Threads قليل"
+          ],
+          [
+            "إلغاء العملية",
+            "صعب، العملية تكمل حتى لو العميل مشي",
+            "CancellationToken يوقف الشغل فورًا"
+          ],
+          [
+            "الاستثناءات",
+            "مباشرة وواضحة",
+            "واضحة مع await، وملفوفة ومخفية مع .Result"
+          ],
+          [
+            "الاستخدام الصح",
+            "حسابات سريعة على المعالج",
+            "أي I/O: داتابيز، شبكة، ملفات، إيميل"
+          ]
+        ]
+      },
       "sortOrder": 5
     },
     {
@@ -225,6 +539,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "migrations",
         "sql"
       ],
+      "sections": [
+        {
+          "title": "AsNoTracking للقراءة، Tracking للتعديل بس",
+          "explanation": "الـ DbContext عنده ذاكرة داخلية اسمها Change Tracker، بيخزن فيها كل Entity جابه بحالته الأصلية، وعند SaveChanges بيقارن ويولد أوامر INSERT وUPDATE وDELETE المناسبة. دي ميزة عظيمة وقت التعديل لأنك بتغير Properties بس وEF بيتصرف. لكن في القراءة الخالصة، التتبع عبء: ذاكرة بتكبر مع كل Entity، وفحص تغييرات بيبطأ مع الحجم، واحتمالية إن تعديل غير مقصود في أي مكان بالطلب يتحفظ مع أول SaveChanges. عشان كده القاعدة: قراءة يعني AsNoTracking، تعديل يعني Tracking. فيه حالة وسط مهمة: لو جبت Entity بـ AsNoTracking وبعدين قررت تعدله، لازم تربطه بالـ Context بـ Update أو Attach، وإلا تعديلك هيضيع في صمت. وكمان خلي بالك إن الـ DbContext عمره طلب واحد، فالتتبع مش بيتراكم عبر الطلبات لو الـ Lifetime صح. في استعلامات التقارير والقوائم الطويلة الفرق في الأداء بيبقى ملحوظ فعلًا، مش مجرد تحسين نظري. فيه خيار وسط اسمه AsNoTrackingWithIdentityResolution بيجمع بين خفة عدم التتبع وحل تكرار نفس الـ Entity في العلاقات المتشعبة، وبيفيد في استعلامات Include كبيرة للعرض. مش لازم تبدأ بيه، بس اعرف إنه موجود لما تقابل تكرارات غريبة في نتائج العلاقات المتداخلة وانت في وضع القراءة فقط.",
+          "example": "// قراءة قائمة للعرض: AsNoTracking\nvar questions = await db.InterviewQuestions\n    .AsNoTracking()\n    .Where(q => q.Level == level)\n    .ToListAsync(ct);\n\n// تعديل: Tracking عشان SaveChanges تلقط التغيير\nvar question = await db.InterviewQuestions\n    .FirstAsync(q => q.Id == id, ct);\nquestion.Answer = newAnswer;\nawait db.SaveChangesAsync(ct);",
+          "mistake": "الغلطة الشائعة: نسيان AsNoTracking في استعلامات القوائم الكبيرة فتتضخم الذاكرة. الصح: اجعلها الافتراضي في كل قراءة، وشيلها عند التعديل بس."
+        },
+        {
+          "title": "احذر N+1: Include أو Select Projection",
+          "explanation": "مشكلة N+1 من أشهر قتلة الأداء الصامتين: تجيب قائمة مسارات باستعلام واحد، وبعدين لكل مسار تجيب دروسه باستعلام منفصل، فلو عندك 50 مسار بقى عندك 51 استعلام بدل واحد أو اتنين. المشكلة بتتفاقم مع Lazy Loading لأنه بيخفي الاستعلامات الإضافية ورا مجرد الوصول لـ Property، فالكود شكله نضيف والأداء كارثي. الحلول اتنين: Include بيجيب العلاقة مع الاستعلام الأساسي بـ JOIN أو استعلام إضافي مجمع واحد، وهو مناسب لما تحتاج الـ Entities كاملة. أو Select Projection بيصمم شكل الناتج بالضبط وبيجيب الأعمدة المطلوبة بس، وهو الأفضل غالبًا لشاشات العرض والقوائم. إزاي تكتشف المشكلة؟ فعّل Logging لاستعلامات EF في Development وبص على عدد الاستعلامات لكل طلب، لو لقيت نفس الاستعلام بيتكرر بباراميتر مختلف فدي N+1. القاعدة: فكر في شكل البيانات اللي الشاشة محتاجاه، واجلبه باستعلام مصمم، مش بتجميع قطع صغيرة. راجع كمان شكل الاستعلامات المولدة نفسها مش عددها بس، لأن Include لعلاقات كتير ممكن يولد JOIN ضخم بيكرر الصفوف ويضخم الناتج، وساعتها AsSplitQuery بيقسمه لاستعلامات مجمعة أخف. الأداء الحقيقي بييجي من قراءة الـ SQL المولد وفهمه، مش من تخمين إن LINQ شكله قصير يبقى سريع.",
+          "example": "// غلط: استعلام للمسارات + استعلام دروس لكل مسار\nvar tracks = await db.Tracks.ToListAsync(ct);\nforeach (var track in tracks)\n    track.Lessons = await db.Lessons\n        .Where(l => l.TrackId == track.Id).ToListAsync(ct);\n\n// صح: Projection واحد بشكل الشاشة بالضبط\nvar result = await db.Tracks.AsNoTracking()\n    .Select(t => new TrackDto(t.Id, t.Title,\n        t.Lessons.Count(l => l.IsPublished)))\n    .ToListAsync(ct);",
+          "mistake": "الغلطة الشائعة: تفعيل Lazy Loading ونسيانه، فكل وصول لعلاقة يبقى استعلام مخفي. الصح: Include أو Projection صريح، وراقب عدد الاستعلامات في اللوج."
+        },
+        {
+          "title": "Fluent API Configurations منفصلة لكل Entity",
+          "explanation": "إعدادات الـ Entities في EF Core ليها مكانين: Attributes فوق الـ Properties، أو Fluent API في كلاسات Configuration منفصلة. الطريقة التانية هي الاحترافية لسببين: أولًا الـ Entity في الـ Domain يفضل نضيف من غير أي معرفة بـ EF أو الداتابيز، وده شرط Clean Architecture. ثانيًا كل الإعدادات المتقدمة متاحة بس في Fluent API: Unique Indexes، علاقات معقدة، أطوال أعمدة، قيم افتراضية، Check Constraints، وConcurrency Tokens زي RowVersion. التنظيم الصح: كلاس Configuration لكل Entity بيطبق IEntityTypeConfiguration<T>، والـ DbContext بيجمعهم تلقائيًا بـ ApplyConfigurationsFromAssembly، فإضافة Entity جديد معناها ملف إعدادات جديد من غير لمس الـ DbContext. كده كل ملف صغير ومركز ومراجعته سهلة. الـ Attributes مقبولة في المشاريع الصغيرة السريعة، لكن أول ما المشروع يكبر أو تطبق معمارية نظيفة، Fluent API المنفصلة هي الاختيار الصح. الـ Configurations المنفصلة بتسهل كمان مراجعة تغييرات الموديل في Git، لأن تعديل إعدادات Entity بيظهر في ملفه بس بدل ملف ضخم بيتصادم فيه شغل الفريق. وسمّي القيود والفهارس المهمة بأسماء واضحة لما تحتاج، عشان رسائل أخطاء الداتابيز تبقى مفهومة وقت الحوادث بدل أسماء مولدة غامضة.",
+          "example": "public class LessonConfiguration : IEntityTypeConfiguration<Lesson>\n{\n    public void Configure(EntityTypeBuilder<Lesson> b)\n    {\n        b.HasKey(l => l.Id);\n        b.Property(l => l.Title).HasMaxLength(200).IsRequired();\n        b.HasIndex(l => l.Slug).IsUnique();\n        b.HasOne(l => l.Track).WithMany(t => t.Lessons)\n            .HasForeignKey(l => l.TrackId);\n        b.Property(l => l.RowVersion).IsRowVersion();\n    }\n}\n// وفي DbContext: modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);",
+          "mistake": "الغلطة الشائعة: تكديس كل إعدادات الموديل في OnModelCreating واحد عملاق. الصح: Configuration منفصلة لكل Entity وتجميع تلقائي من الـ Assembly."
+        },
+        {
+          "title": "Unique Index على Email/Slug في الداتابيز مش في الكود بس",
+          "explanation": "فحص التكرار في الكود، زي إنك تتأكد إن الإيميل مش مسجل قبل الإدخال، ضروري لتجربة مستخدم كويسة ورسالة خطأ واضحة، لكنه مش حماية كافية لوحده. السبب هو التزامن: طلبان ممكن يوصلوا في نفس اللحظة، الاتنين يفحصوا ويلاقوا الإيميل فاضي، والاتنين يدخلوا، فيبقى عندك حسابين بنفس الإيميل. دي اسمها Race Condition، وحلها الوحيد الموثوق هو Unique Index على مستوى الداتابيز، لأنه بيفرض القاعدة لحظة الكتابة نفسها مهما كان مصدرها. النمط الصح مزدوج: افحص في الكود عشان ترجع خطأ ودود 409 Conflict في الحالة العادية، وحط Unique Index كشبكة أمان أخيرة، وامسك DbUpdateException لو حصل سباق نادر وحوله لنفس رسالة التعارض. نفس المنطق ينطبق على Slug الدرس، ورقم الطلب، وأي قيمة البيزنس بيقول إنها فريدة. القاعدة العامة: قواعد سلامة البيانات مكانها الداتابيز، والكود بيحسن التجربة حوالينها بس. وعند إضافة Unique Index لجدول فيه بيانات قديمة، اتأكد الأول إن مفيش تكرارات موجودة فعلًا، وإلا الـ Migration هتفشل وقت النشر. نضّف البيانات أو ادمج المكرر قبل فرض القيد، وجرّب الـ Migration على نسخة قريبة من الإنتاج. خطوة تحضير صغيرة بتمنع فشل نشر محرج قدام الفريق كله.",
+          "example": "// في Configuration: الفرادة مفروضة في الداتابيز\nb.HasIndex(u => u.Email).IsUnique();\n\n// وفي الخدمة: فحص ودود + مسك سباق نادر\nif (await db.Users.AnyAsync(u => u.Email == email, ct))\n    throw new ConflictException(\"الإيميل مسجل بالفعل\");\n\ntry { await db.SaveChangesAsync(ct); }\ncatch (DbUpdateException)\n{\n    throw new ConflictException(\"الإيميل مسجل بالفعل\");\n}",
+          "mistake": "الغلطة الشائعة: الاعتماد على فحص الكود بس لمنع التكرار. الصح: Unique Index في الداتابيز دايمًا، والفحص في الكود لتحسين الرسالة فقط."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين Include وSelect Projection",
+        "headers": [
+          "وجه المقارنة",
+          "Include",
+          "Select Projection"
+        ],
+        "rows": [
+          [
+            "الناتج",
+            "Entities كاملة بعلاقاتها",
+            "DTO بشكل مصمم على قد الشاشة"
+          ],
+          [
+            "الأعمدة المجلوبة",
+            "كل أعمدة الـ Entity والعلاقات",
+            "الأعمدة المطلوبة بس"
+          ],
+          [
+            "التتبع",
+            "Entities متعقبة افتراضيًا، قابلة للتعديل",
+            "ناتج غير متعقب، للعرض فقط"
+          ],
+          [
+            "الأداء",
+            "أثقل، خصوصًا مع علاقات كتير",
+            "أخف وأسرع في القوائم وشاشات العرض"
+          ],
+          [
+            "الاستخدام الأنسب",
+            "هتعدل على البيانات أو محتاج الـ Entity كامل",
+            "قوائم وتقارير وأي قراءة للعرض"
+          ]
+        ]
+      },
       "sortOrder": 6
     },
     {
@@ -253,6 +628,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "memorycache",
         "performance"
       ],
+      "sections": [
+        {
+          "title": "Cache-Aside: اقرأ من الكاش، عند الغياب املأه من الداتابيز",
+          "explanation": "نمط Cache-Aside هو أبسط وأشهر طريقة لاستخدام الكاش: قبل ما تروح للداتابيز، بص في الكاش بمفتاح معروف. لو لقيت البيانات، ارجع بيها فورًا من الذاكرة في أجزاء من الميلي ثانية. لو ملقيتهاش (Cache Miss)، اجلبها من الداتابيز، خزنها في الكاش، وبعدين ارجع بيها، فالطلبات اللي بعدها تستفيد. النمط ده مناسب للبيانات اللي بتتقرأ كتير وبتتغير قليل، زي قائمة المسارات والدروس المنشورة وإحصائيات المنصة: مئات الطلاب بيطلبوها كل دقيقة وهي ثابتة تقريبًا. الفايدة مزدوجة: استجابة أسرع للمستخدم، وحمل أقل بكتير على الداتابيز. خد بالك من حالة Cache Stampede: لو الكاش انتهى ولحظتها وصلت مئات الطلبات مع بعض، كلها هتروح للداتابيز في نفس الوقت. الحلول المتقدمة قفل أو تحديث مبكر، لكن في أغلب المشاريع مدة انتهاء معقولة وإبطال عند التعديل كافيين. ابدأ بالقياس: كاشّي بس اللي ثبت إنه بطيء أو مكلف، مش كل حاجة. تسمية المفاتيح بنظام ثابت زي tracks:all وlesson:{slug} بتسهل الإبطال والتتبع واكتشاف الأخطاء. ولو البيانات ليها نسخ أو لغات مختلفة، حط البعد ده في المفتاح من الأول بدل ما تكتشف الخلط بعدين. المفتاح المصمم كويس نصف سلامة الكاش، لأن أغلب الكوارث بتيجي من مفاتيح عامة زيادة عن اللزوم.",
+          "example": "public async Task<List<TrackDto>> GetTracksAsync(CancellationToken ct)\n{\n    const string key = \"tracks:all\";\n    if (cache.TryGetValue(key, out List<TrackDto>? cached))\n        return cached!;\n\n    var tracks = await repo.GetAllTracksAsync(ct);\n    cache.Set(key, tracks, TimeSpan.FromMinutes(10));\n    return tracks;\n}\n// أول طلب يملأ الكاش، واللي بعده يقرأ من الذاكرة",
+          "mistake": "الغلطة الشائعة: كاشّي كل حاجة من أول يوم من غير قياس. الصح: قِس الأول، وكاشّي البيانات الساخنة ثابتة المحتوى بس."
+        },
+        {
+          "title": "مدة انتهاء قصيرة + إبطال فوري عند التعديل",
+          "explanation": "أصعب مشكلة في الكاش مش التخزين، إنما معرفة إمتى البيانات بقت قديمة. عندك أداتين بيكملوا بعض: مدة انتهاء (Expiration) بتخلي النسخة تموت لوحدها بعد وقت محدد، وإبطال صريح (Invalidation) بيمسح المفتاح لحظة ما البيانات تتعدل. الاعتماد على الانتهاء بس معناه بيانات قديمة تظهر لحد ما المدة تخلص، ولو المدة طويلة التجربة تبقى محيرة: الأدمن يضيف درس وميظهرش. والاعتماد على الإبطال بس خطر لو نسيت مكان تعديل واحد. الحل العملي في المنصة دي: مدة 10 دقائق كشبكة أمان، وإبطال فوري لمفاتيح المحتوى عند أي إضافة أو تعديل أو حذف من الأدمن، فالتغيير يظهر لحظيًا. اختار المدة حسب تحملك للقدم: إحصائيات ممكن تستحمل دقائق، أسعار أو أرصدة لا. ولو البيانات بتتعدل من بره تطبيقك، زي سكربت داتابيز مباشر، الإبطال مش هيحصل، فالمدة القصيرة هي حمايتك الوحيدة. راقب نسبة الإصابة Hit Ratio لو متاحة، لأن كاش أغلب طلباته Misses معناه مدة قصيرة زيادة أو مفاتيح بتتغير باستمرار أو بيانات مش مناسبة للكاش أصلًا. القياس بيحول قرارات الكاش من انطباعات لأرقام، وبيبين إذا كان الكاش بيخدم فعلًا ولا مجرد تعقيد إضافي بلا عائد حقيقي.",
+          "example": "// عند تعديل المحتوى: امسح المفاتيح المتأثرة فورًا\npublic async Task UpdateLessonAsync(int id, LessonInput input, CancellationToken ct)\n{\n    await repo.UpdateAsync(id, input, ct);\n    cache.Remove(\"tracks:all\");\n    cache.Remove($\"lesson:{input.Slug}\");\n    cache.Remove(\"stats\");\n}\n// ومع مدة انتهاء 10 دقائق عند التخزين كشبكة أمان إضافية",
+          "mistake": "الغلطة الشائعة: مدة انتهاء ساعة من غير إبطال، فالتعديلات متظهرش ويفتكر المستخدم إن الحفظ فشل. الصح: إبطال فوري عند التعديل ومدة قصيرة كاحتياط."
+        },
+        {
+          "title": "بيانات شخصية = مفتاح فيه UserId أو بلا كاش",
+          "explanation": "أخطر غلطة كاش هي تسريب بيانات مستخدم لمستخدم تاني. لو كاشّيت تقدم الطالب أو ملفه الشخصي أو طلباته بمفتاح عام زي user-progress، أول طالب يطلب هيملأ الكاش ببياناته، وكل اللي بعده هياخدوا بياناته هو. دي مش بس Bug، دي كارثة خصوصية وثقة. القاعدة صارمة: أي بيانات خاصة بمستخدم يا إما مفتاحها يحتوي UserId بشكل صريح زي progress:42، يا إما متتكاشّاش أصلًا لو حساسة أو بتتغير بسرعة. وخد بالك من الحالات الرمادية: قائمة دروس عامة لكن فيها علامة مكتمل خاصة بكل طالب، دي بيانات مختلطة، يا تفصل الجزء العام المتكاشّي عن الجزء الشخصي، يا المفتاح يبقى بالمستخدم. نفس الحذر ينطبق على بيانات الأدمن والصلاحيات. قبل ما تكاشّي أي حاجة اسأل: لو النسخة دي وصلت لمستخدم تاني، إيه أسوأ حاجة تحصل؟ لو الإجابة مخيفة، صمم المفتاح بحذر أو بلاش كاش. نفس الحذر ينطبق على كاش المتصفح والـ CDN: أي رد فيه بيانات شخصية لازم هيدرز تمنع تخزينه المشترك، وإلا ممكن يتقدم لغير صاحبه. راجع Cache-Control للـ Endpoints المحمية وخليه private أو no-store حسب الحساسية. سلامة الكاش مسؤولية على كل طبقة، مش طبقة السيرفر بس.",
+          "example": "// غلط: مفتاح عام لبيانات شخصية = تسريب\ncache.Set(\"my-progress\", progress, TimeSpan.FromMinutes(5));\n\n// صح: المفتاح مربوط بالمستخدم\nvar key = $\"progress:{userId}\";\nif (!cache.TryGetValue(key, out List<int>? done))\n{\n    done = await repo.GetCompletedLessonIdsAsync(userId, ct);\n    cache.Set(key, done, TimeSpan.FromMinutes(5));\n}",
+          "mistake": "الغلطة الشائعة: كاشّي رد Endpoint بيرجع بيانات المستخدم الحالي بمفتاح ثابت. الصح: UserId داخل المفتاح دايمًا، أو لا كاش للبيانات الحساسة."
+        },
+        {
+          "title": "أكتر من سيرفر؟ Redis بدل MemoryCache",
+          "explanation": "الـ MemoryCache بيعيش جوه ذاكرة عملية التطبيق نفسها، فهو الأسرع على الإطلاق ومفيش تكلفة شبكة، لكنه مربوط بنسخة سيرفر واحدة. أول ما تشغل أكتر من نسخة ورا Load Balancer، كل نسخة بيبقى ليها كاشها المستقل: تعديل يوصل لنسخة ويبطل كاشها، والنسخة التانية تفضل تقدم بيانات قديمة، والمستخدم يشوف نتائج مختلفة حسب النسخة اللي وقع عليها. هنا بييجي دور Redis: كاش موزع خارجي كل النسخ بتشاركه، فالإبطال مرة واحدة يسري على الكل، وبيانات الجلسات والكاش بتعيش حتى لو نسخة تطبيق وقعت واتبدلت. المقابل تكلفة تشغيل خدمة إضافية وزمن شبكة صغير في كل قراءة. القرار العملي: سيرفر واحد وبداية مشروع، MemoryCache كافي وبسيط. توسع أفقي أو جلسات مشتركة أو Rate Limiting موزع، Redis هو الصح. ولو صممت من الأول ورا Interface زي ICacheService، التبديل بيبقى تنفيذ جديد من غير لمس باقي الكود، وده بالضبط اللي المنصة دي عاملاه. عند الانتقال لـ Redis خطط لمفاتيح بمساحات أسماء واضحة ومدة انتهاء لكل نوع بيانات، وفكر في ماذا يحدث لو Redis وقع: التطبيق يكمل من الداتابيز ببطء مقبول ولا ينهار؟ الكاش لازم يبقى تحسين أداء مش نقطة فشل وحيدة، فصمم مسار الرجوع للداتابيز من أول يوم.",
+          "example": "// العقد ثابت، والتنفيذ بيتبدل حسب حجم التشغيل\npublic interface ICacheService\n{\n    Task<T?> GetAsync<T>(string key, CancellationToken ct);\n    Task SetAsync<T>(string key, T value, TimeSpan ttl, CancellationToken ct);\n    Task RemoveAsync(string key, CancellationToken ct);\n}\n// سيرفر واحد: MemoryCacheService\n// أكتر من سيرفر: RedisCacheService بنفس العقد",
+          "mistake": "الغلطة الشائعة: تشغيل نسخ متعددة بـ MemoryCache وملاحظة بيانات مختلفة بين الطلبات. الصح: كاش موزع Redis أول ما يبقى فيه أكتر من نسخة."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين MemoryCache وRedis",
+        "headers": [
+          "وجه المقارنة",
+          "MemoryCache",
+          "Redis"
+        ],
+        "rows": [
+          [
+            "مكان التخزين",
+            "ذاكرة عملية التطبيق نفسها",
+            "خدمة خارجية مستقلة على الشبكة"
+          ],
+          [
+            "السرعة",
+            "الأسرع، من غير أي شبكة",
+            "سريع جدًا مع زمن شبكة صغير"
+          ],
+          [
+            "أكتر من سيرفر",
+            "كل نسخة كاش مستقل وبيانات ممكن تختلف",
+            "كاش واحد مشترك وإبطال موحد للكل"
+          ],
+          [
+            "البقاء بعد إعادة التشغيل",
+            "بيضيع مع كل Restart",
+            "بيفضل موجود مستقل عن التطبيق"
+          ],
+          [
+            "تكلفة التشغيل",
+            "صفر، مدمج في .NET",
+            "خدمة إضافية تتشغل وتتراقب وتتأمن"
+          ]
+        ]
+      },
       "sortOrder": 7
     },
     {
@@ -281,6 +717,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "logging",
         "aspnet-core"
       ],
+      "sections": [
+        {
+          "title": "الترتيب: Exceptions ← Headers ← CORS ← AuthN ← AuthZ ← RateLimit",
+          "explanation": "الـ Middleware سلسلة مراحل كل طلب بيعدي عليها بالترتيب اللي كتبته في Program.cs، والترتيب هنا مش شكليات، هو منطق. معالج الاستثناءات لازم يكون أول واحد عشان يمسك أخطاء كل اللي بعده، لو اتأخر الأخطاء اللي قبله هتفلت من غير معالجة موحدة. Security Headers بدري عشان تتطبق على كل الردود حتى ردود الأخطاء والرفض. CORS قبل Authentication لأن طلبات Preflight من المتصفح بتيجي من غير توكن، ولو Auth وقفها المتصفح هيمنع الطلب الأصلي. Authentication قبل Authorization بديهية: لازم تعرف مين المستخدم قبل ما تقرر مسموح له بإيه، وعكسهم يخلي كل حاجة ترجع 401 أو 403 من غير سبب واضح. وRate Limiting في مكان يحمي الـ Endpoints الحساسة زي تسجيل الدخول من المحاولات المتكررة. المنصة دي نفسها وقعت في فخ ترتيب فعلي: هيدر CSP صارم اتطبق على صفحة Swagger فظهرت بيضاء، والحل كان استثناء مسار Swagger. كل Middleware تضيفه اسأل: مكانه في السلسلة بيأثر على مين قبله وبعده؟ جرّب ترتيبك بطلبات حقيقية: طلب Preflight من المتصفح، وطلب من غير توكن، وطلب بتوكن مستخدم عادي لEndpoint أدمن. التلاتة دول بيكشفوا أغلب أخطاء الترتيب فورًا بأكواد 401 و403 واضحة. اختبار الـ Pipeline بسلوكه الفعلي أصدق من قراءة الكود، لأن التفاعلات بين المراحل مش دايمًا بديهية.",
+          "example": "// ترتيب مقصود، كل سطر مكانه له سبب\napp.UseExceptionHandler();          // أول واحد: يمسك أخطاء الكل\napp.UseMiddleware<SecurityHeadersMiddleware>();\napp.UseCors(\"Frontend\");            // قبل Auth عشان Preflight\napp.UseAuthentication();            // مين انت؟\napp.UseAuthorization();             // مسموح لك بإيه؟\napp.UseRateLimiter();               // حماية من الإغراق\napp.MapControllers();               // في الآخر خالص",
+          "mistake": "الغلطة الشائعة: وضع Authorization قبل Authentication أو CORS بعدهما. الصح: AuthN ثم AuthZ، وCORS قبل Auth عشان طلبات Preflight تعدي."
+        },
+        {
+          "title": "ProblemDetails موحد + TraceId، بلا Stack Trace للعميل",
+          "explanation": "لما يحصل خطأ، العميل محتاج يعرف حاجتين: إيه نوع المشكلة، وهل يقدر يتصرف. صيغة ProblemDetails القياسية RFC 7807 بتوحد شكل كل الأخطاء: type وtitle وstatus وتفاصيل آمنة، فالفرونت يقدر يعالج كل الأخطاء بكود واحد بدل تخمين شكل كل Endpoint. الشريك المهم هو TraceId: معرف فريد للطلب بيظهر في الرد وفي اللوج، فالمستخدم يبلغك بالرقم وتوصل للسطر الصح في ثواني بدل البحث الأعمى. اللي ممنوع تمامًا يطلع للعميل: Stack Trace، رسائل الداتابيز الخام، أسماء جداول أو أعمدة، أو مسارات ملفات السيرفر، لأن دي خريطة مجانية للمهاجم وبتكشف بنيتك الداخلية. التفاصيل الكاملة مكانها اللوج على السيرفر بس. وفرّق بين أخطاء متوقعة زي 404 و409 ورسائلها ودودة ومفيدة، وأخطاء غير متوقعة 500 رسالتها عامة: حدث خطأ، حاول مرة أخرى، مع TraceId. المنصة دي بتطبق ده بـ Global Exception Handler واحد لكل الـ API. خلي رسائل الأخطاء المتوقعة بلغة المستخدم ومفيدة لاتخاذ قرار، زي الإيميل مسجل بالفعل أو الدرس غير موجود، ومتخلطش بينها وبين أخطاء التحقق من المدخلات اللي ممكن تحمل تفاصيل حقول. التمييز ده بيخلي الفرونت يعرض تجربة واضحة بدل رسالة عامة محبطة في كل المواقف.",
+          "example": "// رد خطأ موحد وآمن للعميل:\n// {\n//   \"type\": \"https://httpstatuses.io/409\",\n//   \"title\": \"الإيميل مسجل بالفعل\",\n//   \"status\": 409,\n//   \"traceId\": \"0HN7K2...\"\n// }\n\n// وفي المعالج العام: التفاصيل في اللوج بس\nlogger.LogError(exception, \"Unhandled error {TraceId}\", http.TraceIdentifier);\nhttp.Response.StatusCode = status;\nawait http.Response.WriteAsJsonAsync(new { title, status, traceId }, ct);",
+          "mistake": "الغلطة الشائعة: إرجاع exception.Message الخام للعميل في Production. الصح: رسالة آمنة موحدة وTraceId، والتفاصيل الكاملة في اللوج فقط."
+        },
+        {
+          "title": "Structured Logging بخصائص، مش نصوص حرة",
+          "explanation": "اللوج النصي الحر زي «حصل خطأ عند المستخدم» شكله مقبول وقت الكتابة وعديم الفايدة وقت المشكلة، لأنك مش قادر تبحث أو تفلتر أو تجمع. الـ Structured Logging بيخزن كل حدث كبيانات منظمة: رسالة قالب وخصائص منفصلة زي UserId وLessonId وDuration وStatusCode، فتقدر تسأل أسئلة دقيقة: كل أخطاء المستخدم 42، أو أبطأ Endpoints النهاردة، أو نسبة 500 بعد آخر نشر. في .NET ده بيتحقق بكتابة الخصائص بين أقواس معقوفة في قالب الرسالة وتمريرها كقيم منفصلة، مش دمجها في نص بـ String Interpolation. أدوات زي Serilog بتجمع اللوجات وتبعتها لمكان مركزي قابل للبحث. مستويات اللوج كمان مهمة: Information للأحداث الطبيعية المهمة، Warning لحاجة غريبة بس عدت، Error لفشل محتاج انتباه. لوج زيادة بيغرقك وبيكلف تخزين، ولوج ناقص بيخليك أعمى وقت الحادثة، فاختار أحداث ليها قيمة تشخيصية حقيقية. اتفق مع فريقك على قاموس خصائص موحد: UserId وTraceId وDurationMs بنفس الأسماء في كل مكان، عشان الاستعلامات والتنبيهات تبقى ثابتة. اختلاف التسمية بين الخدمات بيكسر التجميع وبيضيع قيمة اللوج المنظم. واربط اللوجات بـ TraceId واحد عبر الخدمات لو النظام موزع، عشان تتبع الطلب من أوله لآخره.",
+          "example": "// غلط: نص حر مش قابل للبحث أو الفلترة\nlogger.LogInformation($\"User {userId} completed lesson {lessonId}\");\n\n// صح: خصائص منظمة تقدر تفلتر وتجمع بيها\nlogger.LogInformation(\n    \"User {UserId} completed lesson {LessonId} in {DurationMs}ms\",\n    userId, lessonId, elapsed.TotalMilliseconds);\n// دلوقتي تقدر تسأل: كل أحداث UserId=42 أو الدروس الأبطأ",
+          "mistake": "الغلطة الشائعة: دمج القيم في نص الرسالة بـ Interpolation. الصح: قالب بخصائص مسماة وقيم منفصلة عشان اللوج يبقى قابل للبحث."
+        },
+        {
+          "title": "ممنوع تسجيل Password أو Token في أي لوج",
+          "explanation": "اللوجات بتتعامل غالبًا كأنها مكان آمن، وهي في الحقيقة من أخطر أماكن تسريب الأسرار: بتتخزن فترات طويلة، وبتتشارك مع أدوات مراقبة خارجية، وبيطلع عليها ناس أكتر من اللي بيطلعوا على الداتابيز. تسجيل كلمة سر أو JWT أو Refresh Token أو مفتاح API في لوج معناه إن أي حد يوصل للوج يقدر ينتحل المستخدم أو يدخل النظام، وحتى لو حذفته بعدين ممكن يكون اتنسخ أو اتأرشف. القاعدة صارمة: لا Passwords، لا Tokens، لا أسرار، لا بيانات بطاقات، في أي مستوى لوج ومن غير استثناءات مؤقتة للتجربة. البديل الآمن تسجيل معرفات غير حساسة: UserId بدل الإيميل وكلمة السر، وآخر 4 حروف بس لو محتاج تتبع بطاقة. وخد بالك من التسريب غير المباشر: تسجيل جسم الطلب كامل في Endpoint تسجيل الدخول، أو Headers فيها Authorization، أو Connection String في رسالة خطأ. راجع إعدادات اللوج التلقائي للطلبات واستثنِ الحقول الحساسة صراحة. لو اكتشفت سرًا اتسجل فعلًا، اعتبره مكشوفًا وبدّله فورًا، لأن حذف السطر من اللوج مش ضمان إنه متنقلش لنسخ احتياطية أو أدوات خارجية. التدوير السريع للأسرار المتسربة أهم من إخفاء الأثر. واعمل مراجعة دورية لعينات اللوج للتأكد إن مفيش حقول حساسة بتتسرب من إعدادات جديدة.",
+          "example": "// غلط كارثي: أسرار في اللوج\nlogger.LogInformation(\"Login attempt {Email} {Password}\", email, password);\nlogger.LogDebug(\"Token: {Token}\", refreshToken);\n\n// صح: معرفات آمنة بس\nlogger.LogInformation(\"Login succeeded for user {UserId}\", user.Id);\nlogger.LogWarning(\"Login failed for user {UserId} from {Ip}\",\n    user?.Id, http.Connection.RemoteIpAddress);",
+          "mistake": "الغلطة الشائعة: تسجيل جسم طلب تسجيل الدخول كامل لأغراض التجربة ونسيانه. الصح: لا أسرار في اللوج أبدًا، معرفات آمنة فقط."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين Authentication وAuthorization",
+        "headers": [
+          "وجه المقارنة",
+          "Authentication",
+          "Authorization"
+        ],
+        "rows": [
+          [
+            "السؤال اللي بيجاوب عليه",
+            "مين انت؟ إثبات الهوية",
+            "مسموح لك بإيه؟ فحص الصلاحيات"
+          ],
+          [
+            "الأدوات",
+            "JWT، كلمة سر، بصمة، تسجيل دخول",
+            "Roles وPolicies وفحص ملكية السجل"
+          ],
+          [
+            "ترتيبه في الـ Pipeline",
+            "الأول دايمًا",
+            "بعده، لأنه يعتمد على الهوية المعروفة"
+          ],
+          [
+            "كود الرفض",
+            "401 Unauthorized: مش مسجل أو التوكن باطل",
+            "403 Forbidden: معروف بس مش مسموح"
+          ],
+          [
+            "مثال من المنصة",
+            "التحقق من JWT في كل طلب محمي",
+            "AdminOnly policy على إضافة الدروس"
+          ]
+        ]
+      },
       "sortOrder": 8
     },
     {
@@ -309,6 +806,72 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "angular",
         "typescript"
       ],
+      "sections": [
+        {
+          "example": "@Component({\n  selector: 'app-products',\n  standalone: true,\n  imports: [FormsModule],\n  template: `\n    <input [(ngModel)]=\"term\" placeholder=\"ابحث\">\n    @for (p of filtered(); track p.id) {\n      <div>{{ p.name }} - {{ p.price }}</div>\n    } @empty { <p>لا توجد نتائج</p> }`\n})\nexport class ProductsComponent {\n  term = signal('');\n  products = signal<Product[]>([]);\n  filtered = computed(() => this.products().filter(p => p.name.includes(this.term())));\n}",
+          "explanation": "Angular اتغير جدًا من إصدار 14 لحد 17 و18، ولو بدأت من كورس قديم هتتعلم NgModules و*ngIf و*ngFor وبعدين تكتشف إن الشغل الجديد مش بيستخدمهم كده. الأسلوب الحديث بيخلي كل Component مستقل بذاته Standalone: بيعلن بنفسه هو محتاج إيه في imports، فمفيش ملف Module كبير بيجمع كل حاجة وبيخليك تلف تدور مين جاي منين. ومعاه Signals لإدارة الحالة المحلية: قيمة بتتغير، وأي مكان بيقراها في الـ Template بيتحدث تلقائيًا من غير ما تدير اشتراكات. وكمان صيغة التحكم الجديدة @if و@for و@switch بقت جزء من لغة الـ Template نفسها، أسرع وأوضح من الـ Directives القديمة، و@for بيجبرك تكتب track فبيمنع مشاكل أداء كتير. إمتى تستخدم الحديث؟ في أي مشروع جديد من غير تفكير. إمتى هتقابل القديم؟ في مشاريع قائمة قديمة لازم تفهمه عشان تصينها، بس متبدأش بيه. مثال واقعي: صفحة منتجات فيها بحث وفلترة؛ بـ Signals الحالة كلها واضحة في كام سطر، وبـ @for مع track التحديث بيحصل للعناصر المتغيرة بس. الخلاصة: اتعلم الحديث الأول، والقديم هتفهمه لوحده لما تقابله.",
+          "mistake": "الغلطة الشائعة: تبدأ مشروع جديد بـ NgModules عشان الكورس اللي بتتابعه قديم. التصحيح: أي مشروع جديد Standalone، ولو لقيت شرح بيبدأ بـ app.module.ts فهو قبل Angular 14 غالبًا.",
+          "title": "اتعلم Angular الحديث: Standalone + Signals + @for/@if"
+        },
+        {
+          "example": "interface Product {\n  id: number;\n  name: string;\n  price: number;\n  discount?: number; // اختياري\n}\n\nfunction finalPrice(p: Product): number {\n  return p.price - (p.discount ?? 0);\n}\n\nconst items: Product[] = [];\n// items.push({ id: 1, name: 'x', price: '100' }); // خطأ TypeScript قبل التشغيل",
+          "explanation": "Angular مكتوب بـ TypeScript وبيفترض إنك فاهمها، فلو دخلت Angular وانت ضعيف في TypeScript هتلاقي نفسك بتتخانق مع رسائل خطأ مش فاهمها بدل ما تركز في الـ Framework نفسه. اللي محتاجه قبل ما تبدأ مش كل اللغة، بس أساسيات محددة: الأنواع الأساسية وinterface وtype، والـ Generics بشكل بسيط زي Array<Product> وObservable<User>، والـ Classes والـ Decorators عشان تفهم @Component، والـ Arrow Functions وDestructuring وSpread، وفكرة إن null وundefined لازم تتعامل معاهم صراحة. ليه ده مهم عمليًا؟ لأن أخطاء TypeScript بتمسك غلطات كتير قبل ما الكود يشتغل أصلًا: لو الـ API رجع price كنص وانت معلنه number، هتعرف وانت بتكتب مش بعد ما المستخدم يشتكي. وإمتى متبالغش؟ متأجلش Angular شهرين عشان تتقن كل خبايا TypeScript؛ أسبوع تركيز على الأساسيات دي كفاية، والباقي هتتعلمه وانت شغال. مثال واقعي: تعريف interface لرد الـ API بيخلي الـ Editor يكملك أسماء الحقول وينبهك لو كتبت اسم غلط، وده بيوفر ساعات Debugging في أي مشروع حقيقي. ودي بداية صحيحة لأي مطور Angular جاد.",
+          "mistake": "الغلطة الشائعة: استخدام any في كل حتة عشان تسكت الأخطاء، فتخسر فايدة TypeScript كلها. التصحيح: عرّف interface لبياناتك، ولو مش عارف النوع استخدم unknown واتحقق منه.",
+          "title": "TypeScript قبل Angular، مش العكس"
+        },
+        {
+          "example": "form = new FormGroup({\n  email: new FormControl('', { nonNullable: true,\n    validators: [Validators.required, Validators.email] }),\n  password: new FormControl('', { nonNullable: true,\n    validators: [Validators.required, Validators.minLength(8)] })\n});\n\nsubmit() {\n  if (this.form.invalid) { this.form.markAllAsTouched(); return; }\n  const data = this.form.getRawValue(); // { email, password } بأنواع معروفة\n}",
+          "explanation": "Angular فيه طريقتين للفورمات، والاختيار الغلط بيوجع بعدين. Template-driven Forms بتكتب المنطق في الـ HTML بـ ngModel، وهي سريعة ومناسبة لحقل بحث أو فلتر بسيط أو فورم من حقلين. لكن أول ما الفورم يكبر: Validation معقدة، رسائل خطأ مشروطة، حقول بتظهر وتختفي حسب اختيار، أو قيم بتتحسب من بعض، الـ Template بيتحول لخيوط متشابكة صعب تختبرها. هنا Reactive Forms بتكسب: الفورم كله معرّف في الكود كـ FormGroup وFormControl، تقدر تقرأ قيمته وصلاحيته في أي لحظة، تضيف Validators مخصصة، وتختبره من غير ما تفتح المتصفح. قاعدة عملية: لو الفورم هيتبعت للباك إند وفيه قواعد عمل، Reactive من الأول حتى لو شكله بسيط النهاردة، لأنه هيكبر بكرة. ولو مجرد حقل بحث فوري أو Toggle إعدادات، ngModel أو Signal أبسط. مثال واقعي: فورم تسجيل فيه تأكيد كلمة سر ومقارنة حقلين ببعض؛ ده Reactive قطعًا، بينما خانة بحث في صفحة منتجات Template أو Signal يكفيها وزيادة. وطبق النقطة دي بنفسك في مثال صغير مرة واحدة على الأقل، لأن التجربة العملية بتثبت الفكرة وبتكشف أسئلة حقيقية الشرح النظري وحده مش بيبينها أبدًا.",
+          "mistake": "الغلطة الشائعة: تبدأ فورم تسجيل بـ ngModel وبعدين تحاول ترقع Validation معقدة في الـ HTML. التصحيح: أي فورم فيه قواعد أو هيتبعت للسيرفر اعمله Reactive من أول يوم.",
+          "title": "Reactive Forms للفورمات الحقيقية، Template Forms للبسيط بس"
+        },
+        {
+          "example": "export const routes: Routes = [\n  { path: '', loadComponent: () =>\n      import('./pages/home/home.component').then(m => m.HomeComponent) },\n  { path: 'admin', loadChildren: () =>\n      import('./admin/admin.routes').then(m => m.ADMIN_ROUTES) },\n  { path: 'products/:id', loadComponent: () =>\n      import('./pages/product/product.component').then(m => m.ProductComponent) },\n];",
+          "explanation": "لما التطبيق بيتبني، Angular بيجمع الكود في ملفات JavaScript المتصفح بيحملها. لو كل الصفحات في حزمة واحدة، المستخدم اللي داخل يشوف صفحة الدخول بس هيحمل كود لوحة الأدمن والتقارير والإعدادات على الفاضي، وده بيبطأ أول فتح خصوصًا على موبايل وشبكة ضعيفة. Lazy Loading بيقسم الكود لحزم منفصلة حسب المسار، وكل قسم بيتحمل أول ما المستخدم يزوره فعلًا بـ loadComponent أو loadChildren. ليه تبدأ بيه بدري؟ لأن تقسيم المسارات من الأول سهل، لكن إعادة هيكلة مشروع كبير بعدين مؤلمة. إمتى متحتاجوش؟ تطبيق صغير من صفحتين تلاتة، التقسيم مش هيفرق. وإمتى يبقى ضرورة؟ أول ما يبقى عندك أقسام واضحة زي أدمن ومتجر وحسابي، أو مكتبات تقيلة زي محرر نصوص أو خرائط في صفحة واحدة. مثال واقعي: لوحة أدمن فيها جداول ورسوم بيانية حجمها كبير، والزائر العادي عمره ما بيشوفها؛ تحميلها كسولًا بيخلي الصفحة الرئيسية تفتح أسرع بفرق محسوس وبيحسن تقييم الأداء. ولو راجعت كود مشروع شغال دلوقتي هتلاقي النقطة دي ظاهرة في قرارات كتير، وفهمها هيخليك تقرأ الكود أسرع وتعدل عليه بثقة أكبر بكتير.",
+          "mistake": "الغلطة الشائعة: استيراد كل الـ Components في ملف المسارات مباشرة فتتلغي فايدة التقسيم. التصحيح: استخدم loadComponent مع import() الديناميكي، واتأكد من ملفات الـ Build إن فيه حزم منفصلة فعلًا.",
+          "title": "Lazy Loading من أول ما المشروع يكبر"
+        }
+      ],
+      "comparison": {
+        "headers": [
+          "وجه المقارنة",
+          "Angular الحديث (17+)",
+          "Angular التقليدي"
+        ],
+        "rows": [
+          [
+            "تنظيم الـ Components",
+            "Standalone: كل Component يعلن احتياجاته",
+            "NgModule بيجمع وبيصدّر كل حاجة"
+          ],
+          [
+            "إدارة الحالة المحلية",
+            "Signals وcomputed",
+            "متغيرات عادية أو RxJS لكل حاجة"
+          ],
+          [
+            "صيغة الـ Template",
+            "@if و@for مع track إجباري",
+            "*ngIf و*ngFor وtrackBy اختياري"
+          ],
+          [
+            "حقن الخدمات",
+            "inject() داخل الكلاس",
+            "Constructor Injection غالبًا"
+          ],
+          [
+            "Lazy Loading",
+            "loadComponent لمسار واحد بسهولة",
+            "loadChildren لوحدات كاملة بس"
+          ],
+          [
+            "متى تقابله",
+            "المشاريع الجديدة",
+            "صيانة مشاريع قديمة قائمة"
+          ]
+        ],
+        "title": "الفرق بين Angular الحديث وAngular التقليدي (NgModules)"
+      },
       "sortOrder": 1
     },
     {
@@ -337,6 +900,72 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "components",
         "performance"
       ],
+      "sections": [
+        {
+          "example": "export class CartComponent {\n  items = signal<CartItem[]>([]);           // حالة\n  total = computed(() =>                     // مشتق\n    this.items().reduce((s, i) => s + i.price * i.qty, 0));\n  count = computed(() => this.items().length);\n\n  constructor() {\n    effect(() => {                            // أثر جانبي\n      localStorage.setItem('cart', JSON.stringify(this.items()));\n    });\n  }\n  add(item: CartItem) { this.items.update(list => [...list, item]); }\n}",
+          "explanation": "الثلاثة دول هم قلب Signals، ولو خلطت بينهم هتكتب كود ملخبط. Signal هي قيمة حالة بتتغير: عدد عناصر السلة، نص البحث، هل القائمة مفتوحة. بتقراها بنداءها كدالة count() وبتغيرها بـ set أو update. أما computed فهي قيمة مشتقة من Signals تانية: الإجمالي = مجموع الأسعار، والقائمة المفلترة = المنتجات بعد تطبيق البحث. computed مش بتتخزن يدويًا ولا بتتحدث بنفسك؛ Angular بيحسبها لما مدخلاتها تتغير وبيخزن النتيجة لحد ما تتغير تاني، فهي آمنة وسريعة. أما effect فهو للأثر الجانبي بس: حاجة بره عالم الـ Signals زي حفظ في localStorage أو تسجيل Log أو تحديث عنوان الصفحة، وبيشتغل تلقائيًا لما الـ Signals اللي قراها تتغير. القاعدة الذهبية: لو القيمة تقدر تحسبها من حالة موجودة، فهي computed مش Signal تانية تحدثها يدويًا في كل مكان، لأن التحديث اليدوي بينسى وبيعمل تناقض. ومتستخدمش effect عشان تحدث Signal تانية، ده بيعمل حلقات ومشاكل؛ effect للخارج بس. وخد بالك إن إتقان النقطة دي مش حفظ تعريف، لكن إنك تعرف تطبقها وتبرر اختيارك لما حد يسألك ليه عملتها بالطريقة دي تحديدًا في الشغل.",
+          "mistake": "الغلطة الشائعة: Signal للإجمالي وتحديثها يدويًا بعد كل إضافة وحذف، فتنسى مكان ويظهر رقم غلط. التصحيح: الإجمالي computed دايمًا، ومصدر الحقيقة واحد هو قائمة العناصر.",
+          "title": "Signal للحالة، computed للمشتق، effect للأثر الجانبي"
+        },
+        {
+          "example": "export class SearchComponent {\n  private api = inject(ProductService);\n  private term$ = new Subject<string>();\n\n  results = toSignal(\n    this.term$.pipe(\n      debounceTime(300),\n      distinctUntilChanged(),\n      switchMap(term => this.api.search(term))\n    ), { initialValue: [] });\n\n  onType(value: string) { this.term$.next(value); }\n}",
+          "explanation": "Signals ممتازة للحالة الحالية، لكن فيه حاجات طبيعتها تدفق أحداث عبر الزمن مش قيمة واحدة: طلبات HTTP بتوصل وبتفشل وبتتلغي، كتابة المستخدم في البحث حرف حرف، رسائل WebSocket، أو مؤقت بيعد. دي أرض RxJS وObservables، لأنها بتديلك أدوات للتعامل مع الزمن: تأخير، إلغاء طلب قديم، إعادة محاولة، دمج تدفقات. مثال البحث الكلاسيكي: كل ضغطة زر حدث، وعايز تستنى 300 مللي ثانية وتتجاهل التكرار وتلغي الطلب السابق لو جه بحث جديد؛ ده سطرين RxJS وصداع من غيرها. في المقابل، حالة زي هل النافذة مفتوحة أو العنصر المختار حاليًا دي Signal أبسط بكتير. والاتنين بيتكاملوا: تقدر تحول Observable لـ Signal بـ toSignal عشان تعرضه في الـ Template، وتحول Signal لـ Observable بـ toObservable لو محتاج Operators. القاعدة العملية: اسأل نفسك هل دي قيمة حالية ولا سلسلة أحداث؟ قيمة يبقى Signal، أحداث عبر زمن يبقى RxJS. الخلط بينهم مش غلط، بس اختيار الأداة الغلط بيخلي الكود أطول وأعرض للأخطاء. وكل ما التزمت بالمبدأ ده من بدري، قلت المشاكل اللي هتقابلك بعدين لما المشروع يكبر وعدد الصفحات والمستخدمين يزيد مع الوقت بشكل طبيعي.",
+          "mistake": "الغلطة الشائعة: عمل BehaviorSubject واشتراكات يدوية لحالة محلية بسيطة زي فتح وقفل قائمة. التصحيح: دي Signal بسطر واحد، وسيب RxJS للتدفقات الحقيقية.",
+          "title": "RxJS للتدفقات: HTTP وبحث وWebSocket"
+        },
+        {
+          "example": "// غلط: Array جديدة في كل دورة كشف تغيير\n// get groups() { return groupBy(this.matches, 'day'); }\n\n// صح: computed بيتحسب عند تغير المدخلات بس\nexport class MatchesComponent {\n  matches = signal<Match[]>([]);\n  groups = computed(() => {\n    const map = new Map<string, Match[]>();\n    for (const m of this.matches()) {\n      const list = map.get(m.day) ?? [];\n      list.push(m); map.set(m.day, list);\n    }\n    return [...map.entries()];\n  });\n}",
+          "explanation": "دي من أخطر الغلطات لأنها ممكن تجمد الصفحة كلها. الـ Template في Angular بيتراجع مع كل دورة Change Detection، يعني أي Getter مربوط في الـ HTML بيتنادى مرات كتير جدًا. لو الـ Getter ده بيبني Array جديدة كل مرة بـ filter أو map أو sort، فكل دورة بتشوف مرجع جديد فتعتبر إن البيانات اتغيرت، وخصوصًا مع @for من غير track ثابت، Angular يعيد بناء عناصر القائمة كلها، وده يطلق دورة جديدة، وهكذا حلقة لا نهائية تخلي الصفحة سودا أو مجمدة قبل ما ترسم أصلًا. الحل إن القيمة المشتقة تتحسب مرة وتتخزن: computed من Signals هو الحل الحديث، لأنه بيحسب بس لما المدخلات تتغير ويرجع نفس المرجع بعد كده. أو تحسبها في حدث واضح وتخزنها في خاصية عادية. إمتى الـ Getter آمن؟ لو بيرجع قيمة جاهزة أو حساب رخيص ثابت النتيجة زي اسم كامل من اسمين. إمتى خطر؟ أي بناء كائنات أو Arrays جديدة أو حساب تقيل. مثال واقعي: تجميع المباريات حسب اليوم في Getter كان سبب شاشة سودا في تطبيق حقيقي، واتحل بتحويله لـ computed.",
+          "mistake": "الغلطة الشائعة: get filtered() { return this.items.filter(...) } مربوطة في @for. التصحيح: خليها computed، وهتلاحظ الفرق في الأداء فورًا.",
+          "title": "ممنوع Getter بيبني Array جديدة في الـ Template"
+        },
+        {
+          "example": "@for (msg of messages(); track msg.id) {\n  <div class=\"bubble\" [class.mine]=\"msg.mine\">\n    {{ msg.text }}\n  </div>\n} @empty {\n  <p>لا توجد رسائل بعد</p>\n}\n\n// track msg.id : هوية ثابتة من السيرفر\n// تجنب track $index مع قوائم بتتفلتر أو بتترتب",
+          "explanation": "لما قائمة بتتحدث، Angular محتاج يعرف كل عنصر في العرض الجديد هو نفسه أنهي عنصر قديم، عشان يعيد استخدام عنصر الـ DOM بدل ما يمسحه ويبنيه من الصفر. ده دور track في @for: بتقوله هوية العنصر هي الـ Id بتاعه. من غير هوية ثابتة، أي تحديث بسيط زي تغيير سعر منتج واحد ممكن يعيد رسم القائمة كلها، ويفقد حالة عناصر زي التركيز في حقل إدخال أو موضع التمرير أو أنيميشن شغال. وفي أسوأ الحالات مع Arrays بتتبني كل دورة، الموضوع بيتحول لحلقة إعادة بناء تجمد الصفحة. اختار track على قيمة فريدة وثابتة: Id من الداتابيز هو الأفضل، وبعده Slug أو كود فريد. تجنب track على الـ index إلا لو القائمة ثابتة تمامًا ومش بتتفلتر ولا بتترتب، لأن الـ index بيخلي Angular يفتكر إن العنصر الأول هو نفسه حتى لو المحتوى اتبدل. مثال واقعي: قائمة رسائل شات بتزيد من تحت؛ بـ track على Id الرسالة، الرسائل القديمة مش بتترسم تاني والتمرير بيضل ثابت، ومن غيره كل رسالة جديدة بترعش الشاشة كلها.",
+          "mistake": "الغلطة الشائعة: track $index في قائمة بتتفلتر بالبحث، فتظهر حالة عنصر على عنصر تاني. التصحيح: track على Id فريد ثابت جاي من البيانات نفسها.",
+          "title": "@for دايمًا بـ track على Id ثابت"
+        }
+      ],
+      "comparison": {
+        "headers": [
+          "وجه المقارنة",
+          "Signals",
+          "RxJS Observables"
+        ],
+        "rows": [
+          [
+            "طبيعتها",
+            "قيمة حالة حالية",
+            "تدفق أحداث عبر الزمن"
+          ],
+          [
+            "أحسن استخدام",
+            "حالة واجهة محلية ومشتقاتها",
+            "HTTP وبحث وWebSocket ومؤقتات"
+          ],
+          [
+            "قراءة القيمة",
+            "مباشرة: count()",
+            "اشتراك أو async pipe أو toSignal"
+          ],
+          [
+            "الإلغاء والزمن",
+            "مش مصممة له",
+            "switchMap وdebounce وإعادة محاولة"
+          ],
+          [
+            "إدارة الذاكرة",
+            "تلقائية غالبًا",
+            "لازم إلغاء اشتراك أو takeUntilDestroyed"
+          ],
+          [
+            "قاعدة سريعة",
+            "قيمة؟ Signal",
+            "أحداث؟ RxJS"
+          ]
+        ],
+        "title": "الفرق بين Signals وRxJS"
+      },
       "sortOrder": 2
     },
     {
@@ -365,6 +994,72 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "guards",
         "lazy-loading"
       ],
+      "sections": [
+        {
+          "example": "export const routes: Routes = [\n  { path: '', loadComponent: () =>\n      import('./home/home.component').then(m => m.HomeComponent) },\n  { path: 'account', loadChildren: () =>\n      import('./account/account.routes').then(m => m.ACCOUNT_ROUTES) },\n  { path: 'admin', canActivate: [adminGuard], loadChildren: () =>\n      import('./admin/admin.routes').then(m => m.ADMIN_ROUTES) },\n];\n// في app.config: provideRouter(routes, withPreloading(PreloadAllModules))",
+          "explanation": "تقسيم المسارات مش رفاهية، هو اللي بيحدد سرعة أول فتح للتطبيق. الفكرة إن كل قسم كبير زي لوحة الأدمن أو إعدادات الحساب أو التقارير يكون حزمة كود منفصلة بتتحمل أول ما المستخدم يدخله، مش مع الصفحة الرئيسية. مع Standalone Components بقى ده سهل جدًا: loadComponent بياخد دالة import ديناميكية بترجع الـ Component، وAngular والـ Bundler بيقطعوا الكود تلقائيًا. ولقسم كامل فيه صفحات فرعية استخدم loadChildren مع ملف مسارات خاص بالقسم. ليه مهم؟ لأن حجم الحزمة الأولى بيأثر مباشرة على زمن ظهور المحتوى، خصوصًا على موبايلات متوسطة وشبكات ضعيفة، وده بيأثر على تجربة المستخدم وتقييم محركات البحث كمان. إمتى متبالغش؟ تقسيم كل صفحة صغيرة لوحدها بيعمل طلبات شبكة كتير من غير فايدة؛ قسم على مستوى الأقسام الكبيرة والصفحات التقيلة اللي فيها مكتبات كبيرة. وتقدر تضيف Preloading للمسارات اللي غالبًا هتتزور بعد الدخول عشان التنقل يبقى فوري من غير ما تبطأ أول فتح. مثال واقعي: زائر المتجر بيحمل كود التصفح بس، وكود الأدمن بجداوله ورسومه بيتحمل بس لما الأدمن يدخل فعلًا.",
+          "mistake": "الغلطة الشائعة: استيراد الـ Component أعلى ملف المسارات واستخدامه في loadComponent، فالكود يدخل الحزمة الرئيسية ويلغي التقسيم. التصحيح: import() الديناميكي جوه الدالة بس، من غير أي استيراد ثابت.",
+          "title": "Lazy Loading لكل قسم كبير بـ loadComponent"
+        },
+        {
+          "example": "// المسار: { path: 'products/:id', loadComponent: ... }\nexport class ProductComponent {\n  private route = inject(ActivatedRoute);\n  private api = inject(ProductService);\n\n  product = toSignal(\n    this.route.paramMap.pipe(\n      map(p => Number(p.get('id'))),\n      switchMap(id => this.api.getById(id))\n    ));\n}\n// التحديث والمشاركة والرجوع كلها شغالة لأن الـ Id في العنوان",
+          "explanation": "لما تتنقل لصفحة تفاصيل منتج، الـ Id بتاعه لازم يكون في العنوان زي /products/42، مش متخزن في متغير جوه Service. السبب إن الـ URL هو مصدر الحقيقة في الويب: المستخدم يقدر يعمل تحديث للصفحة فتفضل شغالة، ينسخ الرابط ويبعته لحد تاني فيفتح نفس المنتج، يرجع بزر الرجوع، ويحفظ الصفحة في المفضلة. لو الـ Id في Service بس، أي تحديث بيضيعه والصفحة تفتح فاضية أو ترجع للرئيسية، وده بيبان كأنه عطل. كمان محركات البحث والمشاركة على السوشيال بيعتمدوا على روابط حقيقية. إمتى الـ Service مناسب؟ لبيانات مؤقتة مش لازم تظهر في الرابط زي خطوات معالج متعدد المراحل أو حالة واجهة عابرة، وحتى دي أحيانًا مكانها Query Params لو عايزها قابلة للمشاركة زي فلاتر البحث والترتيب ورقم الصفحة. القاعدة: أي حاجة تحدد إيه اللي معروض على الشاشة مكانها الـ URL، سواء Path Param للهوية أو Query Param للفلاتر. مثال واقعي: رابط منتج بيتبعت في واتساب لازم يفتح نفس المنتج عند المستقبل، وده مستحيل لو الهوية محبوسة في ذاكرة جهاز المرسل.",
+          "mistake": "الغلطة الشائعة: تخزين المنتج المختار في Service والتنقل لصفحة /details من غير Id، فالتحديث يكسر الصفحة. التصحيح: مرر الـ Id في المسار وحمل البيانات منه كل مرة.",
+          "title": "الـ Id في الـ URL مش في Service"
+        },
+        {
+          "example": "export const adminGuard: CanActivateFn = () => {\n  const auth = inject(AuthService);\n  const router = inject(Router);\n  if (auth.user()?.role === 'Admin') return true;\n  return router.createUrlTree(['/login']);\n};\n// في الباك إند بالتوازي:\n// [Authorize(Policy = \"AdminOnly\")] على كل Endpoints الأدمن\n// الـ Guard بيحسن التجربة، والباك هو اللي بيحمي فعلًا",
+          "explanation": "الـ Guard في Angular بيقرر هل المسار يفتح ولا يتحول لصفحة الدخول، وده مهم لتجربة الاستخدام: المستخدم غير المسجل ميشوفش صفحة حسابه فاضية، والطالب ميشوفش روابط الأدمن. لكن لازم تبقى فاهم حدوده: كود الفرونت كله شغال على جهاز المستخدم، وأي حد يقدر يعدله أو يتجاوزه أو ينادي الـ API مباشرة بأداة زي Postman. عشان كده الـ Guard مش حماية، هو بوابة شكلية. الحماية الحقيقية إن الباك إند يتحقق في كل طلب من التوكن والدور وملكية السجل، ويرجع 401 أو 403 لو مش مسموح، حتى لو الفرونت سمح بالدخول. إمتى تستخدم Guard؟ لمنع وصول غير المسجل لصفحات الحساب، ومنع غير الأدمن من لوحة التحكم، وتأكيد الخروج من فورم فيه تغييرات غير محفوظة بـ CanDeactivate. وإمتى متعتمدش عليه؟ في أي قرار أمني فعلي. مثال واقعي: لو طالب عدل الكود ودخل صفحة الأدمن، هيشوف واجهة فاضية لأن طلبات الحذف والتعديل هترجع 403 من الباك، وده بالضبط السلوك الصح. الفرونت يخفي، والباك يمنع. وطبق النقطة دي بنفسك في مثال صغير مرة واحدة على الأقل، لأن التجربة العملية بتثبت الفكرة وبتكشف أسئلة حقيقية الشرح النظري وحده مش بيبينها أبدًا.",
+          "mistake": "الغلطة الشائعة: اعتبار إخفاء زرار الحذف أو Guard الأدمن حماية كافية وترك الـ API مفتوح. التصحيح: كل Endpoint حساس عليه Authorize وفحص دور وملكية في الباك إند دايمًا.",
+          "title": "Guard = تجربة استخدام، الحماية الحقيقية في الباك"
+        },
+        {
+          "example": "export const routes: Routes = [\n  { path: '', pathMatch: 'full', redirectTo: 'home' },\n  { path: 'home', loadComponent: () =>\n      import('./home/home.component').then(m => m.HomeComponent) },\n  { path: 'products/:id', loadComponent: () =>\n      import('./product/product.component').then(m => m.ProductComponent) },\n  // آخر مسار دايمًا: أي رابط غير معروف\n  { path: '**', loadComponent: () =>\n      import('./not-found/not-found.component').then(m => m.NotFoundComponent) },\n];",
+          "explanation": "المستخدم هيكتب روابط غلط، وهيجيلك روابط قديمة من محركات بحث أو رسائل، ولو تطبيقك رد بصفحة فاضية أو خطأ، التجربة بتتكسر والثقة بتقل. الحل مسار أخير ** بيلقط أي عنوان مش معروف ويعرض صفحة 404 محترمة فيها شرح بسيط وروابط للرئيسية والأقسام المهمة وبحث لو متاح. ترتيبه مهم: لازم يكون آخر مسار لأن Angular بيطابق من فوق لتحت، ولو حطيته بدري هيلقط كل حاجة. وكمان حدد مسار افتراضي للجذر يودي للرئيسية أو لوحة التحكم حسب حالة الدخول. ليه ده مهم تجاريًا؟ صفحة 404 كويسة بتحول زائر تايه لزائر بيكمل تصفح بدل ما يقفل. وخلي بالك من فرق مهم: رابط غلط في الفرونت حاجة، وسجل مش موجود في الباك حاجة تانية؛ لو الـ Id في الرابط مش موجود في الداتابيز، الـ API هيرجع 404 ولازم تعرض رسالة مناسبة في صفحة التفاصيل نفسها مش صفحة بيضاء. مثال واقعي: منتج اتحذف ورابطه لسه منتشر؛ صفحة تقول المنتج غير متاح وتعرض منتجات مشابهة أحسن بكتير من خطأ غامض.",
+          "mistake": "الغلطة الشائعة: وضع مسار ** في النص فيلقط مسارات صحيحة بعده، أو نسيانه أصلًا فالرابط الغلط يعرض صفحة فاضية. التصحيح: ** آخر سطر في قائمة المسارات دايمًا.",
+          "title": "صفحة 404 ومسار افتراضي لأي رابط غلط"
+        }
+      ],
+      "comparison": {
+        "headers": [
+          "وجه المقارنة",
+          "Lazy Loading",
+          "Eager Loading"
+        ],
+        "rows": [
+          [
+            "وقت التحميل",
+            "عند زيارة القسم أول مرة",
+            "مع أول فتح للتطبيق"
+          ],
+          [
+            "حجم الحزمة الأولى",
+            "أصغر، فتح أسرع",
+            "كبير وبيكبر مع المشروع"
+          ],
+          [
+            "التنقل بعد كده",
+            "أول زيارة فيها تحميل قصير",
+            "فوري لأن الكود موجود"
+          ],
+          [
+            "مناسب لـ",
+            "أقسام كبيرة وأدمن وتقارير",
+            "صفحات أساسية صغيرة دايمًا مستخدمة"
+          ],
+          [
+            "تعقيد الإعداد",
+            "تقسيم مسارات من الأول",
+            "أبسط في المشاريع الصغيرة"
+          ],
+          [
+            "تحسين إضافي",
+            "Preloading بعد الفتح",
+            "مش محتاج"
+          ]
+        ],
+        "title": "الفرق بين Lazy Loading وEager Loading"
+      },
       "sortOrder": 3
     },
     {
@@ -393,6 +1088,72 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "interceptor",
         "jwt"
       ],
+      "sections": [
+        {
+          "example": "export class AuthService {\n  // Access Token في الذاكرة بس، مش localStorage\n  accessToken = signal<string | null>(null);\n  private http = inject(HttpClient);\n\n  refresh() {\n    // الـ Refresh Token في HttpOnly Cookie، المتصفح بيبعته لوحده\n    return this.http.post<{ accessToken: string }>(\n      '/api/auth/refresh', {}, { withCredentials: true })\n      .pipe(tap(r => this.accessToken.set(r.accessToken)));\n  }\n}",
+          "explanation": "بعد تسجيل الدخول بيبقى معاك توكنين بأدوار مختلفة، ومكان تخزين كل واحد قرار أمني مهم. Access Token عمره قصير، ربع ساعة مثلًا، وبيتبعت مع كل طلب في هيدر Authorization، ومكانه الأفضل الذاكرة بس في متغير أو Signal جوه التطبيق، فلو الصفحة اتقفلت بيختفي. أما Refresh Token فعمره أطول ووظيفته يجدد الجلسة، فلو اتسرق الخطر أكبر، عشان كده مكانه HttpOnly Cookie: المتصفح بيبعتها تلقائيًا مع طلب التجديد، وكود JavaScript ميقدرش يقراها أصلًا، فحتى لو حصلت ثغرة XSS المهاجم مش هيوصلها. تخزين التوكنات في localStorage شائع لكنه أضعف، لأن أي سكربت خبيث يقدر يقراها ويبعتها بره. المقابل إن الكوكيز محتاجة إعدادات صح: HttpOnly وSecure وSameSite، وCORS مضبوط بـ AllowCredentials ونطاقات محددة مش نجمة. إمتى تقبل localStorage؟ في تطبيقات داخلية منخفضة الحساسية أحيانًا، بس اعرف إنك بتتنازل. مثال واقعي: بنوك ومنصات تعليمية مدفوعة بتستخدم النمط ده بالضبط عشان سرقة جلسة واحدة متفتحش الحساب كله. وطبق النقطة دي بنفسك في مثال صغير مرة واحدة على الأقل، لأن التجربة العملية بتثبت الفكرة وبتكشف أسئلة حقيقية الشرح النظري وحده مش بيبينها أبدًا.",
+          "mistake": "الغلطة الشائعة: حفظ Access وRefresh Token الاتنين في localStorage. التصحيح: Access في الذاكرة، وRefresh في HttpOnly Cookie من الباك إند.",
+          "title": "Access Token في الذاكرة، Refresh في HttpOnly Cookie"
+        },
+        {
+          "example": "export const authInterceptor: HttpInterceptorFn = (req, next) => {\n  const auth = inject(AuthService);\n  const token = auth.accessToken();\n  const isAuthCall = req.url.includes('/auth/');\n  const authed = token && !isAuthCall\n    ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } })\n    : req;\n  return next(authed);\n};\n// التسجيل: provideHttpClient(withInterceptors([authInterceptor]))",
+          "explanation": "من غير Interceptor هتلاقي نفسك بتكرر نفس المنطق في كل طلب: إلزاق التوكن، معالجة الخطأ، إظهار مؤشر تحميل. الـ Interceptor هو نقطة مركزية كل طلبات HTTP بتعدي عليها رايح جاي، فتكتب المنطق مرة واحدة ويتطبق على الكل باتساق. في Angular الحديث بتكتبه كدالة HttpInterceptorFn وبتسجله بـ withInterceptors. مهامه النموذجية: إضافة هيدر Authorization لو فيه توكن، التعامل مع 401 بتجديد الجلسة، تحويل أخطاء السيرفر لرسائل مفهومة، وعد الطلبات الجارية لإظهار Loading عام. ليه الترتيب مهم؟ الـ Interceptors بتتنفذ بترتيب تسجيلها في الطلب وبالعكس في الرد، فحط التوكن قبل معالج الأخطاء مثلًا. وإمتى متزودش؟ متخليش الـ Interceptor يعمل منطق عمل خاص بصفحة معينة، مكانه الخدمات. وخلي بالك تستثني طلبات الدخول والتجديد نفسها من إلزاق التوكن ومن منطق إعادة المحاولة عشان متدخلش في حلقة. مثال واقعي: رسالة خطأ موحدة من الباك بتظهر Toast في كل الصفحات من غير ما كل Component يكتب معالج أخطاء خاص بيه. ولو راجعت كود مشروع شغال دلوقتي هتلاقي النقطة دي ظاهرة في قرارات كتير، وفهمها هيخليك تقرأ الكود أسرع وتعدل عليه بثقة أكبر بكتير.",
+          "mistake": "الغلطة الشائعة: إلزاق التوكن يدويًا في كل Service وكل طلب، فتنسى طلب ويظهر 401 غامض. التصحيح: Interceptor واحد مركزي، والخدمات تركز في شغلها بس.",
+          "title": "Interceptor واحد للتوكن والأخطاء والـ Loading"
+        },
+        {
+          "example": "return next(authed).pipe(\n  catchError(err => {\n    if (err.status !== 401 || isAuthCall) return throwError(() => err);\n    return auth.refresh().pipe(\n      switchMap(() => next(req.clone({\n        setHeaders: { Authorization: `Bearer ${auth.accessToken()}` }\n      }))),\n      catchError(refreshErr => {\n        auth.logout(); // الجلسة انتهت فعلًا\n        return throwError(() => refreshErr);\n      }));\n  }));",
+          "explanation": "لأن Access Token عمره قصير، طبيعي يخلص وانت شغال، والمستخدم مش المفروض يحس ولا يتطرد لصفحة الدخول كل ربع ساعة. النمط الصح: الطلب يرجع 401، فالـ Interceptor يوقف، ينادي Endpoint التجديد اللي بيقرأ Refresh Cookie ويرجع Access Token جديد، وبعدين يعيد الطلب الأصلي نفسه بالتوكن الجديد ويرجع نتيجته كأن مفيش حاجة حصلت. التفاصيل اللي بتفرق: إعادة المحاولة مرة واحدة بس، لأن لو التجديد نفسه فشل أو الطلب رجع 401 تاني فدي جلسة منتهية فعلًا ولازم تحويل لصفحة الدخول وتنظيف الحالة. وكمان متعيدش طلبات مش آمنة للإعادة تلقائيًا من غير تفكير، زي دفع أو إنشاء طلب، لأن تكرارها ممكن يعمل عملية مزدوجة؛ في الحالات دي خلي الباك يدعم Idempotency Key. واستثني طلب التجديد نفسه من المنطق ده وإلا هتدخل حلقة لا نهائية. مثال واقعي: طالب بيحل اختبار طويل والتوكن خلص في النص؛ التجديد الشفاف بيخلي إجابته تتبعت عادي بدل ما يخسر الجلسة والاختبار. وخد بالك إن إتقان النقطة دي مش حفظ تعريف، لكن إنك تعرف تطبقها وتبرر اختيارك لما حد يسألك ليه عملتها بالطريقة دي تحديدًا في الشغل.",
+          "mistake": "الغلطة الشائعة: إعادة المحاولة من غير حد، فلو التوكن بايظ الطلب يفضل يلف. التصحيح: محاولة تجديد واحدة وإعادة واحدة، وبعدها خروج وتحويل للدخول.",
+          "title": "401 ← تجديد مرة واحدة ← إعادة الطلب الأصلي"
+        },
+        {
+          "example": "export class AuthService {\n  private refreshing$: Observable<string> | null = null;\n\n  refreshOnce(): Observable<string> {\n    if (!this.refreshing$) {\n      this.refreshing$ = this.http.post<{ accessToken: string }>(\n          '/api/auth/refresh', {}, { withCredentials: true })\n        .pipe(\n          map(r => { this.accessToken.set(r.accessToken); return r.accessToken; }),\n          shareReplay(1),\n          finalize(() => this.refreshing$ = null));\n    }\n    return this.refreshing$; // الكل بيستنى نفس العملية\n  }\n}",
+          "explanation": "سيناريو بيحصل دايمًا: صفحة بتفتح فتبعت خمس طلبات مع بعض، والتوكن منتهي، فالخمسة يرجعوا 401 في نفس اللحظة. لو كل طلب نادى التجديد لوحده، هتبعت خمس طلبات Refresh، ومع تدوير التوكنات في الباك، أول واحد هينجح ويلغي القديم، والباقيين ممكن يفشلوا أو يتفسروا كإعادة استخدام توكن ملغي فيتقفل الحساب كله. الحل إن عملية التجديد تكون مشتركة: أول طلب يبدأها، والباقيين يستنوا نفس الـ Observable ويعيدوا طلباتهم بعد ما تخلص. بتتنفذ عادة بمتغير بيحتفظ بعملية التجديد الجارية مع shareReplay، وبيتصفر بعد ما تخلص. ليه ده مهم أمنيًا كمان؟ لأن أنظمة Refresh Token Rotation بتعتبر استخدام توكن قديم مرة تانية علامة سرقة وبتلغي كل الجلسات، فالتجديد المتوازي العشوائي ممكن يطرد المستخدم الشرعي. إمتى تظهر المشكلة؟ بس لما طلبات متوازية تقابل توكن منتهي، يعني في الاستخدام الحقيقي دايمًا. مثال واقعي: لوحة تحكم بتحمل إحصائيات ورسوم وقائمة في نفس الوقت؛ تجديد واحد مشترك بيخلي التلاتة يكملوا بسلاسة. وكل ما التزمت بالمبدأ ده من بدري، قلت المشاكل اللي هتقابلك بعدين لما المشروع يكبر وعدد الصفحات والمستخدمين يزيد مع الوقت بشكل طبيعي.",
+          "mistake": "الغلطة الشائعة: كل طلب 401 ينادي Refresh لوحده فتتصادم عمليات التدوير وتتلغي الجلسة. التصحيح: عملية تجديد واحدة مشتركة بـ shareReplay والكل يستناها.",
+          "title": "طلبات متوازية تستنى نفس عملية التجديد"
+        }
+      ],
+      "comparison": {
+        "headers": [
+          "وجه المقارنة",
+          "Access Token",
+          "Refresh Token"
+        ],
+        "rows": [
+          [
+            "العمر",
+            "قصير: دقائق",
+            "أطول: أيام أو أسابيع"
+          ],
+          [
+            "الوظيفة",
+            "إثبات الهوية مع كل طلب",
+            "تجديد الجلسة بس"
+          ],
+          [
+            "مكان التخزين",
+            "ذاكرة التطبيق",
+            "HttpOnly Cookie"
+          ],
+          [
+            "بيتبعت إمتى",
+            "مع كل طلب API",
+            "مع طلب التجديد بس"
+          ],
+          [
+            "لو اتسرق",
+            "خطر محدود بقصر عمره",
+            "خطر كبير، لازم تدوير وإلغاء"
+          ],
+          [
+            "الإلغاء",
+            "بينتهي لوحده غالبًا",
+            "بيتخزن Hash في الباك ويتلغي فورًا"
+          ]
+        ],
+        "title": "الفرق بين Access Token وRefresh Token"
+      },
       "sortOrder": 4
     },
     {
@@ -421,6 +1182,72 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "validation",
         "ux"
       ],
+      "sections": [
+        {
+          "example": "<form [formGroup]=\"form\" (ngSubmit)=\"submit()\">\n  <input formControlName=\"email\" type=\"email\" placeholder=\"البريد الإلكتروني\">\n  @if (form.controls.email.touched && form.controls.email.invalid) {\n    <p class=\"error\">من فضلك أدخل بريدًا إلكترونيًا صحيحًا</p>\n  }\n  <button [disabled]=\"saving()\">إنشاء الحساب</button>\n</form>\n// في submit: لو الفورم غير صالح نادي form.markAllAsTouched()",
+          "explanation": "أول ما صفحة تسجيل تفتح، الحقول فاضية فهي غير صالحة تقنيًا، لكن عرض رسائل حمرا من أول ثانية بيخوف المستخدم وبيحسسه إنه غلطان قبل ما يكتب حرف. النمط الصح إن رسالة الخطأ تظهر بس بعد ما المستخدم يتفاعل مع الحقل ويخرج منه، وده معنى touched، أو بعد ما يحاول يبعت الفورم. Angular بيديلك حالات جاهزة لكل حقل: touched وdirty وinvalid، وانت بتربط ظهور الرسالة بيها. وعند الضغط على إرسال والفورم ناقص، بتنادي markAllAsTouched عشان كل الأخطاء تظهر مرة واحدة ويعرف إيه الناقص. ليه ده مهم؟ لأنه فرق بين فورم بيحسس المستخدم بالذنب وفورم بيرشده بهدوء، ونسب إكمال التسجيل بتتأثر بده فعلًا. وخلي الرسائل محددة ومفيدة: البريد غير صحيح أو كلمة السر 8 أحرف على الأقل، مش مجرد حقل مطلوب. واربط الرسالة بالحقل برمجيًا بـ aria-describedby عشان قارئات الشاشة. مثال واقعي: فورم دفع هادي من غير أحمر في الأول، وكل خطأ بيظهر تحت حقله بس لما تسيبه، فالمستخدم بيصلح وهو ماشي من غير إحباط.",
+          "mistake": "الغلطة الشائعة: إظهار الخطأ بشرط invalid بس، فالصفحة تفتح مليانة أحمر. التصحيح: invalid && touched، وmarkAllAsTouched عند محاولة الإرسال.",
+          "title": "رسائل خطأ بعد touched، مش عند فتح الصفحة"
+        },
+        {
+          "example": "saving = signal(false);\n\nsubmit() {\n  if (this.form.invalid) { this.form.markAllAsTouched(); return; }\n  this.saving.set(true);\n  this.api.register(this.form.getRawValue())\n    .pipe(finalize(() => this.saving.set(false)))\n    .subscribe({\n      next: () => this.router.navigate(['/welcome']),\n      error: err => this.error.set(err.error?.title ?? 'حدث خطأ')\n    });\n}\n// في القالب: [disabled]=\"saving()\" ونص الزرار بيتغير حسب الحالة",
+          "explanation": "المستخدم بيضغط زرار الحفظ، والشبكة بطيئة، فميحصلش حاجة ظاهرة، فيضغط تاني وتالت. النتيجة طلبات مكررة: حسابين، طلبين شراء، أو رسالتين. الحل البسيط والفعال: أول ما الإرسال يبدأ عطل الزرار وغير نصه لجاري الحفظ، وارجع فعله لما الطلب يخلص نجاحًا أو فشلًا. بتتنفذ بـ Signal حالة saving بتتظبط قبل الطلب وبتتصفر في finalize عشان تضمن الرجوع حتى مع الأخطاء. ليه مش كفاية الاعتماد على الباك؟ الباك لازم يحمي من التكرار فعلًا بقيود فريدة أو Idempotency، لكن منع الضغط المكرر في الواجهة بيمنع المشكلة من أصلها وبيحسن الإحساس بالاستجابة. ومتعطلش الزرار لمجرد إن الفورم غير صالح من الأول، لأن المستخدم مش هيعرف إيه الناقص؛ خليه يضغط فتظهر الأخطاء، وعطل بس أثناء الطلب الجاري. مثال واقعي: زرار تأكيد الطلب في متجر؛ تعطيله مع مؤشر تحميل بيمنع طلبين بنفس السلة وبيطمن العميل إن العملية ماشية. ولو راجعت كود مشروع شغال دلوقتي هتلاقي النقطة دي ظاهرة في قرارات كتير، وفهمها هيخليك تقرأ الكود أسرع وتعدل عليه بثقة أكبر بكتير.",
+          "mistake": "الغلطة الشائعة: ترك الزرار شغال أثناء الطلب فيتكرر الإرسال مع كل ضغطة. التصحيح: Signal حالة تحميل بتعطل الزرار، وfinalize بيرجعه مهما كانت النتيجة.",
+          "title": "تعطيل زرار الإرسال أثناء الطلب"
+        },
+        {
+          "example": "export function strongPassword(): ValidatorFn {\n  return (control: AbstractControl): ValidationErrors | null => {\n    const v = control.value as string;\n    if (!v) return null; // required مسؤول عن الفاضي\n    const ok = /[A-Z]/.test(v) && /[0-9]/.test(v) && /[^A-Za-z0-9]/.test(v);\n    return ok ? null : { weakPassword: true };\n  };\n}\n// الاستخدام: validators: [Validators.required, Validators.minLength(8), strongPassword()]",
+          "explanation": "الـ Validators الجاهزة زي required وemail وminLength بتغطي الأساسيات، لكن قواعد شغلك الخاصة محتاجة Validators بتكتبها انت: كلمة سر فيها حرف كبير ورقم ورمز، تأكيد كلمة السر يطابق الأصلية، تاريخ نهاية بعد تاريخ بداية، أو كود خصم بصيغة معينة. الـ Validator في جوهره دالة بتاخد الحقل وترجع null لو سليم أو كائن خطأ لو فيه مشكلة، وتقدر تطبقه على حقل واحد أو على الفورم كله لما القاعدة بتقارن حقلين. ولو القاعدة محتاجة سيرفر، زي هل البريد مسجل قبل كده، ده Async Validator بيرجع Observable، ولازم تعمله debounce عشان ميبعتش طلب مع كل حرف. ليه تكتبها كـ Validators مش فحوصات متناثرة في زرار الإرسال؟ عشان تبقى قابلة لإعادة الاستخدام والاختبار، ورسائل الخطأ تظهر في مكانها الصح وتلقائيًا. مثال واقعي: قاعدة كلمة سر قوية في التسجيل وتغيير كلمة السر وإعادة تعيينها؛ Validator واحد مشترك بيضمن نفس القاعدة في التلات أماكن، وتعديلها بيتم في مكان واحد. وخد بالك إن إتقان النقطة دي مش حفظ تعريف، لكن إنك تعرف تطبقها وتبرر اختيارك لما حد يسألك ليه عملتها بالطريقة دي تحديدًا في الشغل.",
+          "mistake": "الغلطة الشائعة: فحص قوة كلمة السر في دالة الإرسال بس برسالة عامة. التصحيح: Validator مخصص بيرجع مفتاح خطأ واضح، والرسالة تظهر تحت الحقل مباشرة.",
+          "title": "Validators مخصصة لقواعدك (قوة كلمة السر مثلًا)"
+        },
+        {
+          "example": "// الفرونت: تنبيه سريع للمستخدم\nvalidators: [Validators.required, Validators.email]\n\n// الباك إند: نفس القاعدة إلزامية مهما جه الطلب منين\n// public record RegisterRequest(\n//   [Required, EmailAddress] string Email,\n//   [Required, MinLength(8)] string Password);\n// ولو خالف: رد 400 برسالة واضحة يعرضها الفرونت تحت الحقل",
+          "explanation": "Validation الفرونت هدفه تجربة استخدام: تنبيه سريع من غير رحلة للسيرفر. لكنه مش حماية ولا ضمان، لأن أي حد يقدر يتجاوز الواجهة وينادي الـ API مباشرة بقيم فاسدة: بريد بصيغة غلط، سعر سالب، كمية صفر، أو حقل مطلوب فاضي. عشان كده الباك إند لازم يعيد نفس القواعد كلها بنفسه ويرفض أي حاجة مخالفة، وده مبدأ عام: متثقش في العميل أبدًا. القواعد تشمل الأنواع والحدود والصيغ وقواعد العمل زي إن الخصم ميعديش السعر وإن المستخدم يعدل بياناته هو بس. ولما الباك يرفض، لازم يرجع رسالة واضحة الفرونت يعرضها في مكانها، فالتجربة تفضل متماسكة حتى في الحالات النادرة اللي عدت من الفرونت. إمتى ممكن تختلف القواعد؟ الفرونت ممكن يكون أشد تنبيهًا، لكن الباك هو المرجع النهائي دايمًا. مثال واقعي: مهاجم يبعت طلب شراء بكمية سالبة من أداة خارجية؛ لو الباك اعتمد على Validation الواجهة، ممكن يتحسب له رصيد بدل ما يدفع، ودي خساير حقيقية حصلت في أنظمة فعلية. وكل ما التزمت بالمبدأ ده من بدري، قلت المشاكل اللي هتقابلك بعدين لما المشروع يكبر وعدد الصفحات والمستخدمين يزيد مع الوقت بشكل طبيعي.",
+          "mistake": "الغلطة الشائعة: الاكتفاء بـ Validation الواجهة واعتبار الـ API محمي. التصحيح: كل قاعدة في الفرونت ليها مقابل إلزامي في الباك، والباك هو الحكم النهائي.",
+          "title": "نفس الـ Validation في الباك إلزامي"
+        }
+      ],
+      "comparison": {
+        "headers": [
+          "وجه المقارنة",
+          "Reactive Forms",
+          "Template-driven Forms"
+        ],
+        "rows": [
+          [
+            "مكان المنطق",
+            "في كود TypeScript",
+            "في قالب HTML بـ ngModel"
+          ],
+          [
+            "Validation معقدة",
+            "ممتازة، Validators مخصصة ومقارنة حقول",
+            "صعبة ومتشابكة"
+          ],
+          [
+            "قابلية الاختبار",
+            "عالية من غير متصفح",
+            "محدودة"
+          ],
+          [
+            "سرعة البداية",
+            "إعداد أكتر شوية",
+            "سريعة لحقل أو اتنين"
+          ],
+          [
+            "مناسبة لـ",
+            "تسجيل ودفع وأي فورم حقيقي",
+            "بحث وفلاتر بسيطة"
+          ],
+          [
+            "أنواع البيانات",
+            "Typed Forms بأنواع معروفة",
+            "ضعيفة غالبًا"
+          ]
+        ],
+        "title": "الفرق بين Template-driven Forms وReactive Forms"
+      },
       "sortOrder": 5
     },
     {
@@ -449,6 +1276,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "observables",
         "memory"
       ],
+      "sections": [
+        {
+          "example": "results$ = this.searchControl.valueChanges.pipe(\n  debounceTime(300),\n  distinctUntilChanged(),\n  switchMap(term => term.trim()\n    ? this.api.search(term).pipe(catchError(() => of([])))\n    : of([]))\n);\n// كل بحث جديد بيلغي الطلب اللي قبله تلقائيًا\n// catchError جوه switchMap عشان خطأ واحد ميقتلش التدفق كله",
+          "explanation": "مشكلة البحث الفوري الكلاسيكية: المستخدم كتب حرف فطلع طلب، وكتب حرف تاني فطلع طلب تاني، لكن طلب الحرف الأول وصل متأخر بعد التاني فعرض نتائج قديمة فوق الجديدة. switchMap بيحلها من جذورها: كل قيمة جديدة بتلغي الاشتراك في الـ Observable السابق وتبدأ واحد جديد، فالطلب القديم بيتلغي فعليًا على مستوى HTTP كمان، ومفيش نتيجة قديمة هتوصل تعرض. ليه مش mergeMap؟ لأنه بيخلي الكل شغال بالتوازي وبيوصلوا بترتيب وصولهم مش ترتيب طلبهم. وليه مش concatMap؟ لأنه بيستنى القديم يخلص قبل الجديد فبيعمل تأخير متراكم. switchMap مناسب لما آخر قيمة بس هي اللي تهم: بحث، اختيار من قائمة بيحمل تفاصيل، تنقل بين صفحات بمعرف متغير. وإمتى متستخدموش؟ لو كل طلب لازم يكمل مهما حصل زي حفظ بيانات أو إرسال رسائل، الإلغاء هنا خطر، واستخدم concatMap أو mergeMap حسب الترتيب المطلوب. مثال واقعي: بحث منتجات بيكتب فيه المستخدم بسرعة؛ switchMap بيضمن إن المعروض دايمًا نتيجة آخر ما كتبه، وبيوفر طلبات شبكة ملغية بدل ما تضغط السيرفر.",
+          "mistake": "الغلطة الشائعة: subscribe جوه subscribe أو mergeMap للبحث فتوصل نتائج قديمة فوق الجديدة. التصحيح: switchMap، وحط catchError داخل التدفق الداخلي.",
+          "title": "switchMap للبحث: الطلب القديم بيتلغي تلقائيًا"
+        },
+        {
+          "example": "this.searchControl.valueChanges.pipe(\n  map(v => v.trim()),\n  debounceTime(300),          // استنى هدوء الكتابة\n  distinctUntilChanged(),     // نفس القيمة؟ متبعتش تاني\n  switchMap(term => this.api.search(term))\n).subscribe(results => this.results.set(results));",
+          "explanation": "من غير الاتنين دول، كل ضغطة زر في خانة البحث بتطلع طلب للسيرفر: كلمة من ست حروف يعني ست طلبات، أغلبها لنتائج محدش هيشوفها. debounceTime بيستنى فترة هدوء، 300 مللي ثانية عادة، بعد آخر ضغطة قبل ما يبعت، فالكتابة السريعة بتتحول لطلب واحد في الآخر. وdistinctUntilChanged بيمنع تكرار نفس القيمة مرتين ورا بعض، زي ما المستخدم يمسح حرف ويرجعه أو يضغط مسافة ويمسحها، فمفيش طلب مكرر لنفس البحث. ليه الرقم 300؟ توازن بين الإحساس بالفورية وتقليل الطلبات: أقل من كده طلبات كتير، وأكتر من 500 بيحسس المستخدم ببطء. وتقدر تزوده لبحث تقيل على السيرفر أو تقلله لفلترة محلية خفيفة. وإمتى متستخدمهمش؟ في أزرار صريحة زي زرار بحث بيضغطه المستخدم، أو أحداث لازم تتنفذ فورًا. مثال واقعي: بحث في آلاف المنتجات؛ بالاتنين دول ضغط السيرفر بيقل جدًا والتجربة بتبقى أسرع، ومن غيرهم ممكن تعمل لنفسك هجوم طلبات صغير مع كل مستخدم بيكتب. وطبق النقطة دي بنفسك في مثال صغير مرة واحدة على الأقل، لأن التجربة العملية بتثبت الفكرة وبتكشف أسئلة حقيقية الشرح النظري وحده مش بيبينها أبدًا.",
+          "mistake": "الغلطة الشائعة: طلب بحث مع كل حرف من غير تأخير ولا منع تكرار. التصحيح: debounceTime(300) وبعده distinctUntilChanged قبل switchMap دايمًا.",
+          "title": "debounceTime(300) + distinctUntilChanged قبل أي بحث"
+        },
+        {
+          "example": "export class ChatComponent {\n  messages = signal<Message[]>([]);\n  private destroyRef = inject(DestroyRef);\n\n  constructor() {\n    inject(ChatService).messages$\n      .pipe(takeUntilDestroyed(this.destroyRef))\n      .subscribe(msg => this.messages.update(list => [...list, msg]));\n  }\n}\n// أو في القالب: @for (m of messages$ | async; track m.id) { ... }",
+          "explanation": "كل subscribe يدوي هو مسؤولية: لو الـ Component اتدمر والاشتراك لسه شغال، هيكمل يستقبل قيم ويحدث واجهة مش موجودة، وده تسريب ذاكرة بيتراكم مع التنقل بين الصفحات لحد ما التطبيق يبطأ أو يتصرف بغرابة. الحل الحديث takeUntilDestroyed: بيقفل الاشتراك تلقائيًا لما الـ Component يموت، وبيتكتب جوه الـ pipe من غير ما تدير Subject إلغاء بنفسك، بشرط تستخدمه في سياق حقن صحيح أو تمرر DestroyRef. والبديل التاني async pipe في الـ Template: Angular بيشترك ويلغي بنفسه، وبيعرض أحدث قيمة، وده أنضف لما البيانات للعرض بس. إمتى الاشتراك اليدوي مقبول؟ لما محتاج تنفذ منطق عند كل قيمة مش بس تعرضها، وساعتها takeUntilDestroyed إلزامي. وخلي بالك إن طلبات HTTP بتكمل وبتقفل لوحدها غالبًا، لكن التدفقات الطويلة زي valueChanges وWebSocket والمؤقتات هي الخطر الحقيقي. مثال واقعي: صفحة شات بتسمع رسائل لحظية؛ من غير إلغاء، كل زيارة للصفحة بتسيب مستمع شغال، فالرسالة توصلك كذا مرة بعد كام تنقل. ولو راجعت كود مشروع شغال دلوقتي هتلاقي النقطة دي ظاهرة في قرارات كتير، وفهمها هيخليك تقرأ الكود أسرع وتعدل عليه بثقة أكبر بكتير.",
+          "mistake": "الغلطة الشائعة: subscribe في ngOnInit من غير إلغاء، فتتراكم الاشتراكات مع التنقل. التصحيح: takeUntilDestroyed أو async pipe، ومفيش اشتراك من غير خطة إغلاق.",
+          "title": "takeUntilDestroyed أو async pipe، مفيش subscribe منسي"
+        },
+        {
+          "example": "// حالة بسيطة بـ Signal: سطور قليلة وواضحة\nselectedId = signal<number | null>(null);\nisOpen = signal(false);\nlabel = computed(() => this.isOpen() ? 'إغلاق' : 'فتح');\n\n// تدفق أحداث بـ RxJS يتحول لـ Signal للعرض\nresults = toSignal(\n  this.term$.pipe(debounceTime(300), switchMap(t => this.api.search(t))),\n  { initialValue: [] });",
+          "explanation": "RxJS أداة قوية، بس استخدامها لحالة واجهة بسيطة بيحول سطرين لعشرين: BehaviorSubject واشتراكات وإلغاء وتحويلات، عشان في الآخر تعرض قيمة واحدة. Signal بتعمل ده مباشرة: قيمة بتقراها وبتغيرها، والمشتقات بـ computed، من غير إدارة اشتراكات ولا تسريبات. اسأل نفسك سؤالين: هل دي قيمة حالية واحدة ولا سلسلة أحداث عبر الزمن؟ وهل محتاج أدوات زمن زي تأخير وإلغاء وإعادة محاولة ودمج؟ لو قيمة ومش محتاج زمن، Signal. لو أحداث ومحتاج تحكم في توقيتها، RxJS. والجسر بينهم موجود: toSignal بيحول تدفق HTTP أو بحث لقيمة تعرضها بسهولة، وtoObservable بيحول Signal لتدفق لو احتجت Operators. إمتى RxJS يفضل حتى للحالة؟ لو الحالة جاية من مصادر متعددة بتتدمج أو ليها منطق زمني معقد. مثال واقعي: عنصر مختار في قائمة وعدد عناصر سلة وحالة نافذة مفتوحة، كل دي Signals نظيفة، بينما بحث فوري ورسائل لحظية RxJS. اختيار الأداة الأبسط بيخلي الكود أقصر وأسهل على اللي هيصينه بعدك. وخد بالك إن إتقان النقطة دي مش حفظ تعريف، لكن إنك تعرف تطبقها وتبرر اختيارك لما حد يسألك ليه عملتها بالطريقة دي تحديدًا في الشغل.",
+          "mistake": "الغلطة الشائعة: BehaviorSubject واشتراكات يدوية لفتح وقفل قائمة. التصحيح: Signal للحالة المحلية، وRxJS للتدفقات بس، وtoSignal جسر بينهم عند الحاجة.",
+          "title": "حالة محلية بسيطة؟ Signal أبسط من RxJS"
+        }
+      ],
+      "comparison": {
+        "headers": [
+          "وجه المقارنة",
+          "switchMap",
+          "mergeMap / concatMap"
+        ],
+        "rows": [
+          [
+            "التعامل مع الجديد",
+            "بيلغي السابق ويبدأ الجديد",
+            "mergeMap: الكل بالتوازي، concatMap: بالترتيب انتظارًا"
+          ],
+          [
+            "ترتيب النتائج",
+            "آخر طلب بس هو اللي يوصل",
+            "mergeMap بترتيب الوصول، concatMap بترتيب الطلب"
+          ],
+          [
+            "مناسب لـ",
+            "بحث وتنقل وتفاصيل حسب اختيار",
+            "mergeMap لطلبات مستقلة، concatMap لحفظ متسلسل"
+          ],
+          [
+            "خطر الإلغاء",
+            "طلبات قديمة بتتلغي فعلًا",
+            "مفيش إلغاء، الكل بيكمل"
+          ],
+          [
+            "مثال",
+            "بحث فوري أثناء الكتابة",
+            "رفع ملفات متعددة أو حفظ خطوات بالترتيب"
+          ]
+        ],
+        "title": "الفرق بين switchMap وmergeMap وconcatMap"
+      },
       "sortOrder": 6
     },
     {
@@ -477,6 +1365,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "capacitor",
         "android"
       ],
+      "sections": [
+        {
+          "title": "Ionic = واجهة، Capacitor = جسر للجهاز",
+          "explanation": "أهم فكرة تبدأ بيها: Ionic وCapacitor مش حاجة واحدة، كل واحد فيهم ليه وظيفة مختلفة تمامًا. Ionic هو مكتبة واجهة (UI Components) جاهزة زي ion-button وion-list وion-card وion-tabs، مبنية بـ HTML وCSS وJavaScript، وبتديك شكل وإحساس تطبيقات الموبايل الأصلية على آندرويد وiOS من كود واحد. يعني Ionic مسؤول عن اللي المستخدم شايفه وبيتفاعل معاه بس. أما Capacitor فهو الجسر (Bridge) اللي بيربط كود الويب ده بقدرات الجهاز الحقيقية: الكاميرا، الـ GPS، الإشعارات، التخزين الآمن، الاهتزاز، وغيرها. من غير Capacitor تطبيقك مجرد موقع شغال جوه WebView ومش هيقدر يوصل لأي حاجة في الجهاز. وCapacitor بيشتغل عن طريق Plugins، كل Plugin بيوفر API بـ JavaScript من ناحية، وكود Native بـ Kotlin أو Swift من الناحية التانية. مثال واقعي: في تطبيق حضور وانصراف، شاشة تسجيل الحضور وأزرارها دي Ionic، لكن جلب موقع الموظف بالـ GPS والتأكد إنه جوه مقر الشركة ده Capacitor Plugin اسمه Geolocation. وفي تطبيق شات، قائمة المحادثات Ionic، لكن إشعار وصول رسالة جديدة واهتزاز الموبايل Capacitor. فهم التقسيمة دي بيخليك تعرف أي مشكلة تدور عليها فين: مشكلة شكل أو تنقل تبقى Ionic/Angular، ومشكلة صلاحية أو كاميرا أو موقع تبقى Capacitor والجهاز.",
+          "example": "npm install @capacitor/geolocation\nnpx cap sync\n\nimport { Geolocation } from '@capacitor/geolocation';\n\nasync checkIn() {\n  const pos = await Geolocation.getCurrentPosition();\n  console.log(pos.coords.latitude, pos.coords.longitude);\n}",
+          "mistake": "غلطة شائعة: تثبيت Plugin بـ npm ونسيان تشغيل npx cap sync، فالكود يشتغل في المتصفح ويقع على الجهاز برسالة إن الـ Plugin مش موجود. التصحيح: بعد تثبيت أي Plugin جديد شغّل cap sync عشان الجزء الـ Native يتنسخ لمشروعي آندرويد وiOS."
+        },
+        {
+          "title": "جرّب في المتصفح أولًا، الجهاز للتحقق الأخير",
+          "explanation": "من أكبر مزايا Ionic إنك تقدر تطوّر وتجرّب أغلب التطبيق في المتصفح العادي بأمر ionic serve، وده أسرع بكتير من بناء APK وتثبيته كل مرة تعدّل سطر. في المتصفح تقدر تشوف الواجهات، التنقل بين الصفحات، ربط الـ API، وحتى تحاكي مقاسات موبايل مختلفة من أدوات المطور. القاعدة العملية: طوّر وجرّب في المتصفح طول اليوم، وخلي الجهاز الحقيقي للتحقق الأخير من الحاجات اللي المتصفح مش بيحاكيها صح: صلاحيات الكاميرا والموقع، الإشعارات، الأداء الفعلي على معالج موبايل، سلوك زر الرجوع في آندرويد، وشكل التطبيق جوه الـ WebView. مثال واقعي: في تطبيق نتائج مباريات، تقدر تبني شاشة النتائج وتفاصيل المباراة وتجربها بالكامل في المتصفح ببيانات تجريبية، لكن لازم تختبر على جهاز حقيقي إن التطبيق بيفتح بسرعة ومش بيعلق، وإن الإشعارات بتوصل وقت المباراة. الخطأ القاتل هو العكس: إنك متجربش غير على الجهاز فتضيع وقتك في دورات بناء بطيئة، أو إنك متجربش على جهاز خالص وتكتشف بعد النشر إن التطبيق بيفتح على شاشة سودا عند المستخدمين. التوازن الصح: متصفح للتطوير اليومي، وجهاز حقيقي قبل كل إصدار.",
+          "example": "ionic serve\n\n# للتجربة على جهاز آندرويد حقيقي بعد البناء:\nnpx cap sync android\nnpx cap open android",
+          "mistake": "غلطة شائعة: الاعتماد على المتصفح بس وتسليم التطبيق من غير ما يفتح على موبايل حقيقي، فتظهر مشاكل الـ WebView والصلاحيات عند المستخدم. التصحيح: قبل أي تسليم شغّل التطبيق على جهاز فعلي وعدّي على الشاشات الأساسية بنفسك."
+        },
+        {
+          "title": "بعد كل تعديل: build ثم cap sync",
+          "explanation": "دي الخطوة اللي بتتلخبط عند ناس كتير وبتسبب جملة مشهورة: أنا عدّلت الكود بس التعديل مش ظاهر في التطبيق. السبب إن تطبيق الموبايل مش بيقرأ كود Angular مباشرة؛ اللي بيشتغل جوه الـ APK هو نسخة مبنية (Built) من ملفات الويب محفوظة جوه مشروع آندرويد. فبعد أي تعديل لازم خطوتين بالترتيب: الأول ng build أو ionic build عشان ينتج ملفات الويب الجديدة في فولدر www أو dist، والتاني npx cap sync عشان ينسخ الملفات دي لمشروعي آندرويد وiOS ويحدّث الـ Plugins. لو عملت build بس من غير sync، الجهاز هيشغّل النسخة القديمة. ولو عملت sync من غير build، هينسخ نفس النسخة القديمة تاني. مثال واقعي: عدّلت لون زر في تطبيق الشات وبنيت APK على طول من Android Studio من غير sync، هتلاقي اللون القديم زي ما هو وتفتكر إن الكود غلط، وهو صح بس ماوصلش للجهاز. خليها عادة ثابتة أو اعملها سكربت واحد في package.json يشغّل الخطوتين مع بعض، وبكده تستحيل تنساها. ولاحظ إن cap sync بيحدّث كمان ملفات إعدادات الـ Plugins، فهو مهم بعد تثبيت أي Plugin جديد مش بس بعد تعديل الواجهة.",
+          "example": "// package.json\n\"scripts\": {\n  \"build:android\": \"ng build && npx cap sync android\"\n}\n\nnpm run build:android",
+          "mistake": "غلطة شائعة: تعديل الكود وبناء APK مباشرة من Android Studio من غير build وcap sync، فيظهر التطبيق بالنسخة القديمة. التصحيح: دايمًا ionic build ثم npx cap sync قبل بناء الـ APK أو تشغيله على الجهاز."
+        },
+        {
+          "title": "APK للتجربة، AAB للنشر على المتجر",
+          "explanation": "لما تيجي تطلع نسخة من تطبيق آندرويد هتلاقي صيغتين: APK وAAB، وكل واحدة ليها استخدامها. الـ APK هو ملف التثبيت التقليدي اللي تقدر تبعته لحد على واتساب أو تثبته يدويًا على أي موبايل للتجربة، وده مناسب للاختبار الداخلي وتوزيع نسخ تجريبية على فريقك أو عميلك قبل النشر. أما الـ AAB واسمه الكامل Android App Bundle فهو الصيغة الإلزامية للنشر على Google Play من سنين، لأن المتجر بيولّد منه نسخة APK مخصصة لكل جهاز حسب معماريته ولغته وكثافة شاشته، فحجم التحميل على المستخدم بيبقى أصغر. يعني الـ AAB مش بيتثبت مباشرة على الموبايل، هو بيتسلم للمتجر وهو يتصرف. مثال واقعي: خلصت تطبيق نتائج مباريات وعايز تبعته لصاحبك يجربه، ابعت APK. ولما تيجي تنشر رسميًا على المتجر، ارفع AAB موقّع بمفتاح النشر. ونقطة مهمة: النسخ التجريبية Debug APK بتظهر تحذيرات تثبيت من مصادر غير معروفة وPlay Protect، فوضّح للي بيجرب إن دي نسخة تجربة مش نسخة متجر. وكمان احتفظ بمفتاح التوقيع (Keystore) في مكان آمن، لأن ضياعه معناه مش هتقدر تحدّث تطبيقك على المتجر تاني بنفس الهوية.",
+          "example": "# نسخة تجربة للتثبيت اليدوي:\ncd android && ./gradlew assembleDebug\n# الناتج: app/build/outputs/apk/debug/app-debug.apk\n\n# نسخة النشر على Google Play:\n./gradlew bundleRelease\n# الناتج: app/build/outputs/bundle/release/app-release.aab",
+          "mistake": "غلطة شائعة: محاولة رفع APK على Google Play ورفضه، أو إرسال AAB لحد يجربه فمش يعرف يثبته. التصحيح: APK للتجربة والتوزيع اليدوي، وAAB موقّع للنشر على المتجر فقط."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين Ionic وFlutter وReact Native والتطوير الأصلي Native",
+        "headers": [
+          "وجه المقارنة",
+          "Ionic + Capacitor",
+          "Flutter / React Native / Native"
+        ],
+        "rows": [
+          [
+            "لغة وتقنية الواجهة",
+            "HTML/CSS مع Angular أو React أو Vue، نفس مهارات الويب",
+            "Dart في Flutter، وJavaScript في React Native، وKotlin/Swift في Native"
+          ],
+          [
+            "طريقة العرض على الجهاز",
+            "WebView بيعرض واجهة ويب، والأداء كافي لمعظم تطبيقات الأعمال",
+            "Flutter بيرسم بنفسه، وReact Native وNative بيستخدموا عناصر أصلية"
+          ],
+          [
+            "الوصول لقدرات الجهاز",
+            "عن طريق Capacitor Plugins، وتقدر تكتب Plugin خاص بيك",
+            "Plugins جاهزة في Flutter وReact Native، ووصول كامل مباشر في Native"
+          ],
+          [
+            "سرعة التطوير والتجربة",
+            "تجربة فورية في المتصفح، وكود واحد للويب والموبايل",
+            "محاكي أو جهاز غالبًا، وNative يعني مشروعين منفصلين"
+          ],
+          [
+            "مناسب لإمتى",
+            "تطبيقات أعمال وشات وحضور ونتائج، وفرق عندها خبرة ويب",
+            "ألعاب ورسوميات تقيلة أو أداء أقصى يبقى Native أو Flutter"
+          ]
+        ]
+      },
       "sortOrder": 1
     },
     {
@@ -505,6 +1454,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "navigation",
         "lifecycle"
       ],
+      "sections": [
+        {
+          "title": "ionViewWillEnter لتحديث البيانات كل ظهور",
+          "explanation": "دي أهم نقطة في درس التنقل كله، وسبب أشهر شكوى في Ionic: رجعت للصفحة لقيت البيانات قديمة. Ionic بيوفر أحداث دورة حياة خاصة بيه غير بتاعة Angular، أهمها ionViewWillEnter وبيتنفذ كل مرة الصفحة تبقى على وشك الظهور قدام المستخدم، سواء أول مرة أو راجع ليها من صفحة تانية. عشان كده أي بيانات لازم تكون محدثة كل ما المستخدم يشوف الصفحة، مكانها الطبيعي هو ionViewWillEnter: جلب قائمة المحادثات، تحديث نتائج المباريات، إعادة قراءة حالة الحضور. مثال واقعي من تطبيق شات: فتحت محادثة ورديت على رسالة ورجعت لقائمة المحادثات، لو القائمة بتتجاب في ngOnInit بس هتلاقي آخر رسالة مش ظاهرة وعدد الرسائل غير المقروءة زي ما هو، لأن الصفحة أصلًا ما اتدمرتش. أما لو الجلب في ionViewWillEnter فكل رجوع هيحدّث القائمة. وفيه كمان ionViewDidEnter بعد ما الصفحة تظهر فعليًا، وionViewWillLeave قبل ما تسيبها، ودول مفيدين لتشغيل وإيقاف حاجات زي مؤقت تحديث النتائج المباشرة أو الاستماع لرسائل SignalR. القاعدة البسيطة: إعدادات مرة واحدة في ngOnInit، وبيانات بتتغير مع كل ظهور في ionViewWillEnter.",
+          "example": "export class ChatsPage {\n  chats: Chat[] = [];\n\n  ionViewWillEnter() {\n    // يتنفذ كل مرة الصفحة تظهر، حتى عند الرجوع ليها\n    this.chatService.getChats().subscribe(c => this.chats = c);\n  }\n}",
+          "mistake": "غلطة شائعة: جلب البيانات في ngOnInit بس، فالصفحة تفضل تعرض بيانات قديمة عند الرجوع ليها. التصحيح: انقل جلب البيانات المتغيرة إلى ionViewWillEnter وخلي ngOnInit للإعدادات الثابتة."
+        },
+        {
+          "title": "ngOnInit مرة واحدة بس بسبب الـ Stack",
+          "explanation": "عشان تفهم ليه ngOnInit مش بيتنفذ كل مرة، لازم تفهم إن Ionic بيحتفظ بالصفحات اللي زرتها في كومة تنقل اسمها Navigation Stack. لما تنتقل من قائمة المحادثات لصفحة محادثة، صفحة القائمة مش بتتدمر، هي بتفضل عايشة في الذاكرة تحت الصفحة الجديدة، ولما ترجع لورا بتظهر زي ما سبتها بالظبط. ده مقصود عشان تجربة الرجوع تبقى سريعة والحالة محفوظة، زي موضع التمرير في القائمة. وبما إن الصفحة ما اتعملتش من جديد، Angular مش هيشغّل ngOnInit تاني، لأنه حدث إنشاء بيحصل مرة واحدة في عمر الـ Component. مثال واقعي: في تطبيق حضور وانصراف، صفحة الرئيسية بتعرض حالة حضور النهاردة، رحت سجلت انصراف من صفحة تانية ورجعت، هتلاقي الحالة القديمة لو معتمد على ngOnInit. الحل مش إنك تدمر الصفحة أو تعيد تحميل التطبيق، الحل إنك تستخدم أحداث Ionic. ولاحظ الفرق مع تطبيقات الويب العادية في Angular، هناك التنقل غالبًا بيدمر الصفحة القديمة فـ ngOnInit بيشتغل كل مرة، وده سبب إن مطورين ويب كتير بيقعوا في الفخ ده أول ما يشتغلوا Ionic.",
+          "example": "export class HomePage implements OnInit {\n  ngOnInit() {\n    console.log('مرة واحدة بس عند إنشاء الصفحة');\n  }\n\n  ionViewWillEnter() {\n    console.log('كل مرة الصفحة تظهر للمستخدم');\n    this.refreshTodayStatus();\n  }\n}",
+          "mistake": "غلطة شائعة: افتراض إن الرجوع للصفحة بيعيد إنشاءها زي الويب، وبناء منطق التحديث على ngOnInit. التصحيح: افتكر إن الصفحات عايشة في Stack، واستخدم ionViewWillEnter لأي تحديث عند الظهور."
+        },
+        {
+          "title": "مرر Id في المسار واجلب البيانات في الصفحة",
+          "explanation": "لما تنتقل من قائمة لصفحة تفاصيل، عندك اختيارين: تمرر الكائن كله (Object) للصفحة الجديدة، أو تمرر الـ Id بس في المسار وتخلي صفحة التفاصيل تجلب بياناتها بنفسها من الـ API أو الخدمة. الاختيار الصح في أغلب الحالات هو تمرير الـ Id. ليه؟ لأن تمرير الكائن كله بيخلي البيانات قديمة لو اتغيرت، وبيكسر فكرة الروابط العميقة Deep Links، وبيعمل مشاكل لما التطبيق يتقفل ويتفتح على نفس الصفحة، وبيخفي مصدر الحقيقة. أما الـ Id في المسار زي /matches/42 فبيخلي الصفحة مستقلة: تقدر تفتحها من إشعار، أو من رابط، أو بعد إعادة تشغيل التطبيق، وهي تجلب أحدث بيانات. مثال واقعي: إشعار بنتيجة مباراة يفتح صفحة تفاصيل المباراة برقمها، فالصفحة تجلب النتيجة الحالية من السيرفر بدل ما تعتمد على بيانات جت مع الإشعار ممكن تكون قديمة. ونفس الفكرة في الشات: مرر conversationId واجلب الرسائل في الصفحة. ولو عايز إحساس سرعة، اعرض البيانات اللي عندك مؤقتًا وبعدين حدّثها من الـ API، بس خلي الـ Id هو الأساس دايمًا.",
+          "example": "// الانتقال برقم المباراة فقط\nthis.router.navigate(['/matches', match.id]);\n\n// وفي صفحة التفاصيل:\nconst id = this.route.snapshot.paramMap.get('id');\nthis.matchService.getById(id!).subscribe(m => this.match = m);",
+          "mistake": "غلطة شائعة: تمرير الكائن كله عن طريق خدمة أو state مؤقت، فالصفحة تنهار أو تظهر فاضية عند فتحها من إشعار أو بعد إعادة تشغيل التطبيق. التصحيح: مرر الـ Id في المسار واجلب البيانات داخل صفحة التفاصيل."
+        },
+        {
+          "title": "طريقة تنقل واحدة في المشروع كله",
+          "explanation": "Ionic وAngular بيدوك أكتر من طريقة للتنقل: Router بتاع Angular، وNavController بتاع Ionic، وروابط routerLink في القوالب. المشكلة مش في أي طريقة، المشكلة إنك تخلط بينهم بعشوائية في نفس المشروع. الخلط ده بيعمل سلوكيات غريبة: زر الرجوع يوديك مكان مش متوقع، أو صفحات تتكدس في الـ Stack من غير ما تحس، أو أنيميشن تنقل يختلف من صفحة لصفحة. القاعدة: اختار أسلوب واحد والتزم بيه في المشروع كله، والأفضل غالبًا هو Angular Router مع routerLink للتنقل العادي، واستخدام NavController بس في حالات خاصة زي navigateRoot بعد تسجيل الدخول عشان تمسح الـ Stack وتمنع الرجوع لصفحة الدخول. مثال واقعي: بعد ما المستخدم يسجل دخول في تطبيق الحضور، لازم تنتقل للرئيسية بـ navigateRoot، وإلا ضغطة زر الرجوع في آندرويد هترجعه لصفحة تسجيل الدخول وهو أصلًا داخل، ودي تجربة سيئة ومربكة. ونفس الكلام بعد تسجيل الخروج. واتفق مع فريقك على اتفاقية واضحة: مين مسؤول عن التنقل، وإزاي نمرر باراميترز، وإمتى نمسح الـ Stack، واكتبها في README المشروع عشان أي حد جديد يمشي عليها.",
+          "example": "// بعد تسجيل الدخول: امسح الـ Stack وابدأ من الرئيسية\nawait this.navCtrl.navigateRoot('/home');\n\n// تنقل عادي داخل التطبيق:\nthis.router.navigate(['/matches', id]);",
+          "mistake": "غلطة شائعة: الخلط بين Router وNavController وروابط مباشرة، فيتكدس الـ Stack وزر الرجوع يتصرف بغرابة. التصحيح: أسلوب تنقل واحد متفق عليه، وnavigateRoot بعد الدخول والخروج لمسح تاريخ التنقل."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين ngOnInit وionViewWillEnter",
+        "headers": [
+          "وجه المقارنة",
+          "ngOnInit",
+          "ionViewWillEnter"
+        ],
+        "rows": [
+          [
+            "بيتنفذ إمتى",
+            "مرة واحدة عند إنشاء الـ Component",
+            "كل مرة الصفحة على وشك الظهور للمستخدم"
+          ],
+          [
+            "عند الرجوع للصفحة",
+            "مش بيتنفذ لأن الصفحة عايشة في الـ Stack",
+            "بيتنفذ وده مكانه الصح لتحديث البيانات"
+          ],
+          [
+            "مناسب لإيه",
+            "إعدادات ثابتة واشتراكات مرة واحدة",
+            "جلب قوائم ونتائج وحالات بتتغير مع الوقت"
+          ],
+          [
+            "مصدره",
+            "Angular Lifecycle",
+            "Ionic Page Lifecycle"
+          ],
+          [
+            "مثال عملي",
+            "تهيئة فورم تسجيل الحضور",
+            "تحديث قائمة المحادثات عند كل رجوع ليها"
+          ]
+        ]
+      },
       "sortOrder": 2
     },
     {
@@ -533,6 +1543,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "security",
         "storage"
       ],
+      "sections": [
+        {
+          "title": "لا أسرار في الـ APK أو environment.ts أبدًا",
+          "explanation": "دي قاعدة أمان أساسية لازم تحفظها: أي حاجة جوه تطبيق الموبايل تعتبر منشورة للعالم. الـ APK ملف يقدر أي حد يفك ضغطه ويقرأ ملفاته، وكود JavaScript اللي جواه ممكن يتشاف ويتعدل، فمفيش أي سر حقيقي يقدر يعيش هناك. عشان كده ممنوع تمامًا تحط مفاتيح API سرية، أو كلمات سر قواعد بيانات، أو مفاتيح توقيع JWT، أو أي بيانات اعتماد في environment.ts أو أي ملف في التطبيق. اللي ينفع يتحط هو الإعدادات العامة بس زي عنوان الـ API العام، لأن ده أصلًا معروف لأي حد بيستخدم التطبيق. مثال واقعي خطير: تطبيق نتائج مباريات حاطط مفتاح API مدفوع جوه الكود، أي حد يفك الـ APK ياخد المفتاح ويستخدمه على حسابك لحد ما الحصة تخلص أو الفاتورة تكبر. الحل الصح إن المفتاح يعيش في الباك إند، والتطبيق يكلم الباك بتاعك، والباك هو اللي يكلم الخدمة الخارجية بالمفتاح السري. ونفس المبدأ في تطبيق الحضور: قواعد التحقق من الموقع والصلاحيات لازم تتنفذ وتتأكد في السيرفر، لأن نسخة التطبيق عند المستخدم ممكن تتعدل وتتلاعب. افتكر دايمًا: العميل غير موثوق، والسيرفر هو الحكم.",
+          "example": "// environment.ts — إعدادات عامة فقط\n\nexport const environment = {\n  production: true,\n  apiUrl: 'https://api.example.com'\n  // ممنوع: apiKey أو أي سر هنا، مكانه الباك إند\n};",
+          "mistake": "غلطة شائعة: وضع مفتاح API مدفوع أو سر في environment.ts بحجة إنه ملف إعدادات. التصحيح: الأسرار في الباك إند فقط، والتطبيق يكلم الـ API بتاعك وهو يتصرف بالمفاتيح السرية."
+        },
+        {
+          "title": "Refresh Token في Secure Storage (Keystore/Keychain)",
+          "explanation": "لما المستخدم يسجل دخول، التطبيق بيستلم غالبًا Access Token قصير العمر وRefresh Token طويل العمر بيستخدمه لتجديد الجلسة من غير ما يطلب كلمة السر كل شوية. الـ Refresh Token ده كنز للمهاجم، لأنه لو اتسرق يقدر يفضل يجدد جلسات باسم المستخدم فترة طويلة. عشان كده مكانه مش localStorage، لأن localStorage في الـ WebView بيانات عادية غير مشفرة، وأي ثغرة XSS أو وصول لملفات التطبيق ممكن تكشفها. المكان الصح هو Secure Storage المدعوم من نظام التشغيل: Keystore في آندرويد وKeychain في iOS، ودي مخازن مشفرة ومحمية من النظام نفسه، وبتوصلها عن طريق Capacitor Plugin مخصص للتخزين الآمن. مثال واقعي: تطبيق شات بيخزن Refresh Token في Secure Storage، وAccess Token في الذاكرة بس أثناء التشغيل، فحتى لو حد وصل لملفات التطبيق مش هيلاقي توكن صالح للاستخدام. وكمان لازم الباك إند يدعم إلغاء التوكنات وتدويرها: كل استخدام للـ Refresh Token يطلع واحد جديد ويلغي القديم، ولو القديم اتستخدم تاني يبقى فيه سرقة محتملة فتلغي كل جلسات المستخدم. التخزين الآمن والتدوير مع بعض بيقفلوا باب كبير من الهجمات.",
+          "example": "import { SecureStoragePlugin } from 'capacitor-secure-storage-plugin';\n\nawait SecureStoragePlugin.set({ key: 'refreshToken', value: token });\nconst { value } = await SecureStoragePlugin.get({ key: 'refreshToken' });\nawait SecureStoragePlugin.remove({ key: 'refreshToken' }); // عند تسجيل الخروج",
+          "mistake": "غلطة شائعة: تخزين Refresh Token في localStorage لأنه الأسهل. التصحيح: خزنه في Secure Storage المدعوم بـ Keystore/Keychain، وخلي Access Token في الذاكرة، وامسح التوكن عند تسجيل الخروج."
+        },
+        {
+          "title": "HTTPS فقط: cleartext وmixed content مقفولين",
+          "explanation": "كل اتصال بين التطبيق والسيرفر لازم يكون مشفر بـ HTTPS، من غير استثناءات. الاتصال العادي HTTP بيسمح لأي حد على نفس شبكة الواي فاي، خصوصًا الشبكات العامة، إنه يقرأ البيانات رايحة جاية أو يعدلها، بما فيها التوكنات وكلمات السر وبيانات الحضور والموقع. أنظمة التشغيل الحديثة أصلًا بتمنع الاتصالات غير المشفرة افتراضيًا، لكن بعض المطورين بيفتحوها أثناء التطوير عشان يجربوا على سيرفر محلي وبينسوا يقفلوها قبل النشر. في آندرويد الإعداد اسمه usesCleartextTraffic، وفي Capacitor فيه إعدادات للسماح بـ mixed content، ودول لازم يكونوا مقفولين في نسخة الإنتاج. مثال واقعي: موظف بيسجل حضور من كافيه على واي فاي عام، لو الاتصال HTTP فبياناته وموقعه وتوكنه مكشوفين لأي حد بيتنصت على الشبكة. الحل إن الـ API يكون وراه شهادة HTTPS سليمة، والتطبيق يرفض أي اتصال غير مشفر. ولو محتاج تجرب محليًا أثناء التطوير، افتح الاستثناء في نسخة التطوير بس وبشكل صريح ومؤقت، واتأكد قبل كل إصدار إن إعدادات الإنتاج مقفولة، وحط النقطة دي في قائمة مراجعة ما قبل النشر.",
+          "example": "<!-- android/app/src/main/AndroidManifest.xml -->\n<application\n    android:usesCleartextTraffic=\"false\"\n    ... >\n</application>\n\n// capacitor.config.ts — لا تسمح بمحتوى مختلط في الإنتاج\nserver: { androidScheme: 'https' }",
+          "mistake": "غلطة شائعة: فتح cleartext أثناء التطوير للتجربة على سيرفر محلي ونسيانه مفتوحًا في نسخة النشر. التصحيح: HTTPS فقط في الإنتاج، وأي استثناء تطوير يكون مؤقتًا ومراجعًا قبل كل إصدار."
+        },
+        {
+          "title": "Release: debuggable وallowBackup مقفولين",
+          "explanation": "نسخة الإنتاج اللي بتروح للمستخدمين لازم تكون مقفولة من ناحية الفحص والتسريب. أول إعداد هو debuggable: لو مفتوح في نسخة النشر، أي حد يوصل الموبايل بكمبيوتر يقدر يفحص التطبيق وبياناته وذاكرته بأدوات التطوير. تاني إعداد هو allowBackup في آندرويد: لو مفتوح، بيانات التطبيق ممكن تتاخد نسخة منها وتتستخرج، وده ممكن يكشف بيانات محلية حساسة. عشان كده في نسخة Release لازم الاتنين يكونوا مقفولين صراحة في AndroidManifest، ومش تعتمد على الافتراضي بس. مثال واقعي: تطبيق حضور وانصراف فيه بيانات موظفين ومواقع، لو النسخة المنشورة debuggable فمهاجم معاه موبايل موظف يقدر يستخرج بيانات الجلسة ويتلاعب بتسجيلات الحضور. وكمان راجع إن نسخة الإنتاج مش بتطبع لوجات حساسة في الـ Console، لأن اللوجات ممكن تتقرأ وتكشف توكنات أو بيانات. وخلي عندك قائمة مراجعة إصدار ثابتة: debuggable مقفول، allowBackup مقفول، cleartext مقفول، اللوجات الحساسة محذوفة، والتوقيع بمفتاح النشر. المراجعة دي خمس دقايق وبتقفل ثغرات ممكن تكلفك كتير بعد النشر. ولو فريقك بيبني نسخ كتير، خلّي المراجعة دي خطوة ثابتة في عملية البناء نفسها بدل ما تعتمد على ذاكرة كل مطور.",
+          "example": "<!-- android/app/src/main/AndroidManifest.xml -->\n<application\n    android:debuggable=\"false\"\n    android:allowBackup=\"false\"\n    android:usesCleartextTraffic=\"false\"\n    ... >\n</application>",
+          "mistake": "غلطة شائعة: نشر نسخة Release بإعدادات التطوير كما هي، debuggable مفتوح ولوجات حساسة شغالة. التصحيح: قائمة مراجعة إصدار تقفل debuggable وallowBackup وcleartext وتمسح اللوجات الحساسة قبل البناء النهائي."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين localStorage وSecure Storage",
+        "headers": [
+          "وجه المقارنة",
+          "localStorage",
+          "Secure Storage"
+        ],
+        "rows": [
+          [
+            "التشفير",
+            "بيانات عادية غير مشفرة جوه الـ WebView",
+            "مشفر ومدعوم بـ Keystore في آندرويد وKeychain في iOS"
+          ],
+          [
+            "مناسب لإيه",
+            "تفضيلات بسيطة زي اللغة والوضع الليلي",
+            "Refresh Token وأي بيانات حساسة"
+          ],
+          [
+            "خطر التسريب",
+            "أي XSS أو وصول لملفات التطبيق يكشفها",
+            "محمي من نظام التشغيل وصعب الاستخراج"
+          ],
+          [
+            "طريقة الوصول",
+            "متزامن وبسيط من JavaScript مباشرة",
+            "عن طريق Capacitor Plugin وبشكل غير متزامن"
+          ],
+          [
+            "عند تسجيل الخروج",
+            "امسح التفضيلات الخاصة بالمستخدم",
+            "امسح التوكنات فورًا وبشكل مؤكد"
+          ]
+        ]
+      },
       "sortOrder": 3
     },
     {
@@ -561,6 +1632,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "performance",
         "debugging"
       ],
+      "sections": [
+        {
+          "title": "Getter بيبني Array في Template = تجميد مؤكد",
+          "explanation": "دي غلطة حقيقية حصلت وسببت شاشة سودا في تطبيق نتائج مباريات، ودرسها مهم جدًا. المشكلة بتحصل لما تكتب Getter في الـ Component بيبني Array جديدة كل مرة يتنده، وتربطه في الـ Template بحلقة عرض زي ngFor أو for. Angular بيشغّل دورة فحص تغييرات Change Detection كتير جدًا، وكل دورة بينادي الـ Getter فيبني Array جديدة بهوية مختلفة، فالإطار يفتكر إن البيانات اتغيرت فيعيد بناء عناصر الواجهة، وإعادة البناء تشغّل دورة جديدة، وهكذا في حلقة لا نهائية من إعادة البناء قبل ما أول شاشة تترسم أصلًا. النتيجة: التطبيق يفتح على شاشة سودا أو مجمدة والمستخدم يفتكر إنه بايظ، رغم إن الـ Build نجح من غير أي خطأ. مثال واقعي: صفحة نتائج فيها Getter اسمه groups بيقسم المباريات حسب البطولة ويرجع Array جديدة، والقالب بيعرضها، فالتطبيق يعلق من أول لحظة. القاعدة الذهبية: الـ Template لازم يقرأ بيانات جاهزة ومستقرة، مش يحسب ويبني من جديد كل دورة. أي حساب أو تجميع أو فلترة يتعمل مرة واحدة لما البيانات تتغير، والنتيجة تتخزن في Property عادية يقرأها القالب.",
+          "example": "// غلط: Getter بيبني Array جديدة كل دورة فحص\n// get groups() { return this.groupMatches(this.matches); }\n\n// صح: احسب مرة وخزن النتيجة\n groups: MatchGroup[] = [];\n\nprivate rebuildGroups() {\n  this.groups = this.groupMatches(this.matches);\n}",
+          "mistake": "غلطة شائعة: ربط Getter بيبني Arrays أو Objects جديدة مباشرة في الـ Template. التصحيح: احسب النتيجة عند تغير البيانات وخزنها في Property ثابتة، أو استخدم computed مع Signals."
+        },
+        {
+          "title": "computed/Property مخزنة + track بمفتاح ثابت",
+          "explanation": "الحل العملي لمشكلة التجميد جزأين بيكملوا بعض. الجزء الأول: البيانات المعروضة تكون مخزنة ومستقرة الهوية، إما Property عادية بتتحدث بس لما البيانات الأصلية تتغير، أو computed من Signals ودي بتعيد الحساب فقط لما مصدرها يتغير وبتحتفظ بالنتيجة بين الدورات. الجزء التاني: لما تعرض قائمة، ادي كل عنصر مفتاح تتبع ثابت track أو trackBy برقم العنصر الحقيقي، عشان Angular يعرف أي عنصر هو هو عند التحديث، فيعيد استخدام عناصر الواجهة الموجودة بدل ما يدمرها ويبنيها من الصفر. من غير مفتاح ثابت، أي Array جديدة حتى لو بنفس البيانات هتخلي الإطار يعيد بناء القائمة كلها. مثال واقعي: قائمة محادثات بتتحدث مع كل رسالة جديدة، بمفتاح ثابت برقم المحادثة التحديث بيبقى ناعم وموضع التمرير محفوظ، ومن غيره القائمة بتتهز وتعيد رسم نفسها وموضع التمرير يضيع. ونفس الكلام في نتائج المباريات اللي بتتحدث كل دقيقة. اجمع الجزأين دايمًا: بيانات مستقرة الهوية، ومفتاح تتبع ثابت لكل عنصر في أي قائمة، وهتلاقي الأداء اتحسن بشكل واضح خصوصًا على موبايلات ضعيفة.",
+          "example": "@for (match of matches; track match.id) {\n  <ion-item>{{ match.home }} × {{ match.away }}</ion-item>\n}\n\n// أو مع Signals:\nreadonly groups = computed(() => this.groupMatches(this.matches()));",
+          "mistake": "غلطة شائعة: عرض قوائم من غير track أو trackBy، فكل تحديث يعيد بناء عناصر الواجهة كلها. التصحيح: مفتاح ثابت من بيانات العنصر نفسه زي id، مع بيانات مخزنة مستقرة الهوية."
+        },
+        {
+          "title": "سجل كل الأيقونات بـ addIcons",
+          "explanation": "أيقونات Ionic مش بتتحمل كلها تلقائيًا في المشاريع الحديثة، ولازم تسجل كل أيقونة بتستخدمها صراحة بدالة addIcons، وإلا الأيقونة مش هتظهر وهيحصل طلب شبكة فاشل 404 لكل أيقونة ناقصة. المشكلة إن الأيقونة الناقصة مش دايمًا بتبان كخطأ واضح؛ ممكن تلاقي مكان فاضي في الواجهة أو أخطاء في الـ Console، ومع مشاكل تانية زي حلقة إعادة البناء ممكن تساهم في تجميد الشاشة. مثال واقعي: تطبيق نتائج فيه أيقونات كرة وتقويم وإعدادات في شريط التبويبات، لو نسيت تسجيل واحدة هتظهر تبويبة فاضية الشكل والمستخدم هيفتكر التطبيق ناقص. الحل إنك تجمع تسجيل الأيقونات في مكان واحد واضح، إما في الـ Component اللي بيستخدمها أو ملف أيقونات مركزي للمشروع، وتراجع الـ Console أثناء التطوير بحثًا عن أي 404. وميزة التسجيل الصريح إنه بيخلي حجم التطبيق أصغر لأنه بيضمّن الأيقونات المستخدمة بس بدل مكتبة الأيقونات كلها. خليها عادة: كل ما تضيف أيقونة جديدة في قالب، سجلها في نفس اللحظة، ومتستناش لما تكتشف غيابها في التجربة النهائية.",
+          "example": "import { addIcons } from 'ionicons';\nimport { football, calendar, settings } from 'ionicons/icons';\n\nconstructor() {\n  addIcons({ football, calendar, settings });\n}",
+          "mistake": "غلطة شائعة: استخدام أيقونة في القالب من غير تسجيلها بـ addIcons فتظهر فاضية وتعمل طلبات 404. التصحيح: سجل كل أيقونة مستخدمة، وراجع Console المتصفح أثناء التطوير بحثًا عن أيقونات ناقصة."
+        },
+        {
+          "title": "اختبر في متصفح وجهاز، الـ Build الناجح مش كفاية",
+          "explanation": "أهم درس في الأداء والجودة: نجاح الـ Build معناه إن الكود اترجم من غير أخطاء تركيبية، مش معناه إن التطبيق بيشتغل. مشاكل زي حلقة إعادة البناء والأيقونات الناقصة وأخطاء وقت التشغيل مش بتظهر في الـ Build خالص، بتظهر بس لما التطبيق يشتغل فعليًا قدامك. عشان كده الاختبار الحقيقي خطوتين: شغّل التطبيق في متصفح حقيقي وافتح الـ Console ودور على أخطاء وطلبات فاشلة وعدّي على الشاشات الأساسية وافتح صفحة تفاصيل، وبعدين شغّله على جهاز موبايل فعلي واتأكد إنه بيفتح وبيتنقل بسلاسة. وحيلة مفيدة قبل تسليم APK: استخرج ملفات الويب من الـ APK النهائي نفسه وشغّلها، عشان تتأكد إن اللي هيوصل للمستخدم هو اللي اختبرته فعلًا. مثال واقعي: تطبيق اتبنى بنجاح واتسلم، وفتح عند المستخدم على شاشة سودا بسبب Getter في القالب، ولو كان اتفتح مرة واحدة في متصفح قبل التسليم كانت المشكلة ظهرت واتصلحت في دقايق. وكمان حط شبكة أمان في index.html: رسالة تحميل ظاهرة ومعالج أخطاء يعرض رسالة بدل الشاشة السودا الصامتة، فلو حصل عطل يبقى عندك معلومة بدل فراغ.",
+          "example": "<!-- index.html: شبكة أمان بدل الشاشة السودا -->\n<div id=\"loading\">جاري التحميل...</div>\n<script>\n  window.onerror = function (msg) {\n    document.getElementById('loading').textContent =\n      'حدث خطأ أثناء بدء التطبيق: ' + msg;\n  };\n</script>",
+          "mistake": "غلطة شائعة: تسليم التطبيق اعتمادًا على نجاح ng build وبناء الـ APK من غير تشغيل فعلي. التصحيح: افتح التطبيق في متصفح وجهاز حقيقي، راجع الـ Console، وعدّي على الشاشات الأساسية قبل أي تسليم."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين Getter في القالب وcomputed أو Property مخزنة",
+        "headers": [
+          "وجه المقارنة",
+          "Getter بيبني Array",
+          "computed / Property مخزنة"
+        ],
+        "rows": [
+          [
+            "عدد مرات الحساب",
+            "كل دورة فحص تغييرات، مرات كتير جدًا",
+            "بس لما البيانات الأصلية تتغير فعليًا"
+          ],
+          [
+            "هوية النتيجة",
+            "Array جديدة كل مرة فتبان كبيانات متغيرة",
+            "نتيجة مستقرة الهوية بين الدورات"
+          ],
+          [
+            "أثره على الواجهة",
+            "إعادة بناء مستمرة وقد تجمد الشاشة",
+            "تحديث عند الحاجة فقط وأداء ناعم"
+          ],
+          [
+            "مع track ثابت",
+            "لسه بيحسب وبيبني على الفاضي كل دورة",
+            "Angular يعيد استخدام العناصر الموجودة"
+          ],
+          [
+            "مثال عملي",
+            "تجميع مباريات حسب البطولة في Getter",
+            "تجميع محسوب مرة ومخزن لعرض النتائج"
+          ]
+        ]
+      },
       "sortOrder": 4
     },
     {
@@ -589,6 +1721,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "push",
         "capacitor"
       ],
+      "sections": [
+        {
+          "title": "Device Token يتبعت للباك ويتحدث مع كل دخول",
+          "explanation": "إشعارات Push بتشتغل عن طريق خدمة Firebase Cloud Messaging المعروفة بـ FCM في آندرويد، وكل تثبيت للتطبيق على جهاز بياخد معرف فريد اسمه Device Token أو Registration Token. عشان الباك إند يقدر يبعت إشعار لمستخدم معين، لازم التطبيق يبعت التوكن ده للباك ويربطه بحساب المستخدم بعد تسجيل الدخول. ونقطة ناس كتير بتغلط فيها: التوكن ده مش ثابت للأبد، ممكن يتغير عند إعادة تثبيت التطبيق أو تحديثه أو لأسباب من نظام التشغيل، فلو خزنته مرة واحدة ونسيته هتلاقي إشعارات بتروح لأجهزة قديمة أو بتفشل. القاعدة: ابعت التوكن للباك مع كل تسجيل دخول، واسمع لحدث تحديث التوكن وابعته فورًا، واحذف الربط عند تسجيل الخروج عشان إشعارات المستخدم ما تروحش للي هيستخدم الجهاز بعده. مثال واقعي: تطبيق شات، كل ما مستخدم يدخل من موبايله يتربط توكن جهازه بحسابه، ولما توصله رسالة الباك يبعت إشعار لكل أجهزته المسجلة. ولو الباك استلم من FCM إن توكن بقى غير صالح، لازم يحذفه من قاعدة البيانات بدل ما يفضل يحاول يبعتله. إدارة التوكنات دي شغل باك وفرونت مع بعض، ولازم تتصمم من الأول صح.",
+          "example": "import { PushNotifications } from '@capacitor/push-notifications';\n\nawait PushNotifications.register();\nPushNotifications.addListener('registration', async (token) => {\n  await this.api.post('/devices', { token: token.value, platform: 'android' });\n});",
+          "mistake": "غلطة شائعة: إرسال Device Token مرة واحدة وافتراض إنه ثابت، فالإشعارات تتوقف بعد تحديث التطبيق أو تغيير التوكن. التصحيح: حدّث التوكن مع كل دخول وعند حدث تجديده، واحذف الربط عند تسجيل الخروج."
+        },
+        {
+          "title": "اطلب الإذن في لحظة ليها معنى للمستخدم",
+          "explanation": "من إصدارات آندرويد الحديثة، إشعارات Push بقت محتاجة إذن صريح من المستخدم، ونفس الكلام في iOS من زمان. الخطأ الشائع إن التطبيق يطلب الإذن أول ما يفتح، قبل ما المستخدم يفهم هو هيستفيد إيه، فالرد الطبيعي بيكون الرفض، ولو رفض مرة بيبقى صعب جدًا تقنعه يفعّلها بعدين من إعدادات النظام. الأسلوب الصح إنك تطلب الإذن في لحظة ليها معنى واضح وقيمة مفهومة: بعد ما المستخدم يتابع فريق في تطبيق نتائج، تقوله فعّل الإشعارات عشان نعلمك بأهداف فريقك، أو بعد أول محادثة في تطبيق شات، أو بعد تسجيل حضور ناجح عشان توصله تنبيهات الوردية. وقبل نافذة إذن النظام، اعرض شرحًا قصيرًا من عندك يوضح الفايدة، لأن نافذة النظام نفسها مفيهاش شرح. ولو المستخدم رفض، احترم قراره ومتزعجوش بطلبات متكررة، وسيب اختيار تفعيل الإشعارات موجود في صفحة الإعدادات يقدر يرجعله وقت ما يحب. طلب الإذن في اللحظة الصح بيرفع نسبة القبول بشكل كبير وبيخلي الإشعارات ميزة مرحب بيها بدل مصدر إزعاج. وافتكر إن الإذن مش هدف في حد ذاته، الهدف إن المستخدم يوصله تنبيه يفيده فعلًا في الوقت المناسب.",
+          "example": "// بعد ما المستخدم يتابع فريقه المفضل:\nconst perm = await PushNotifications.requestPermissions();\nif (perm.receive === 'granted') {\n  await PushNotifications.register();\n} else {\n  // احترم الرفض وسيب التفعيل متاحًا من الإعدادات\n}",
+          "mistake": "غلطة شائعة: طلب إذن الإشعارات عند أول فتح للتطبيق قبل ما المستخدم يشوف أي قيمة، فيرفض نهائيًا. التصحيح: اطلب الإذن بعد فعل له معنى، مع شرح قصير للفايدة قبل نافذة النظام."
+        },
+        {
+          "title": "الإشعار تلميح: خد Id واجلب من API",
+          "explanation": "قاعدة ذهبية في التعامل مع الإشعارات: محتوى الإشعار تلميح مش مصدر حقيقة. الإشعار ممكن يتأخر، أو يوصل بعد ما البيانات اتغيرت، أو المستخدم يفتحه بعد ساعات، فلو عرضت البيانات اللي جت جواه زي ما هي ممكن تعرض معلومة قديمة أو غلط. الأسلوب الصح إن الإشعار يحمل معرفًا بس، زي رقم المحادثة أو رقم المباراة أو رقم طلب الإجازة، ولما المستخدم يضغط عليه التطبيق يفتح الصفحة المناسبة ويجلب أحدث بيانات من الـ API بنفسه. مثال واقعي: إشعار هدف في مباراة، الضغط عليه يفتح صفحة المباراة برقمها فتتجاب النتيجة الحالية لحظتها، مش النتيجة وقت إرسال الإشعار اللي ممكن تكون اتغيرت بهدف تاني. ونفس الفكرة في الشات: إشعار رسالة يفتح المحادثة برقمها والرسائل تتجاب من السيرفر. وكمان لازم تتعامل مع حالات الإشعار المختلفة: التطبيق مقفول خالص، أو شغال في الخلفية، أو مفتوح قدام المستخدم، وكل حالة ليها حدث مختلف في Capacitor. ولو الـ Id اللي جاي مش موجود أو المستخدم مالوش صلاحية عليه، اعرض رسالة محترمة بدل ما التطبيق يقع.",
+          "example": "PushNotifications.addListener('pushNotificationActionPerformed', (action) => {\n  const matchId = action.notification.data?.matchId;\n  if (matchId) {\n    // افتح الصفحة بالرقم واجلب أحدث بيانات من الـ API\n    this.router.navigate(['/matches', matchId]);\n  }\n});",
+          "mistake": "غلطة شائعة: عرض نصوص وبيانات جاية جوه الإشعار كأنها حقيقة نهائية. التصحيح: خد الـ Id بس واجلب البيانات الحالية من الـ API، وتعامل مع غياب الصلاحية أو حذف العنصر برسالة واضحة."
+        },
+        {
+          "title": "متفتحش URL جاي من إشعار مباشرة",
+          "explanation": "نقطة أمان مهمة وناس كتير بتعدي عليها: لو الإشعار فيه رابط URL، متفتحوش مباشرة لمجرد إنه جاي في الإشعار. الإشعارات ممكن تتبعت من مصادر مختلفة أو تتلاعب بيها، وفتح رابط خارجي غير موثوق جوه التطبيق أو المتصفح ممكن يودي المستخدم لصفحة تصيد شبه صفحتك تسرق بيانات دخوله، أو محتوى ضار. القاعدة: التطبيق يفتح بس مسارات داخلية معروفة عنده، مبنية من نوع الإشعار والـ Id، زي صفحة مباراة أو محادثة أو طلب، ومش بيفتح روابط حرة جاية من بره. ولو لازم تفتح رابط خارجي في حالة نادرة، اتأكد إنه على نطاق موثوق معروف عندك في قائمة بيضاء، وافتحه في متصفح النظام مش جوه WebView التطبيق. مثال واقعي: إشعار مزيف يوصل لمستخدم تطبيق حضور فيه رابط لتحديث بياناته، لو التطبيق فتحه تلقائيًا ممكن يقع في صفحة تصيد. أما لو التطبيق بيترجم الإشعارات لمسارات داخلية بس، فالرابط الغريب هيتجاهل. ونفس المبدأ ينطبق على الروابط العميقة Deep Links عمومًا: تحقق من المسار والباراميترز قبل التنقل، ومتثقش في أي مدخل جاي من خارج التطبيق.",
+          "example": "// غلط: window.open(notification.data.url)\n// صح: ترجم نوع الإشعار لمسار داخلي معروف\nconst routes: Record<string, string> = {\n  match: '/matches',\n  chat: '/chats',\n  leave: '/leaves'\n};\nconst base = routes[data.type];\nif (base && data.id) this.router.navigate([base, data.id]);",
+          "mistake": "غلطة شائعة: فتح أي URL جاي في بيانات الإشعار مباشرة. التصحيح: مسارات داخلية معروفة مبنية من النوع والـ Id فقط، وأي رابط خارجي لازم يكون على نطاق موثوق وفي متصفح النظام."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين Push Notifications والإشعارات المحلية Local Notifications",
+        "headers": [
+          "وجه المقارنة",
+          "Push Notifications",
+          "Local Notifications"
+        ],
+        "rows": [
+          [
+            "مصدر الإشعار",
+            "السيرفر عن طريق FCM أو APNs",
+            "التطبيق نفسه على الجهاز بجدولة محلية"
+          ],
+          [
+            "محتاج إنترنت",
+            "أيوه، للتوصيل من السيرفر للجهاز",
+            "لا، بيشتغل من غير اتصال بعد الجدولة"
+          ],
+          [
+            "مناسب لإيه",
+            "رسالة شات جديدة أو هدف في مباراة",
+            "تذكير بوردية أو موعد معروف مسبقًا"
+          ],
+          [
+            "التحكم في التوقيت",
+            "السيرفر يقرر لحظة الإرسال",
+            "التطبيق يجدول وقتًا محددًا على الجهاز"
+          ],
+          [
+            "إدارة التوكنات",
+            "Device Token لازم يتربط بالحساب ويتحدث",
+            "مش محتاج توكن ولا سيرفر"
+          ]
+        ]
+      },
       "sortOrder": 5
     },
     {
@@ -617,6 +1810,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "sql",
         "sql-server"
       ],
+      "sections": [
+        {
+          "title": "فكر Sets مش صفوف وحلقات",
+          "explanation": "أهم نقلة ذهنية في SQL إنك تبطل تفكر زي ما بتفكر في C# أو أي لغة برمجة عادية. في الكود العادي بتجيب البيانات وبعدين تلف عليها صف صف بـ foreach وتعالج كل عنصر لوحده، لكن SQL لغة تصريحية: إنت بتوصف النتيجة اللي عايزها، ومحرك قواعد البيانات هو اللي بيقرر أسرع طريقة يجيبها بيها. يعني بدل ما تجيب كل الطلبات من جدول Orders وبعدين تجمعها في الكود، بتقول للداتابيز: هاتلي مجموع مبيعات كل مستخدم من جدول Users مربوط بطلباته، وهي تنفذ ده داخليًا بعمليات محسّنة على مجموعات كاملة مرة واحدة. الفرق في الأداء ضخم، لأن كل رحلة بين التطبيق والداتابيز ليها تكلفة شبكة وتحويل بيانات، ولو عملت استعلام لكل صف هتلاقي نفسك عملت آلاف الاستعلامات بدل واحد، ودي مشكلة مشهورة اسمها N+1. القاعدة العملية: لو لقيت نفسك بتكتب حلقة وفي جواها Query، وقف واسأل نفسك هل أقدر أعبّر عن الشغلانة كلها في استعلام واحد بـ JOIN أو GROUP BY أو Window Function. في الغالب الإجابة أيوه، والنتيجة أسرع وأنضف وأسهل في الصيانة.",
+          "example": "-- غلط: استعلام لكل مستخدم (N+1)\n-- صح: استعلام واحد على المجموعة كلها\nSELECT u.Id, u.Name, COUNT(o.Id) AS OrdersCount, SUM(o.Total) AS TotalSpent\nFROM Users u\nLEFT JOIN Orders o ON o.UserId = u.Id\nGROUP BY u.Id, u.Name\nORDER BY TotalSpent DESC;",
+          "mistake": "الغلطة الشائعة: تجيب كل الصفوف بـ SELECT * من جدول Orders وبعدين تفلتر وتجمع في الكود بـ LINQ على الذاكرة. التصحيح: ادفع الفلترة والتجميع للداتابيز نفسها بـ WHERE وGROUP BY، وهات بس النتيجة النهائية اللي هتعرضها."
+        },
+        {
+          "title": "JOIN وGROUP BY قلب الشغل اليومي",
+          "explanation": "لو هتتعلم حاجتين بس في SQL يبقوا JOIN وGROUP BY، لأن أغلب شغل التقارير والشاشات اليومي بيدور حواليهم. الـ JOIN بيربط الجداول ببعضها عن طريق المفاتيح، فبدل ما تخزن اسم المستخدم جوه كل طلب، بتخزن UserId بس، ووقت العرض تربط Orders بـ Users وتجيب الاسم. أما GROUP BY فبيجمع الصفوف المتشابهة في مجموعات ويحسب عليها أرقامًا زي العدد والمجموع والمتوسط، زي عدد الطلبات لكل مستخدم أو مجموع مبيعات كل شهر أو عدد الدروس المكتملة لكل طالب. لما تتقن الاتنين مع بعض تقدر تجاوب على أغلب أسئلة البيزنس: مين أكتر عميل بيطلب؟ إيه أكتر درس بيكمله الطلاب؟ مبيعات كل قسم الشهر ده كام؟ وده بالضبط نوع الأسئلة اللي أي نظام حقيقي بيحتاجها كل يوم. اتدرب عليهم على جداول واقعية زي Users وOrders وLessons وUserProgress، وافهم ترتيب تنفيذ الاستعلام: FROM وJOIN الأول، وبعدين WHERE، وبعدين GROUP BY وHAVING، وبعدين SELECT، وفي الآخر ORDER BY. فهم الترتيب ده بيخليك تكتب استعلامات صح من أول مرة وتفسر النتائج الغريبة بسرعة.",
+          "example": "-- عدد الدروس المكتملة لكل طالب\nSELECT u.Name, COUNT(p.LessonId) AS CompletedLessons\nFROM Users u\nLEFT JOIN UserProgress p ON p.UserId = u.Id AND p.IsCompleted = 1\nGROUP BY u.Id, u.Name\nORDER BY CompletedLessons DESC;",
+          "mistake": "الغلطة الشائعة: تحط شرط على نتيجة التجميع في WHERE زي WHERE COUNT(*) > 5 فيطلع خطأ. التصحيح: WHERE بتفلتر الصفوف قبل التجميع، وHAVING بتفلتر المجموعات بعد التجميع، فالشرط ده مكانه HAVING COUNT(*) > 5."
+        },
+        {
+          "title": "التصميم الصح من الأول يوفر سنين صيانة",
+          "explanation": "تصميم الجداول قرار صعب التراجع عنه، لأن البيانات بتتراكم والكود بيتبني فوقها، وأي غلطة في الأساس بتفضل تدفع تمنها في كل Feature بعد كده. لو خزنت اسم العميل وعنوانه جوه كل طلب، أي تعديل في العنوان هيحتاج تحديث آلاف الصفوف، ولو نسيت صف واحد بقى عندك بيانات متناقضة محدش عارف الصح فيها إيه. التصميم السليم بيقسم البيانات لجداول كل واحد مسؤول عن حاجة واحدة: Users للمستخدمين، وOrders للطلبات، وOrderItems لبنود الطلب، ويربطهم بمفاتيح خارجية وقيود تحمي سلامة البيانات على مستوى الداتابيز نفسها مش الكود بس. قبل ما تكتب أول جدول اسأل: إيه الكيانات الأساسية؟ العلاقة بين كل اتنين شكلها إيه، واحد لكتير ولا كتير لكتير؟ إيه اللي لازم يكون فريد؟ إيه القيم المسموحة؟ وإيه الاستعلامات اللي هتتعمل كل يوم؟ نص ساعة تفكير في الأسئلة دي في البداية ممكن توفر عليك أسابيع إعادة هيكلة بعد سنة لما الجدول يبقى فيه ملايين الصفوف والمستخدمين شغالين عليه فعلًا ومفيش رفاهية إيقاف النظام. وكل ما كان التصميم موثقًا بأسباب قراراته، سهل على أي مطور جديد يفهمه ويطوره بثقة.",
+          "example": "-- تصميم سليم: كل معلومة في مكانها\nCREATE TABLE Users (\n    Id INT IDENTITY PRIMARY KEY,\n    Email NVARCHAR(256) NOT NULL UNIQUE,\n    Name NVARCHAR(100) NOT NULL\n);\nCREATE TABLE Orders (\n    Id INT IDENTITY PRIMARY KEY,\n    UserId INT NOT NULL REFERENCES Users(Id),\n    Total DECIMAL(18,2) NOT NULL CHECK (Total >= 0),\n    CreatedAt DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME()\n);",
+          "mistake": "الغلطة الشائعة: جدول واحد عملاق فيه كل حاجة، أو تخزين قائمة قيم مفصولة بفواصل في عمود واحد زي Tags = 'sql,dotnet,angular'. التصحيح: افصل الكيانات في جداول مرتبطة، والقوائم تبقى جدولًا وسيطًا بصف لكل قيمة، عشان تقدر تفلتر وتعد وتربط بسهولة."
+        },
+        {
+          "title": "كل Query: كام صف وكام مرة في الثانية؟",
+          "explanation": "أي استعلام بتكتبه لازم تسأل عنه سؤالين قبل ما يطلع للإنتاج: هيرجع أو هيعدي على كام صف؟ وهيتنفذ كام مرة في الثانية وقت الذروة؟ استعلام بيعدي على مليون صف مرة واحدة في تقرير ليلي ممكن يكون مقبول تمامًا، لكن نفس الاستعلام لو بيتنفذ مع كل طلب صفحة رئيسية لمئات المستخدمين في نفس اللحظة هيوقع السيرفر. التفكير ده بيخليك تختار الأدوات الصح: فلترة بدري بـ WHERE على أعمدة مفهرسة، وPagination بدل ما ترجع كل النتائج مرة واحدة، وCaching للبيانات اللي بتتقرأ كتير وبتتغير قليل، وIndexes للاستعلامات المتكررة. كمان بيخليك تلاحظ الاستعلامات الخطيرة بدري، زي بحث بـ LIKE '%كلمة%' على جدول كبير، أو ترتيب من غير Index، أو جلب أعمدة تقيلة مش محتاجها. القاعدة الذهبية إن الأداء مش رفاهية بتتضاف في الآخر، ده جزء من تصميم الاستعلام نفسه، وكل ما فكرت في حجم البيانات وتكرار التنفيذ وانت بتكتب، كل ما قلت المفاجآت لما النظام يكبر والمستخدمين يزيدوا. اسأل السؤالين دول بصوت عالٍ في مراجعة أي كود قبل الدمج، وهتتفادى أغلب مشاكل الأداء قبل ما توصل للمستخدمين.",
+          "example": "-- Pagination: هات صفحة واحدة بس بدل كل النتائج\nSELECT Id, Title, CreatedAt\nFROM Lessons\nWHERE TrackSlug = @TrackSlug AND IsPublished = 1\nORDER BY CreatedAt DESC\nOFFSET @Skip ROWS FETCH NEXT @PageSize ROWS ONLY;",
+          "mistake": "الغلطة الشائعة: SELECT * من غير WHERE ولا حد أقصى وترجع مئات الآلاف من الصفوف للفرونت يعرض منها عشرة. التصحيح: حدد الأعمدة اللي محتاجها بس، وفلتر في الداتابيز، واستخدم OFFSET/FETCH أو TOP مع ORDER BY ثابت للصفحات."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين التفكير بالمجموعات (Sets) والحلقات صف صف",
+        "headers": [
+          "وجه المقارنة",
+          "استعلام واحد على المجموعة",
+          "حلقة واستعلام لكل صف"
+        ],
+        "rows": [
+          [
+            "عدد الرحلات للداتابيز",
+            "رحلة واحدة مهما كان عدد الصفوف",
+            "رحلة لكل صف، ومشكلة N+1 الشهيرة"
+          ],
+          [
+            "الأداء",
+            "المحرك بيحسّن التنفيذ ويستخدم الفهارس والتوازي",
+            "بطيء وبيسوء كل ما البيانات تكبر"
+          ],
+          [
+            "مكان المعالجة",
+            "جوه الداتابيز قريب من البيانات",
+            "نقل بيانات كتير للتطبيق ومعالجتها في الذاكرة"
+          ],
+          [
+            "قابلية الصيانة",
+            "استعلام واحد واضح يوصف النتيجة المطلوبة",
+            "كود أطول وأخطاء أكتر في التجميع والفلترة"
+          ],
+          [
+            "إمتى ينفع",
+            "هو الاختيار الافتراضي دايمًا",
+            "حالات نادرة جدًا زي منطق معقد لكل صف لا يمكن التعبير عنه بـ SQL"
+          ]
+        ]
+      },
       "sortOrder": 1
     },
     {
@@ -645,6 +1899,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "group-by",
         "queries"
       ],
+      "sections": [
+        {
+          "title": "LEFT JOIN لما عايز الكل حتى بلا مقابل",
+          "explanation": "اختيار نوع الـ JOIN بيحدد مين يظهر في النتيجة ومين يختفي، وده قرار بيزنس قبل ما يكون قرارًا تقنيًا. الـ INNER JOIN بيجيب بس الصفوف اللي ليها مقابل في الجدولين، فلو ربطت Users بـ Orders بـ INNER، المستخدم اللي لسه ما طلبش ولا طلب هيختفي من النتيجة خالص، وده ممكن يكون صح لو التقرير عن العملاء اللي طلبوا فعلًا، وغلط لو التقرير عن كل المستخدمين وعدد طلبات كل واحد. هنا بييجي LEFT JOIN: بيجيب كل صفوف الجدول الشمال حتى لو مفيش مقابل في اليمين، وبيملأ أعمدة اليمين بـ NULL. نقطة دقيقة ومهمة: مكان شرط الفلترة بيفرق جدًا مع LEFT JOIN، فلو حطيت شرط على جدول اليمين في WHERE زي o.Status = 'Paid'، إنت كده حولته فعليًا لـ INNER JOIN لأن الصفوف اللي مفيهاش مقابل هتتفلتر، أما لو حطيت الشرط في ON فهتفضل كل صفوف الشمال موجودة والشرط يأثر بس على المقابلات. اسأل نفسك دايمًا: هل عايز اللي ملوش مقابل يظهر بصفر ولا يختفي؟ والإجابة بتحدد النوع ومكان الشروط.",
+          "example": "-- كل المستخدمين حتى اللي ما طلبوش، وطلباتهم المدفوعة بس\nSELECT u.Name, COUNT(o.Id) AS PaidOrders\nFROM Users u\nLEFT JOIN Orders o ON o.UserId = u.Id AND o.Status = 'Paid'\nGROUP BY u.Id, u.Name;",
+          "mistake": "الغلطة الشائعة: LEFT JOIN وبعدين شرط على جدول اليمين في WHERE، فيتحول ضمنيًا لـ INNER وتختفي الصفوف اللي كنت عايزها. التصحيح: حط شروط جدول اليمين في ON، وسيب WHERE لشروط الجدول الشمال أو لفلترة مقصودة بعد الربط."
+        },
+        {
+          "title": "احذر تضاعف الصفوف بعد JOIN قبل SUM",
+          "explanation": "أخطر غلطة في التقارير المالية إن الأرقام تطلع أكبر من الحقيقة من غير ما حد ياخد باله، وسببها الأشهر تضاعف الصفوف بعد الـ JOIN. تخيل طلبًا واحدًا في Orders قيمته 1000 جنيه وليه 3 بنود في OrderItems، لو ربطت الجدولين وبعدين عملت SUM(o.Total) هتلاقي النتيجة 3000، لأن صف الطلب اتكرر مرة مع كل بند. الـ JOIN مع علاقة واحد لكتير بيضاعف صفوف الطرف الواحد بعدد مقابلاته، وأي تجميع على أعمدة الطرف الواحد بعد الربط هيبقى غلط. الحلول كذا مستوى: تجمع الأول في استعلام فرعي أو CTE على مستوى الطلب وبعدين تربط، أو تستخدم SUM(DISTINCT ...) بحذر شديد لأنه بيغلط لو قيمتين متساويين فعلًا، أو تجمع من جدول البنود نفسه لو هو مصدر الحقيقة. القاعدة العملية: قبل أي SUM أو COUNT بعد JOIN، اسأل نفسك كل صف في النتيجة بيمثل إيه بالضبط؟ وجرّب على بيانات صغيرة محسوبة يدويًا وقارن، لأن الغلطة دي مش بتطلع Error، بتطلع رقم شكله معقول وهو غلط.",
+          "example": "-- غلط: Total هيتضاعف بعدد البنود\n-- صح: اجمع على مستوى الطلب الأول\nWITH OrderTotals AS (\n    SELECT UserId, SUM(Total) AS Spent\n    FROM Orders\n    GROUP BY UserId\n)\nSELECT u.Name, t.Spent\nFROM Users u\nJOIN OrderTotals t ON t.UserId = u.Id;",
+          "mistake": "الغلطة الشائعة: SUM بعد JOIN مع جدول بنود أو مدفوعات فيتضاعف المجموع. التصحيح: اجمع في CTE أو Subquery على الحبيبة الصح الأول (طلب واحد = صف واحد)، وبعدين اربط النتيجة المجموعة بباقي الجداول."
+        },
+        {
+          "title": "WHERE قبل التجميع، HAVING بعده",
+          "explanation": "الفرق بين WHERE وHAVING هو توقيت الفلترة في خط تنفيذ الاستعلام، وفهمه بيحل نص أخطاء GROUP BY. الـ WHERE بتشتغل على الصفوف الخام قبل أي تجميع، فهي مكان شروط زي التاريخ والحالة والمستخدم، وميزتها إنها بتقلل عدد الصفوف اللي هتتجمع وبتقدر تستخدم الفهارس، فهي أسرع دايمًا. أما HAVING فبتشتغل بعد ما المجموعات اتكونت واتحسبت التجميعات، فهي المكان الوحيد لشروط زي عدد الطلبات أكبر من خمسة أو مجموع المبيعات فوق حد معين، لأن القيم دي أصلًا مش موجودة قبل التجميع. مثال عملي: عايز المستخدمين اللي عملوا أكتر من 5 طلبات مدفوعة السنة دي، شرط السنة والحالة يروح WHERE لأنه على صفوف الطلبات، وشرط العدد يروح HAVING لأنه على نتيجة COUNT. غلطة تانية شائعة إن الناس تحط كل الشروط في HAVING لمجرد إن الاستعلام فيه GROUP BY، فتخسر فايدة الفهارس وتجمع صفوف مش محتاجاها. القاعدة: أي شرط على عمود خام يروح WHERE، وأي شرط على دالة تجميع يروح HAVING. وتذكر أن ترتيب كتابة الشروط في الاستعلام لا يغير ترتيب التنفيذ الفعلي الذي يفرضه المحرك.",
+          "example": "-- WHERE تفلتر الصفوف، HAVING تفلتر المجموعات\nSELECT u.Name, COUNT(o.Id) AS OrdersCount\nFROM Users u\nJOIN Orders o ON o.UserId = u.Id\nWHERE o.Status = 'Paid' AND o.CreatedAt >= '2026-01-01'\nGROUP BY u.Id, u.Name\nHAVING COUNT(o.Id) > 5;",
+          "mistake": "الغلطة الشائعة: وضع شرط تجميعي في WHERE فيطلع خطأ، أو وضع كل الشروط في HAVING فالأداء يضعف. التصحيح: شروط الأعمدة الخام في WHERE بدري عشان الفهارس، وشروط COUNT وSUM وAVG في HAVING بس."
+        },
+        {
+          "title": "COUNT(*) غير COUNT(column) مع NULL",
+          "explanation": "الفرق بين COUNT(*) وCOUNT(column) بيظهر بالذات مع LEFT JOIN وقيم NULL، وهو فرق بيغير نتائج تقارير كاملة. الـ COUNT(*) بيعد كل الصفوف في المجموعة مهما كانت قيمها، أما COUNT(column) فبيعد بس الصفوف اللي العمود فيها مش NULL. تخيل مستخدم ما عملش أي طلب وربطته بـ LEFT JOIN مع Orders، النتيجة صف واحد أعمدة الطلب فيه NULL، لو عملت COUNT(*) هيطلع واحد وكأن عنده طلب، ولو عملت COUNT(o.Id) هيطلع صفر وهو الصح. نفس المنطق بينطبق على SUM وAVG، الدوال التجميعية بتتجاهل NULL عمومًا، فمتوسط التقييمات مثلًا بيتحسب على اللي قيّموا فعلًا مش على الكل. ولو عايز تعرض صفر بدل NULL في المجموع استخدم COALESCE(SUM(...), 0). كمان خلي بالك من COUNT(DISTINCT column) لما تعد كيانات فريدة بعد JOIN مضاعف، زي عدد الطلبات الفريدة لما الربط مع البنود كرر الصفوف. اختيار دالة العد الصح مش تفصيلة شكلية، ده الفرق بين تقرير يقول صفر طلبات وتقرير يقول طلب وهمي لكل مستخدم جديد. اختبر دائمًا حالة الصفر وحالة الغياب في بياناتك التجريبية، لأن أخطاء العد تختبئ فيها تحديدًا.",
+          "example": "-- COUNT(o.Id) ترجع صفر للي ما طلبش، COUNT(*) ترجع واحد غلط\nSELECT u.Name,\n       COUNT(o.Id) AS OrdersCount,\n       COALESCE(SUM(o.Total), 0) AS TotalSpent\nFROM Users u\nLEFT JOIN Orders o ON o.UserId = u.Id\nGROUP BY u.Id, u.Name;",
+          "mistake": "الغلطة الشائعة: COUNT(*) بعد LEFT JOIN فكل مستخدم بلا طلبات يظهر عنده طلب واحد. التصحيح: عد عمودًا من جدول اليمين زي COUNT(o.Id) عشان صفوف NULL ما تتحسبش، ولف المجموع بـ COALESCE عشان الصفر يظهر بدل NULL."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين INNER JOIN وLEFT JOIN",
+        "headers": [
+          "وجه المقارنة",
+          "INNER JOIN",
+          "LEFT JOIN"
+        ],
+        "rows": [
+          [
+            "مين يظهر في النتيجة",
+            "بس الصفوف اللي ليها مقابل في الجدولين",
+            "كل صفوف الجدول الشمال حتى بلا مقابل"
+          ],
+          [
+            "قيم أعمدة اليمين بلا مقابل",
+            "الصف بيختفي أصلًا",
+            "NULL"
+          ],
+          [
+            "مثال مناسب",
+            "الطلبات مع أسماء أصحابها",
+            "كل المستخدمين وعدد طلبات كل واحد ولو صفر"
+          ],
+          [
+            "أثر شرط اليمين في WHERE",
+            "فلترة طبيعية متوقعة",
+            "بيحوله فعليًا لـ INNER JOIN ويلغي فايدته"
+          ],
+          [
+            "العد الصح معاه",
+            "COUNT(*) غالبًا سليم",
+            "لازم COUNT(عمود من اليمين) عشان الصفر يطلع صح"
+          ]
+        ]
+      },
       "sortOrder": 2
     },
     {
@@ -673,6 +1988,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "normalization",
         "schema"
       ],
+      "sections": [
+        {
+          "title": "كل معلومة مرة واحدة في مكانها",
+          "explanation": "ده قلب فكرة الـ Normalization: كل حقيقة في النظام تتخزن مرة واحدة بس في مكانها الطبيعي، وكل اللي محتاجها يشاور عليها بمفتاح. اسم المستخدم مكانه جدول Users، وسعر الدرس مكانه Lessons، واسم المسار مكانه Tracks، وأي جدول تاني بيخزن المعرّف بس. لما المعلومة تتكرر في أماكن كتير بتحصل ثلاث مشاكل معروفة: مشكلة تحديث لأن تغيير الاسم يحتاج تعديل صفوف كتير ولو نسيت واحد بقى عندك نسختين متناقضتين، ومشكلة إدخال لأنك مش قادر تسجل مسارًا جديدًا من غير درس، ومشكلة حذف لأن مسح آخر طلب لعميل ممكن يمسح بيانات العميل نفسه لو مخزنة معاه. التطبيع العملي لحد المستوى الثالث 3NF بيكفي أغلب الأنظمة: كل عمود يعتمد على المفتاح الأساسي كله ولا يعتمد على عمود غير مفتاحي. الاستثناء الوحيد المقصود هو نسخ قيمة تاريخية وقت الحدث، زي سعر المنتج وقت الشراء في OrderItems، لأن ده مش تكرار لمعلومة حالية، دي حقيقة تاريخية لازم تفضل ثابتة حتى لو السعر اتغير بعدين. فرّق دايمًا بين تكرار كسلان وتجميد تاريخي مقصود.",
+          "example": "-- غلط: اسم المستخدم وسعر الدرس مكررين في كل صف تقدم\n-- صح: معرّفات بس، والتفاصيل في جداولها\nCREATE TABLE UserProgress (\n    UserId INT NOT NULL REFERENCES Users(Id),\n    LessonId INT NOT NULL REFERENCES Lessons(Id),\n    CompletedAt DATETIME2 NULL,\n    PRIMARY KEY (UserId, LessonId)\n);",
+          "mistake": "الغلطة الشائعة: تخزين اسم العميل وعنوانه جوه كل طلب بحجة السرعة، فيتضارب العنوان بين الطلبات. التصحيح: خزن UserId واربط وقت العرض، وانسخ بس القيم التاريخية اللي لازم تتجمد زي سعر وقت الشراء."
+        },
+        {
+          "title": "Many-to-Many = جدول وسيط",
+          "explanation": "لما العلاقة تبقى كتير لكتير، زي طلاب ودروس: الطالب بياخد دروسًا كتير والدرس بياخده طلاب كتير، مفيش مكان تحط فيه مفتاحًا خارجيًا في أي طرف من غير ما تكرر صفوف أو تخزن قوائم في عمود، والحل القياسي جدول وسيط بصف لكل ارتباط. الجدول الوسيط بيحمل مفتاحي الطرفين كمفتاح أساسي مركب، وده بيمنع تكرار نفس الارتباط مرتين تلقائيًا، وغالبًا بيحمل بيانات عن العلاقة نفسها زي تاريخ الإكمال أو الدرجة أو تاريخ الاشتراك، لأن البيانات دي لا تخص الطالب لوحده ولا الدرس لوحده، تخص ارتباطهم. نفس النمط بيظهر في كل مكان: منتجات وطلبات عن طريق OrderItems مع الكمية والسعر، ومستخدمين وأدوار، ومقالات ووسوم. لما تصمم جدولًا وسيطًا اسأل: هل الارتباط نفسه ليه بيانات؟ هل ممكن يتكرر بنفس الطرفين في أوقات مختلفة زي اشتراكات متجددة؟ الإجابة بتحدد المفتاح والقيود. وافتكر إن الفهرس على المفتاح المركب بيخدم اتجاه بحث واحد، ولو بتبحث بالطرف التاني كتير هتحتاج فهرسًا إضافيًا بالترتيب العكسي. وسمِّ الجدول الوسيط باسم يعبر عن العلاقة نفسها مثل Enrollments أو OrderItems، لا بأسماء غامضة.",
+          "example": "-- طالب ودروس: جدول وسيط ببيانات العلاقة نفسها\nCREATE TABLE Enrollments (\n    UserId INT NOT NULL REFERENCES Users(Id),\n    LessonId INT NOT NULL REFERENCES Lessons(Id),\n    EnrolledAt DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),\n    CompletedAt DATETIME2 NULL,\n    PRIMARY KEY (UserId, LessonId)\n);\nCREATE INDEX IX_Enrollments_LessonId ON Enrollments(LessonId);",
+          "mistake": "الغلطة الشائعة: تخزين معرّفات الدروس في عمود نصي مفصول بفواصل جوه جدول المستخدم. التصحيح: جدول وسيط بصف لكل ارتباط، تقدر تربط وتعد وتفلتر وتمنع التكرار بمفتاح مركب، وتضيف بيانات العلاقة زي تاريخ الإكمال."
+        },
+        {
+          "title": "Unique وCheck وFK في الداتابيز مش الكود بس",
+          "explanation": "التحقق في الكود مهم لتجربة مستخدم كويسة ورسائل خطأ واضحة، لكنه مش حماية كافية لسلامة البيانات، لأن البيانات ممكن تدخل من مسارات تانية: سكربت صيانة، خدمة تانية، إصلاح يدوي، أو Bug في نسخة قديمة من التطبيق. القيود في الداتابيز هي خط الدفاع الأخير اللي مبيتنسيش: المفتاح الخارجي FK بيمنع طلبًا يشاور على مستخدم مش موجود، وقيد Unique بيمنع تكرار الإيميل أو الـ Slug حتى لو طلبين وصلوا في نفس اللحظة وعدّوا فحص الكود معًا، وقيد Check بيمنع قيمًا مستحيلة زي سعر سالب أو نسبة خصم فوق مية، وNOT NULL بيمنع غياب بيانات إلزامية. نقطة التزامن بالذات حاسمة: فحص «هل الإيميل موجود؟» في الكود وبعدين الإدخال فيه فجوة زمنية يقدر طلب تاني يدخل فيها، والقيد الفريد وحده بيقفل الباب ده نهائيًا. صمم القيود من قواعد البيزنس نفسها، وخلّي الكود يترجم انتهاك القيد لرسالة مفهومة للمستخدم بدل ما يعرض خطأ الداتابيز الخام. البيانات السليمة بالقيود أرخص بكتير من تنظيف بيانات فاسدة بعد سنين.",
+          "example": "ALTER TABLE Users ADD CONSTRAINT UQ_Users_Email UNIQUE (Email);\nALTER TABLE Orders ADD CONSTRAINT CK_Orders_Total CHECK (Total >= 0);\nALTER TABLE Orders ADD CONSTRAINT FK_Orders_Users\n    FOREIGN KEY (UserId) REFERENCES Users(Id);\nALTER TABLE Lessons ADD CONSTRAINT UQ_Lessons_Slug UNIQUE (Slug);",
+          "mistake": "الغلطة الشائعة: الاعتماد على فحص الكود بس لمنع تكرار الإيميل، فيدخل تكرار مع طلبين متزامنين. التصحيح: قيد Unique في الداتابيز هو الضمان الحقيقي، والكود يمسك انتهاك القيد ويرجع رسالة واضحة زي «الإيميل مسجل قبل كده»."
+        },
+        {
+          "title": "أسماء واضحة وأنواع بيانات مناسبة للحجم",
+          "explanation": "اختيار نوع البيانات قرار أداء ومساحة وسلامة في نفس الوقت. تخزين المبالغ في FLOAT غلطة كلاسيكية لأن الأعداد العشرية الثنائية بتقرب القيم فتطلع فروق قروش محيرة في الحسابات، والصح DECIMAL بدقة محددة زي DECIMAL(18,2). التواريخ مكانها DATETIME2 أو DATE مش نصوص، عشان تقدر ترتب وتقارن وتحسب فروقًا وتستخدم فهارس، والنصوص بأطوال معقولة NVARCHAR(100) للاسم وNVARCHAR(256) للإيميل بدل NVARCHAR(MAX) في كل حاجة، لأن الأعمدة الضخمة بتتخزن بره الصف وتبطئ القراءة وتمنع الفهرسة الفعالة. المعرّفات INT أو BIGINT حسب حجم النمو المتوقع، وحالات ثابتة ممكن تبقى TINYINT أو نصًا قصيرًا مقيدًا بـ Check. الأسماء الواضحة المتسقة لا تقل أهمية: جدول بصيغة الجمع، مفاتيح باسم Id ومفاتيح خارجية باسم الجدول المفرد زائد Id، وأعمدة توقيت باسم CreatedAt وUpdatedAt، وبلا اختصارات غامضة. الاسم الواضح بيخلي أي مطور جديد يفهم الـ Schema من غير ما يسأل، وبيخلي استعلامات EF Core والتقارير تطلع مقروءة بطبيعتها. راجع الأنواع والأسماء في مراجعة التصميم قبل أول Migration، لأن تغييرها بعد تراكم البيانات أصعب بكثير.",
+          "example": "CREATE TABLE Lessons (\n    Id INT IDENTITY PRIMARY KEY,\n    Slug NVARCHAR(120) NOT NULL UNIQUE,\n    Title NVARCHAR(200) NOT NULL,\n    Price DECIMAL(18,2) NOT NULL CHECK (Price >= 0),\n    DurationMinutes INT NOT NULL,\n    CreatedAt DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME()\n);",
+          "mistake": "الغلطة الشائعة: كل الأعمدة NVARCHAR(MAX) والفلوس FLOAT والتواريخ نصوص. التصحيح: DECIMAL للمبالغ، DATETIME2 للتواريخ، أطوال نصية على قد الحاجة، لأن النوع الصح بيحمي الحسابات ويسرّع الفهارس ويوفر مساحة."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين التصميم المطبّع (Normalized) والمكرر (Denormalized)",
+        "headers": [
+          "وجه المقارنة",
+          "Normalized",
+          "Denormalized"
+        ],
+        "rows": [
+          [
+            "مكان المعلومة",
+            "مرة واحدة في جدولها ومرتبطة بمفتاح",
+            "منسوخة في أماكن كتير"
+          ],
+          [
+            "سلامة البيانات",
+            "عالية، التحديث في مكان واحد",
+            "خطر تناقض النسخ مع كل تعديل"
+          ],
+          [
+            "سرعة القراءة",
+            "تحتاج JOIN لكنه سريع بالفهارس",
+            "أسرع أحيانًا في تقارير ثقيلة محسوبة مسبقًا"
+          ],
+          [
+            "سرعة الكتابة",
+            "أسرع، صف واحد يتعدل",
+            "أبطأ، تحديث نسخ كتير"
+          ],
+          [
+            "إمتى تختاره",
+            "الافتراضي لأنظمة التشغيل اليومية",
+            "استثناء مقصود وموثق لتقارير أو كاش محسوب"
+          ]
+        ]
+      },
       "sortOrder": 3
     },
     {
@@ -701,6 +2077,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "performance",
         "execution-plan"
       ],
+      "sections": [
+        {
+          "title": "Seek سريع، Scan على جدول كبير علامة خطر",
+          "explanation": "خطة التنفيذ هي خريطة الطريق اللي SQL Server اختارها لتنفيذ استعلامك، وقراءتها أول خطوة في تشخيص أي بطء. أهم عمليتين تدور عليهم: Index Seek يعني المحرك راح مباشرة للصفوف المطلوبة عن طريق الفهرس زي ما تدور في فهرس كتاب، ودي عملية سريعة بتكلف على قد النتائج تقريبًا. أما Table Scan أو Index Scan فيعني قراءة الجدول أو الفهرس كله صف صف، وده مقبول على جدول صغير أو لما النتيجة أصلًا أغلب الصفوف، لكنه على جدول بملايين الصفوف واستعلام بيرجع عشرة بس علامة خطر واضحة. شغّل خطة التنفيذ الفعلية في SQL Server Management Studio بزر Include Actual Execution Plan، وبص على العمليات الأعلى تكلفة، والتحذيرات الصفراء، واقتراحات الفهارس المفقودة بحذر لأنها اقتراحات مش أوامر. كمان قارن عدد الصفوف المتوقع بالفعلي، لأن فرقًا كبيرًا بينهم معناه إحصائيات قديمة أو تقدير غلط بيخلي المحرك يختار خطة وحشة. متخمنش سبب البطء أبدًا، الخطة بتقولهولك صراحة لو قريتها صح. احتفظ بخطط الاستعلامات المهمة قبل أي تعديل وبعده لتقارن الأثر بالأرقام لا بالانطباع.",
+          "example": "-- شغّل خطة التنفيذ الفعلية وقارن Seek بـ Scan\nSET STATISTICS IO, TIME ON;\nSELECT Id, Title\nFROM Lessons\nWHERE Slug = @Slug;  -- المفروض Index Seek على Slug الفريد\nSET STATISTICS IO, TIME OFF;",
+          "mistake": "الغلطة الشائعة: تخمين سبب البطء وإضافة فهارس عشوائية من غير ما تبص على الخطة. التصحيح: اقرأ خطة التنفيذ الفعلية الأول، حدد العملية الأعلى تكلفة، وعالج سببها الحقيقي سواء فهرس ناقص أو دالة على عمود أو إحصائيات قديمة."
+        },
+        {
+          "title": "Index على أعمدة WHERE وJOIN وORDER BY المتكررة",
+          "explanation": "الفهرس الجيد بيتصمم من الاستعلامات الحقيقية المتكررة مش من التخمين. رشح الأعمدة اللي بتظهر في شروط WHERE بمساواة، وأعمدة الربط في JOIN خصوصًا المفاتيح الخارجية، وأعمدة الترتيب ORDER BY لما الترتيب متكرر والنتائج كبيرة. الفهرس المركب على كذا عمود ترتيبه مهم جدًا: حط أعمدة المساواة الأول وبعدين عمود المدى أو الترتيب، لأن الفهرس بيشتغل من الشمال لليمين زي دليل التليفون المرتب بالاسم ثم المدينة، والبحث بالمدينة لوحدها مش هيستفيد منه بنفس الكفاءة. مثال واقعي: شاشة طلبات مستخدم مرتبة بالأحدث تحتاج فهرسًا على UserId ثم CreatedAt تنازليًا، فيخدم الفلترة والترتيب معًا من غير عملية Sort منفصلة. وخلي بالك إن الدوال على العمود في الشرط زي YEAR(CreatedAt) = 2026 أو تحويلات الأنواع الضمنية بتكسر استخدام الفهرس وتحوّل الـ Seek لـ Scan، فاكتب الشرط على العمود الخام وقارن بمدى تاريخي. راجع الاستعلامات الأبطأ والأكثر تكرارًا من أدوات المراقبة، وصمم فهارسك لخدمتها هي، مش لكل عمود في الجدول. وابدأ دائمًا بالاستعلامات الأبطأ والأكثر تكرارًا معًا، فهي التي تصنع فرق الأداء الحقيقي للمستخدم.",
+          "example": "-- يخدم: طلبات مستخدم معين مرتبة بالأحدث\nCREATE INDEX IX_Orders_UserId_CreatedAt\nON Orders (UserId, CreatedAt DESC);\n\nSELECT Id, Total, CreatedAt\nFROM Orders\nWHERE UserId = @UserId\nORDER BY CreatedAt DESC\nOFFSET 0 ROWS FETCH NEXT 20 ROWS ONLY;",
+          "mistake": "الغلطة الشائعة: شرط زي WHERE YEAR(CreatedAt) = 2026 أو WHERE CAST(UserId AS NVARCHAR) = @Id فيبطل الفهرس. التصحيح: قارن العمود الخام بمدى مباشر CreatedAt >= '2026-01-01' AND CreatedAt < '2027-01-01' وبنفس نوع البيانات."
+        },
+        {
+          "title": "INCLUDE للأعمدة اللي بتتقرأ بس",
+          "explanation": "لما الفهرس يلاقي الصفوف المطلوبة بس الاستعلام محتاج أعمدة إضافية مش في الفهرس، المحرك بيرجع للجدول الأساسي لكل صف في عملية اسمها Key Lookup، ولو الصفوف كتير العملية دي بتبقى مكلفة وبتظهر في الخطة بنسبة تكلفة عالية. الحل إنك تضيف الأعمدة اللي بتتقرأ بس في جزء INCLUDE من الفهرس، فتبقى نسخة منها مخزنة في ورق الفهرس نفسه، والاستعلام يتجاوب من الفهرس وحده من غير ما يلمس الجدول، وده اسمه Covering Index. الفرق بين أعمدة المفتاح وأعمدة INCLUDE إن أعمدة المفتاح مرتبة وبتستخدم في البحث والترتيب، أما INCLUDE فمجرد حمولة إضافية للعرض. مثال: بحث الدروس بالمسار بيعرض العنوان والمدة، ففهرس على TrackSlug مع INCLUDE للعنوان والمدة بيغطي الاستعلام كله. التوازن مهم: كل عمود INCLUDE بيكبر الفهرس وبيبطئ الكتابة، فمتحطش أعمدة ضخمة أو نادرة الاستخدام، وحط بس اللي الشاشات المتكررة بتعرضه فعلًا. بص في الخطة على Key Lookup المتكرر، هو اللي بيقولك إمتى الـ INCLUDE يستاهل. قس أثر الفهرس المغطي بخطة التنفيذ وعدد صفحات القراءة قبل اعتماده وبعده.",
+          "example": "-- فهرس مغطي: بحث بالمسار وعرض العنوان والمدة بلا رجوع للجدول\nCREATE INDEX IX_Lessons_TrackSlug\nON Lessons (TrackSlug)\nINCLUDE (Title, DurationMinutes);",
+          "mistake": "الغلطة الشائعة: SELECT * مع فهرس بحث كويس، فيعمل المحرك Key Lookup لكل صف أو يختار Scan من الأول. التصحيح: حدد الأعمدة المطلوبة بس، وضيف المتكرر منها في INCLUDE عشان الفهرس يغطي الاستعلام كاملًا."
+        },
+        {
+          "title": "كل Index له تكلفة كتابة ومساحة",
+          "explanation": "الفهرس مش مجاني، هو بنية بيانات إضافية لازم تتصان مع كل عملية كتابة: كل INSERT بيضيف صفًا في كل فهرس، وكل UPDATE لعمود مفهرس بيحدث الفهارس المتأثرة، وكل DELETE بيمسح منها، غير المساحة على القرص ووقت النسخ الاحتياطي وإعادة البناء. جدول عليه عشرين فهرسًا هيبقى سريعًا في قراءات معينة وبطيئًا ملحوظًا في الكتابة، خصوصًا جداول الحركات اللي بتستقبل إدخالات مستمرة زي الطلبات وسجلات التقدم. عشان كده الفهارس بتتصمم بميزانية: فهرس يخدم استعلامات متكررة مهمة يستاهل تكلفته، وفهرس مكرر أو غير مستخدم عبء صافي. راجع دوريًا إحصائيات استخدام الفهارس من DMVs زي sys.dm_db_index_usage_stats، واحذف اللي مبيتقرأش وبيتكلف كتابة بس، وادمج الفهارس المتداخلة في فهرس مركب واحد يخدم الكل. وخلي بالك إن اقتراحات الفهرس المفقود في خطة التنفيذ بتتولد لكل استعلام لوحده، وتنفيذها كلها حرفيًا بيولد فهارس شبه مكررة. الأداء منظومة متوازنة بين قراءة وكتابة، مش سباق مين يضيف فهارس أكتر. عامل الفهارس كأصول لها تكلفة تشغيل، وراجع جدواها كلما تغيرت أنماط الاستعلامات في النظام.",
+          "example": "-- فهارس بتتكلف كتابة ومحدش بيقراها مرشحة للحذف\nSELECT OBJECT_NAME(i.object_id) AS TableName, i.name AS IndexName,\n       s.user_seeks, s.user_scans, s.user_updates\nFROM sys.indexes i\nLEFT JOIN sys.dm_db_index_usage_stats s\n  ON s.object_id = i.object_id AND s.index_id = i.index_id\nWHERE i.name IS NOT NULL\nORDER BY s.user_updates DESC;",
+          "mistake": "الغلطة الشائعة: فهرس على كل عمود أو تنفيذ كل اقتراحات Missing Index حرفيًا. التصحيح: صمم فهارس قليلة مدروسة من الاستعلامات المتكررة، وادمج المتداخل، وراجع إحصائيات الاستخدام دوريًا واحذف الميت منها."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين Clustered Index وNonclustered Index",
+        "headers": [
+          "وجه المقارنة",
+          "Clustered",
+          "Nonclustered"
+        ],
+        "rows": [
+          [
+            "علاقته بالبيانات",
+            "هو ترتيب تخزين الصفوف نفسه في الجدول",
+            "بنية منفصلة تشاور على الصفوف"
+          ],
+          [
+            "العدد لكل جدول",
+            "واحد بس لأن البيانات ليها ترتيب واحد",
+            "كتير حسب الحاجة"
+          ],
+          [
+            "الاختيار الشائع",
+            "المفتاح الأساسي المتزايد IDENTITY غالبًا",
+            "أعمدة البحث والربط والترتيب المتكررة"
+          ],
+          [
+            "تكلفة الكتابة",
+            "إدخال في المنتصف ممكن يقسم الصفحات",
+            "كل فهرس إضافي يتصان مع كل كتابة"
+          ],
+          [
+            "INCLUDE",
+            "لا ينطبق، الصف كله موجود",
+            "يضيف أعمدة عرض لعمل Covering Index"
+          ]
+        ]
+      },
       "sortOrder": 4
     },
     {
@@ -729,6 +2166,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "locking",
         "concurrency"
       ],
+      "sections": [
+        {
+          "title": "Transaction قصيرة، بلا انتظار شبكة أو مستخدم",
+          "explanation": "الـ Transaction بتضمن إن مجموعة عمليات تتم كلها أو تتلغي كلها، زي خصم من حساب وإضافة لآخر أو إنشاء طلب وبنوده وحجز مخزون، وده جوهر ACID عمليًا. لكن طول ما الـ Transaction مفتوحة، الصفوف اللي لمستها بتفضل مقفولة على غيرها حسب مستوى العزل، فكل ثانية زيادة هي ثانية انتظار واحتمال Deadlock لمستخدمين تانيين. أخطر نمط إنك تفتح Transaction وبعدين تنادي خدمة خارجية أو تبعت إيميل أو تستنى تأكيد مستخدم، فتفضل الأقفال معلقة على زمن شبكة أو زمن إنسان لا يمكن التحكم فيه. التصميم الصح: اجمع وحقق كل اللي محتاجه الأول بره الـ Transaction، وبعدين افتحها ونفذ الكتابات بسرعة واقفلها Commit أو Rollback. في EF Core ده معناه إن SaveChanges الواحدة أصلًا Transaction ضمنية، ومتفتحش Transaction صريحة إلا لما تجمع كذا SaveChanges أو عمليات خام لازم تتم معًا. ولو العملية طويلة بطبيعتها زي معالجة ملف ضخم، قسمها لدفعات صغيرة كل واحدة Transaction مستقلة. قاعدة بسيطة: الـ Transaction على قد الكتابة بس، لا أطول ولا أقصر.",
+          "example": "-- كل الكتابات معًا أو لا شيء، وبلا أي انتظار جواها\nBEGIN TRY\n    BEGIN TRANSACTION;\n    INSERT INTO Orders (UserId, Total) VALUES (@UserId, @Total);\n    DECLARE @OrderId INT = SCOPE_IDENTITY();\n    INSERT INTO OrderItems (OrderId, LessonId, Price)\n    VALUES (@OrderId, @LessonId, @Price);\n    UPDATE Lessons SET SeatsLeft = SeatsLeft - 1 WHERE Id = @LessonId;\n    COMMIT TRANSACTION;\nEND TRY\nBEGIN CATCH\n    IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;\n    THROW;\nEND CATCH;",
+          "mistake": "الغلطة الشائعة: فتح Transaction وبعدين نداء API دفع خارجي أو انتظار إدخال مستخدم جواها، فتتعلق الأقفال وتتعطل طلبات تانية. التصحيح: نفذ النداءات الخارجية والتحققات قبل فتح الـ Transaction، وخلي جواها الكتابات بس."
+        },
+        {
+          "title": "RowVersion لمنع Lost Update مع EF Core",
+          "explanation": "مشكلة Lost Update بتحصل لما مستخدمين يفتحوا نفس السجل ويعدلوه في نفس الوقت: الأول يحفظ، والتاني يحفظ فوقه من نسخة قديمة فيمسح تعديل الأول من غير ما حد يحس. الحل القياسي في EF Core هو Concurrency Token من نوع rowversion، وهو عمود ثنائي الداتابيز بتغير قيمته تلقائيًا مع كل تحديث للصف. لما تقرأ السجل بتاخد قيمة الـ RowVersion معاه، ووقت الحفظ EF بيضيفها في شرط الـ UPDATE، فلو القيمة اتغيرت في النص لأن حد تاني حفظ قبلك، التحديث مش هيلاقي صفًا يعدله وEF هيرمي DbUpdateConcurrencyException، وساعتها تقرر: تعرض للمستخدم إن البيانات اتغيرت وتعيد التحميل، أو تدمج التعديلات حسب قواعد البيزنس. ده اسمه Optimistic Concurrency لأنه بيفترض التعارض نادر وبيكتشفه وقت الحفظ بدل ما يقفل الصف طول فترة التحرير ويعطل الكل. طبقه على الكيانات اللي بتتعدل من أكتر من مستخدم زي الدروس والطلبات والأسعار، ومش لازم على سجلات الإضافة فقط. وفي الـ API رجّع خطأ 409 Conflict برسالة واضحة بدل 500 غامضة.",
+          "example": "-- في EF Core: عمود rowversion كرمز تزامن\n-- public byte[] RowVersion { get; set; }\n-- modelBuilder.Entity<Lesson>()\n--     .Property(l => l.RowVersion).IsRowVersion();\nALTER TABLE Lessons ADD RowVersion ROWVERSION;\n-- عند التعارض EF يرمي DbUpdateConcurrencyException\n-- والـ API يترجمها إلى 409 Conflict",
+          "mistake": "الغلطة الشائعة: قراءة سجل وتعديله وحفظه من غير أي فحص تزامن، فيضيع تعديل مستخدم بصمت. التصحيح: RowVersion كـ Concurrency Token في EF Core، ومعالجة DbUpdateConcurrencyException برسالة 409 وإعادة تحميل أحدث نسخة."
+        },
+        {
+          "title": "ترتيب وصول ثابت للجداول يقلل Deadlocks",
+          "explanation": "الـ Deadlock بيحصل لما عمليتين كل واحدة ماسكة قفل على مورد ومستنية مورد التانية ماسكاه، فيقفوا الاتنين للأبد لحد ما SQL Server يختار واحدة ضحية ويلغيها. السيناريو الكلاسيكي: عملية تحدث Orders وبعدين Users، وعملية تانية تحدث Users وبعدين Orders، فيتقابلوا في النص. أهم وقاية عملية هي ترتيب وصول ثابت ومتفق عليه في كل الكود: دايمًا حدّث الجداول بنفس التسلسل، مثلًا Users قبل Orders قبل OrderItems، فتستحيل الدائرة. عوامل مساعدة تانية: Transactions قصيرة، وفهارس كويسة تقلل عدد الصفوف المقفولة لأن الـ Scan بيقفل صفوفًا أكتر بكتير من الـ Seek، وتجنب تصعيد الأقفال بمعالجة دفعات صغيرة، وعدم قراءة بيانات مش محتاجها جوه Transaction كاتبة. ولو حصل Deadlock رغم كده، ده مش بالضرورة Bug كارثي في الأنظمة المزدحمة، المهم إن التطبيق يتعامل معاه بإعادة محاولة آمنة بدل ما يفشل طلب المستخدم. راقب رسوم الـ Deadlock من Extended Events عشان تعرف الجداول والاستعلامات المتورطة وتصلح السبب الجذري. وثّق ترتيب الوصول المتفق عليه في مكان يراه كل الفريق، لأن اتفاقًا غير مكتوب سرعان ما ينكسر.",
+          "example": "-- ترتيب ثابت في كل العمليات: Users ثم Orders ثم OrderItems\nBEGIN TRANSACTION;\nUPDATE Users SET Balance = Balance - @Amount WHERE Id = @UserId;\nUPDATE Orders SET Status = 'Paid' WHERE Id = @OrderId;\nUPDATE OrderItems SET IsDelivered = 1 WHERE OrderId = @OrderId;\nCOMMIT TRANSACTION;",
+          "mistake": "الغلطة الشائعة: كل خدمة تحدث الجداول بترتيب مختلف فتتكرر الـ Deadlocks وقت الذروة. التصحيح: اتفاق فريق على ترتيب وصول ثابت لكل الجداول، مع Transactions قصيرة وفهارس تقلل الصفوف المقفولة."
+        },
+        {
+          "title": "أعد المحاولة عند Deadlock بدل ما تفشل العملية",
+          "explanation": "حتى مع أحسن تصميم، الـ Deadlock ممكن يحصل نادرًا تحت ضغط متزامن عالي، وSQL Server بيحل الموقف بإلغاء عملية واحدة ويرجع خطأ رقم 1205. التعامل الناضج إن التطبيق يمسك الخطأ ده تحديدًا ويعيد تنفيذ العملية كلها من الأول بعد انتظار قصير عشوائي، لأن سبب التعارض لحظي وغالبًا المحاولة التانية هتنجح. إعادة المحاولة لازم تكون على مستوى وحدة الشغل الكاملة مش استعلامًا واحدًا، ولازم العملية تكون آمنة للإعادة يعني مفيهاش آثار جانبية خارجية اتنفذت خلاص زي إرسال إيميل أو خصم من بوابة دفع من غير مفتاح Idempotency. حدد عدد محاولات معقول زي ثلاث محاولات بتراجع تدريجي، وسجل كل Deadlock في اللوج عشان لو تكرر تعرف إن فيه مشكلة تصميم محتاجة علاج مش مجرد إعادة. في EF Core تقدر تستخدم استراتيجية إعادة المحاولة المدمجة EnableRetryOnFailure للانقطاعات العابرة، لكن انتبه إنها مع Transactions صريحة يدوية تحتاج تنفيذًا عبر Execution Strategy. القاعدة: Deadlock نادر مع إعادة محاولة يعني تجربة مستخدم سلسة، وDeadlock متكرر يعني إنذار تصميم لازم يتصلح.",
+          "example": "-- نمط إعادة المحاولة في C# مع EF Core\n-- for (int attempt = 1; attempt <= 3; attempt++)\n-- {\n--     try { await CompleteOrderAsync(); break; }\n--     catch (SqlException ex) when (ex.Number == 1205 && attempt < 3)\n--     { await Task.Delay(100 * attempt); }\n-- }\n-- 1205 = Deadlock victim، أعد وحدة الشغل كلها",
+          "mistake": "الغلطة الشائعة: ترك خطأ Deadlock يصل للمستخدم كفشل نهائي، أو إعادة محاولة بلا حدود. التصحيح: امسك خطأ 1205 تحديدًا، أعد وحدة الشغل كاملة حتى ثلاث مرات بانتظار قصير، وسجل التكرار لمعالجة السبب."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين Optimistic وPessimistic Locking",
+        "headers": [
+          "وجه المقارنة",
+          "Optimistic (RowVersion)",
+          "Pessimistic (أقفال صريحة)"
+        ],
+        "rows": [
+          [
+            "الفكرة",
+            "افترض التعارض نادر واكتشفه وقت الحفظ",
+            "اقفل الصف من أول القراءة لحد الحفظ"
+          ],
+          [
+            "تعطيل الآخرين",
+            "لا تعطيل أثناء التحرير",
+            "الآخرون يستنوا أو يفشلوا طول فترة القفل"
+          ],
+          [
+            "عند التعارض",
+            "DbUpdateConcurrencyException و409 للمستخدم",
+            "انتظار وربما Deadlock"
+          ],
+          [
+            "الأنسب لما",
+            "تعديلات متزامنة نادرة وشاشات تحرير طويلة",
+            "تعارض متوقع عالي وعمليات قصيرة جدًا"
+          ],
+          [
+            "مثال",
+            "تعديل درس من لوحة أدمن",
+            "حجز مقعد أخير أو خصم مخزون لحظي"
+          ]
+        ]
+      },
       "sortOrder": 5
     },
     {
@@ -757,6 +2255,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "injection",
         "backup"
       ],
+      "sections": [
+        {
+          "title": "Parameters دايمًا، لصق النصوص ممنوع",
+          "explanation": "حقن SQL هو أشهر ثغرات الويب وأقدمها، وبيحصل لما مدخلات المستخدم تتلصق جوه نص الاستعلام فيتحول المدخل من بيانات لأوامر منفذة. لو بحث الدروس اتبنى بلصق كلمة البحث، مهاجم ممكن يدخل علامة اقتباس وشروطًا منطقية يرجع بيها كل البيانات، أو يربط استعلامًا تانيًا بـ UNION يسرق بيه جدول المستخدمين وكلمات السر المشفرة. الحل الوحيد الموثوق هو الـ Parameters: الاستعلام بيتبعت بقالب ثابت فيه أماكن مخصصة، والقيم بتتبعت منفصلة كنوع بيانات محدد، فالمحرك بيعاملها كبيانات دايمًا مهما احتوت من علامات أو كلمات SQL. ده بينطبق على كل مدخل مهما بدا بريئًا: بحث، معرّفات، ترتيب، وحتى قيم جاية من الداتابيز نفسها. خلي بالك إن أسماء الأعمدة واتجاه الترتيب مينفعش تبقى Parameters، فدول ييجوا من قائمة بيضاء ثابتة في الكود تختار منها بمفتاح، مش نصًا حرًا من المستخدم. ومتعتمدش على تنقية النصوص يدويًا أو حذف كلمات ممنوعة، دي سباقات خاسرة قدام حيل الترميز، الـ Parameters بيقفلوا الباب من أساسه وبيفيدوا الأداء كمان لأن خطة التنفيذ بتتخزن وتتعاد.",
+          "example": "-- غلط: لصق مدخل المستخدم في نص الاستعلام\n-- var sql = \"SELECT * FROM Lessons WHERE Title LIKE '%\" + term + \"%'\";\n-- صح: Parameter منفصل عن نص الاستعلام\nSELECT Id, Title\nFROM Lessons\nWHERE Title LIKE '%' + @Term + '%' AND IsPublished = 1;",
+          "mistake": "الغلطة الشائعة: بناء SQL بلصق النصوص بحجة إن المدخل من قائمة منسدلة أو «داخلي». التصحيح: Parameters لكل قيمة دايمًا، وقائمة بيضاء ثابتة لأسماء الأعمدة والترتيب، وبلا تنقية يدوية بديلة."
+        },
+        {
+          "title": "EF LINQ آمن، احذر FromSqlRaw باللصق",
+          "explanation": "استعلامات LINQ في EF Core بتتحول تلقائيًا لاستعلامات مبرمجة بـ Parameters، فهي آمنة من الحقن بطبيعتها طول ما بتكتبها كتعبيرات عادية. الخطر بيظهر لما تنزل لمستوى SQL الخام: دالة FromSqlRaw لو مررت لها نصًا ملصوقًا فيه مدخلات مستخدم فأنت رجعت لثغرة الحقن كاملة، أما FromSqlInterpolated فبتحول القيم المدمجة لـ Parameters تلقائيًا وهي الاختيار الآمن لما تحتاج SQL مخصصًا. نفس الحذر مع ExecuteSqlRaw لبناء أوامر تحديث أو حذف جماعية. قبل ما تلجأ لـ SQL خام اسأل هل LINQ يقدر يعبر عن المطلوب، لأن أغلب الحالات بيقدر، والخام مبرر في استعلامات تقارير معقدة أو تلميحات أداء محددة. ولو احتجت ترتيبًا ديناميكيًا حسب اختيار المستخدم، ابنِ تعبير الترتيب من قائمة بيضاء بـ switch على مفاتيح معروفة بدل تمرير اسم عمود حر. راجع أي بحث في الكود عن علامة + جوه نصوص SQL أو string.Format مع استعلامات، دي علامات حمراء لازم تتصلح فورًا مهما كان مصدر القيمة يبدو موثوقًا. وفعّل مراجعة تلقائية في خط النشر تنبه لأي استخدام جديد لـ Raw SQL حتى يراجعه إنسان.",
+          "example": "-- آمن: LINQ يتحول لـ Parameters تلقائيًا\n-- var lessons = await db.Lessons\n--     .Where(l => l.Title.Contains(term) && l.IsPublished)\n--     .ToListAsync();\n-- آمن عند الحاجة لخام: Interpolated يحول القيم لباراميترات\n-- var rows = db.Lessons.FromSqlInterpolated(\n--     $\"SELECT * FROM Lessons WHERE TrackSlug = {slug}\");\n-- خطر: FromSqlRaw مع لصق نصوص",
+          "mistake": "الغلطة الشائعة: FromSqlRaw مع لصق متغيرات بحجة إن EF بيحميك. التصحيح: LINQ افتراضيًا، وFromSqlInterpolated لو احتجت خامًا، ومتستخدمش Raw إلا بنص ثابت تمامًا بلا أي مدخلات."
+        },
+        {
+          "title": "حساب التطبيق أقل صلاحيات ممكنة",
+          "explanation": "حساب الداتابيز اللي التطبيق بيتصل بيه لازم يكون على قد شغله بالضبط، لا أكتر. لو التطبيق بيقرأ ويكتب في جداول التطبيق بس، حسابه يحتاج صلاحيات بيانات على الـ Schema بتاعته فقط، مش db_owner ولا sysadmin اللي يقدروا يمسحوا جداول ويعدلوا بنية ويوصلوا لقواعد تانية. مبدأ أقل صلاحيات بيحول أي اختراق محتمل من كارثة كاملة لضرر محدود: حتى لو حصل حقن أو تسربت بيانات الاتصال، المهاجم محبوس في حدود صلاحيات الحساب. عمليًا اعمل Login وUser مخصصين للتطبيق لكل بيئة، واديله db_datareader وdb_datawriter على قاعدته كحد أقصى مبدئي، والأفضل صلاحيات تنفيذ على Stored Procedures أو جداول محددة لو النموذج يسمح، وحساب منفصل للـ Migrations بصلاحيات بنية يستخدم وقت النشر بس ومش موجود في إعدادات التشغيل اليومي. كلمات سر الاتصال مكانها متغيرات بيئة أو مخزن أسرار، مش ملفات في الريبو، وتتغير دوريًا وعند مغادرة أي فرد من الفريق. راجع الصلاحيات دوريًا لأنها بتتراكم مع الوقت لو محدش بيراجعها. واختبر أن حساب التطبيق فعلًا لا يستطيع حذف جدول أو الوصول لقاعدة أخرى، لا تفترض ذلك.",
+          "example": "-- حساب تطبيق محدود على قاعدته فقط\nCREATE LOGIN DevAcademyApp WITH PASSWORD = '...من مخزن أسرار...';\nCREATE USER DevAcademyApp FOR LOGIN DevAcademyApp;\nALTER ROLE db_datareader ADD MEMBER DevAcademyApp;\nALTER ROLE db_datawriter ADD MEMBER DevAcademyApp;\n-- لا db_owner ولا sysadmin لحساب التشغيل اليومي",
+          "mistake": "الغلطة الشائعة: التطبيق بيتصل بحساب sa أو db_owner عشان «يشتغل وخلاص». التصحيح: حساب مخصص بأقل صلاحيات على قاعدة التطبيق فقط، وحساب Migrations منفصل وقت النشر، وأسرار الاتصال بره الكود والريبو."
+        },
+        {
+          "title": "نسخ احتياطي + تجربة استعادة دورية",
+          "explanation": "النسخة الاحتياطية اللي عمرك ما جربت تستعيدها هي أمل مش خطة. استراتيجية نسخ سليمة بتحدد الأول هدفين: أقصى فقدان بيانات مقبول زمنيًا RPO، وأقصى وقت توقف مقبول للاستعادة RTO، وعلى أساسهم بتختار إيقاع النسخ الكاملة والتفاضلية ونسخ سجل المعاملات، فنظام تعليمي ممكن يكتفي بنسخة يومية، ونظام طلبات مالية يحتاج نسخ Log كل ربع ساعة عشان الفقدان يبقى دقائق. النسخ لازم تطلع بره نفس السيرفر ونفس المكان، وتتشفر، ويتحدد احتفاظها بسياسة واضحة. والأهم تجربة الاستعادة دوريًا على بيئة منفصلة: استعيد أحدث نسخة، شغّل فحوص سلامة، وتأكد إن التطبيق بيقرأ البيانات فعلًا، ووثق الوقت اللي أخدته العملية وقارنه بهدف RTO. كمان فعّل فحص سلامة النسخة وقت أخذها بـ CHECKSUM وVERIFYONLY كحد أدنى، وراقب نجاح مهام النسخ بتنبيهات لأن فشلًا صامتًا لأسبوع معناه إنك بلا حماية وانت فاكر العكس. يوم الحادثة مش وقت اكتشاف إن النسخ فاسدة أو ناقصة صلاحيات أو أقدم مما تظن. ووثّق خطوات الاستعادة في دليل تشغيل واضح يستطيع أي فرد من الفريق تنفيذه تحت الضغط.",
+          "example": "-- نسخة كاملة مع فحص سلامة\nBACKUP DATABASE DevAcademyDb\nTO DISK = 'D:\\Backups\\DevAcademyDb_full.bak'\nWITH CHECKSUM, COMPRESSION, INIT;\nRESTORE VERIFYONLY\nFROM DISK = 'D:\\Backups\\DevAcademyDb_full.bak'\nWITH CHECKSUM;",
+          "mistake": "الغلطة الشائعة: نسخ احتياطي مجدول محدش جرب يستعيده، واكتشاف فساده يوم الحادثة. التصحيح: تجربة استعادة دورية موثقة على بيئة منفصلة، ونسخ خارج السيرفر مشفرة، وتنبيه فوري عند فشل أي مهمة نسخ."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين Parameterized Query ولصق النصوص في SQL",
+        "headers": [
+          "وجه المقارنة",
+          "Parameters",
+          "لصق النصوص"
+        ],
+        "rows": [
+          [
+            "معاملة مدخل المستخدم",
+            "بيانات فقط مهما احتوى من علامات",
+            "جزء من نص الأمر قابل للتنفيذ"
+          ],
+          [
+            "خطر SQL Injection",
+            "مقفول من الأساس",
+            "ثغرة مفتوحة بسرقة أو تعديل البيانات"
+          ],
+          [
+            "الأداء",
+            "خطة تنفيذ واحدة تتخزن وتتعاد",
+            "خطة جديدة لكل نص مختلف وتلوث للكاش"
+          ],
+          [
+            "التعامل مع الأنواع",
+            "أنواع محددة وتحويل آمن",
+            "أخطاء اقتباس وتواريخ وأعداد عشرية"
+          ],
+          [
+            "الصيانة",
+            "استعلام ثابت واضح القالب",
+            "نصوص مبنية بعلامات زائد صعبة القراءة والاختبار"
+          ]
+        ]
+      },
       "sortOrder": 6
     },
     {
@@ -785,6 +2344,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "tools",
         "productivity"
       ],
+      "sections": [
+        {
+          "title": "محادثة للتخطيط والشرح، محرر للتنفيذ",
+          "explanation": "أدوات الذكاء الاصطناعي للمطور مش نوع واحد، وكل نوع له مكان قوته. أدوات المحادثة زي ChatGPT وClaude وGemini ممتازة لما تكون لسه بتفكر: تفهم مفهوم جديد، تقارن بين حلين، تخطط لتصميم Feature، أو تشرح رسالة خطأ غامضة. أنت هنا بتتكلم بلغة طبيعية وبتاخد شرح وبدائل، وبعدين تقرر بنفسك. أما الأدوات اللي جوه المحرر زي Copilot وCursor فملعبها التنفيذ: إكمال كود وانت بتكتب، توليد دالة في سياق الملفات المفتوحة، تعديل أكثر من ملف، وكتابة Tests على كود موجود فعلًا. الفرق العملي إن أداة المحادثة مش شايفة مشروعك كله غالبًا، فممكن تقترح كود جميل لكنه لا يناسب أسماء الكلاسات أو نمط المشروع عندك، بينما أداة المحرر شايفة السياق المحلي فاقتراحاتها أقرب لطريقتك. القاعدة اللي تختصر عليك وقت: ابدأ بالمحادثة لما السؤال هو «أعمل إيه وليه؟»، وروح للمحرر لما السؤال بقى «نفّذ ده هنا». مثال يومي: تخطط لميزة Refresh Token Rotation في المحادثة وتفهم السيناريوهات، وبعدين تنفذها في المحرر ملف ملف. الخلط بين الدورين بيضيّع وقت: تنفيذ كبير من المحادثة يعني نسخ ولصق وتعديلات كتير، وتخطيط معماري جوه الإكمال التلقائي يعني قرارات متسرعة من غير ما تشوف الصورة الكاملة.",
+          "example": "Prompt تخطيط للمحادثة:\nأنا مطور .NET 8 وAngular. عايز أضيف Refresh Token Rotation بـ HttpOnly Cookie. اشرح الخطة في خطوات، واذكر حالات الحافة: إعادة استخدام توكن ملغي، انتهاء الجلسة، وتسجيل الخروج من كل الأجهزة. متكتبش كود دلوقتي.\n\nبعد اعتماد الخطة، في المحرر:\nنفّذ الخطوة الأولى فقط: كيان RefreshToken في طبقة Domain بنفس نمط التسمية في المشروع، من غير تعديل أي ملف تاني.",
+          "mistake": "غلطة شائعة: تطلب من أداة المحادثة «اكتب المشروع كله» وتنسخ مئات الأسطر من غير ما تفهمها، فتكتشف بعدين إنها لا تناسب بنية مشروعك. التصحيح: خطط في المحادثة، ونفّذ في المحرر على خطوات صغيرة تقدر تراجع كل واحدة فيها."
+        },
+        {
+          "title": "افهم واختبر أي كود مولّد قبل اعتماده",
+          "explanation": "النموذج اللغوي بيولّد كود شكله مقنع، لكنه مش بيتحقق منه زي ما أنت متخيل؛ هو بيتنبأ بأنسب نص، وممكن يستخدم دالة مش موجودة، أو نسخة قديمة من مكتبة، أو منطق يشتغل في الحالة العادية ويفشل في حالة حافة. عشان كده القاعدة الذهبية: الكود المولّد مسودة أولى، مش منتج نهائي. قبل ما تعتمده اسأل نفسك ثلاثة أسئلة: هل أنا فاهم كل سطر ولو حد سألني عنه هعرف أشرحه؟ هل بيتبع نمط المشروع في التسمية ومعالجة الأخطاء؟ وهل اختبرته فعليًا ببناء المشروع وتشغيل الـ Tests وتجربة السيناريو بإيدي؟ لو إجابة أي سؤال «لأ»، الكود لسه مش جاهز. ده مهم خصوصًا في كود السيكيورتي والمدفوعات وحذف البيانات، لأن غلطة صغيرة هناك تكلفتها كبيرة. في المقابل، في الكود النمطي زي DTO أو Mapping أو Test بسيط، المراجعة السريعة والاختبار كفاية. مع الوقت هتتعلم تميّز بين اقتراح «شكله صح» واقتراح «صح فعلًا»، ودي مهارة أساسية لأي مطور بيستخدم AI، لأن المسؤولية في النهاية مسؤوليتك أنت قدام الفريق والعميل، مش مسؤولية الأداة.",
+          "example": "قبل اعتماد أي كود مولّد، اطلب منه يشرح نفسه:\nاشرح الكود ده سطر سطر، وقولي: إيه الافتراضات اللي بنيت عليها؟ وإيه الحالات اللي ممكن يفشل فيها؟ وهل فيه دالة أو باكدج استخدمتها ممكن متكونش موجودة في .NET 8؟\n\nوبعدين عندك في المشروع:\ndotnet build\nوشغّل الـ Tests، وجرّب السيناريو بنفسك من Swagger أو الواجهة قبل الـ Commit.",
+          "mistake": "غلطة شائعة: الثقة العمياء لأن الكود «شكله احترافي» والتعليقات مقنعة، فيعدي للـ Commit من غير Build حتى. التصحيح: عامل الكود المولّد زي كود زميل جديد في الفريق؛ راجعه واختبره، ولو مش فاهم سطر فيه اسأل عنه أو احذفه."
+        },
+        {
+          "title": "لا أسرار ولا بيانات عملاء في أدوات خارجية",
+          "explanation": "أي نص بتلصقه في أداة ذكاء اصطناعي خارجية بيخرج بره حدود شركتك، وممكن يتحفظ أو يتراجع أو يظهر في سياقات تانية حسب سياسة الأداة وخطة الاشتراك. عشان كده ممنوع تلصق أسرار حقيقية: مفاتيح API، كلمات سر، Connection Strings، توكنات، أو بيانات عملاء زي أسماء وإيميلات وأرقام هواتف وبيانات مالية أو طبية. الخطر مش نظري؛ مفتاح اتسرب مرة واحدة ممكن يتلقط ويتستخدم في ثواني لو وصل لمكان عام. البديل سهل: استبدل القيم الحقيقية بقيم وهمية قبل اللصق، زي ما بتعمل في أمثلة الشرح. اكتب Server=YOUR_SERVER وPassword=*** وغيّر أسماء العملاء لأسماء تجريبية. كمان راجع ملفات الإعدادات قبل ما تبعتها، لأن appsettings ممكن يحتوي سر وانت مش واخد بالك. ولو شركتك عندها سياسة لاستخدام أدوات AI أو خطة مؤسسية بضمانات خصوصية، التزم بيها واسأل قبل ما تستخدم أداة جديدة في شغل العميل. القاعدة المختصرة: لو المعلومة ما ينفعش تتنشر على منتدى عام، ما ينفعش تتلصق في أداة خارجية من غير ضمانات واضحة. وتذكّر إن التنقيح عادة يومية صغيرة تمنع حوادث كبيرة، وإن الشك في أي معلومة معناه حذفها من النص قبل الإرسال لا بعد اكتشاف التسريب.",
+          "example": "بدل ما تلصق:\nConnectionStrings: Server=prod-db.company.com; Database=Clients; User Id=admin; Password=RealSecret123\n\nالصق نسخة منقّحة:\nConnectionStrings: Server=YOUR_SERVER; Database=YOUR_DB; User Id=YOUR_USER; Password=***\n\nونفس الفكرة لبيانات العميل: استبدل الاسم والإيميل الحقيقيين بـ «عميل تجريبي» و test@example.com، وخلي المشكلة التقنية زي ما هي.",
+          "mistake": "غلطة شائعة: لصق ملف appsettings.json أو .env كامل في المحادثة عشان «الأداة تفهم السياق»، فيتسرب مفتاح JWT أو كلمة سر الداتابيز. التصحيح: نقّح أي ملف قبل اللصق، ولو سر اتسرب فعلًا غيّره فورًا (Rotate) واعتبر القديم مكشوفًا."
+        },
+        {
+          "title": "راجع السيكيورتي والأداء بنفسك دايمًا",
+          "explanation": "النموذج بيكتب كود بيحل المشكلة اللي طلبتها، لكنه غالبًا مش بيفكر تلقائيًا في الصلاحيات والتحقق من المدخلات والأداء تحت ضغط حقيقي. ممكن يقترح Endpoint من غير فحص ملكية فيسمح لمستخدم يشوف بيانات غيره، أو استعلام EF Core بيجيب جدول كامل في الذاكرة، أو حلقة بتنده الداتابيز في كل تكرار فتعمل مشكلة N+1. دي مش عيوب في الأداة بقدر ما هي حدود: أنت اللي عارف سياق التهديدات وحجم البيانات ومتطلبات العمل. عشان كده بعد أي توليد، اعمل مراجعة مركزة على محورين. السيكيورتي: مين يقدر ينادي الكود ده؟ هل المدخلات متحققة في الباك إند؟ هل فيه سر مكشوف أو رسالة خطأ بتسرب تفاصيل؟ والأداء: كم استعلام هيتنفذ؟ هل البيانات بتتجاب كلها ولا بصفحات؟ هل فيه كاش مناسب ولا تكرار مكلف؟ لو طلبت من النموذج نفسه ينقد الكود من الزاويتين دول هيساعدك، لكن الحكم النهائي ليك. المطور القوي مش اللي بيولّد أسرع، لكن اللي بيعرف يلتقط الغلطة قبل ما توصل للإنتاج. ولو ضغط الوقت أجبرك على الاختيار، قدّم سلامة الصلاحيات والبيانات على سرعة التسليم، لأن إصلاح ثغرة بعد النشر أصعب وأغلى بكثير من مراجعة إضافية قبلها.",
+          "example": "Prompt نقد بعد التوليد:\nراجع الكود ده كمراجع سيكيورتي وأداء. دور تحديدًا على: غياب فحص الصلاحية أو الملكية، مدخلات غير متحقق منها، استعلامات N+1، جلب بيانات بلا حدود، وأسرار مكشوفة. رتب الملاحظات من الأخطر للأقل، واقترح إصلاح لكل واحدة.\n\nوبعد الإصلاح، اتأكد بنفسك: جرّب تنادي الـ Endpoint بحساب مستخدم تاني، وشوف عدد الاستعلامات في اللوج.",
+          "mistake": "غلطة شائعة: اعتبار إن الكود «اشتغل» معناه إنه آمن وسريع، فيطلع للإنتاج بثغرة صلاحيات أو استعلام بطيء. التصحيح: اختبار التشغيل خطوة أولى بس؛ بعده مراجعة سيكيورتي وأداء صريحة، خصوصًا في الـ Endpoints والاستعلامات."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين أدوات المحادثة وأدوات المحرر",
+        "headers": [
+          "وجه المقارنة",
+          "أداة محادثة (ChatGPT / Claude / Gemini)",
+          "أداة محرر (Copilot / Cursor)"
+        ],
+        "rows": [
+          [
+            "أقوى استخدام",
+            "تخطيط وشرح ومقارنة بدائل وفهم أخطاء",
+            "تنفيذ داخل المشروع وإكمال وتعديل ملفات"
+          ],
+          [
+            "معرفة سياق مشروعك",
+            "محدودة بما تلصقه بنفسك",
+            "شايفة الملفات المفتوحة وبنية المشروع"
+          ],
+          [
+            "شكل المخرجات",
+            "شرح وخطط وأمثلة تنسخها وتكيّفها",
+            "كود في مكانه مباشرة وDiff قابل للمراجعة"
+          ],
+          [
+            "أكبر خطر",
+            "كود لا يناسب نمط مشروعك أو نسخته",
+            "تعديلات واسعة تمر من غير مراجعة دقيقة"
+          ],
+          [
+            "إمتى تبدأ بيها",
+            "لما السؤال: أعمل إيه وليه؟",
+            "لما القرار اتاخد والسؤال: نفّذ هنا"
+          ]
+        ]
+      },
       "sortOrder": 1
     },
     {
@@ -813,6 +2433,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "prompt",
         "productivity"
       ],
+      "sections": [
+        {
+          "title": "سياق + مطلوب + قيود + شكل مخرجات + مثال",
+          "explanation": "جودة الرد اللي بتاخده من النموذج مرتبطة مباشرة بجودة الطلب اللي كتبته. الطلب الغامض زي «اكتب كود تسجيل دخول» بيجبر النموذج يخمّن: بأي لغة؟ أي Framework؟ فين التخزين؟ إيه قواعد السيكيورتي؟ والتخمين غالبًا مش هيطابق مشروعك. الوصفة العملية خمسة عناصر. السياق: أنت شغال على إيه، التقنيات والإصدارات ونمط المشروع. المطلوب: المهمة بدقة في جملة أو اتنين. القيود: اللي ممنوع أو لازم، زي «من غير مكتبات خارجية» أو «التحقق في الباك إند فقط». شكل المخرجات: عايز كود بس؟ شرح ثم كود؟ جدول مقارنة؟ وأخيرًا مثال لو عندك شكل متوقع للمدخلات والمخرجات، لأنه بيقلل الغموض جدًا. مش لازم تكتب مقال في كل مرة؛ في المهام الصغيرة سطرين يكفوا، لكن في المهام المهمة الخمس دقائق اللي هتستثمرهم في Prompt منظم هيوفروا عليك جولات تصحيح كتير. فكّر فيها زي ما بتكتب Task لزميل: كل ما كانت واضحة، رجع الشغل صح من أول مرة. وكلما كان الطلب أطول وأهم، زادت قيمة هذا التنظيم، لأنه يحوّل النموذج من مخمّن عام إلى مساعد يعمل داخل حدود مشروعك وقراراتك المعلنة بوضوح.",
+          "example": "Prompt جاهز للنسخ:\nالسياق: مشروع .NET 8 Clean Architecture وEF Core وSQL Server، والـ Controllers رفيعة والمنطق في Application Services.\nالمطلوب: اكتب خدمة إنشاء درس جديد مع التحقق من عدم تكرار الـ Slug.\nالقيود: من غير مكتبات خارجية، ورمي ConflictException عند التكرار، والتحقق من الصلاحية بره الخدمة.\nشكل المخرجات: الكود أولًا، وبعده شرح مختصر في خمسة أسطر.\nمثال: لو الـ Slug موجود يرجع خطأ 409 برسالة عربية واضحة.",
+          "mistake": "غلطة شائعة: طلب من سطر واحد غامض وبعدين لوم الأداة على رد عام لا يناسب المشروع. التصحيح: ادّي سياق وقيود وشكل مخرجات، خصوصًا الإصدارات ونمط البنية، وهتلاحظ الفرق من أول رد."
+        },
+        {
+          "title": "خطة قبل كود في المهام الكبيرة",
+          "explanation": "لما المهمة كبيرة، زي إضافة نظام صلاحيات أو إعادة هيكلة خدمة، طلب الكود مباشرة بيطلع حل طويل متشابك صعب تراجعه، ولو الاتجاه نفسه غلط هتضيّع وقت في إصلاح تفاصيل مبنية على أساس غلط. الأسلوب الأذكى مرحلتين: اطلب خطة أولًا من غير كود، راجعها وعدّلها، وبعدين نفّذ خطوة خطوة. الخطة الجيدة بتقسّم الشغل لخطوات صغيرة قابلة للاختبار، وبتوضح الملفات اللي هتتأثر والمخاطر وترتيب التنفيذ. في المرحلة دي تقدر تناقش البدائل: هل نستخدم Policy ولا فحص يدوي؟ هل نحتاج Migration؟ إيه أثر التغيير على البيانات الحالية؟ دي قرارات معمارية مكانها قبل الكود مش بعده. وبعد اعتماد الخطة، كل خطوة تنفيذ تبقى صغيرة: تبني، تختبر، وتراجع Diff محدود. كمان الخطة المكتوبة مفيدة لو هتكمل الشغل في جلسة تانية أو مع زميل، لأنها بتوثق القرار وأسبابه. القاعدة: لو المهمة هتلمس أكثر من ملفين أو فيها قرار تصميم، ابدأ بخطة. والخطة الجيدة كمان بتخلي تقدير الوقت أدق، لأنك شايف الخطوات والمخاطر قبل الالتزام، وتقدر توقف أو تغيّر الاتجاه في أي مرحلة من غير خسارة كبيرة.",
+          "example": "Prompt خطة قبل التنفيذ:\nعايز أضيف صلاحيات Admin وStudent لمنصة تعليمية .NET 8 وAngular. متكتبش كود دلوقتي. ادّيني خطة تنفيذ مرقمة: كل خطوة فيها الملفات المتأثرة، وطريقة اختبارها، والمخاطر. واذكر القرارات اللي محتاجة رأيي قبل ما نبدأ، زي مكان تخزين التوكن وطريقة حماية الـ Endpoints.\n\nبعد مراجعة الخطة:\nنفّذ الخطوة الأولى فقط، وبعدها وقف واعرض ملخص التغيير.",
+          "mistake": "غلطة شائعة: طلب تنفيذ Feature كبيرة دفعة واحدة، فيرجع كود ضخم لا تقدر تراجعه ولا تعرف أين بدأ الخطأ. التصحيح: خطة معتمدة أولًا، ثم خطوات صغيرة كل واحدة ببناء واختبار قبل اللي بعدها."
+        },
+        {
+          "title": "اطلب نقد الحل وحالات الحافة",
+          "explanation": "النموذج بطبيعته بيقدم حلًا واثقًا، ولو اكتفيت بأول حل ممكن تفوتك حالات حافة مهمة: مدخلات فارغة، تكرار متزامن، انتهاء مهلة، بيانات قديمة بشكل مختلف، أو مستخدم بيحاول يتجاوز الصلاحيات. الحيلة البسيطة إنك تطلب منه ينقد حله بنفسه. اسأله: إيه اللي ممكن يبوظ؟ إيه الافتراضات الضمنية؟ إيه البديل الأبسط؟ وإمتى الحل ده يبقى اختيار غلط؟ هتتفاجئ بكم الملاحظات المفيدة اللي بتظهر لما تغيّر زاوية السؤال من «اكتب الحل» إلى «هاجم الحل». ده مفيد خصوصًا قبل اعتماد قرار معماري أو كود سيكيورتي، لأنه بيحاكي مراجعة زميل خبرة. لكن خليك واعي إن النقد نفسه ممكن يبالغ أو يقترح تعقيد مالوش لازمة؛ دورك تقيّم كل ملاحظة حسب سياقك الحقيقي وحجم مشروعك. مش كل حالة نظرية تستاهل كود إضافي. الهدف مش كمال مطلق، الهدف إن القرارات المهمة تتاخد وانت شايف المخاطر، مش تكتشفها في الإنتاج. ودوّن الملاحظات اللي قبلتها ورفضتها وأسبابك، لأن ده بيبني خبرتك في الحكم على الحلول وبيخلي مراجعاتك الجاية أسرع وأدق مع كل مرة تكرر فيها الأسلوب.",
+          "example": "Prompt نقد جاهز:\nده الحل اللي اقترحته. دلوقتي انقده بصراحة: اذكر خمس حالات حافة ممكن يفشل فيها، وافتراضات ضمنية اعتمدت عليها، ومخاطر سيكيورتي أو أداء، وبديلًا أبسط لو موجود. رتب النقاط حسب الخطورة، وقولي أيها يستاهل إصلاح فوري وأيها ممكن يتأجل في مشروع صغير.",
+          "mistake": "غلطة شائعة: قبول أول حل لأنه «يبدو منطقيًا» من غير سؤال عن حالات الحافة، فتظهر المشاكل مع أول مستخدم حقيقي. التصحيح: اجعل طلب النقد خطوة ثابتة بعد أي حل مهم، وقيّم الملاحظات بعقلك قبل تنفيذها."
+        },
+        {
+          "title": "الصق الخطأ كاملًا مع الكود المحيط",
+          "explanation": "لما تواجه خطأ وتطلب مساعدة، أكبر عامل بيحدد جودة الإجابة هو المعلومات اللي بتديها. قول «الكود مش شغال» بيخلي النموذج يخمّن من عشرات الاحتمالات. أما لصق رسالة الخطأ كاملة مع الـ Stack Trace، والكود المحيط بمكان الخطأ، وما جرّبته بالفعل، فبيحوّل التخمين لتشخيص. الـ Stack Trace بيقول أين وقع الخطأ بالضبط ونوعه، والكود المحيط بيكشف السياق: القيم اللي داخلة، وترتيب الاستدعاءات، والإعدادات ذات الصلة. اذكر كمان إمتى بيظهر الخطأ: عند الإقلاع؟ مع مستخدم معين؟ بعد تغيير أخير؟ واذكر الإصدارات لأن حل مشكلة في إصدار ممكن يختلف عن غيره. في نفس الوقت، نقّح أي أسرار أو بيانات عملاء من النص قبل اللصق. واطلب تفسير السبب الجذري مش مجرد إصلاح سريع، عشان تتعلم وما يتكررش الخطأ. لو الإصلاح المقترح لم ينجح، ارجع بالنتيجة الجديدة بدل ما تبدأ محادثة من الصفر، لأن تراكم السياق بيقرّب التشخيص. ولو الخطأ متقطع بيظهر ويختفي، اذكر عدد مرات حدوثه والظروف المحيطة به، لأن التقطع نفسه معلومة تشخيصية مهمة قد تشير لتزامن أو حالة بيانات خاصة.",
+          "example": "قالب طلب تشخيص:\nالبيئة: .NET 8، EF Core، SQL Server، Angular 17.\nالمشكلة: عند تسجيل الدخول يرجع 401 رغم صحة كلمة السر.\nرسالة الخطأ والـ Stack Trace كاملين: (الصق هنا بعد تنقيح الأسرار)\nالكود المحيط: (دالة تسجيل الدخول وإعدادات JWT من غير المفتاح)\nاللي جرّبته: تأكدت من وجود المستخدم في الداتابيز.\nالمطلوب: اشرح السبب الجذري الأرجح، وخطوات تحقق مرتبة، ثم الإصلاح.",
+          "mistake": "غلطة شائعة: لصق سطر واحد من رسالة الخطأ من غير سياق، أو لصق الكود كله من غير رسالة الخطأ. التصحيح: الخطأ كاملًا زائد الكود المحيط زائد ما جرّبته، مع تنقيح الأسرار، وستحصل على تشخيص بدل تخمين."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين Prompt قصير وPrompt منظم",
+        "headers": [
+          "وجه المقارنة",
+          "Prompt قصير غامض",
+          "Prompt منظم"
+        ],
+        "rows": [
+          [
+            "مثال",
+            "اكتب كود تسجيل دخول",
+            "سياق وقيود وشكل مخرجات ومثال متوقع"
+          ],
+          [
+            "اعتماد النموذج على التخمين",
+            "عالٍ: يخمّن اللغة والبنية والسيكيورتي",
+            "منخفض: القرارات المهمة محددة سلفًا"
+          ],
+          [
+            "عدد جولات التصحيح",
+            "كثير غالبًا حتى يناسب مشروعك",
+            "أقل، وغالبًا صالح من أول أو ثاني مرة"
+          ],
+          [
+            "الوقت المستثمر مقدمًا",
+            "ثوانٍ",
+            "دقائق في المهام المهمة"
+          ],
+          [
+            "أنسب استخدام",
+            "أسئلة سريعة وتجارب صغيرة",
+            "مهام حقيقية في مشروع قائم"
+          ]
+        ]
+      },
       "sortOrder": 2
     },
     {
@@ -841,6 +2522,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "copilot",
         "cursor"
       ],
+      "sections": [
+        {
+          "title": "مهام نمطية وTests وشرح كود قديم = ملعبه",
+          "explanation": "مساعد المحرر بيبدع في المهام النمطية المتكررة اللي شكلها معروف وسياقها واضح. أمثلة يومية: توليد DTO من كيان موجود، كتابة Mapping بين كلاسين، إنشاء CRUD بنفس نمط باقي المشروع، تحويل بيانات لجدول في Angular، أو كتابة Unit Tests لدالة جاهزة بتغطي الحالات العادية والحافة. كمان شرح الكود القديم من أقوى استخداماته: تفتح ملف كتبه حد تاني من سنين وتطلب ملخصًا لما يفعله ومدخلاته ومخاطر تعديله، فتختصر ساعات قراءة. السر إن النموذج شايف أمثلة حية من مشروعك فيقلّد النمط بدل ما يخترع نمطًا غريبًا. في المقابل، القرارات المعمارية والمنطق التجاري المعقد والسيكيورتي الحساسة مش ملعبه وحده؛ دي محتاجة تفكيرك ومراجعتك العميقة. القاعدة العملية: فوّض التكرار والنمطي للمساعد، واحتفظ بالقرار والحكم لنفسك. لو لقيت نفسك بتكتب كودًا شبه اللي كتبته عشر مرات قبل كده، دي إشارة إن المهمة مناسبة للتفويض مع مراجعة سريعة. وبعد كل مهمة نمطية ينجزها المساعد، راجع الناتج بعين سريعة وتأكد إنه اتبع نمط المشروع فعلًا، فالسرعة لا تعني التنازل عن الاتساق أو الجودة.",
+          "example": "طلبات جاهزة داخل المحرر:\n1) اكتب Unit Tests لدالة حساب الخصم دي، وغطي: صفر، قيمة سالبة، وحد أقصى للخصم.\n2) اشرح الملف ده: بيعمل إيه، مين بيناديه، وإيه أخطر حاجة لو عدّلته.\n3) اعمل DTO وMapping لكيان Lesson بنفس نمط TrackDto الموجود في المشروع.\n4) حوّل القائمة دي لجدول Angular بنفس ستايل صفحة الدروس الحالية.",
+          "mistake": "غلطة شائعة: استخدام المساعد في قرار معماري حساس وقبول اقتراحه لأنه سريع، بينما إهماله في المهام النمطية المملة. التصحيح: اعكس المعادلة؛ فوّض النمطي والمتكرر، وخد وقتك في القرارات اللي أثرها طويل."
+        },
+        {
+          "title": "Commit قبل تعديل كبير، ومراجعة Diff سطر سطر",
+          "explanation": "أخطر لحظة مع مساعد المحرر هي التعديل متعدد الملفات: تطلب تغييرًا فيلمس عشرة ملفات، وبعضها تعديلات جانبية لم تطلبها، ولو قبلتها كلها دفعة واحدة ممكن تكسر حاجة وانت مش عارف أين. الحماية تبدأ قبل التعديل: اعمل Commit لحالتك الحالية المستقرة، عشان أي تجربة تقدر ترجع منها بنظافة. بعد التعديل، راجع الـ Diff ملف ملف وسطر سطر، واسأل عن كل تغيير: هل طلبته؟ هل أفهمه؟ هل له أثر جانبي؟ ارفض أو عدّل اللي مش مقتنع بيه بدل قبول الحزمة كلها. دي نفس مهارة مراجعة Pull Request من زميل، والفرق إن الزميل هنا سريع جدًا وواثق جدًا. كمان قسّم التعديلات الكبيرة لطلبات أصغر؛ تعديل في ملفين تراجعه بدقة أفضل من تعديل في عشرين ملفًا تتصفحه على عجل. مع الوقت هتبني إحساسًا بأنواع التعديلات اللي المساعد بيغلط فيها في مشروعك، فتركز مراجعتك عليها. السرعة الحقيقية مش في قبول كل شيء، لكن في عدم قضاء يوم في تتبع كسر سببه تعديل لم تراجعه. ولو التعديل لمس منطقًا حساسًا، اطلب من المساعد شرح سبب كل تغيير قبل قبوله، فالشرح الواضح علامة فهم، والعجز عنه علامة تحذير تستحق التوقف.",
+          "example": "سير عمل آمن قبل أي تعديل كبير:\ngit add -A && git commit -m \"checkpoint before AI refactor\"\n\nاطلب التعديل، ثم راجع:\ngit diff --stat\nوافتح كل ملف متغير وراجع أسطره. لو التعديل لم يعجبك:\ngit restore .\nوترجع لنقطة الأمان فورًا.",
+          "mistake": "غلطة شائعة: قبول تعديل متعدد الملفات بضغطة واحدة من غير قراءة الـ Diff، ثم اكتشاف كسر غامض بعد أيام. التصحيح: Commit أمان قبل التعديل، ومراجعة سطر سطر بعده، ورفض أي تغيير لا تفهم سببه."
+        },
+        {
+          "title": "بناء وتيست بعد كل تعديل مولّد",
+          "explanation": "الكود المولّد ممكن يكون شكله سليم لكنه لا يبنى أصلًا: دالة باسم غلط، Import ناقص، أو نوع بيانات لا يطابق. وممكن يبنى لكنه يكسر سلوكًا موجودًا. عشان كده بعد كل تعديل مولّد، ولو صغير، شغّل البناء والـ Tests فورًا قبل ما تكمل فوقه. الاكتشاف المبكر بيخلي الإصلاح رخيصًا لأنك عارف آخر تغيير حصل، بينما تراكم خمسة تعديلات فوق بعض بيحوّل أي كسر لغز. في مشروع .NET وAngular ده معناه dotnet build وتشغيل Tests الباك، وng build أو Tests الفرونت حسب مكان التعديل، وتجربة يدوية سريعة للسيناريو المتأثر. لو المشروع معندوش Tests كفاية، دي فرصة تستخدم المساعد نفسه لكتابة Tests للمناطق اللي بيعدلها، فتبني شبكة أمان مع الوقت. ولو البناء فشل، الصق الخطأ كاملًا للمساعد مع الكود المحيط بدل التخمين. القاعدة الذهبية: لا تبنِ فوق تعديل لم تتحقق منه؛ كل خطوة صغيرة مختبرة أسرع في المجموع من قفزة كبيرة غامضة. واجعل نتيجة البناء والاختبارات جزءًا من روتينك الثابت لا خطوة اختيارية عند الشك، لأن الانضباط الصغير المتكرر هو ما يمنع تراكم الكسور الصامتة في المشروع.",
+          "example": "بعد كل تعديل مولّد شغّل:\ndotnet build\nوشغّل اختبارات الباك إن وجدت، وفي الفرونت:\nng build\n\nلو ظهر خطأ، ارجع للمساعد بهذا القالب:\nبعد تعديلك ظهر الخطأ التالي كاملًا: (الصق الخطأ)\nوالكود المحيط: (الصق الدالة)\nاشرح السبب وأصلحه من غير تغيير سلوك باقي الكود.",
+          "mistake": "غلطة شائعة: تجميع تعديلات مولّدة كثيرة ثم البناء مرة واحدة، فتظهر أخطاء متداخلة لا تعرف مصدرها. التصحيح: بناء واختبار بعد كل تعديل، وإصلاح فوري قبل الانتقال للخطوة التالية."
+        },
+        {
+          "title": "ملف تعليمات بقواعد مشروعك يوجه المساعد",
+          "explanation": "المساعد لا يعرف قواعد مشروعك إلا لو قلتها له، ومن غيرها هيقترح أسلوبًا عامًا قد يخالف اتفاقات فريقك: تسمية مختلفة، معالجة أخطاء مغايرة، أو مكتبة لا تستخدمونها. الحل ملف تعليمات داخل المشروع، تدعمه أغلب أدوات المحرر بصيغ مختلفة، تكتب فيه باختصار: التقنيات والإصدارات، بنية المشروع وطبقاته، قواعد التسمية، أسلوب معالجة الأخطاء، ما هو ممنوع، وكيف تُشغّل الاختبارات. كده كل طلب جديد يبدأ من سياق صحيح بدل ما تكرر نفس التوجيهات في كل محادثة. اكتب التعليمات كقواعد عملية قصيرة لا كمقال طويل، وحدّثها كلما تغير قرار مهم في المشروع. مثال: «المنطق في Application Services والـ Controllers رفيعة»، «لا مكتبات جديدة من غير موافقة»، «كل Endpoint حساس له فحص صلاحية وملكية». الفائدة بتظهر في اتساق المخرجات وتقليل جولات التصحيح، خصوصًا لما أكثر من مطور في الفريق يستخدم المساعد. اعتبر الملف ده دليل أسلوب للمساعد زي ما عندك دليل أسلوب للبشر. وراجع الملف كل فترة واحذف القواعد القديمة، لأن تعليمات متناقضة أو منتهية الصلاحية تربك المساعد وتعيد إنتاج أخطاء تجاوزها المشروع من زمان.",
+          "example": "نموذج محتوى ملف تعليمات:\nالمشروع: منصة تعليمية، .NET 8 Clean Architecture وAngular 17 Standalone.\nقواعد:\n- المنطق في Application Services، والـ Controllers رفيعة.\n- لا أسرار في الكود أو الفرونت، والمفاتيح من الإعدادات أو البيئة.\n- كل Endpoint حساس: فحص صلاحية وملكية في الباك إند.\n- لا تضف مكتبات جديدة من غير ما تقترحها وتستنى موافقة.\n- بعد أي تعديل: شغّل البناء والاختبارات واعرض ملخص الـ Diff.",
+          "mistake": "غلطة شائعة: تكرار نفس التوجيهات في كل Prompt أو ترك المساعد يخمّن أسلوب المشروع فيقترح نمطًا غريبًا كل مرة. التصحيح: وثّق القواعد مرة واحدة في ملف تعليمات وحدّثه مع تطور المشروع."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين الإكمال التلقائي وChat المحرر والتعديل متعدد الملفات",
+        "headers": [
+          "وجه المقارنة",
+          "إكمال تلقائي",
+          "Chat وتعديل متعدد الملفات"
+        ],
+        "rows": [
+          [
+            "طبيعة العمل",
+            "اقتراح أسطر أثناء الكتابة",
+            "مهمة كاملة بلغة طبيعية عبر ملفات"
+          ],
+          [
+            "حجم التغيير",
+            "صغير وموضعي غالبًا",
+            "ممكن يلمس ملفات كثيرة دفعة واحدة"
+          ],
+          [
+            "مستوى المراجعة المطلوب",
+            "نظرة سريعة قبل القبول",
+            "مراجعة Diff سطر سطر وبناء واختبار"
+          ],
+          [
+            "أنسب استخدام",
+            "كود نمطي ومتكرر وانت عارف الاتجاه",
+            "Feature أو Refactor محدد النطاق"
+          ],
+          [
+            "أكبر خطر",
+            "قبول اقتراح خاطئ على عجل",
+            "تعديلات جانبية غير مطلوبة تمر بصمت"
+          ]
+        ]
+      },
       "sortOrder": 3
     },
     {
@@ -869,6 +2611,72 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "api",
         "integration"
       ],
+      "sections": [
+        {
+          "title": "المفتاح في الباك إند فقط، أبدًا في الفرونت",
+          "explanation": "مفتاح API الخاص بخدمة الذكاء الاصطناعي سر بفلوس: من يملكه يقدر يستخدم حسابك ويستهلك رصيدك. لو حطيته في كود Angular أو تطبيق موبايل، فهو عمليًا منشور، لأن أي حد يقدر يفتح ملفات الفرونت في المتصفح أو يفك حزمة التطبيق ويستخرجه في دقائق، مهما حاولت تخفيه بتشفير أو تقسيم. القاعدة إذن صارمة: المفتاح يعيش في الباك إند فقط، داخل متغيرات بيئة أو مخزن أسرار، ولا يدخل Git ولا ملفات الإعدادات المرفوعة. الفرونت ينادي الـ API بتاعك أنت، وباك إندك يتحقق من هوية المستخدم وصلاحياته وحدوده، ثم ينادي خدمة النموذج بالمفتاح، ويرجع النتيجة. كده تقدر تتحكم مين يستخدم الميزة وكم مرة، وتغيّر المفتاح أو المزود من غير تحديث الفرونت. ولو مفتاح اتسرب في أي وقت، اعتبره مكشوفًا وبدّله فورًا من لوحة المزود. دي نفس قاعدة أي سر في مشروعك: العميل بيئة غير موثوقة، والأسرار مكانها السيرفر. وطبّق نفس القاعدة على بيئات التطوير والاختبار بمفاتيح منفصلة محدودة الصلاحية، عشان أي تسريب في بيئة جانبية لا يهدد حساب الإنتاج أو بياناته الحقيقية.",
+          "example": "نداء النموذج من الباك إند في C#:\nvar apiKey = configuration[\"Ai:ApiKey\"];\nusing var request = new HttpRequestMessage(HttpMethod.Post, \"https://api.provider.example/v1/chat\");\nrequest.Headers.Authorization = new AuthenticationHeaderValue(\"Bearer\", apiKey);\nrequest.Content = JsonContent.Create(new { model = \"MODEL_NAME\", messages = new[] { new { role = \"user\", content = prompt } } });\nvar response = await httpClient.SendAsync(request, ct);\nresponse.EnsureSuccessStatusCode();\n\nوالمفتاح نفسه ييجي من متغير بيئة Ai__ApiKey على السيرفر، مش من الكود.",
+          "mistake": "غلطة شائعة: وضع مفتاح API في environment.ts في Angular بحجة إنه «مخفي في البناء»، فيستخرجه أي زائر ويستهلك رصيدك. التصحيح: الفرونت ينادي باك إندك فقط، والمفتاح في أسرار السيرفر، وبدّله فورًا لو تسرب."
+        },
+        {
+          "title": "Rate Limit وسقف تكلفة ومراقبة Tokens",
+          "explanation": "خدمات النماذج بتتحاسب غالبًا بعدد الـ Tokens، يعني حجم النص الداخل والخارج، فكل طلب له تكلفة حقيقية. من غير حدود، مستخدم واحد أو خطأ في كودك ممكن يولّد آلاف الطلبات ويستنزف ميزانيتك في ساعات. الحماية طبقات. أولًا Rate Limit على الـ Endpoint بتاعك: عدد طلبات مسموح لكل مستخدم أو IP في الدقيقة. ثانيًا سقف عملي: حد أقصى لطول المدخلات والمخرجات، وميزانية شهرية وتنبيه عند الاقتراب منها من لوحة المزود. ثالثًا مراقبة: سجّل لكل طلب عدد Tokens والتكلفة التقريبية والمستخدم، عشان تعرف أين تروح الميزانية وتكتشف الإساءة بدري. رابعًا تصميم يقلل الهدر: لا تبعت سياقًا ضخمًا في كل طلب لو يكفي ملخص، وخزّن نتائج الأسئلة المتكررة في كاش. كمان فرّق بين خطط المستخدمين: المجاني له حد أقل من المدفوع. الفكرة إن ميزة AI منتج له تكلفة متغيرة، ولازم تدار كمنتج لا كتجربة مفتوحة. وراجع أرقام الاستهلاك أسبوعيًا في البداية، لأن أنماط الاستخدام الحقيقية غالبًا تختلف عن توقعاتك، وتعديل الحدود مبنيًا على بيانات أفضل من التخمين.",
+          "example": "إعدادات عملية في الباك إند:\n- Rate Limit: عشر طلبات AI في الدقيقة لكل مستخدم مسجل.\n- حد أقصى لطول الـ Prompt: 4000 حرف، ورفض ما زاد برسالة واضحة.\n- تسجيل لكل طلب: UserId وTokens المدخلات والمخرجات والزمن.\n- تنبيه ميزانية عند 70% و90% من السقف الشهري.\n- كاش لإجابات الأسئلة المتكررة بدل نداء النموذج كل مرة.",
+          "mistake": "غلطة شائعة: إطلاق ميزة AI من غير أي حد استخدام، فيستهلك مستخدم أو بوت الرصيد كله. التصحيح: Rate Limit وسقف تكلفة ومراقبة Tokens من أول يوم، لا بعد أول فاتورة مفاجئة."
+        },
+        {
+          "title": "Streaming للردود الطويلة",
+          "explanation": "لما تطلب من النموذج ردًا طويلًا، الانتظار حتى يكتمل كله ممكن ياخد ثواني طويلة يحس فيها المستخدم إن التطبيق علّق. الـ Streaming بيحل ده بعرض الرد تدريجيًا وهو بيتولد، كلمة ورا كلمة، زي ما بتشوف في تطبيقات المحادثة. التجربة أسرع نفسيًا حتى لو الزمن الكلي نفسه، والمستخدم يقدر يبدأ القراءة أو يوقف الرد لو مش في الاتجاه المطلوب. تقنيًا، الباك إند يستقبل أجزاء الرد من المزود ويمررها للفرونت أول بأول، غالبًا عبر Server-Sent Events أو WebSocket، والفرونت يضيف كل جزء للنص المعروض. انتبه لتفاصيل مهمة: التعامل مع انقطاع الاتصال في المنتصف، وإلغاء الطلب لما المستخدم يقفل الصفحة عشان ما تدفعش تكلفة رد لن يقرأه أحد، وعرض حالة تحميل واضحة قبل أول جزء. مش كل ميزة محتاجة Streaming؛ الردود القصيرة أو المهيكلة كـ JSON أنسب لها طلب عادي. استخدمه لما الرد طويل والمستخدم منتظر يقرأ. واختبر تجربة البث على اتصال بطيء أيضًا، لأن مستخدميك الحقيقيين لا يملكون دائمًا شبكة سريعة، والتعامل الرشيق مع التأخير جزء من جودة الميزة نفسها.",
+          "example": "فكرة التنفيذ باختصار:\nالباك إند: ينادي المزود بوضع البث، ويقرأ الأجزاء تباعًا، ويرسل كل جزء للفرونت فور وصوله عبر Server-Sent Events، مع تمرير CancellationToken عشان الإلغاء يوقف التوليد.\nالفرونت في Angular: يشترك في البث ويضيف كل جزء لمتغير العرض، ويعرض زر إيقاف يلغي الاشتراك.\nوعند الانقطاع: اعرض ما وصل مع رسالة إن الرد لم يكتمل وزر إعادة محاولة.",
+          "mistake": "غلطة شائعة: انتظار الرد الكامل لشرح طويل فيبدو التطبيق متجمدًا، أو بث من غير إلغاء فيستمر التوليد والدفع بعد إغلاق الصفحة. التصحيح: Streaming للردود الطويلة مع إلغاء فعلي عند مغادرة المستخدم."
+        },
+        {
+          "title": "تحقق من شكل المخرجات، النموذج ممكن يهلوس",
+          "explanation": "النموذج ممكن يهلوس: يخترع معلومة بثقة، أو يرجع JSON ناقص حقل، أو قيمة خارج القيم المسموحة، خصوصًا مع مدخلات غريبة. لو تطبيقك بيستهلك المخرجات برمجيًا، زي تصنيف تذكرة دعم أو استخراج بيانات من نص، فلازم تعامل مخرجات النموذج كمدخلات غير موثوقة وتتحقق منها قبل أي استخدام. اطلب شكلًا محددًا صراحة في الـ Prompt، واستخدم إمكانيات المخرجات المهيكلة لو المزود يوفرها، ثم تحقق في الكود: هل JSON صالح؟ هل الحقول المطلوبة موجودة؟ هل القيم ضمن النطاق المسموح؟ لو التحقق فشل، عندك خيارات: إعادة محاولة واحدة بطلب تصحيح، أو قيمة افتراضية آمنة، أو تحويل الحالة لمراجعة بشرية. ولا تنفذ أبدًا كودًا أو أوامر جاية من النموذج مباشرة، ولا تعرض مخرجاته في الواجهة كـ HTML خام. كمان سجّل الحالات الفاشلة عشان تحسّن الـ Prompt مع الوقت. القاعدة: النموذج يقترح، وكودك يتحقق ويقرر. وكلما زادت حساسية القرار المبني على المخرجات، زادت الحاجة لمراجعة بشرية أو قواعد تحقق أشد، فليس كل استخدام يستحق نفس مستوى الثقة أو الأتمتة.",
+          "example": "تحقق عملي بعد استلام رد النموذج:\nاطلب في الـ Prompt: أرجع JSON فقط بالشكل {\"category\": \"billing|technical|other\", \"priority\": 1}\nوفي الباك إند:\n- حاول تحليل JSON، ولو فشل اعتبره ردًا غير صالح.\n- اتأكد إن category ضمن القيم الثلاث وpriority بين 1 و5.\n- لو أي تحقق فشل: أعد المحاولة مرة واحدة، ثم حوّل التذكرة لتصنيف يدوي وسجّل الحالة.",
+          "mistake": "غلطة شائعة: الثقة إن النموذج «هيرجع JSON سليم دايمًا» وبناء منطق حساس على مخرجاته من غير تحقق، فينهار التطبيق أو يتصرف غلط عند أول هلوسة. التصحيح: تحقق صارم من الشكل والقيم وخطة بديلة عند الفشل."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين API جاهز ونموذج محلي",
+        "headers": [
+          "وجه المقارنة",
+          "API جاهز من مزود",
+          "نموذج محلي على سيرفرك"
+        ],
+        "rows": [
+          [
+            "بداية الاستخدام",
+            "مفتاح ونداء HTTP وتشتغل فورًا",
+            "تجهيز سيرفر قوي وتثبيت وضبط النموذج"
+          ],
+          [
+            "التكلفة",
+            "حسب الاستخدام والـ Tokens",
+            "تكلفة أجهزة وتشغيل ثابتة غالبًا"
+          ],
+          [
+            "الخصوصية",
+            "البيانات تخرج لمزود خارجي",
+            "البيانات تفضل داخل بنيتك"
+          ],
+          [
+            "الجودة والقدرات",
+            "نماذج قوية محدثة باستمرار",
+            "حسب حجم النموذج اللي تقدر تشغله"
+          ],
+          [
+            "التشغيل والصيانة",
+            "المزود مسؤول عن البنية والتوسع",
+            "أنت مسؤول عن الأداء والتحديث والأعطال"
+          ],
+          [
+            "أنسب بداية",
+            "أغلب المنتجات والفرق الصغيرة",
+            "بيانات شديدة الحساسية أو حجم ضخم ثابت"
+          ]
+        ]
+      },
       "sortOrder": 4
     },
     {
@@ -897,6 +2705,72 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "rag",
         "agents"
       ],
+      "sections": [
+        {
+          "title": "RAG = استرجاع من بياناتك + إجابة بمصدر",
+          "explanation": "النموذج العام يعرف معلومات عامة لحد تاريخ تدريبه، لكنه لا يعرف مستندات شركتك ولا دروس منصتك ولا سياساتك الداخلية، ولو سألته عنها ممكن يهلوس إجابة مقنعة وغلط. فكرة RAG، أي الاسترجاع المعزز بالتوليد، بتحل ده بخطوتين. أولًا الاسترجاع: نحوّل مستنداتك لأجزاء صغيرة ونحسب لكل جزء تمثيلًا عدديًا اسمه Embedding يلتقط معناه، ونخزنه في قاعدة بحث دلالي؛ ولما ييجي سؤال، نبحث عن الأجزاء الأقرب معنى للسؤال لا الأقرب لفظًا فقط. ثانيًا التوليد: نبعت السؤال مع الأجزاء المسترجعة للنموذج ونطلب منه يجاوب منها فقط ويذكر مصدر كل معلومة. كده الإجابة مبنية على بياناتك وقابلة للتحقق، وتحديث المعرفة يبقى بتحديث المستندات لا بإعادة تدريب نموذج. جودة النظام تعتمد على جودة التقطيع والاسترجاع بقدر اعتمادها على النموذج؛ لو الاسترجاع جاب أجزاء غلط، الإجابة هتكون غلط مهما كان النموذج قويًا. ابدأ صغيرًا: مجموعة مستندات محدودة وأسئلة اختبار تقيس بيها دقة الإجابات قبل التوسع. وقِس النجاح بأسئلة حقيقية من مستخدميك لا بأسئلة مخترعة سهلة، لأن جودة الاسترجاع الحقيقية تظهر فقط أمام صياغات متنوعة وطلبات غير متوقعة من الواقع.",
+          "example": "سيناريو عملي لمنصة تعليمية:\nالمستخدم يسأل: إزاي أعمل Refresh Token Rotation؟\nالنظام يبحث دلاليًا في الدروس ويرجع أجزاء من درس السيكيورتي ودرس JWT.\nالـ Prompt للنموذج: جاوب من النصوص التالية فقط، واذكر اسم الدرس مصدرًا لكل نقطة، ولو الإجابة مش موجودة قول لا أعرف.\nالمستخدم يشوف إجابة موثقة بروابط للدروس بدل إجابة عامة من ذاكرة النموذج.",
+          "mistake": "غلطة شائعة: توقع إن RAG سحر بيصلح بيانات مبعثرة، أو السماح للنموذج يجاوب من عنده لو الاسترجاع فشل. التصحيح: نظّم المستندات وقطّعها كويس، والزم النموذج بالمصادر وبقول «لا أعرف» عند غيابها."
+        },
+        {
+          "title": "قيّد الاسترجاع بصلاحيات المستخدم",
+          "explanation": "أخطر غلطة في أنظمة RAG إن البحث الدلالي يسترجع من كل المستندات بصرف النظر عن صلاحية السائل، فيتسرب محتوى خاص عبر إجابة تبدو بريئة. تخيل موظفًا يسأل عن رواتب أو عميلًا يسأل عن بيانات عميل آخر؛ لو الأجزاء المسترجعة شملت مستندات لا يحق له رؤيتها، النموذج هيعيد صياغتها له بكل بساطة. الحماية لازم تكون قبل التوليد لا بعده: كل جزء مستند يتخزن مع بيانات وصفية عن مالكه وصلاحيات الوصول إليه، وعملية الاسترجاع تفلتر بنطاق المستخدم الحالي، زي معرف العميل أو دوره أو مجموعته، بحيث لا تصل الأجزاء المحظورة للنموذج أصلًا. لا تعتمد على تعليمة في الـ Prompt زي «لا تكشف بيانات الآخرين»، لأنها ليست حد أمان حقيقيًا وممكن تُتجاوز بصياغة ذكية. نفس مبدأ أي Endpoint عندك: التحقق من الصلاحية في الباك إند على مستوى البيانات. واختبر النظام بأسئلة خبيثة من حسابات مختلفة الصلاحيات قبل الإطلاق، وسجّل ما تم استرجاعه لكل إجابة عشان تقدر تراجع أي تسريب. ووثّق نموذج الصلاحيات ده وشاركه مع فريقك، لأن أي مطور يضيف مصدر بيانات جديدًا لازم يفهم إن الفلترة شرط أساسي لا تحسين اختياري يمكن تأجيله.",
+          "example": "تصميم آمن للاسترجاع:\nكل جزء مستند يتخزن مع: TenantId وOwnerId وAllowedRoles.\nعند السؤال، الباك إند يبني فلترًا من هوية المستخدم المسجل: TenantId يساوي عميله، والدور ضمن المسموح.\nالبحث الدلالي يشتغل داخل النطاق المفلتر فقط، وبعدين الأجزاء الناتجة تروح للنموذج.\nواختبار قبول: حساب Student يسأل عن محتوى Admin فقط، ولازم الإجابة تكون لا توجد معلومات متاحة.",
+          "mistake": "غلطة شائعة: استرجاع من كل المستندات والاعتماد على الـ Prompt لمنع التسريب، فيكشف النموذج بيانات لا يحق للمستخدم رؤيتها. التصحيح: فلترة الصلاحيات في طبقة الاسترجاع نفسها قبل وصول أي جزء للنموذج."
+        },
+        {
+          "title": "Agent بأدوات محدودة وموافقة قبل الأفعال الخطرة",
+          "explanation": "الـ Agent خطوة أبعد من المحادثة: النموذج لا يجاوب فقط، لكنه يقرر استخدام أدوات تنفذ أفعالًا، زي البحث في الداتابيز أو إنشاء تذكرة أو إرسال إيميل، ويربط نتائجها حتى يكمل المهمة. القوة دي مفيدة في مهام متعددة الخطوات، لكنها خطرة لو الأدوات واسعة الصلاحية، لأن خطأ فهم واحد ممكن يتحول لحذف بيانات أو إرسال خاطئ لعميل. التصميم الآمن يقوم على أقل صلاحية ممكنة: ادّي الـ Agent أدوات محددة ضيقة، زي «ابحث عن درس» و«أنشئ مسودة» بدل «نفّذ SQL حر» أو «احذف سجل». وفرّق بين أفعال القراءة الآمنة وأفعال الكتابة المؤثرة؛ الثانية خصوصًا الخطرة أو غير القابلة للتراجع تحتاج موافقة بشرية صريحة قبل التنفيذ، يعرض فيها النظام ما سيفعله بالضبط. كمان تحقق في الباك إند من صلاحية المستخدم لكل أداة كما لو كان ينادي Endpoint عاديًا، لأن الـ Agent لا يجب أن يملك صلاحيات أعلى من صاحبه. ابدأ بمهام منخفضة المخاطر وراقب السلوك قبل توسيع الصلاحيات. ووسّع صلاحيات الـ Agent تدريجيًا بناء على سجل أداء موثوق، لا بناء على انطباع أول جيد، فالثقة في الأتمتة تُبنى بالدليل المتراكم عبر مهام حقيقية.",
+          "example": "تصميم Agent آمن لدعم منصة تعليمية:\nأدوات مسموحة: البحث في الدروس، عرض تقدم الطالب، إنشاء مسودة رد.\nأدوات ممنوعة: حذف حساب، تعديل درجات، إرسال إيميل مباشر.\nلو اقترح الـ Agent إرسال رد لطالب، الواجهة تعرض المسودة وزر موافقة، ولا يُرسل شيء قبل ضغط الموظف.\nوكل أداة تتحقق في الباك إند من دور المستخدم وملكيته للبيانات.",
+          "mistake": "غلطة شائعة: منح الـ Agent صلاحيات واسعة زي تنفيذ أوامر حرة أو حذف مباشر بحجة الأتمتة الكاملة. التصحيح: أدوات ضيقة بأقل صلاحية، وموافقة بشرية قبل أي فعل خطر أو لا يمكن التراجع عنه."
+        },
+        {
+          "title": "سجل خطوات وحد أقصى للتكلفة والخطوات",
+          "explanation": "الـ Agent ممكن يدخل في حلقة: ينده أداة، يفسر النتيجة غلط، يندهها تاني، وهكذا، وكل خطوة بتكلف Tokens ووقتًا وربما أفعالًا جانبية. من غير حدود، مهمة واحدة ممكن تستهلك ميزانية يوم أو تعلّق المستخدم. عشان كده أي نظام Agent محتاج سقفين واضحين: حد أقصى لعدد الخطوات في المهمة الواحدة، وحد أقصى للتكلفة أو الـ Tokens، وعند بلوغ أي منهما يتوقف ويعرض ما وصل إليه بدل الاستمرار الأعمى. ومحتاج كمان تسجيلًا كاملًا لكل خطوة: ما قرره النموذج، أي أداة ناداها وبأي مدخلات، وما رجع منها، وكم كلفت. السجل ده هو وسيلتك لتشخيص الأخطاء وتحسين الـ Prompt والأدوات ومراجعة أي تصرف غريب، وهو أيضًا دليلك لو سألك عميل لماذا فعل النظام ما فعله. راقب مؤشرات مجمعة: متوسط الخطوات والتكلفة لكل مهمة ونسبة الفشل، ونبّه عند انحرافها. الأتمتة الموثوقة ليست التي تعمل وحدها فقط، بل التي تعمل داخل حدود مرئية وقابلة للمراجعة. وشارك تقارير التكلفة والأداء مع أصحاب القرار بلغة بسيطة، لأن فهم تكلفة كل مهمة يساعد على تسعير الميزة وتحديد أين تستحق الأتمتة الاستثمار فعلًا.",
+          "example": "حدود وتسجيل عملي لكل مهمة Agent:\n- حد أقصى 8 خطوات وميزانية Tokens محددة للمهمة الواحدة.\n- مهلة زمنية إجمالية بعدها تتوقف المهمة برسالة واضحة.\n- سجل لكل خطوة: الأداة والمدخلات المنقحة والنتيجة والتكلفة والزمن.\n- لو تكررت نفس الأداة بنفس المدخلات مرتين، أوقف واعتبرها حلقة.\n- لوحة مراقبة: متوسط التكلفة والخطوات ونسبة المهام الفاشلة يوميًا.",
+          "mistake": "غلطة شائعة: ترك الـ Agent يعمل بلا سقف خطوات أو تكلفة وبلا سجل، فيدخل حلقة مكلفة ولا تعرف ماذا حدث. التصحيح: حدود صارمة للخطوات والتكلفة والزمن، وتسجيل كل خطوة للمراجعة والتشخيص."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين RAG وFine-tuning",
+        "headers": [
+          "وجه المقارنة",
+          "RAG (استرجاع من بياناتك)",
+          "Fine-tuning (تدريب إضافي)"
+        ],
+        "rows": [
+          [
+            "الفكرة",
+            "بحث في مستنداتك وقت السؤال وإجابة بمصدر",
+            "تدريب النموذج على أمثلة ليغيّر سلوكه وأسلوبه"
+          ],
+          [
+            "تحديث المعرفة",
+            "فوري بتحديث المستندات المفهرسة",
+            "يحتاج إعادة تدريب عند تغير المعلومات"
+          ],
+          [
+            "المصادر والتحقق",
+            "إجابة موثقة بروابط لمستنداتك",
+            "لا مصدر صريح غالبًا"
+          ],
+          [
+            "التكلفة والتعقيد",
+            "فهرسة وبحث دلالي وإدارة صلاحيات",
+            "بيانات تدريب نظيفة وحساب وتقييم"
+          ],
+          [
+            "أنسب استخدام",
+            "أسئلة عن بيانات ووثائق متغيرة",
+            "أسلوب أو صيغة مخرجات ثابتة متكررة"
+          ],
+          [
+            "أكبر خطر",
+            "استرجاع خاطئ أو تسريب بلا فلترة صلاحيات",
+            "معلومات قديمة محفوظة وهلوسة بلا مصدر"
+          ]
+        ]
+      },
       "sortOrder": 5
     },
     {
@@ -925,6 +2799,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "roles",
         "authorization"
       ],
+      "sections": [
+        {
+          "title": "AuthN مين انت، AuthZ مسموح لك بإيه",
+          "explanation": "أكبر مصدر لثغرات السيكيورتي في التطبيقات الحقيقية هو الخلط بين سؤالين مختلفين تمامًا. السؤال الأول Authentication أو AuthN: مين انت؟ وده بيتحقق منه بتسجيل الدخول، يعني إيميل وكلمة سر أو بصمة أو كود تحقق، ونتيجته إن السيرفر بقى واثق إن الطلب ده جاي من المستخدم الفلاني. السؤال التاني Authorization أو AuthZ: مسموح لك تعمل إيه؟ يعني حتى لو عرفنا انت مين، هل دورك يسمح لك تحذف مستخدمين؟ هل السجل اللي بتطلبه ده بتاعك أصلًا؟ في تقارير اختبار الاختراق، أغلب الثغرات الحرجة مش كسر لكلمة السر، لكن غياب السؤال التاني: Endpoint شغال وبيتحقق إنك مسجل دخول، لكنه مش بيتحقق إنك صاحب البيانات أو إن دورك يسمح. تخيل تطبيق حضور: موظف عادي مسجل دخول يقدر ينادي Endpoint اعتماد الإجازات الخاص بالمدير، لأنه محمي بـ Authorize بس من غير تحديد دور. الحل إن كل Endpoint حساس يعدي على الفحصين معًا: هوية موثقة أولًا، وبعدين صلاحية محددة للدور أو للملكية، والفحص ده لازم يحصل في الباك إند دائمًا، لأن الفرونت إند أو تطبيق الموبايل ممكن يتلعب فيه أو يتبعت الطلب من أداة خارجية أصلًا من غير واجهة. القاعدة الذهبية: تسجيل الدخول بيفتح الباب، لكن الصلاحية هي اللي بتحدد تدخل أنهي أوضة.",
+          "example": "// AuthN: [Authorize] يعني لازم مسجل دخول\n// AuthZ: Policy بتحدد مين مسموح له بالفعل ده\n[Authorize(Policy = \"AdminOnly\")]\n[HttpDelete(\"{id}\")]\npublic async Task<IActionResult> DeleteUser(int id) { ... }",
+          "mistake": "الغلطة الشائعة: الاكتفاء بـ [Authorize] على Endpoint إداري والاعتقاد إنه كده محمي، بينما أي مستخدم عادي مسجل دخول يقدر يناديه. التصحيح: حدد Policy أو Role لكل فعل حساس، واختبر بحساب مستخدم عادي إن الرد 403 مش 200."
+        },
+        {
+          "title": "JWT موقّع مش مشفر: لا أسرار جواه",
+          "explanation": "ناس كتير بتتعامل مع JWT على إنه صندوق مقفول، والحقيقة إنه أقرب لبطاقة هوية مكتوبة بخط واضح وعليها ختم. التوكن بيتكون من ثلاث أجزاء مفصولة بنقط: Header فيه نوع التوكن وخوارزمية التوقيع، وPayload فيه البيانات أو Claims زي رقم المستخدم ودوره ووقت الانتهاء، وSignature وهو توقيع رقمي معمول بمفتاح سري عند السيرفر. الجزأين الأولين مشفرين بـ Base64 بس، وده ترميز مش تشفير، يعني أي حد معاه التوكن يقدر يفكهم ويقرأ محتواهم في ثواني من غير أي مفتاح. التوقيع وظيفته مختلفة: بيضمن إن البيانات ما اتعدلتش، لأن أي تغيير في الـ Payload هيخلي التوقيع غير صالح والسيرفر هيرفض التوكن. من هنا تيجي القاعدة: لا تحط جوه التوكن أي سر، لا كلمة سر ولا رقم قومي ولا بيانات بنكية ولا صلاحيات داخلية حساسة، لأن اللي معاه التوكن هيقرأها. حط بس الحد الأدنى اللازم للتعريف: معرف المستخدم، الدور، ووقت الانتهاء. وكمان لازم السيرفر يتحقق دائمًا من التوقيع ومن وقت الانتهاء ومن جهة الإصدار والجمهور المستهدف، ويرفض أي توكن بخوارزمية غير المتوقعة. ومفتاح التوقيع نفسه سر خطير: لو اتسرب، المهاجم يقدر يصنع توكنات بأي دور بما فيه الأدمن، فمكانه إعدادات آمنة بره الكود ويتغير فورًا عند أي شك في تسريبه.",
+          "example": "var claims = new[]\n{\n    new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),\n    new Claim(ClaimTypes.Role, user.Role),\n    new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())\n};\n// لاحظ: لا كلمة سر ولا بيانات حساسة في الـ Claims",
+          "mistake": "الغلطة الشائعة: وضع بيانات حساسة في الـ Payload ظنًا إنها مشفرة، أو قبول التوكن من غير التحقق من التوقيع والانتهاء. التصحيح: عامل التوكن كبيانات مقروءة للجميع، وفعّل التحقق الكامل في إعدادات JwtBearer من التوقيع والانتهاء والإصدار."
+        },
+        {
+          "title": "Policies مسماة بدل أسماء أدوار متناثرة",
+          "explanation": "لما المشروع يكبر، فحوص الصلاحيات المتناثرة بأسماء أدوار مكتوبة كنصوص في كل Controller بتبقى كابوس صيانة ومصدر ثغرات. مرة تكتب Admin ومرة Administrator ومرة غلطة إملائية صغيرة تخلي الفحص يفشل بصمت أو يعدي غلط. والأخطر إن قاعدة العمل الواحدة، زي إن اعتماد الطلبات مسموح للمدير أو نائبه، هتتكرر في عشر أماكن، ولو القاعدة اتغيرت هتنسى مكان منهم فيفضل مفتوح. الحل هو Policies مسماة: تعرف القاعدة مرة واحدة في مكان مركزي باسم واضح يعبر عن المعنى، زي AdminOnly أو CanApproveRequests، وتستخدم الاسم ده في كل مكان. كده التعديل بيحصل في نقطة واحدة، والمراجعة بتبقى سهلة لأنك تقدر تجمع كل الصلاحيات في ملف واحد وتقرأها كوثيقة. الـ Policy ممكن تجمع أكثر من شرط: دور معين وClaim معين وشرط مخصص زي إن المستخدم من نفس الفرع. وفي تقارير اختبار الاختراق بتظهر ثغرات كتير سببها Endpoint جديد نسي المطور يحط عليه الفحص أصلًا، وعشان كده الأفضل كمان تضبط سياسة افتراضية ترفض أي Endpoint من غير تصريح صريح، بدل الافتراض إن الكل مسموح. المبدأ العام: الصلاحيات قواعد عمل، مكانها تعريف مركزي قابل للاختبار، مش نصوص مبعثرة.",
+          "example": "builder.Services.AddAuthorization(options =>\n{\n    options.AddPolicy(\"AdminOnly\", p => p.RequireRole(\"Admin\"));\n    options.AddPolicy(\"CanApprove\", p =>\n        p.RequireRole(\"Manager\", \"Deputy\"));\n    options.FallbackPolicy = new AuthorizationPolicyBuilder()\n        .RequireAuthenticatedUser().Build();\n});",
+          "mistake": "الغلطة الشائعة: كتابة [Authorize(Roles = \"Admin\")] بنصوص حرة في كل مكان مع اختلافات إملائية، أو نسيان الفحص على Endpoint جديد. التصحيح: Policies مسماة مركزية، وFallbackPolicy ترفض افتراضيًا، واختبارات تتأكد إن كل Endpoint حساس بيرجع 403 لغير المصرح."
+        },
+        {
+          "title": "افحص ملكية السجل، احذر IDOR",
+          "explanation": "ثغرة IDOR أو Insecure Direct Object Reference من أكثر الثغرات انتشارًا في تطبيقات الموبايل والـ API، وفكرتها بسيطة ومخيفة: المستخدم مسجل دخول وصلاحيته سليمة، لكنه بيطلب سجل مش بتاعه بتغيير رقم في الرابط أو الطلب. مثلًا فاتورة رقمها 105 بتاعتك، فتغير الرقم لـ 106 فتلاقي فاتورة عميل تاني، لأن السيرفر جاب السجل بالرقم بس من غير ما يسأل: هل السجل ده يخص المستخدم الحالي؟ في تقارير اختبار الاختراق دي بتتصنف غالبًا عالية أو حرجة لأنها بتسرب بيانات كل العملاء بتجربة أرقام متسلسلة. الدفاع الصح إن كل استعلام عن سجل يخص مستخدم يتقيد بهوية المستخدم الحالي المستخرجة من التوكن، مش من قيمة يبعتها العميل، لأن العميل ممكن يبعت أي رقم. يعني الاستعلام يكون: هات الفاتورة بالرقم ده وبشرط إن صاحبها هو المستخدم الحالي، ولو مش موجودة أو مش بتاعته ارجع 404 بنفس الرسالة عشان ما تسربش معلومة إن السجل موجود أصلًا. وده ينطبق على القراءة والتعديل والحذف والملفات المرفقة والتقارير. كمان الاعتماد على إن الأرقام صعبة التخمين زي GUID مش حماية كافية لوحده، هو بيصعب التخمين بس مش بيغني عن فحص الملكية. القاعدة: كل سجل له صاحب، وكل طلب لازم يثبت العلاقة دي في الباك إند.",
+          "example": "var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);\nvar invoice = await db.Invoices\n    .FirstOrDefaultAsync(i => i.Id == id && i.OwnerId == userId);\nif (invoice is null) return NotFound();\n// نفس الرد سواء السجل مش موجود أو مش بتاع المستخدم",
+          "mistake": "الغلطة الشائعة: جلب السجل بالـ Id فقط والاعتماد على إن الواجهة مش هتعرض أرقام غير أرقام المستخدم. التصحيح: قيد كل استعلام بهوية صاحب السجل من التوكن، وارجع 404 موحدة، واختبر بحسابين مختلفين إن كل واحد ما يشوفش بيانات التاني."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين Authentication وAuthorization",
+        "headers": [
+          "وجه المقارنة",
+          "Authentication (AuthN)",
+          "Authorization (AuthZ)"
+        ],
+        "rows": [
+          [
+            "السؤال",
+            "مين انت؟",
+            "مسموح لك تعمل إيه؟"
+          ],
+          [
+            "بيتحقق إزاي",
+            "إيميل وكلمة سر أو بصمة أو كود تحقق",
+            "الدور والـ Policy وملكية السجل"
+          ],
+          [
+            "النتيجة عند الفشل",
+            "401 Unauthorized",
+            "403 Forbidden"
+          ],
+          [
+            "مثال",
+            "تسجيل الدخول بنجاح والحصول على توكن",
+            "الأدمن بس يقدر يحذف مستخدم"
+          ],
+          [
+            "لو غاب",
+            "أي حد يدخل من غير هوية",
+            "مستخدم عادي يوصل لبيانات وأفعال غيره"
+          ]
+        ]
+      },
       "sortOrder": 1
     },
     {
@@ -953,6 +2888,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "refresh-token",
         "sessions"
       ],
+      "sections": [
+        {
+          "title": "Access 15 دقيقة في الذاكرة، Refresh في HttpOnly Cookie",
+          "explanation": "التوازن الصعب في الجلسات هو بين الراحة والأمان: المستخدم عايز يفضل مسجل دخول أيام، لكن لو التوكن اتسرق المهاجم هيعيش بنفس المدة. الحل الحديث بيقسم المهمة على توكنين. الأول Access Token قصير العمر، حوالي ربع ساعة، وده اللي بيتبعت مع كل طلب لإثبات الهوية، وبيتخزن في ذاكرة التطبيق بس مش في تخزين دائم، فلو الصفحة اتقفلت بيضيع وده مقصود. التاني Refresh Token طويل العمر نسبيًا، وظيفته الوحيدة إنه يطلب Access جديد لما القديم ينتهي، وبيتخزن في Cookie بصفة HttpOnly، يعني المتصفح بيبعته تلقائيًا لكن كود الجافاسكربت ما يقدرش يقرأه، فحتى لو حصلت ثغرة XSS في الصفحة، السكربت الخبيث مش هيقدر يسرق الـ Refresh ويهرب بيه. كمان الـ Cookie لازم تكون Secure عشان تتبعت على HTTPS بس، وSameSite عشان تقلل هجمات CSRF، ومسارها مقيد بمسار التجديد بس. في تطبيقات الموبايل نفس الفكرة بتتطبق بتخزين الـ Refresh في التخزين الآمن بتاع نظام التشغيل، Keychain في iOS وKeystore في أندرويد، مش في تخزين عادي. كده لو Access اتسرب ضرره محدود بربع ساعة، والجلسة الطويلة محمية في مكان ما يوصلوش كود الواجهة.",
+          "example": "Response.Cookies.Append(\"refresh_token\", refreshToken, new CookieOptions\n{\n    HttpOnly = true,   // الجافاسكربت ما يقدرش يقرأه\n    Secure = true,     // HTTPS فقط\n    SameSite = SameSiteMode.Strict,\n    Path = \"/api/auth/refresh\",\n    Expires = DateTimeOffset.UtcNow.AddDays(7)\n});",
+          "mistake": "الغلطة الشائعة: تخزين Access طويل العمر في localStorage عشان المستخدم ما يسجلش دخول كل شوية. التصحيح: Access قصير في الذاكرة، وRefresh في HttpOnly Cookie أو تخزين آمن في الموبايل، مع Secure وSameSite."
+        },
+        {
+          "title": "Rotation: كل تجديد يلغي القديم",
+          "explanation": "حتى مع HttpOnly Cookie، الـ Refresh Token نفسه لو اتسرب بأي طريقة، من جهاز مخترق أو تسريب لوجات، هيبقى مفتاح جلسة طويل. عشان كده بنطبق Rotation أو التدوير: كل مرة العميل يستخدم الـ Refresh عشان يجدد، السيرفر يلغي التوكن المستخدم فورًا ويصدر واحد جديد مكانه، فكل Refresh صالح لاستخدام واحد بس. بكده عمر أي توكن مسروق بيبقى قصير جدًا، لأن أول استخدام شرعي بعده هيلغيه، ولو المهاجم استخدمه الأول فالمستخدم الشرعي هييجي يستخدم نسخته فيلاقيها ملغية، ودي إشارة إنذار هنستغلها في النقطة اللي بعدها. التدوير بيحتاج السيرفر يحتفظ بحالة التوكنات في الداتابيز: كل توكن له سجل فيه صاحبه ووقت إصداره وانتهائه وهل اتلغى واتستبدل بإيه، عشان يقدر يربط السلسلة ببعضها. ولازم عملية التجديد تكون ذرية، يعني إلغاء القديم وإصدار الجديد في معاملة واحدة، عشان طلبين متزامنين ما يطلعوش توكنين صالحين. وفيه تفصيلة عملية: لو الشبكة قطعت بعد ما السيرفر جدد وقبل ما الرد يوصل العميل، العميل هيعيد المحاولة بالقديم فيبان كأنه سرقة، فبعض الأنظمة بتسمح بفترة سماح ثواني بسيطة. الفكرة الجوهرية: التوكن الطويل ما يعيشش ثابت، كل استخدام بيبدله.",
+          "example": "// داخل معاملة واحدة: إلغاء القديم وإصدار جديد\noldToken.RevokedAt = DateTime.UtcNow;\nvar newToken = CreateRefreshToken(user.Id);\noldToken.ReplacedByTokenId = newToken.Id;\ndb.RefreshTokens.Add(newToken);\nawait db.SaveChangesAsync();",
+          "mistake": "الغلطة الشائعة: إصدار Refresh جديد عند التجديد من غير إلغاء القديم، فتتراكم توكنات صالحة كتير وكلها مفاتيح دخول. التصحيح: كل Refresh لاستخدام واحد، والإلغاء والإصدار في معاملة ذرية واحدة مع ربط القديم بالجديد."
+        },
+        {
+          "title": "خزن Hash الـ Refresh وكلمة سر بـ BCrypt",
+          "explanation": "قاعدة عامة في السيكيورتي: ما تخزنش السر نفسه لو تقدر تخزن بصمته. كلمات السر عمرها ما تتخزن نص صريح ولا مشفرة تشفير قابل للفك، لكن بتتخزن Hash بخوارزمية مصممة لكده زي BCrypt أو Argon2، وهي خوارزميات بطيئة عمدًا وبتضيف Salt عشوائي لكل كلمة سر، فحتى لو الداتابيز اتسربت، تخمين كلمات السر بيبقى مكلف جدًا وكل حساب لوحده. نفس المنطق ينطبق على Refresh Token: السيرفر مش محتاج يعرف التوكن الأصلي، هو محتاج بس يقارن اللي جاي باللي عنده، فبيخزن Hash التوكن بـ SHA-256 مثلًا، ولما ييجي طلب تجديد يحسب Hash اللي وصله ويقارنه. بكده تسريب الداتابيز ما يديش المهاجم توكنات جاهزة للاستخدام. الفرق بين الحالتين إن كلمة السر ضعيفة وقابلة للتخمين فمحتاجة خوارزمية بطيئة، أما التوكن فهو عشوائي طويل أصلًا فـ Hash سريع كفاية. وبرضه مهم إن المقارنة والمصادقة ما تسربش معلومات: رسالة خطأ موحدة سواء الإيميل مش موجود أو كلمة السر غلط، عشان المهاجم ما يعرفش أنهي حسابات موجودة فعلًا. وفي تقارير الاختراق، تخزين كلمات السر بنص صريح أو بـ MD5 بيتصنف حرج لأنه بيحول أي تسريب داتابيز لاختراق كامل لكل الحسابات.",
+          "example": "// عند التسجيل\nuser.PasswordHash = BCrypt.Net.BCrypt.HashPassword(password, 12);\n// عند تخزين Refresh Token\ntoken.TokenHash = Convert.ToHexString(\n    SHA256.HashData(Encoding.UTF8.GetBytes(refreshToken)));\n// التوكن الأصلي بيروح للعميل بس، مش للداتابيز",
+          "mistake": "الغلطة الشائعة: تخزين كلمة السر بـ MD5 أو SHA256 سريع، أو تخزين Refresh Token نص صريح في الداتابيز. التصحيح: BCrypt أو Argon2 لكلمات السر بـ Salt تلقائي، وHash للتوكنات، ورسائل خطأ موحدة لا تكشف وجود الحساب."
+        },
+        {
+          "title": "إعادة استخدام قديم = إلغاء كل الجلسات",
+          "explanation": "دي أذكى نقطة في منظومة التدوير، لأنها بتحول السرقة نفسها لدليل يكشفها. بما إن كل Refresh بيتلغي بعد أول استخدام، فلو وصل السيرفر طلب تجديد بتوكن ملغي أصلًا، ده معناه إن نسختين من التوكن موجودين: واحدة مع المستخدم الشرعي وواحدة مع حد تاني، أو العكس. في الحالتين فيه تسريب مؤكد، والسيرفر ما يقدرش يعرف أنهي نسخة هي الشرعية، فالتصرف الآمن هو إلغاء كل جلسات المستخدم ده فورًا، كل الـ Refresh Tokens بتاعته على كل الأجهزة، وإجباره يسجل دخول من جديد بكلمة السر. بكده المهاجم حتى لو سرق توكن واستخدمه، أول ما المستخدم الشرعي ييجي يجدد هتتكشف السرقة وتتقفل كل الجلسات، ونافذة الاستغلال بتبقى صغيرة جدًا. ويفضل مع الإلغاء تسجيل حدث أمني في اللوج وتنبيه المستخدم إن جلساته اتقفلت لسبب أمني، من غير تفاصيل تساعده يقلق على الفاضي. ولازم نفرق بين إعادة الاستخدام الخبيثة وبين إعادة محاولة شبكية بريئة، وعشان كده فترة سماح قصيرة جدًا بالثواني ممكن تقلل الإيجابيات الكاذبة. نفس المبدأ بيظهر في أنظمة الدفع والبنوك: عند الشك المؤكد، اقفل الكل وابدأ من نقطة موثوقة، لأن تكلفة تسجيل دخول إضافي أرخص بكتير من جلسة مخترقة.",
+          "example": "if (storedToken.RevokedAt is not null)\n{\n    // توكن ملغي اتستخدم تاني = تسريب مؤكد\n    var all = await db.RefreshTokens\n        .Where(t => t.UserId == storedToken.UserId && t.RevokedAt == null)\n        .ToListAsync();\n    all.ForEach(t => t.RevokedAt = DateTime.UtcNow);\n    await db.SaveChangesAsync();\n    return Unauthorized();\n}",
+          "mistake": "الغلطة الشائعة: رفض التوكن القديم بس وترك باقي الجلسات شغالة، فيفضل المهاجم داخل بالتوكن الجديد اللي أخده. التصحيح: عند إعادة استخدام توكن ملغي، الغي كل جلسات المستخدم وسجل الحدث واطلب تسجيل دخول جديد."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين Access Token وRefresh Token",
+        "headers": [
+          "وجه المقارنة",
+          "Access Token",
+          "Refresh Token"
+        ],
+        "rows": [
+          [
+            "العمر",
+            "قصير، حوالي 15 دقيقة",
+            "أطول، أيام"
+          ],
+          [
+            "الوظيفة",
+            "إثبات الهوية مع كل طلب",
+            "طلب Access جديد عند الانتهاء"
+          ],
+          [
+            "التخزين",
+            "ذاكرة التطبيق فقط",
+            "HttpOnly Cookie أو تخزين آمن بالموبايل"
+          ],
+          [
+            "بيتبعت إمتى",
+            "مع كل طلب API",
+            "لمسار التجديد بس"
+          ],
+          [
+            "لو اتسرق",
+            "ضرر محدود لحد الانتهاء القريب",
+            "أخطر، لكن التدوير وكشف إعادة الاستخدام بيقفلوه"
+          ]
+        ]
+      },
       "sortOrder": 2
     },
     {
@@ -981,6 +2977,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "xss",
         "idor"
       ],
+      "sections": [
+        {
+          "title": "Parameters ضد Injection، ترميز ضد XSS",
+          "explanation": "ثغرتين من أقدم وأشهر ثغرات الويب، وسببهم واحد: خلط البيانات بالكود. في SQL Injection، مدخل المستخدم بيتلزق جوه نص الاستعلام، فلو المدخل فيه علامات وفواصل ممكن يغير معنى الاستعلام نفسه ويخلي الداتابيز تنفذ حاجة ما كانتش مقصودة، زي تجاوز تسجيل الدخول أو سحب جداول كاملة. الدفاع مش إنك تحاول تنضف المدخل بقائمة كلمات ممنوعة، لأن المهاجم هيلاقي صياغة تعدي، الدفاع الصح هو Parameters: الاستعلام ثابت والبيانات بتتبعت منفصلة عنه، فالداتابيز بتتعامل معاها كقيمة مهما كان محتواها. وده بيحصل تلقائيًا لما تستخدم EF Core بـ LINQ، وبيضيع لما تبني SQL بنصوص ملزوقة. أما XSS فهي نفس الفكرة في المتصفح: مدخل مستخدم بيتحط في الصفحة كـ HTML، فلو فيه سكربت هيتنفذ في متصفح ضحية تانية بصلاحيات جلستها. الدفاع هو الترميز عند العرض، يعني تحويل الرموز الخاصة لصورة نصية آمنة، وأطر العمل الحديثة زي Angular بتعمل ده افتراضيًا لما تعرض قيمة بالربط العادي، والخطر بيظهر لما تتجاوز الحماية دي وتحط HTML خام من مصدر غير موثوق. القاعدة الموحدة: البيانات تفضل بيانات، لا تتحول لكود لا في الداتابيز ولا في المتصفح.",
+          "example": "// صح: EF Core بيبعت القيمة كـ Parameter تلقائيًا\nvar user = await db.Users\n    .FirstOrDefaultAsync(u => u.Email == email);\n\n// غلط: لزق المدخل في نص الاستعلام\n// var sql = $\"SELECT * FROM Users WHERE Email = '{email}'\";",
+          "mistake": "الغلطة الشائعة: بناء SQL بدمج نصوص، أو عرض HTML خام من المستخدم في Angular بتجاوز التعقيم. التصحيح: Parameters دائمًا وLINQ بدل النصوص، واعرض البيانات بالربط العادي وخلي الترميز الافتراضي يشتغل."
+        },
+        {
+          "title": "SameSite + Anti-Forgery ضد CSRF مع Cookies",
+          "explanation": "هجوم CSRF بيستغل حقيقة إن المتصفح بيبعت الـ Cookies تلقائيًا مع أي طلب لنفس النطاق، حتى لو الطلب طالع من موقع تاني خبيث. تخيل إنك مسجل دخول في موقع بنك، وبعدين فتحت صفحة خبيثة فيها نموذج مخفي بيبعت طلب تحويل لموقع البنك، المتصفح هيلزق Cookie الجلسة تلقائيًا، والسيرفر هيشوف طلب موثق فينفذه وانت ما قصدتش. لاحظ إن الهجوم ده بيشتغل لأن المصادقة بالـ Cookies، أما لو التوكن بيتبعت يدويًا في Header من كود التطبيق، فالموقع الخبيث ما يعرفش التوكن أصلًا فالهجوم بيفشل. الدفاع طبقتين: الأولى SameSite على الـ Cookie، وخاصة Strict أو Lax، ودي بتخلي المتصفح ما يبعتش الـ Cookie مع طلبات جاية من مواقع تانية. والتانية Anti-Forgery Token، وهو قيمة سرية عشوائية السيرفر بيحطها في الصفحة وبيطلبها مع كل طلب بيغير حالة، والموقع الخبيث ما يقدرش يقرأها بسبب سياسة نفس الأصل. وفي تطبيقات الـ API اللي بتستخدم Refresh Cookie للتجديد، مهم إن مسار التجديد نفسه يكون محمي بـ SameSite على الأقل، لأنه طلب بيغير حالة الجلسة. وكمان الطلبات اللي بتقرأ بس المفروض ما تغيرش أي حالة، عشان طلب GET خبيث ما يعملش ضرر.",
+          "example": "builder.Services.AddAntiforgery(options =>\n{\n    options.HeaderName = \"X-XSRF-TOKEN\";\n    options.Cookie.SameSite = SameSiteMode.Strict;\n    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;\n});\n// وكل Cookie جلسة: SameSite=Strict وSecure وHttpOnly",
+          "mistake": "الغلطة الشائعة: الاعتماد على Cookie الجلسة من غير SameSite ولا Anti-Forgery، أو تنفيذ أفعال مغيره للحالة بطلبات GET. التصحيح: SameSite=Strict أو Lax، وتوكن Anti-Forgery للطلبات المعدلة، وGET للقراءة فقط."
+        },
+        {
+          "title": "فحص ملكية كل سجل ضد IDOR",
+          "explanation": "في قائمة OWASP، كسر التحكم في الوصول هو الخطر رقم واحد، وIDOR هو صورته الأشهر في الـ APIs. المشكلة إن المطور بيحمي الـ Endpoint بتسجيل الدخول وبيفتكر إن كده تمام، لكنه بينسى يسأل عن علاقة المستخدم بالسجل المطلوب. أي تطبيق فيه سجلات بأرقام، طلبات، فواتير، ملفات، محادثات، معرض إن مستخدم يبدل الرقم ويشوف بيانات غيره، وده بيحصل في تطبيقات موبايل كبيرة وبيتسجل في تقارير الاختراق كتسريب بيانات جماعي لأن الأرقام المتسلسلة بتتعد كلها. الدفاع المنهجي إن فحص الملكية يكون جزء من الاستعلام نفسه مش خطوة منفصلة ممكن تتنسي: كل جلب أو تعديل أو حذف يتقيد بصاحب السجل المستخرج من التوكن. ولما تكون الصلاحية أعقد، زي مدير يقدر يشوف سجلات فريقه بس، القاعدة دي بتتكتب مرة واحدة في طبقة الخدمة وبتتختبر. ونقطة مهمة في الرد: لو السجل مش بتاعك ارجع 404 مش 403، لأن 403 بتأكد للمهاجم إن السجل موجود وتشجعه يكمل بحث، أما 404 الموحدة فمش بتسرب أي معلومة. وبرضه روابط تحميل الملفات والتقارير لازم تعدي على نفس الفحص، مش تبقى روابط مباشرة مفتوحة. الاختبار العملي بسيط وحاسم: اعمل حسابين، وحاول من كل حساب توصل لبيانات التاني، لو نجحت مرة واحدة فعندك ثغرة.",
+          "example": "var order = await db.Orders.FirstOrDefaultAsync(o =>\n    o.Id == id && (o.OwnerId == userId || isAdmin));\nif (order is null) return NotFound();\n// 404 موحدة: لا تأكيد لوجود سجل مش بتاعك",
+          "mistake": "الغلطة الشائعة: فحص الملكية في الواجهة بإخفاء الروابط، وترك الـ API مفتوح لأي رقم. التصحيح: الفحص في الباك إند داخل الاستعلام نفسه بهوية التوكن، ورد 404 موحد، واختبار بحسابين قبل كل إصدار."
+        },
+        {
+          "title": "DTOs بالحقول المطلوبة بس، بلا تسريب",
+          "explanation": "تسريب البيانات الزايدة ثغرة هادية لكنها منتشرة جدًا: الـ API بيرجع كائن المستخدم كامل من الداتابيز، فتلاقي في الرد Hash كلمة السر أو الرقم القومي أو ملاحظات داخلية أو رصيد ما كانش المفروض يظهر، لمجرد إن الحقول موجودة في الكيان. والعكس أخطر أحيانًا في الإدخال: لو استقبلت كيان الداتابيز نفسه من العميل وربطته مباشرة، المهاجم يقدر يبعت حقول إضافية ما كانتش في النموذج، زي إنه يخلي دوره Admin أو رصيده رقم كبير، ودي ثغرة Mass Assignment الشهيرة. الحل في الاتجاهين هو DTOs: كائنات نقل مصممة لكل عملية بالحقول المطلوبة بس، للعرض تختار اللي يظهر، وللإدخال تقبل اللي مسموح يتعدل، والدور والرصيد والحالة قرارات سيرفر مش مدخلات عميل. وده كمان بيحميك لما تضيف عمود حساس جديد للداتابيز، لأنه مش هيتسرب تلقائيًا في الردود. في تقارير اختبار الاختراق، تسريب Hashات كلمات السر أو بيانات داخلية في ردود الـ API بيتصنف عالي لأنه بيفتح باب لهجمات تانية. وراجع كمان رسائل الخطأ: ما ترجعش Stack Trace ولا رسالة الداتابيز الخام، ارجع ProblemDetails برسالة عامة ورقم تتبع. القاعدة: الـ API عقد واضح بحقول مقصودة، مش مراية للداتابيز.",
+          "example": "public record UserDto(int Id, string Name, string Email);\n// لا PasswordHash ولا ملاحظات داخلية في الرد\n\npublic record RegisterDto(string Name, string Email, string Password);\n// لا Role في الإدخال: الدور قرار السيرفر دائمًا",
+          "mistake": "الغلطة الشائعة: إرجاع كيان الداتابيز كما هو فيسرب حقول حساسة، أو قبول الكيان في الإدخال فيسمح بتعديل الدور. التصحيح: DTO منفصل لكل عملية بالحقول المطلوبة فقط، وأي حقل صلاحية أو حالة يحدده السيرفر."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين XSS وCSRF",
+        "headers": [
+          "وجه المقارنة",
+          "XSS",
+          "CSRF"
+        ],
+        "rows": [
+          [
+            "بيستغل إيه",
+            "عرض مدخل غير مرمز ككود في الصفحة",
+            "إرسال المتصفح الـ Cookies تلقائيًا"
+          ],
+          [
+            "التنفيذ فين",
+            "سكربت خبيث يشتغل في متصفح الضحية",
+            "طلب مزور يتنفذ على السيرفر بهوية الضحية"
+          ],
+          [
+            "شرط الحدوث",
+            "حقن HTML أو سكربت في المحتوى المعروض",
+            "مصادقة بالـ Cookies وغياب حماية إضافية"
+          ],
+          [
+            "الدفاع الأساسي",
+            "ترميز العرض وCSP وعدم حقن HTML خام",
+            "SameSite وتوكن Anti-Forgery"
+          ],
+          [
+            "مثال ضرر",
+            "سرقة بيانات الجلسة أو تنفيذ أفعال من الصفحة",
+            "تحويل أو تغيير إعدادات من غير قصد المستخدم"
+          ]
+        ]
+      },
       "sortOrder": 3
     },
     {
@@ -1009,6 +3066,67 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "csp",
         "headers"
       ],
+      "sections": [
+        {
+          "title": "لا أسرار في كود الفرونت أبدًا",
+          "explanation": "أي حاجة وصلت للمتصفح أو لتطبيق الموبايل تعتبر منشورة للعالم كله، مهما حاولت تخفيها. كود الجافاسكربت بيتنزل عند المستخدم ويتقرأ، وحزمة التطبيق بتتفك وتتفحص، والطلبات بتتشاف بأدوات المتصفح. عشان كده مفاتيح API السرية وكلمات سر قواعد البيانات وأسرار توقيع التوكنات مكانها الباك إند بس، والفرونت يطلب من الباك والباك هو اللي يكلم الخدمات الخارجية بالمفتاح. في تقارير اختبار الاختراق لتطبيقات الموبايل، من أول الفحوص فك الحزمة والبحث عن مفاتيح ملزوقة في الكود أو في ملفات الإعدادات، ولقاؤها بيتصنف حرج لأن المهاجم يقدر يستخدم الخدمة على حسابك أو يوصل لبيانات. ولازم تفرق بين المفتاح السري والمفتاح العام المصمم للنشر، زي مفاتيح الخرائط المقيدة بنطاق موقعك، دي مقبولة بشرط تقييدها. وبرضه منطق الصلاحيات في الفرونت مش حماية: إخفاء زر الحذف عن غير الأدمن تجربة استخدام حلوة، لكن الحماية الحقيقية إن الـ API نفسه يرفض الحذف من غير الأدمن، لأن الطلب ممكن يتبعت من بره الواجهة أصلًا. القاعدة اللي تحفظك: افترض إن العميل معادي وفضولي، وكل سر أو قرار أمني مكانه السيرفر.",
+          "example": "// غلط: مفتاح سري في كود الفرونت\n// const apiKey = 'sk-live-xxxx';\n\n// صح: الفرونت يكلم الباك، والباك يحتفظ بالمفتاح\nthis.http.get('/api/weather?city=Cairo');\n// الباك يضيف المفتاح من إعداداته الآمنة",
+          "mistake": "الغلطة الشائعة: وضع مفتاح API سري في environment بتاع Angular أو في تطبيق الموبايل ظنًا إن التصغير أو الإخفاء يحميه. التصحيح: أي سر يفضل في الباك إند، والفرونت يمر عبر API خاص بيك، والمفاتيح العامة تتقيد بالنطاق."
+        },
+        {
+          "title": "توكن طويل في HttpOnly Cookie مش localStorage",
+          "explanation": "مكان تخزين التوكن في المتصفح قرار أمني مهم، لأن localStorage متاح لأي كود جافاسكربت شغال في الصفحة. لو حصلت ثغرة XSS واحدة، حتى من مكتبة خارجية مخترقة، السكربت الخبيث يقدر يقرأ التوكن من localStorage ويبعته للمهاجم، فيبقى معاه جلسة كاملة يستخدمها من جهازه لحد ما التوكن ينتهي. أما HttpOnly Cookie فالمتصفح بيبعتها تلقائيًا لكن الجافاسكربت ما يقدرش يقرأ قيمتها، فالسكربت الخبيث ممكن يعمل طلبات من داخل الصفحة طول ما هي مفتوحة، لكنه ما يقدرش يسرق التوكن نفسه ويهرب بيه. عشان كده التصميم الآمن: Access Token قصير في ذاكرة التطبيق بس، وRefresh Token في HttpOnly Cookie مع Secure وSameSite، زي ما اتشرح في درس التدوير. ولو اضطررت تخزن حاجة في localStorage خليها بيانات غير حساسة زي تفضيلات العرض واللغة. وفي تطبيقات الموبايل نفس المبدأ: التوكنات في التخزين الآمن بتاع النظام، Keychain وKeystore، مش في تخزين عادي تقرأه أي عملية. وافتكر إن الحماية طبقات: منع XSS بالترميز وCSP خط دفاع أول، ومكان التخزين الآمن بيقلل الضرر لو الخط الأول اتكسر.",
+          "example": "// غلط: توكن طويل في localStorage\n// localStorage.setItem('token', refreshToken);\n\n// صح: Access في الذاكرة بس، والـ Refresh في HttpOnly Cookie\nprivate accessToken = signal<string | null>(null);\n// التجديد بيحصل بطلب للباك والـ Cookie بتتبعت تلقائيًا",
+          "mistake": "الغلطة الشائعة: تخزين التوكن في localStorage لسهولة الوصول له من أي مكان في التطبيق. التصحيح: Access قصير في الذاكرة، وRefresh في HttpOnly Cookie أو تخزين آمن بالموبايل، وlocalStorage للتفضيلات غير الحساسة بس."
+        },
+        {
+          "title": "CSP وHSTS وSecurity Headers من السيرفر",
+          "explanation": "الـ Security Headers هي تعليمات بيبعتها السيرفر مع كل رد عشان يقول للمتصفح يتصرف إزاي بأمان، وهي طبقة حماية رخيصة وفعالة. أهمها Content-Security-Policy أو CSP، ودي بتحدد المصادر المسموح تحمل منها سكربتات وستايلات وصور، فحتى لو تسرب سكربت خبيث للصفحة، المتصفح هيرفض يشغله لو مصدره مش في القائمة، وده بيقلل أثر XSS جدًا. وبعدها HSTS اللي بتجبر المتصفح يستخدم HTTPS دائمًا لنطاقك، فتمنع هجمات تخفيض الاتصال لنسخة غير مشفرة. وX-Content-Type-Options بقيمة nosniff بتمنع المتصفح يخمن نوع المحتوى غلط فينفذ ملف على إنه سكربت. وX-Frame-Options أو frame-ancestors في CSP بيمنعوا تضمين موقعك جوه إطار في موقع خبيث لخداع المستخدم في نقرات ما قصدهاش، وهو هجوم Clickjacking. وReferrer-Policy بتتحكم في معلومات الرابط اللي بتتسرب لمواقع تانية. الهيدرز دي بتتضاف من السيرفر بـ Middleware واحد على كل الردود، وبتتختبر بأدوات فحص هيدرز. وخلي بالك إن CSP الصارمة ممكن تكسر صفحات زي Swagger UI اللي محتاجة سكربتات داخلية، فالحل تخصيص سياسة مخففة لمسارها في بيئة التطوير بس، مش إلغاء الحماية عن الكل.",
+          "example": "app.Use(async (ctx, next) =>\n{\n    var h = ctx.Response.Headers;\n    h[\"X-Content-Type-Options\"] = \"nosniff\";\n    h[\"X-Frame-Options\"] = \"DENY\";\n    h[\"Referrer-Policy\"] = \"strict-origin-when-cross-origin\";\n    h[\"Content-Security-Policy\"] = \"default-src 'self'\";\n    await next();\n});",
+          "mistake": "الغلطة الشائعة: نسيان الهيدرز أصلًا، أو وضع CSP واسعة بـ unsafe-inline ونجوم فتفقد قيمتها. التصحيح: Middleware مركزي بهيدرز صارمة، وتخفيف مخصص لمسارات التطوير بس، وفحص النتيجة بأداة هيدرز قبل النشر."
+        },
+        {
+          "title": "CORS بنطاقات محددة، مش نجمة مع Credentials",
+          "explanation": "CORS أو مشاركة الموارد عبر الأصول هي آلية المتصفح اللي بتقرر هل صفحة من نطاق تقدر تقرأ ردود API من نطاق تاني ولا لا. مهم تفهم إن CORS مش حماية للسيرفر من المهاجمين، لأن الطلبات من أدوات خارج المتصفح مش خاضعة له أصلًا، هو حماية للمستخدم من صفحات خبيثة تستخدم متصفحه. الخطر بييجي لما تضبط CORS بنجمة تسمح لأي نطاق، وخصوصًا مع AllowCredentials اللي بيخلي المتصفح يبعت الـ Cookies، فأي موقع خبيث يقدر يقرأ ردود API موثقة بهوية المستخدم. المتصفحات أصلًا بتمنع الجمع بين النجمة والـ Credentials، لكن بعض الإعدادات بتعكس نطاق الطالب تلقائيًا وده نفس الخطر متنكر. الضبط الصح: قائمة صريحة بنطاقات الفرونت بتاعتك بس، زي نطاق الإنتاج ونطاق التطوير المحلي، مع السماح بالـ Credentials لو بتستخدم Cookies، وتحديد الطرق والهيدرز المسموحة بدل فتح الكل. وفي تقارير اختبار الاختراق، إعداد CORS المتساهل مع بيانات موثقة بيتصنف عالي لأنه بيحول أي موقع يزوره المستخدم لبوابة لبياناته. وراجع الإعداد مع كل بيئة: نطاق التطوير المحلي ما يفضلش مسموح في الإنتاج من غير سبب.",
+          "example": "builder.Services.AddCors(options =>\n{\n    options.AddPolicy(\"Frontend\", policy => policy\n        .WithOrigins(\"https://app.example.com\", \"http://localhost:4200\")\n        .AllowAnyHeader()\n        .AllowAnyMethod()\n        .AllowCredentials());\n});",
+          "mistake": "الغلطة الشائعة: AllowAnyOrigin مع AllowCredentials أو عكس نطاق الطالب تلقائيًا عشان الشغل يمشي بسرعة. التصحيح: نطاقات صريحة معروفة بس، ومراجعة قائمة النطاقات في كل بيئة وحذف نطاقات التطوير من الإنتاج."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين تخزين التوكن في Cookie وlocalStorage",
+        "headers": [
+          "وجه المقارنة",
+          "HttpOnly Cookie",
+          "localStorage"
+        ],
+        "rows": [
+          [
+            "الجافاسكربت يقرأه",
+            "لا، المتصفح يبعته تلقائيًا بس",
+            "أي سكربت في الصفحة يقدر يقرأه"
+          ],
+          [
+            "عند ثغرة XSS",
+            "التوكن نفسه ما يتسرقش",
+            "التوكن يتسرق ويستخدم من جهاز المهاجم"
+          ],
+          [
+            "خطر CSRF",
+            "موجود ويحتاج SameSite وAnti-Forgery",
+            "غير موجود لأن الإرسال يدوي بالهيدر"
+          ],
+          [
+            "المناسب له",
+            "Refresh Token طويل العمر",
+            "تفضيلات غير حساسة بس"
+          ],
+          [
+            "إعدادات لازمة",
+            "HttpOnly وSecure وSameSite",
+            "لا توجد حماية مدمجة"
+          ]
+        ]
+      },
       "sortOrder": 4
     },
     {
@@ -1037,360 +3155,3706 @@ export const FALLBACK_CONTENT: ContentBundle = {
         "deployment",
         "security"
       ],
+      "sections": [
+        {
+          "title": "Authorize وملكية على كل Endpoint حساس",
+          "explanation": "أول بند في أي مراجعة قبل النشر هو جرد الـ Endpoints كلها وسؤال كل واحد: مين يقدر يناديك، وعلى بيانات مين؟ الثغرات الأشهر في تقارير اختبار الاختراق مش معقدة، هي Endpoint إداري من غير فحص دور، أو سجل بيتجاب بالرقم من غير فحص ملكية، أو عملية حذف متاحة لأي مسجل. المراجعة المنهجية تبدأ بقائمة كاملة من الـ Controllers والمسارات، وتصنيف كل واحد: عام مقصود، أو يحتاج تسجيل دخول، أو يحتاج دور معين، أو يحتاج ملكية سجل. وبعدين اختبار فعلي بثلاث حسابات على الأقل: زائر من غير توكن، ومستخدم عادي، وأدمن، ومحاولة كل فعل حساس بكل حساب وتسجيل النتيجة المتوقعة 401 أو 403 أو نجاح. وده لازم يشمل العمليات اللي مش باينة في الواجهة، لأن المهاجم بينادي الـ API مباشرة. كمان راجع إن الدور ما بييجيش من العميل في التسجيل أو التعديل، وإن الحقول الحساسة مش قابلة للربط من الطلب. والأفضل هندسيًا إن الافتراضي يكون الرفض بـ FallbackPolicy، فأي Endpoint جديد يتنسي فحصه يبقى مقفول بدل مفتوح. البند ده لو اتعمل بجدية بيقفل أغلب ثغرات كسر التحكم في الوصول، وهي المصنفة الأولى في OWASP.",
+          "example": "// الافتراضي: الرفض، والسماح الصريح بس هو اللي يعدي\noptions.FallbackPolicy = new AuthorizationPolicyBuilder()\n    .RequireAuthenticatedUser().Build();\n\n[AllowAnonymous] // عام بقصد ومراجعة، مش نسيان\n[HttpGet(\"tracks\")]",
+          "mistake": "الغلطة الشائعة: الاعتماد على إخفاء الأزرار والروابط في الواجهة واعتبار الـ API محمي. التصحيح: جرد كامل للمسارات، فحص دور وملكية في الباك إند، واختبار بزائر ومستخدم عادي وأدمن قبل كل نشر."
+        },
+        {
+          "title": "أسرار بره الكود وتدوير عند أي تسريب",
+          "explanation": "الأسرار اللي بتتلزق في الكود أو ملفات الإعدادات المرفوعة على Git بتعيش للأبد في تاريخ المستودع حتى لو مسحتها بعدين، وأي حد وصل للمستودع أو نسخة منه معاه المفتاح. عشان كده مكان الأسرار بره الكود: متغيرات بيئة على السيرفر، أو مخزن أسرار مخصص، أو User Secrets في التطوير المحلي، وملف الإعدادات في المستودع فيه أسماء المفاتيح بس من غير قيم حقيقية. وده يشمل مفتاح توقيع JWT وسلسلة اتصال الداتابيز ومفاتيح الخدمات الخارجية وكلمات سر حسابات البذرة. والنقطة اللي ناس كتير بتفوتها: لو سر اتسرب مرة، حذفه من الكود مش كفاية، لازم يتدور يعني يتغير بقيمة جديدة ويتلغي القديم، لأن النسخ القديمة لسه موجودة عند أي حد شافها. ونفس المنطق لو موظف ساب الفريق وكان يعرف أسرار إنتاج. في تقارير اختبار الاختراق، مفتاح توقيع مكشوف معناه صناعة توكنات أدمن، وسلسلة اتصال مكشوفة معناها الداتابيز كلها، فبيتصنفوا حرج. وراجع كمان اللوجات: ما تسجلش كلمات سر ولا توكنات ولا سلسلة اتصال في رسائل الخطأ. وخلي لكل بيئة أسرارها المنفصلة، فتسريب بيئة التطوير ما يفتحش الإنتاج.",
+          "example": "# الأسرار من البيئة، مش من الكود\nJwt__Key=\"ضع-مفتاحا-طويلا-عشوائيا-هنا\"\nConnectionStrings__Default=\"Server=...;Database=...;User Id=...;Password=...\"\n# في المستودع: أسماء المفاتيح فقط بقيم فارغة",
+          "mistake": "الغلطة الشائعة: رفع appsettings فيه مفتاح JWT وكلمة سر الداتابيز، وبعدين مسحهم في كوميت لاحق والاطمئنان. التصحيح: الأسرار بره الكود من الأول، وأي سر اتعرض لازم يتدور فورًا لأن تاريخ Git بيحتفظ بيه."
+        },
+        {
+          "title": "Rate Limit وHTTPS وهيدرز وCORS مقيد",
+          "explanation": "البند ده بيجمع طبقات الحماية اللي حوالين التطبيق نفسه. أولها HTTPS إجباري في الإنتاج مع HSTS، لأن أي اتصال غير مشفر بيكشف التوكنات وكلمات السر لأي حد على الشبكة، وتطبيقات الموبايل لازم ترفض الشهادات غير الصالحة بدل تجاوز التحقق. وتانيها Rate Limiting خاصة على تسجيل الدخول والتسجيل واستعادة كلمة السر، عشان محاولات تخمين كلمات السر أو إغراق الخدمة تبقى بطيئة ومكلفة، مع رسائل خطأ عامة ما بتفرقش بين حساب موجود وكلمة سر غلط. وتالتها Security Headers زي CSP وnosniff وFrame-Options على كل الردود. ورابعها CORS مقيد بنطاقات الفرونت المعروفة بس، خصوصًا مع الـ Cookies. الطبقات دي كل واحدة لوحدها مش كفاية، لكن مجموعها بيخلي الهجوم أصعب وأبطأ وأوضح في اللوجات. وفي المراجعة العملية اختبر بنفسك: حاول تسجيل دخول غلط مرات كتير وشوف الحد بيشتغل، وافتح الموقع بـ HTTP وشوف بيتحول لـ HTTPS، وافحص الهيدرز بأداة فحص، وجرب طلب من نطاق غريب وشوف CORS بيرفض. دي اختبارات دقايق وبتكشف إعدادات ناقصة قبل ما يكشفها مختبر اختراق.",
+          "example": "builder.Services.AddRateLimiter(options =>\n{\n    options.AddFixedWindowLimiter(\"auth\", limiter =>\n    {\n        limiter.PermitLimit = 20;\n        limiter.Window = TimeSpan.FromMinutes(1);\n    });\n});\n// وتفعيله على مسارات تسجيل الدخول والتسجيل",
+          "mistake": "الغلطة الشائعة: ترك تسجيل الدخول من غير حد للمحاولات، وCORS مفتوح بنجمة، والموقع يقبل HTTP. التصحيح: Rate Limit على مسارات المصادقة، وHTTPS مع HSTS، وهيدرز أمان، وCORS بنطاقات صريحة، مع اختبار كل بند فعليًا."
+        },
+        {
+          "title": "Swagger وDebug مقفولين في Production",
+          "explanation": "أدوات التطوير نعمة أثناء الشغل وخطر لو وصلت للإنتاج. Swagger المكشوف للعامة بيدي المهاجم خريطة كاملة للـ API: كل المسارات والباراميترات وأشكال البيانات، فبيوفر عليه الاستكشاف وبيوجهه للـ Endpoints الحساسة مباشرة. وصفحات الأخطاء التفصيلية في وضع التطوير بتسرب Stack Trace وأسماء ملفات ومسارات داخلية ورسائل داتابيز، وكل معلومة من دول بتساعد في بناء هجوم أدق. عشان كده القاعدة إن Swagger ووضع التطوير يشتغلوا في بيئة Development بس، وفي الإنتاج الأخطاء ترجع ProblemDetails برسالة عامة ورقم تتبع يربط الشكوى باللوج الداخلي. وراجع كمان حسابات البذرة التجريبية: أدمن افتراضي بكلمة سر معروفة في الإنتاج كارثة صامتة، فلازم يتشال أو تتغير كلمته ويتقيد إنشاؤه ببيئة التطوير. وبرضه نسخة الإنتاج تكون Release من غير رموز تصحيح مكشوفة، والمكتبات محدثة ومتفحصة من الثغرات المعروفة، وحساب الداتابيز بأقل صلاحيات لازمة، والنسخ الاحتياطي متجرب استعادته فعلًا مش مجرد موجود. وآخر خطوة قبل النشر: جولة اختبار سريعة كمهاجم، حساب عادي يحاول يوصل لأفعال الأدمن وبيانات غيره ومسارات الإدارة، لو أي محاولة نجحت وقف النشر وصلح.",
+          "example": "if (app.Environment.IsDevelopment())\n{\n    app.UseSwagger();\n    app.UseSwaggerUI();\n}\n// في الإنتاج: أخطاء عامة بـ ProblemDetails بلا تفاصيل داخلية\napp.UseExceptionHandler();",
+          "mistake": "الغلطة الشائعة: نشر نسخة الإنتاج بـ Swagger مفتوح وحساب أدمن تجريبي ورسائل خطأ تفصيلية. التصحيح: Swagger والتفاصيل لبيئة التطوير بس، وحذف الحسابات التجريبية، وأخطاء عامة برقم تتبع، وجولة اختبار كمهاجم قبل النشر."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين Hashing وEncryption",
+        "headers": [
+          "وجه المقارنة",
+          "Hashing",
+          "Encryption"
+        ],
+        "rows": [
+          [
+            "الاتجاه",
+            "اتجاه واحد، ما يرجعش للأصل",
+            "قابل للفك بالمفتاح"
+          ],
+          [
+            "الاستخدام",
+            "كلمات السر وبصمات التوكنات",
+            "بيانات لازم ترجع لصورتها الأصلية"
+          ],
+          [
+            "المفتاح",
+            "لا يوجد مفتاح، Salt عشوائي مع كلمات السر",
+            "مفتاح سري لازم حمايته وتدويره"
+          ],
+          [
+            "التحقق",
+            "نقارن بصمة المدخل بالبصمة المخزنة",
+            "نفك التشفير ونقرأ القيمة"
+          ],
+          [
+            "مثال",
+            "BCrypt لكلمة السر وSHA-256 لبصمة Refresh",
+            "تشفير ملفات أو بيانات حساسة قابلة للاسترجاع"
+          ]
+        ]
+      },
       "sortOrder": 5
+    },
+    {
+      "id": 36,
+      "trackSlug": "architecture",
+      "slug": "architecture-styles",
+      "title": "أنواع المعمارية: Monolith ولا Microservices ولا Clean؟ وإمتى كل واحد",
+      "level": "متقدم",
+      "minutes": 40,
+      "summary": "خريطة عملية لأنماط المعمارية المشهورة: Monolith وModular Monolith وMicroservices وLayered وClean وHexagonal وVertical Slice وCQRS وEvent-Driven، بمميزات وعيوب كل واحد وقاعدة قرار حسب حجم المشروع والفريق.",
+      "body": [
+        "أول حاجة لازم تتصلح في دماغ أي مطور: المعمارية مش مسابقة أسماء، ولا فيه نمط «الأحسن» مطلقًا. المعمارية قرار اقتصادي قبل ما يكون تقني: إنت بتدفع تكلفة تنظيم وتشغيل النهاردة عشان تقلل تكلفة التغيير بكرة. لو المشروع صغير وفريقك شخص أو اتنين، دفع تكلفة Microservices من أول يوم معناه إنك اشتريت مشاكل الشبكة والتوزيع والمراقبة قبل ما يكون عندك مشكلة أصلًا. ولو المشروع كبير وفرق كتير بتشتغل على نفس الكود وبيخبطوا في بعض كل Release، الإصرار على Monolith واحد بلا حدود هيخنق سرعة التسليم. السؤال الصح مش «إيه أحدث معمارية؟» لكن «إيه أبسط معمارية تحل مشكلتي الحالية وتسيب باب التطور مفتوح؟»",
+        "لاحظ إن الأنماط دي مش كلها على نفس المستوى، وخلط المستويات هو مصدر لخبطة كبيرة. Monolith وMicroservices بيوصفوا شكل النشر والتشغيل: تطبيق واحد ولا خدمات مستقلة. Layered وClean وHexagonal بيوصفوا تنظيم الكود جوه التطبيق واتجاه الاعتماد بين الطبقات. Vertical Slice بيوصف تقسيم الكود حسب حالة الاستخدام بدل الطبقات. CQRS بيفصل نموذج الكتابة عن نموذج القراءة. Event-Driven بيوصف أسلوب التواصل بين الأجزاء بالأحداث بدل النداءات المباشرة. عشان كده تقدر تجمع أكتر من نمط في نفس المشروع: Modular Monolith منظم بـ Clean Architecture، جواه CQRS في جزء معقد، وبيبعت Events لما الطلب يكتمل. الجمع الواعي ده هو الشغل الحقيقي، مش اختيار اسم واحد والتعصب له.",
+        "القاعدة العملية اللي بتشتغل في أغلب المشاريع: ابدأ Modular Monolith بحدود واضحة بين الوحدات، ونظّم كل وحدة بطبقات نظيفة على قد تعقيدها، وخلي التواصل بين الوحدات بعقود وأحداث داخلية مش بجداول مشتركة ونداءات عشوائية. لو وحدة معينة كبرت واحتاجت تتوسع لوحدها أو فريق مستقل يملكها، ساعتها استخراجها كخدمة منفصلة بيبقى خطوة طبيعية رخيصة نسبيًا لأن حدودها جاهزة. العكس، إنك تبدأ Microservices وبعدين تكتشف إن الحدود غلط، تكلفته أضعاف لأنك هتنقل بيانات وخدمات منشورة فعلًا. المعمارية الكويسة بتأجل القرارات الغالية لحد ما المعلومات تبقى كافية، وبتخلي القرارات الرخيصة سهلة التغيير."
+      ],
+      "keyPoints": [
+        "المعمارية قرار تكلفة وتغيير، مش اسم بنختاره عشان الموضة",
+        "Monolith وModular Monolith: ابدأ بسيط بس بحدود واضحة بين الوحدات",
+        "Microservices تحل مشاكل فرق وتوسع، وبتخلق مشاكل شبكة وتشغيل",
+        "Layered وClean وHexagonal: فصل منطق الشغل عن الداتابيز والويب",
+        "Vertical Slice وCQRS: تنظيم حسب حالة الاستخدام وفصل القراءة عن الكتابة",
+        "Event-Driven: فك الارتباط بالأحداث لما التوقيت الفوري مش شرط"
+      ],
+      "codeTitle": "حدود وحدة في Modular Monolith: عقد عام وتنفيذ مخفي",
+      "code": "// Orders module: other modules only see this contract\npublic interface IOrdersModule\n{\n    Task<OrderSummary?> GetSummaryAsync(Guid orderId, CancellationToken ct);\n}\n\n// Inside the module: its own DbContext, tables and rules stay private\ninternal sealed class OrdersModule(OrdersDbContext db) : IOrdersModule\n{\n    public async Task<OrderSummary?> GetSummaryAsync(Guid orderId, CancellationToken ct) =>\n        await db.Orders.Where(o => o.Id == orderId)\n            .Select(o => new OrderSummary(o.Id, o.Total, o.Status))\n            .FirstOrDefaultAsync(ct);\n}\n\n// Program.cs: one deployable, clear internal boundaries\nbuilder.Services.AddOrdersModule(builder.Configuration);\nbuilder.Services.AddPaymentsModule(builder.Configuration);",
+      "exercise": "خد مشروع شغال عندك وارسم وحداته على ورقة: كل وحدة مسؤولة عن إيه، وبتكلم مين، وجداولها إيه. لو لقيت وحدتين بيشاركوا نفس الجداول وبيعدلوا على بيانات بعض مباشرة، اكتب عقدًا واحدًا يفصلهم وطبّقه في مكان واحد بس، ولاحظ حجم التغيير.",
+      "tags": [
+        "architecture",
+        "monolith",
+        "microservices",
+        "clean-architecture",
+        "cqrs",
+        "event-driven"
+      ],
+      "sections": [
+        {
+          "title": "المعمارية قرار تكلفة وتغيير، مش اسم بنختاره عشان الموضة",
+          "explanation": "كل نمط معماري بيحل مشكلة وبيخلق مشاكل تانية، ومفيش نمط مجاني. Microservices مثلًا بتحل استقلال الفرق والتوسع الانتقائي، لكنها بتضيف شبكة بين كل نداء، وبيانات موزعة، ومراقبة وتتبع أصعب، ونشر منسق. Clean Architecture بتحمي منطق الشغل من تغير الداتابيز والإطار، لكنها بتضيف ملفات وطبقات وترجمات بين النماذج. السؤال الهندسي الصح هو: إيه المشكلة اللي عندي فعلًا النهاردة، وإيه تكلفة الحل ده تشغيلًا وفهمًا على فريقي؟ مشروع داخلي لفريق صغير ومستخدمين محدودين احتياجاته مختلفة تمامًا عن منصة بملايين الطلبات وفرق في دول مختلفة. كمان حجم الفريق عامل حاسم: معمارية محتاجة خبرة تشغيل موزعة وفريقك لسه بيبني أول نسخة، هتستهلك وقتك في البنية بدل المنتج. والعكس، مشروع هيعيش سنين وهيتغير كتير، الاستثمار المبكر في حدود واضحة بيوفر أضعافه. عشان كده وثّق قرارك وسببه وبدائله في ملف قرارات معمارية قصير، عشان اللي يجي بعدك يفهم السياق بدل ما يخمن أو يهد كل حاجة. واسأل دايمًا عن تكلفة التراجع عن القرار: القرارات سهلة العكس جربها بسرعة، والقرارات صعبة العكس زي تقسيم البيانات والخدمات خدها ببطء وبأدلة من التشغيل الفعلي لا من التوقعات.",
+          "example": "قرار موثق باختصار:\nالسياق: فريق 3 مطورين، منتج جديد، مستخدمون متوقعون آلاف.\nالقرار: Modular Monolith واحد للنشر، حدود وحدات صارمة داخليًا.\nالبدائل: Microservices من البداية.\nسبب الرفض: لا مشكلة توسع أو استقلال فرق بعد، وتكلفة التشغيل الموزع أعلى من العائد.\nإعادة النظر: عند تجاوز فريقين أو حاجة وحدة للتوسع المستقل.",
+          "mistake": "اختيار Microservices لأن الشركات الكبيرة بتستخدمها، من غير ما تكون عندك مشكلتها. الشركات دي وصلت لها بعد سنين ونمو، وبدأت أغلبها Monolith."
+        },
+        {
+          "title": "Monolith وModular Monolith: ابدأ بسيط بس بحدود واضحة بين الوحدات",
+          "explanation": "الـ Monolith التقليدي تطبيق واحد بيتنشر مرة واحدة وبيشارك داتابيز واحدة، ومميزاته حقيقية: تطوير ونشر وتصحيح أخطاء أبسط، ومعاملات داتابيز سهلة، وأداء نداءات داخلية بلا شبكة. مشكلته بتظهر لما يكبر بلا حدود: كل جزء يعرف كل جزء، وتعديل صغير يخوف الفريق كله، والبناء والنشر يبطأوا. الـ Modular Monolith بيحتفظ ببساطة النشر الواحد لكنه بيقسم الداخل لوحدات شغل واضحة: الطلبات، المدفوعات، المستخدمون، كل وحدة ليها جداولها ومنطقها وعقد عام بتكلم بيه غيرها، وممنوع توصل لجداول وحدة تانية مباشرة. كده بتاخد أهم فايدة من Microservices وهي الحدود والملكية، من غير تكلفة الشبكة والتوزيع. ولو وحدة احتاجت تنفصل بعدين، حدودها الجاهزة بتخلي الاستخراج عملية نقل مش إعادة كتابة. الشرط الحقيقي للنجاح هو فرض الحدود بأدوات: مراجع مشاريع منفصلة أو فحوصات معمارية آلية، لأن الحدود اللي في الكلام بس بتتآكل مع أول ضغط تسليم. وكمان بيخلي الاختبار والتصحيح أبسط لأن كل حاجة في عملية واحدة، وبيأجل تعقيد الشبكة لحد ما يبقى له مبرر حقيقي، وده بالضبط اللي محتاجه أغلب المنتجات في أول سنين عمرها.",
+          "example": "قاعدة حدود عملية:\n- وحدة Payments لا تقرأ جداول Orders أبدًا.\n- تحتاج بيانات طلب؟ تطلبها من IOrdersModule.GetSummaryAsync.\n- اكتمل الدفع؟ تنشر حدث PaymentCompleted داخليًا.\nالنتيجة: تغيير جدول الطلبات لا يكسر المدفوعات، واستخراج أي وحدة لاحقًا ممكن.",
+          "mistake": "تسمية المشروع Modular بينما كل الوحدات بتشارك نفس DbContext والجداول وبتعدل بيانات بعض. ده Monolith متشابك بمجلدات جميلة بس."
+        },
+        {
+          "title": "Microservices تحل مشاكل فرق وتوسع، وبتخلق مشاكل شبكة وتشغيل",
+          "explanation": "الخدمات المصغرة بتقسم النظام لخدمات مستقلة النشر، كل خدمة تملك بياناتها وفريقها يقدر يطور وينشر من غير ما يستنى باقي الفرق، وتقدر توسع الخدمة المضغوطة بس بدل النظام كله، وتختار تقنية مناسبة لكل خدمة. دي فوائد تنظيمية وتشغيلية قبل ما تكون تقنية، وبتظهر قيمتها لما الفرق تكتر وسرعة النشر المستقل تبقى عنق الزجاجة. في المقابل كل نداء بين خدمتين بقى نداء شبكة ممكن يفشل أو يبطأ، والمعاملة الواحدة عبر خدمتين بقت تنسيقًا معقدًا بأنماط زي Saga، والتصحيح محتاج تتبع موزع ولوجات مجمعة، والاختبار والنشر محتاجين بنية تحتية ناضجة. كمان تقسيم الحدود غلط بيخلق خدمات متشابكة بتتنشر مع بعض دايمًا، وده أسوأ من Monolith. عشان كده Microservices اختيار مناسب لما عندك فرق متعددة، وحمل متفاوت بين الأجزاء، ونضج تشغيلي، وحدود شغل مفهومة من تجربة سابقة. غير كده، Modular Monolith غالبًا أسرع وأرخص وأسهل في التصحيح. ولو قررت تمشي في الطريق ده، استثمر من أول يوم في المراقبة والتتبع الموزع وأتمتة النشر، لأن الخدمات من غير أدوات تشغيل ناضجة بتتحول لصندوق أسود وقت الأعطال.",
+          "example": "علامات إن الوقت جه:\n- 4 فرق بتتعطل في انتظار نفس الـ Release.\n- وحدة البحث محتاجة 10 أضعاف موارد باقي النظام.\n- حدود الوحدة مستقرة من شهور وتغيراتها مستقلة.\nعلامات إن الوقت لسه: فريق واحد، منتج بيتبني، حدود الشغل بتتغير كل أسبوع.",
+          "mistake": "تقسيم الخدمات حسب الطبقات التقنية: خدمة Controllers وخدمة Services وخدمة داتابيز. التقسيم الصح حسب قدرات الشغل وملكية البيانات."
+        },
+        {
+          "title": "Layered وClean وHexagonal: فصل منطق الشغل عن الداتابيز والويب",
+          "explanation": "المعمارية الطبقية Layered أو N-Tier هي الأبسط: عرض، منطق، بيانات، وكل طبقة تكلم اللي تحتها. بتشتغل كويس في التطبيقات الصغيرة والمتوسطة، لكن عيبها الشهير إن الاعتماد بينزل لتحت، فمنطق الشغل يعتمد على الداتابيز، واختباره يحتاج بنية تحتية، وتغيير مصدر البيانات يهز كل حاجة. Clean Architecture وHexagonal وOnion بيعكسوا الاتجاه: منطق الشغل في القلب ولا يعتمد على أي إطار أو داتابيز، والطبقات الخارجية هي اللي تعتمد عليه وتنفذ عقوده، فالـ Repository Interface في الداخل وتنفيذه بـ EF Core في الخارج. النتيجة اختبار سريع للمنطق من غير داتابيز، وتبديل البنية التحتية بأقل ألم، وحدود واضحة للمسؤوليات. التكلفة ملفات وترجمات أكتر، وخطر تحويل كل عملية بسيطة لرحلة عبر خمس طبقات. عشان كده طبّق العمق على قد التعقيد: منطق شغل غني وقواعد متغيرة يستاهل العزل، وشاشات CRUD بسيطة ممكن طبقات أخف. المنصة دي مثال: Domain بلا حزم خارجية، وApplication تعرّف العقود، وInfrastructure تنفذها. والفرق بين Clean وHexagonal وOnion في التسميات وتقسيم الحلقات أكتر منه في الفكرة: كلهم بيحموا القلب ويعكسوا الاعتماد، فاختار أبسط صورة يفهمها فريقك والتزم بها.",
+          "example": "اتجاه الاعتماد في Clean:\nAPI -> Application -> Domain\nInfrastructure -> Application (تنفذ واجهاته)\nDomain لا يعرف EF Core ولا ASP.NET إطلاقًا.\nاختبار LessonService يتم بـ Fake Repository في أجزاء من الثانية.",
+          "mistake": "وضع كل المنطق في Controllers أو Services ضخمة وترك الـ Entities مجرد جداول. ساعتها الطبقات شكل بس، والقواعد متناثرة ومكررة."
+        },
+        {
+          "title": "Vertical Slice وCQRS: تنظيم حسب حالة الاستخدام وفصل القراءة عن الكتابة",
+          "explanation": "Vertical Slice بينظم الكود حسب حالة الاستخدام الواحدة من أولها لآخرها: مجلد CreateLesson فيه الطلب والمعالج والتحقق والاستجابة، بدل توزيعها على طبقات أفقية بعيدة. ميزته إن إضافة Feature أو حذفها أو فهمها بيتم في مكان واحد، وكل شريحة تقدر تستخدم الأسلوب المناسب لتعقيدها من غير فرض قالب واحد على الكل. عيبه تكرار محتمل بين الشرائح لو غابت القواعد المشتركة، فمحتاج انضباط في استخراج المشترك الحقيقي بس. CQRS بيكمل الصورة بفصل نموذج الكتابة Commands عن نموذج القراءة Queries، لأن احتياجاتهم مختلفة: الكتابة قواعد واتساق، والقراءة سرعة وعرض مجمع. في صورته البسيطة مجرد فصل كلاسات ومعالجات على نفس الداتابيز، وده مفيد ومنخفض التكلفة. في صورته الكاملة قواعد بيانات منفصلة ومزامنة بالأحداث، ودي تكلفة عالية لا تستاهل إلا لحمل قراءة ضخم أو نماذج عرض معقدة فعلًا. ابدأ بالفصل المنطقي، ومتشتريش التعقيد الكامل إلا بدليل قياس. ولاحظ إن الشريحة العمودية تنفع جوه Modular Monolith أو خدمة منفصلة على حد سواء، لأنها أسلوب تنظيم كود مش أسلوب نشر، وده مثال عملي على جمع الأنماط بدل التعصب لواحد.",
+          "example": "Features/Lessons/CreateLesson/\n  CreateLessonCommand.cs\n  CreateLessonHandler.cs\n  CreateLessonValidator.cs\nFeatures/Lessons/GetLesson/\n  GetLessonQuery.cs\n  GetLessonHandler.cs   // projection سريع للعرض فقط",
+          "mistake": "تطبيق CQRS كامل بقاعدتين ومزامنة في مشروع صغير. غالبًا فصل المعالجات على نفس الداتابيز بيحقق 90% من الفايدة بـ 10% من التكلفة."
+        },
+        {
+          "title": "Event-Driven: فك الارتباط بالأحداث لما التوقيت الفوري مش شرط",
+          "explanation": "في الأسلوب الحدثي، الجزء اللي خلص شغله بينشر حدثًا بيقول اللي حصل، زي اكتمل الطلب أو تم الدفع، والأجزاء المهتمة بتتصرف كل واحدة بطريقتها: إرسال بريد، تحديث مخزون، منح نقاط. الميزة فك ارتباط حقيقي: الناشر لا يعرف المستهلكين، وإضافة مستهلك جديد لا تعدل كود الناشر، والحمل المفاجئ بيتمتص في طابور بدل ما يوقع النظام. التكلفة إن التدفق بيبقى أصعب في التتبع، والاتساق بيبقى نهائيًا Eventual مش فوريًا، فلازم تصمم لتكرار الرسائل وترتيبها وفشل المستهلك وإعادة المحاولة، وأنماط زي Outbox عشان الحدث ميضيعش لو حصل عطل بعد حفظ الداتابيز. القاعدة: استخدم الأحداث لما رد الفعل ممكن يتأخر ثواني أو دقائق من غير ضرر، ولما أكتر من طرف مهتم بنفس الواقعة. ومتستخدمهاش لما المستخدم مستني نتيجة فورية حاسمة في نفس الطلب، زي تأكيد خصم رصيد، لأن النداء المباشر أوضح وأسهل في الفهم والتصحيح. وصمم كل حدث كعقد ثابت له اسم واضح وبيانات كافية، لأن المستهلكين هيبنوا عليه، وتغيير شكله بعد الانتشار أصعب بكتير من تغيير نداء مباشر بين جزئين تعرفهم.",
+          "example": "عند اكتمال طلب:\nOrderCompleted event ->\n  - Notifications: إيميل تأكيد\n  - Inventory: حجز/خصم مخزون\n  - Loyalty: إضافة نقاط\nكل مستهلك Idempotent: لو الحدث وصل مرتين، النتيجة واحدة.",
+          "mistake": "نشر الحدث قبل حفظ البيانات أو من غير Outbox، فيضيع الحدث عند أول عطل، أو يتكرر فيخصم المخزون مرتين."
+        }
+      ],
+      "comparison": {
+        "title": "Monolith مقابل Modular Monolith مقابل Microservices",
+        "headers": [
+          "وجه المقارنة",
+          "Monolith",
+          "Modular Monolith",
+          "Microservices"
+        ],
+        "rows": [
+          [
+            "النشر والتشغيل",
+            "نشر واحد بسيط",
+            "نشر واحد بسيط",
+            "نشر مستقل لكل خدمة وبنية تشغيل ناضجة"
+          ],
+          [
+            "الحدود والملكية",
+            "غالبًا متشابكة مع النمو",
+            "وحدات بعقود وبيانات خاصة",
+            "خدمات مستقلة تملك بياناتها وفريقها"
+          ],
+          [
+            "الاتساق والمعاملات",
+            "معاملة داتابيز واحدة سهلة",
+            "معاملة واحدة مع حدود داخلية",
+            "اتساق نهائي وتنسيق Saga عند الحاجة"
+          ],
+          [
+            "التوسع",
+            "توسيع التطبيق كله",
+            "توسيع التطبيق كله",
+            "توسيع الخدمة المضغوطة فقط"
+          ],
+          [
+            "سرعة فريق صغير",
+            "الأسرع في البداية",
+            "سريعة مع انضباط حدود",
+            "بطيئة في البداية بسبب التوزيع"
+          ],
+          [
+            "إمتى يبقى غلطة",
+            "فريق كبير وحدود غائبة",
+            "حدود شكلية بلا فرض فعلي",
+            "فريق واحد ومنتج لسه بيتبني"
+          ]
+        ]
+      },
+      "sortOrder": 1
+    },
+    {
+      "id": 37,
+      "trackSlug": "architecture",
+      "slug": "code-organization",
+      "title": "هيكلة الكود جوه المشروع: طبقات ولا Features؟ وقواعد تنظيم لفريق كامل",
+      "level": "متوسط",
+      "minutes": 35,
+      "summary": "إزاي تنظم ملفات ومجلدات ومشاريع .NET وAngular بحيث أي مطور جديد يلاقي مكانه بسرعة: تقسيم حسب الطبقات مقابل الـ Features، حدود الاعتماد، فخ Shared/Common، وقواعد تسمية عملية.",
+      "body": [
+        "هيكلة الكود مش تجميل، هي أول وثيقة بيقراها أي مطور بينضم للفريق، وهي اللي بتحدد سرعة كل تعديل بعد كده. لما الملفات متنظمة حسب المسؤولية، سؤال «أعدل فين؟» إجابته بديهية، ومراجعة الكود بتبقى أسرع، واحتمال إن تعديل صغير يكسر حتة بعيدة بيقل. والعكس صحيح: مشروع كل حاجة فيه في مجلد واحد اسمه Services أو Utils بيتحول مع الوقت لكتلة واحدة، أي تغيير فيها مغامرة. عشان كده قرار الهيكلة بيتدفع تمنه كل يوم، مش مرة واحدة وقت إنشاء المشروع.",
+        "الاختيار الأساسي بين محورين: التقسيم حسب الطبقة التقنية (Controllers وServices وRepositories) أو حسب الـ Feature أو وحدة الشغل (Orders وPayments وUsers وكل واحدة جواها طبقاتها). التقسيم بالطبقات بسيط ومفهوم في المشاريع الصغيرة، لكنه مع النمو بيبعثر كل Feature على مجلدات كتير بعيدة عن بعض، فتعديل واحد يلمس عشرين ملف في أماكن مختلفة. التقسيم بالـ Features بيخلي كل ما يخص شغلانة واحدة قريب من بعضه، وبيسهل حذف Feature أو نقلها، وبيوضح حدود الملكية بين الفرق. القاعدة العملية: ابدأ بسيط، وكل ما المشروع يكبر قرّب الكود اللي بيتغير مع بعضه من بعضه، لأن التغيير هو الوحدة الحقيقية للتنظيم مش نوع الملف.",
+        "أخطر مجلد في أي مشروع هو Shared أو Common، لأنه بيبدأ بنية حسنة وبينتهي مقبرة: كل حاجة مش لاقية مكان بتترمي فيه، فبيبقى كل المشروع معتمد عليه، وأي تعديل فيه يهز الدنيا. الحل مش منع المشاركة، الحل إن المشاركة تبقى قرارًا واعيًا: شارك اللي ثابت ومفهوم ومستخدم فعلًا في أماكن كتير، وكرّر سطرين تلاتة لو الربط بين وحدتين هيكلفك أكتر من التكرار. ومع قواعد تسمية واضحة وحدود اعتماد معلنة، الهيكلة بتتحول من ذوق شخصي لاتفاق فريق، وده الفرق بين مشروع يعيش سنين ومشروع يتعاد كتابته كل سنة."
+      ],
+      "keyPoints": [
+        "قسّم حسب الـ Feature لما المشروع يكبر، وحسب الطبقة لما يكون صغير",
+        "حدود الطبقات: مين مسموح يكلم مين، والاعتماد دايمًا للداخل",
+        "Shared وCommon: شارك اللي ثابت فعلًا، ومتعملش مقبرة أكواد",
+        "تسمية الملفات والمجلدات: الاسم يقول المسؤولية من غير ما تفتح الملف",
+        "تنظيم .NET Solution: مشاريع قليلة واضحة ومراجع في اتجاه واحد",
+        "تنظيم Angular: core للعالمي، shared للمشترك، features للشغل الحقيقي"
+      ],
+      "codeTitle": "هيكل مشروعين: .NET Solution وAngular بنفس منطق الـ Features",
+      "code": "backend/src/\n  DevAcademy.Domain/          // entities + rules, no dependencies\n  DevAcademy.Application/     // use cases, interfaces, DTOs\n  DevAcademy.Infrastructure/  // EF Core, JWT, cache implementations\n  DevAcademy.API/             // controllers, middleware, Program.cs\n\nfrontend/src/app/\n  core/        // auth service, interceptor, guards (singletons)\n  shared/      // dumb UI components, pipes used by many features\n  features/\n    lessons/   // pages + components + service for lessons only\n    interview/\n    admin/",
+      "exercise": "افتح مشروعك الحالي وعدّ كم مجلد هتفتحه عشان تضيف حقل واحد جديد من الداتابيز لحد الشاشة. بعدين انقل Feature واحدة صغيرة لتكون مجمعة في مكان واحد، وقارن عدد الملفات الملموسة ووضوح الحدود قبل وبعد.",
+      "tags": [
+        "code-organization",
+        "folder-structure",
+        "angular",
+        "dotnet",
+        "team-rules"
+      ],
+      "sections": [
+        {
+          "title": "قسّم حسب الـ Feature لما المشروع يكبر، وحسب الطبقة لما يكون صغير",
+          "explanation": "التقسيم حسب الطبقة بيجمع كل Controllers في مكان وكل Services في مكان، وهو مفهوم فورًا ومناسب لمشروع صغير أو فريق بيتعلم، لأن عدد الملفات قليل والبحث سهل. مشكلته بتظهر مع النمو: تعديل Feature واحدة بيخليك تتنقل بين مجلدات بعيدة، وكل مجلد بيكبر لحد ما يبقى قائمة طويلة بلا معنى، وحدود الشغل بتختفي لأن التنظيم تقني مش منطقي. التقسيم حسب الـ Feature بيجمع كل ما يخص شغلانة واحدة في مكان واحد: صفحاتها وخدماتها ونماذجها واختباراتها، فالفهم والتعديل والحذف والنقل أسهل، وملكية الفرق أوضح. تكلفته إنك محتاج اتفاق على حدود كل Feature وإيه المشترك بينهم، وإلا هتتكرر أكواد أو تتشابك الوحدات. القاعدة العملية: اللي بيتغير مع بعضه يعيش مع بعضه. ابدأ بسيط، ولما تلاحظ إن كل تعديل بيلمس مجلدات كتير، دي إشارة الانتقال للـ Features تدريجيًا، Feature واحدة في المرة، مش إعادة هيكلة شاملة موقفة للشغل. وخلي الانتقال تدريجيًا وقابلًا للقياس: انقل وحدة واحدة، وراقب سرعة التعديلات وعدد الملفات الملموسة، وبعدها عمم النمط على باقي المشروع بثقة.",
+          "example": "قبل: Controllers/OrdersController, Services/OrderService,\nRepositories/OrderRepository, Models/Order (4 مجلدات بعيدة)\nبعد: Features/Orders/ فيها الـ API والمنطق والنماذج والاختبارات.\nتعديل الطلبات بقى في مكان واحد واضح الحدود.",
+          "mistake": "إعادة هيكلة المشروع كله مرة واحدة بدافع الكمال. انقل Feature واحدة، قارن، وبعدين قرر، عشان متوقفش التسليم أسابيع."
+        },
+        {
+          "title": "حدود الطبقات: مين مسموح يكلم مين، والاعتماد دايمًا للداخل",
+          "explanation": "الهيكلة من غير قواعد اعتماد بتتآكل بسرعة، لأن أي مطور تحت ضغط هيختصر الطريق وينادي أي حاجة من أي حتة. القاعدة الذهبية في المعماريات النظيفة: الاعتماد بيتجه للداخل نحو منطق الشغل، والقلب لا يعرف تفاصيل الخارج. عمليًا: الـ API يكلم Application، وApplication يعتمد على Domain وعلى واجهات، وInfrastructure تنفذ الواجهات وتعرف EF Core والشبكة، وDomain لا يعرف حد. كده تغيير الداتابيز أو الإطار محصور في الخارج، واختبار المنطق سريع. وحدود الوحدات بنفس المنطق: وحدة تكلم وحدة تانية عبر عقد عام أو حدث، مش عبر جداولها أو كلاساتها الداخلية. الأهم من كتابة القواعد هو فرضها: مراجع مشاريع لا تسمح بالاتجاه الغلط أصلًا، وفحوصات معمارية آلية في الاختبارات، ومراجعة كود بتنتبه للحدود مش للشكل بس. ولو احتجت استثناء، وثّقه وسببه بدل ما يبقى عادة صامتة تنتشر. واكتب القواعد دي في صفحة واحدة داخل المشروع بأمثلة مسموح وممنوع، لأن القاعدة اللي في دماغ شخص واحد بتختفي مع أول إجازة أو تغيير في الفريق.",
+          "example": "مسموح: API -> Application -> Domain\nمسموح: Infrastructure -> Application (تنفيذ واجهات)\nممنوع: Domain -> EF Core أو ASP.NET\nممنوع: وحدة Payments -> جداول Orders مباشرة",
+          "mistake": "ترك كل المشاريع ترجع لكل المشاريع بحجة المرونة. المراجع الدائرية والوصول الحر بيحولوا الطبقات لأسماء مجلدات فقط."
+        },
+        {
+          "title": "Shared وCommon: شارك اللي ثابت فعلًا، ومتعملش مقبرة أكواد",
+          "explanation": "مجلد Shared بيبدأ دايمًا بنية طيبة: دالة بتتكرر في مكانين فبنحطها في مكان مشترك. مع الوقت بيتحول لمقبرة: كلاسات مساعدة عملاقة، ونماذج بتستخدمها كل الوحدات بمعانٍ مختلفة، واعتماد شامل بيخلي أي تعديل مخاطرة على المشروع كله. المشكلة مش المشاركة نفسها، المشكلة المشاركة المبكرة قبل ما يتضح الشكل الثابت. قاعدة عملية: كرّر مرتين أو تلاتة لحد ما النمط يستقر، وبعدين استخرج المشترك الحقيقي باسم واضح ومسؤولية ضيقة. وشارك اللي ثابت بطبيعته: مكونات واجهة غبية، أدوات تاريخ وتنسيق، عقود عامة مستقرة. ومتشاركش منطق شغل بيختلف من وحدة لوحدة حتى لو شكله متشابه النهاردة، لأن تشابه الشكل مش تشابه المعنى، وربطهم هيجبرك تعدل الكل مع كل تغيير محلي. ولو Shared كبر، قسمه حسب الموضوع بأسماء محددة بدل مجلد واحد عام، وراجع كل إضافة له في مراجعة الكود كأنها قرار معماري صغير. وراجع محتويات Shared كل فترة: اللي بقى مستخدمًا في مكان واحد يرجع لصاحبه، واللي كبر عن مسؤولية واحدة يتقسم، عشان المجلد ميفضلش يكبر بالقصور الذاتي.",
+          "example": "مشاركة سليمة: DateFormatter, PaginationDto, زر واجهة عام.\nمشاركة خطرة: OrderHelper فيه قواعد خصم تختلف بين المبيعات\nوالتجارة الإلكترونية، فأي تعديل لأحدهما يكسر الآخر.",
+          "mistake": "وضع أي كود مش لاقي له مكان في Utils أو Common. لو مش عارف مسؤوليته ومالكه، غالبًا مكانه لسه مش واضح ولازم يفضل قريب من استخدامه."
+        },
+        {
+          "title": "تسمية الملفات والمجلدات: الاسم يقول المسؤولية من غير ما تفتح الملف",
+          "explanation": "التسمية هي أرخص وثائق في المشروع وأكثرها قراءة. اسم كويس بيقول المسؤولية والنطاق: CreateLessonHandler أوضح من LessonManager، وOrdersDbContext أوضح من AppData، ومجلد features/interview أوضح من pages2. تجنب الأسماء العامة اللي بتخفي كل حاجة: Manager وHelper وUtil وService من غير سياق، لأنها بتجذب مسؤوليات متنوعة لحد ما الكلاس يبقى وحشًا. خلي اسم الملف يطابق الكلاس أو المكون الرئيسي فيه، وملف واحد لمسؤولية واحدة غالبًا، واتفق على نمط ثابت لحالات الأحرف واللواحق في .NET وAngular والتزم بيه حتى لو ذوقك الشخصي مختلف، لأن الاتساق أهم من الذوق. كمان أسماء المجلدات بلغة الشغل مش بلغة التقنية كل ما أمكن: lessons وpayments وprogress بتفهم أي قارئ، بينما misc وstuff وnewFolder بتعلن إن محدش قرر. ولو احتجت تعليق يشرح اسم ملف، غالبًا الاسم نفسه محتاج يتغير. واتفق على قاموس مصطلحات الشغل نفسه: كلمة واحدة لكل مفهوم في الكود والواجهة والحديث، لأن تعدد الأسماء لنفس الحاجة بيصنع لخبطة وبحثًا أصعب بلا أي فايدة. وخلي مراجعة التسمية جزءًا طبيعيًا من مراجعة الكود اليومية في الفريق كله دائمًا.",
+          "example": "ضعيف: Manager.cs, Helper2.cs, CommonService.cs\nواضح: RefreshTokenService.cs, LessonProgressCalculator.cs,\nfeatures/interview/interview-page.ts\nالاسم الجيد يخلي البحث والمراجعة أسرع من أي وثيقة.",
+          "mistake": "أسماء مختصرة غامضة أو مرقمة زي Service1 وNewLessonPage. بعد شهر محدش هيفتكر الفرق، وهيتردد يلمسها."
+        },
+        {
+          "title": "تنظيم .NET Solution: مشاريع قليلة واضحة ومراجع في اتجاه واحد",
+          "explanation": "في .NET، المشروع Project هو وحدة حدود ومراجع، فتقسيم الـ Solution قرار معماري مش تنظيم مجلدات بس. تقسيم عملي مجرب: Domain للكيانات والقواعد بلا حزم خارجية، Application لحالات الاستخدام والواجهات والـ DTOs، Infrastructure لتنفيذات EF Core وJWT والكاش والخدمات الخارجية، وAPI للـ Controllers والـ Middleware ونقطة التشغيل. المراجع في اتجاه واحد نحو الداخل، وده بيمنع الاعتماد الغلط وقت البناء مش وقت المراجعة بس. متكترش مشاريع بلا داعٍ: مشروع لكل كلاس أو طبقات وهمية بتبطئ البناء وتلخبط التنقل. ومشروع اختبارات لكل طبقة مهمة، بأسماء تعكس ما تختبره. جوه كل مشروع، نظم حسب الـ Feature أو الموضوع، وخلي ملفات الإعداد والتسجيل في أماكن متوقعة زي DependencyInjection لكل طبقة. الهدف إن مطور جديد يفتح الـ Solution ويفهم خريطة النظام من أسماء المشاريع ومراجعها قبل ما يقرأ سطر كود. وخلي لكل طبقة نقطة تسجيل واحدة في Dependency Injection، عشان إضافة خدمة جديدة تبقى خطوة متوقعة، ومحدش يضطر يدور في المشروع كله على مكان التسجيل الصح. وكمان وثّق سبب كل مشروع وحدوده في سطرين داخل ملف README الخاص بالحل كله.",
+          "example": "DevAcademy.Domain        (no packages)\nDevAcademy.Application   -> Domain\nDevAcademy.Infrastructure-> Application, Domain\nDevAcademy.API           -> Application, Infrastructure\nالاتجاه واحد، وأي مرجع عكسي يفشل في البناء فورًا.",
+          "mistake": "وضع DbContext وكيانات EF في Domain أو منطق شغل في API. ساعتها الحدود انهارت ولو أسماء المشاريع جميلة."
+        },
+        {
+          "title": "تنظيم Angular: core للعالمي، shared للمشترك، features للشغل الحقيقي",
+          "explanation": "تنظيم Angular الناجح بيفصل تلاتة أنواع من الكود. Core فيه الخدمات العالمية وحيدة النسخة: المصادقة، Interceptor، Guards، وإعدادات التطبيق، وهو بيتستورد مرة واحدة ومبيعتمدش على أي Feature. Shared فيه مكونات واجهة غبية قابلة لإعادة الاستخدام فعلًا: أزرار، جداول، Pipes تنسيق، من غير منطق شغل ولا نداءات API. Features فيها الشغل الحقيقي مقسم حسب المجال: lessons وinterview وadmin، كل واحدة بصفحاتها ومكوناتها وخدماتها ومساراتها كسولة التحميل. القواعد اللي تحفظ النظام: Feature متستوردش من Feature تانية مباشرة، والمشترك الحقيقي يطلع لـ Shared أو Core حسب طبيعته، والخدمة اللي بتخدم Feature واحدة تعيش جواها مش في Core. مع Standalone Components والمسارات الكسولة، الحدود دي بتترجم كمان لحزم تحميل أصغر وأسرع. ولو Shared بدأ يستورد خدمات شغل، أو Core بقى يعرف تفاصيل صفحات، دي علامة تآكل لازم تتعالج بدري قبل ما تتشابك الخيوط. واربط كل Feature بمسار كسول التحميل من البداية، عشان حدود التنظيم تنعكس على حجم التحميل الأول وسرعة فتح التطبيق، مش تبقى مجرد ترتيب مجلدات. وراجع أحجام الحزم بعد كل إضافة كبيرة عشان تكتشف التسرب بدري قبل ما يكبر.",
+          "example": "core/auth/auth.service.ts + auth.interceptor.ts\nshared/ui/empty-state.ts + pipes/date-format.pipe.ts\nfeatures/lessons/lesson-page.ts + lessons.service.ts\nfeatures/admin/admin-page.ts (lazy route)\nقاعدة: features لا تستورد من بعضها مباشرة.",
+          "mistake": "وضع كل الخدمات في Core وكل المكونات في Shared من أول يوم. النتيجة اعتماد شامل وحزم كبيرة وحدود وهمية."
+        }
+      ],
+      "comparison": {
+        "title": "التقسيم حسب الطبقة مقابل التقسيم حسب الـ Feature",
+        "headers": [
+          "وجه المقارنة",
+          "Layer-first",
+          "Feature-first"
+        ],
+        "rows": [
+          [
+            "التجميع",
+            "حسب نوع الملف التقني",
+            "حسب شغلانة أو مجال واحد"
+          ],
+          [
+            "تعديل Feature",
+            "تنقل بين مجلدات بعيدة كتير",
+            "أغلب الملفات في مكان واحد"
+          ],
+          [
+            "مناسب إمتى",
+            "مشروع صغير أو بداية تعلم",
+            "مشروع بيكبر وفريق بيشتغل بالتوازي"
+          ],
+          [
+            "حذف أو نقل جزء",
+            "صعب ومبعثر",
+            "أسهل لأن الحدود واضحة"
+          ],
+          [
+            "خطر شائع",
+            "مجلدات عملاقة وحدود شغل مختفية",
+            "تكرار أو تشابك لو غابت قواعد المشاركة"
+          ],
+          [
+            "ملكية الفريق",
+            "غير واضحة",
+            "كل Feature لها مالك طبيعي"
+          ]
+        ]
+      },
+      "sortOrder": 2
+    },
+    {
+      "id": 38,
+      "trackSlug": "architecture",
+      "slug": "design-patterns-creational-structural",
+      "title": "Design Patterns (1): الإنشائية والهيكلية — حلول مجرّبة بدل إعادة اختراع العجلة",
+      "level": "متوسط",
+      "minutes": 35,
+      "summary": "ليه الـ Patterns مهمة وإمتى تبقى تعقيد زيادة، مع Singleton وFactory وBuilder وAdapter وDecorator وFacade وProxy بأمثلة دفع وكاش وLogging وAPIs خارجية.",
+      "body": [
+        "الـ Design Pattern مش مكتبة ولا كود جاهز تنسخه، هو اسم متفق عليه لحل مشكلة بتتكرر في مشاريع كتير: إزاي أنشئ كائن من غير ما أربط الكود بنوعه؟ إزاي أضيف سلوك من غير ما أعدّل كلاس شغال؟ قيمة النمط الحقيقية إنه لغة مشتركة بين المطورين: لما تقول «ده Factory» أو «هنلفّه بـ Decorator» الفريق كله بيفهم قصدك من غير شرح طويل، وبتستفيد من خبرة ناس واجهت المشكلة قبلك واكتشفت مزالقها.",
+        "الأنماط بتتقسم تاريخيًا لثلاث عائلات: إنشائية (Creational) بتتحكم في طريقة إنشاء الكائنات زي Singleton وFactory وBuilder، وهيكلية (Structural) بتنظم العلاقة بين الكلاسات زي Adapter وDecorator وFacade وProxy، وسلوكية (Behavioral) بتنظم التواصل وتوزيع المسؤوليات ودي درسنا الجاي. أغلب الأنماط في جوهرها تطبيق عملي لمبادئ SOLID: الاعتماد على Interface بدل تنفيذ محدد، وفتح الكود للإضافة وقفله للتعديل.",
+        "الخطر المقابل هو الـ Over-Engineering: تطبيق أنماط على مشكلة بسيطة لمجرد إنها «شكلها احترافي». القاعدة العملية: ابدأ بأبسط حل شغال، ولما تلاحظ ألم حقيقي — if متشعبة بتكبر، أو تعديل صغير بيكسر أماكن كتير، أو إنشاء كائن بقى معقّد — ساعتها النمط المناسب بيبقى علاج مش زينة. في الدرس ده هنشوف كل نمط من زاوية: المشكلة اللي بيحلها، وشكله في كود C# حقيقي، والغلطة الشائعة فيه."
+      ],
+      "keyPoints": [
+        "الـ Pattern حل مجرّب لمشكلة متكررة، مش زينة في الكود",
+        "Singleton: نسخة واحدة بس، وخطرها الحالة المشتركة",
+        "Factory: إنشاء الكائن من غير ما تعرف نوعه بالضبط",
+        "Builder: بناء كائن معقّد خطوة خطوة بوضوح",
+        "Adapter وFacade: ترجمة واجهة وتبسيط نظام معقّد",
+        "Decorator وProxy: إضافة سلوك أو تحكّم من غير تعديل الأصلي"
+      ],
+      "codeTitle": "Factory + Decorator معًا: بوابات دفع مع Logging وكاش من غير لمس الكود الأصلي",
+      "code": "public interface IPaymentGateway\n{\n    Task<PaymentResult> PayAsync(decimal amount, string currency);\n}\n\n// Factory: اختيار التنفيذ حسب الإعدادات في مكان واحد\npublic static class PaymentGatewayFactory\n{\n    public static IPaymentGateway Create(string provider, IServiceProvider sp) =>\n        provider switch\n        {\n            \"stripe\" => sp.GetRequiredService<StripeGateway>(),\n            \"paymob\" => sp.GetRequiredService<PaymobGateway>(),\n            _ => throw new ArgumentOutOfRangeException(nameof(provider))\n        };\n}\n\n// Decorator: نفس الواجهة، يضيف Logging حول أي بوابة\npublic class LoggingGateway(IPaymentGateway inner, ILogger<LoggingGateway> log)\n    : IPaymentGateway\n{\n    public async Task<PaymentResult> PayAsync(decimal amount, string currency)\n    {\n        log.LogInformation(\"Paying {Amount} {Currency}\", amount, currency);\n        var result = await inner.PayAsync(amount, currency);\n        log.LogInformation(\"Result: {Status}\", result.Status);\n        return result;\n    }\n}",
+      "exercise": "عندك خدمة إرسال إشعارات (Email وSMS وPush). صمّم Factory يختار القناة حسب نوع الإشعار، وبعدين اعمل Decorator يضيف إعادة محاولة (Retry) عند الفشل من غير ما تعدّل أي قناة أصلية. اكتب الكود واشرح في سطرين ليه الحل ده أسهل في الإضافة من if كبيرة.",
+      "tags": [
+        "design-patterns",
+        "singleton",
+        "factory",
+        "builder",
+        "adapter",
+        "decorator",
+        "facade",
+        "proxy",
+        "solid"
+      ],
+      "sections": [
+        {
+          "title": "الـ Pattern حل مجرّب لمشكلة متكررة، مش زينة في الكود",
+          "explanation": "الـ Design Pattern هو حل معروف ومجرّب لمشكلة تصميم بتتكرر، زي إنشاء كائنات بأنواع مختلفة أو إضافة سلوك من غير تعديل كود مستقر. أهميته مش في شكله، لكن في حاجتين: أولًا بيختصر عليك أخطاء ناس قبلك اكتشفوها بالطريقة الصعبة، وثانيًا بيديك لغة مشتركة مع الفريق، فبدل ما تشرح عشر دقائق إزاي هتلف خدمة بخدمة تانية بنفس الواجهة، تقول «Decorator» والكل يفهم. لكن النمط له تكلفة: كلاسات وInterfaces زيادة وطبقات تجريد بتخلي تتبّع الكود أصعب على القارئ الجديد. عشان كده القاعدة: طبّق النمط لما المشكلة موجودة فعلًا أو متوقعة بقوة، مش استباقيًا لكل احتمال. علامات إنك محتاجه: كود إنشاء مكرر في أماكن كتير، if/switch بتكبر مع كل نوع جديد، تعديل بسيط بيجبرك تلمس ملفات كتير، أو صعوبة في عمل Mock للاختبار. وعلامات الـ Over-Engineering: Interface بتنفيذ واحد عمره ما هيتغير، أو Factory بيرجع نفس النوع دائمًا، أو طبقات وسيطة لا تضيف أي قرار. اسأل نفسك قبل أي نمط: إيه الألم اللي بيعالجه هنا تحديدًا؟ لو مفيش إجابة واضحة، الحل البسيط أنضف.",
+          "example": "// قبل: منطق الإنشاء مكرر ومتشعب في كل مكان\nif (type == \"email\") sender = new EmailSender(smtp);\nelse if (type == \"sms\") sender = new SmsSender(apiKey);\nelse if (type == \"push\") sender = new PushSender(fcm);\n\n// بعد: قرار الإنشاء في مكان واحد له اسم معروف (Factory)\nvar sender = NotificationFactory.Create(type, services);",
+          "mistake": "غلطة شائعة: حفظ الأنماط وتطبيقها بالحرف من كتاب قديم. الأنماط في C# الحديثة أبسط بفضل الـ DI والـ Generics والـ Lambdas؛ خد الفكرة وطبّقها بأدوات لغتك الحالية."
+        },
+        {
+          "title": "Singleton: نسخة واحدة بس، وخطرها الحالة المشتركة",
+          "explanation": "Singleton بيضمن إن للكلاس نسخة واحدة فقط طول عمر التطبيق، وإن الوصول لها من نقطة معروفة. ده مناسب للحاجات الغالية في الإنشاء أو اللي بطبيعتها واحدة: إعدادات التطبيق، عميل HTTP مهيأ، أو كاش في الذاكرة. في ASP.NET Core نادرًا ما تكتب Singleton بنفسك بالطريقة الكلاسيكية، لأن حاوية الـ Dependency Injection بتعمله لك بتسجيل AddSingleton، وده أفضل لأنه قابل للاستبدال في الاختبارات ومش مربوط بكودك بشكل جامد. الخطر الأكبر هو الحالة المشتركة القابلة للتعديل: لو النسخة الوحيدة بتحمل بيانات مستخدم أو طلب معين، كل الطلبات المتزامنة هتشاركها وتتلخبط، وده من أشهر أسباب أخطاء «البيانات بتظهر لمستخدم تاني». القاعدة الذهبية: Singleton لازم يكون عديم حالة خاصة بالمستخدم (Stateless) أو Thread-Safe بالكامل لو بيخزن حاجة، زي MemoryCache المصمم لكده. كمان احذر الـ Captive Dependency: خدمة Singleton تمسك خدمة Scoped زي DbContext فتعيش أطول منه وتضرب أو تشارك سياق بين طلبات. لو محتاج بيانات لكل طلب، مكانها Scoped مش Singleton مهما كان الإغراء أو بدا الحل أسرع.",
+          "example": "// التسجيل الصح في ASP.NET Core بدل كتابة Singleton يدويًا\nbuilder.Services.AddSingleton<ICacheService, MemoryCacheService>(); // عديم حالة مستخدم وThread-Safe\nbuilder.Services.AddScoped<AppDbContext>(); // نسخة لكل Request\n\n// خطأ: Singleton يمسك DbContext (Scoped) = Captive Dependency\npublic class ReportService(AppDbContext db) { /* لو اتسجل Singleton هيشارك السياق بين كل الطلبات */ }",
+          "mistake": "غلطة شائعة: استخدام Singleton كمتغير عام لتخزين «المستخدم الحالي». الصح: بيانات الطلب مكانها Scoped Service أو HttpContext، والـ Singleton للخدمات عديمة الحالة فقط."
+        },
+        {
+          "title": "Factory: إنشاء الكائن من غير ما تعرف نوعه بالضبط",
+          "explanation": "Factory بيجمع قرار «أنهي تنفيذ أنشئ؟» في مكان واحد، ويرجع لك كائن من خلال Interface من غير ما الكود المستهلك يعرف النوع الحقيقي أو تفاصيل إنشائه. المشكلة اللي بيحلها: لما يكون عندك عائلة تنفيذات — بوابات دفع، قنوات إشعارات، مزودو تخزين ملفات — واختيار التنفيذ بيتحدد من إعدادات أو نوع طلب أو بلد المستخدم. من غير Factory هتلاقي نفس الـ switch منسوخة في كل مكان بيحتاج الخدمة، وأي نوع جديد هيجبرك تعدّل كل الأماكن دي. مع Factory التعديل في مكان واحد، والمستهلك بيتعامل مع العقد بس. فيه درجات: Simple Factory دالة ثابتة بترجع تنفيذ حسب مدخل، وFactory Method بيخلي كلاسات وريثة تقرر النوع، وAbstract Factory بينشئ عائلة كاملة متناسقة من الكائنات. في مشاريع .NET الحديثة غالبًا Simple Factory أو دالة تسجيل في الـ DI بتكفي، وممكن تستخدم Func<T> أو IServiceProvider بحذر. المهم إن قرار الإنشاء يبقى معزول ومسمى، مش متناثر. ولو الاختيار ثابت ومش هيتغير أبدًا، متعملش Factory أصلًا؛ الحقن المباشر أبسط.",
+          "example": "public interface IFileStorage { Task SaveAsync(string name, Stream data); }\n\npublic static IFileStorage CreateStorage(IConfiguration cfg, IServiceProvider sp) =>\n    cfg[\"Storage:Provider\"] switch\n    {\n        \"azure\" => sp.GetRequiredService<AzureBlobStorage>(),\n        \"s3\"    => sp.GetRequiredService<S3Storage>(),\n        _       => sp.GetRequiredService<LocalDiskStorage>()\n    };\n\n// المستهلك يعرف العقد فقط\npublic class UploadService(IFileStorage storage) { /* ... */ }",
+          "mistake": "غلطة شائعة: Factory ضخم بيجمع إنشاء كل حاجة في المشروع فيبقى نقطة اختناق. اعمل Factory متخصص لكل عائلة تنفيذات، أو اعتمد على تسجيلات الـ DI لما الاختيار ثابت."
+        },
+        {
+          "title": "Builder: بناء كائن معقّد خطوة خطوة بوضوح",
+          "explanation": "Builder بيحل مشكلة الكائن اللي إنشاؤه معقّد: خصائص كتير، بعضها اختياري، وبعضها محتاج تحقق أو ترتيب معين. البديل السيئ هو Constructor بعشرة معاملات نصفها اختياري، أو كائن فاضي تملأ خصائصه في أماكن متفرقة فيبقى في حالة ناقصة ممكن تُستخدم بالغلط. الـ Builder بيديك واجهة متسلسلة مقروءة (Fluent) تبني خطوة خطوة، وفي النهاية دالة Build تتحقق إن كل الشروط مكتملة قبل ما ترجع كائن سليم جاهز. أمثلة واقعية: بناء استعلام بحث بفلاتر اختيارية، تجهيز رسالة بريد بمرفقات وقوالب، إعداد HttpRequest بعناوين ومحاولات إعادة، أو بناء كائنات الاختبار في الـ Unit Tests بقيم افتراضية معقولة وتعديل ما يهم الاختبار فقط. في C# الحديثة أحيانًا تكفي الـ Object Initializer مع خصائص required وinit، أو الـ Records مع with، فمتعملش Builder إلا لما البناء نفسه فيه منطق أو تحقق أو خطوات إلزامية. القاعدة: لو القارئ بيتلخبط في ترتيب المعاملات أو فيه قيم اختيارية كتير بتركيبات مختلفة، Builder بيكسب؛ لو ثلاث خصائص واضحة، Constructor بسيط أنضف.",
+          "example": "var email = new EmailBuilder()\n    .To(user.Email)\n    .Subject(\"تأكيد طلبك\")\n    .WithTemplate(\"order-confirmation\", new { user.Name, order.Total })\n    .Attach(invoicePdf, \"invoice.pdf\")\n    .SendAt(DateTime.UtcNow.AddMinutes(5))\n    .Build(); // هنا التحقق: مستلم وعنوان ومحتوى موجودون فعلًا",
+          "mistake": "غلطة شائعة: Builder بيسمح بإعادة استخدامه بعد Build فيشارك نفس الحالة بين كائنين. خلي كل عملية بناء تبدأ بـ Builder جديد، أو صفّر الحالة بعد Build."
+        },
+        {
+          "title": "Adapter وFacade: ترجمة واجهة وتبسيط نظام معقّد",
+          "explanation": "Adapter وFacade قريبين في الشكل لكن غرضهما مختلف. الـ Adapter بيترجم واجهة موجودة لواجهة تانية كودك متوقعها: عندك مكتبة دفع خارجية بدوال وأسماء غريبة، أو API قديم بيرجع XML، فتعمل كلاس وسيط ينفذ الـ Interface بتاعك ويحوّل النداءات والبيانات من وراه. فايدته الكبرى عزل كودك عن تفاصيل الطرف الخارجي؛ لو غيّرت المزود، بتغيّر الـ Adapter بس وباقي المشروع ميلمسش. أما الـ Facade فبيبسّط نظامًا داخليًا معقّدًا بواجهة واحدة سهلة: عملية «إتمام الطلب» وراها فحص مخزون وحجز ودفع وإشعار وفاتورة، والـ Facade بيقدم دالة واحدة CheckoutAsync تخفي الترتيب والتفاصيل عن المستدعي. الفرق الجوهري: Adapter يكيّف واجهة لا تملكها لتناسبك، وFacade يختصر واجهات كتير تملكها في مدخل واحد. الاتنين بيخدموا مبدأ تقليل الارتباط، لكن احذر أن يتحول الـ Facade إلى كلاس عملاق يعرف كل شيء ويفعل كل شيء؛ لو كبر زيادة قسّمه حسب حالات استخدام واضحة. واحذر Adapter بيخفي أخطاء المزود الخارجي أو يبتلعها؛ ترجم الأخطاء لاستثناءات مفهومة في نطاقك بدل تمريرها خام أو إخفائها.",
+          "example": "// Adapter: واجهة مزود خارجي غريبة خلف عقدك أنت\npublic class PaymobAdapter(PaymobClient client) : IPaymentGateway\n{\n    public async Task<PaymentResult> PayAsync(decimal amount, string currency)\n    {\n        var resp = await client.ChargeInCents((long)(amount * 100), currency);\n        return resp.Success ? PaymentResult.Ok(resp.TxnId) : PaymentResult.Fail(resp.Reason);\n    }\n}\n\n// Facade: خطوات كتير خلف دالة واحدة\npublic class CheckoutFacade(IInventory inv, IPaymentGateway pay, INotifier notify)\n{\n    public async Task CheckoutAsync(Order order) { /* حجز ثم دفع ثم إشعار بالترتيب الصح */ }\n}",
+          "mistake": "غلطة شائعة: خلط النمطين في كلاس واحد بيترجم واجهة خارجية وينسّق عمليات داخلية معًا. افصل المسؤوليتين: Adapter للترجمة، وFacade أو Application Service للتنسيق."
+        },
+        {
+          "title": "Decorator وProxy: إضافة سلوك أو تحكّم من غير تعديل الأصلي",
+          "explanation": "Decorator بيضيف سلوكًا حول كائن من غير ما يعدّل كوده: نفس الـ Interface، وجواه مرجع للتنفيذ الأصلي، فينفذ شغله الإضافي قبل أو بعد النداء. أمثلة يومية: Logging حول Repository، كاش حول خدمة بتجيب بيانات بطيئة، إعادة محاولة حول نداء شبكة، أو قياس زمن التنفيذ. قوته إنك تركّب طبقات حسب الحاجة وتختبر كل طبقة لوحدها، وده تطبيق مباشر لمبدأ Open/Closed. الـ Proxy شكله مشابه جدًا — وسيط بنفس الواجهة — لكن قصده التحكم في الوصول للكائن الحقيقي: تأجيل إنشائه الغالي لحد ما يُحتاج فعلًا (Lazy)، أو فحص صلاحية قبل التنفيذ، أو الاتصال بكائن بعيد عبر الشبكة كأنه محلي. الفرق في النية: Decorator يضيف سلوكًا، وProxy يتحكم في الوصول. في .NET هتقابل الفكرة في مكتبات زي Scrutor لتسجيل Decorators في الـ DI، وفي EF Core لما يولّد Proxies للـ Lazy Loading. احذر تركيب طبقات كتير بلا داعٍ فيصعب تتبّع ترتيب التنفيذ، واحذر Decorator بيغيّر معنى العملية أو يخفي أخطاء؛ الطبقة الإضافية لازم تكون شفافة للمستهلك من حيث العقد.",
+          "example": "// Decorator كاش حول خدمة محتوى بطيئة\npublic class CachedContentService(IContentService inner, IMemoryCache cache)\n    : IContentService\n{\n    public Task<Lesson> GetLessonAsync(string slug) =>\n        cache.GetOrCreateAsync($\"lesson:{slug}\", _ => inner.GetLessonAsync(slug));\n}\n\n// Proxy صلاحيات: يتحقق قبل ما يمرر النداء\npublic class SecuredAdminService(IAdminService inner, ICurrentUser user) : IAdminService\n{\n    public Task DeleteLessonAsync(int id) =>\n        user.IsAdmin ? inner.DeleteLessonAsync(id)\n                     : throw new ForbiddenException(\"غير مصرح\");\n}",
+          "mistake": "غلطة شائعة: Decorator بيبتلع الاستثناءات ويرجع قيمة افتراضية صامتة، فيختفي الخطأ الحقيقي. سجّل ومرّر الاستثناء، أو حوّله لخطأ مفهوم، لكن متخفيهوش."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين Factory وBuilder",
+        "headers": [
+          "وجه المقارنة",
+          "Factory",
+          "Builder"
+        ],
+        "rows": [
+          [
+            "المشكلة اللي بيحلها",
+            "اختيار أنهِي تنفيذ أنشئ من عائلة بدائل",
+            "بناء كائن واحد معقّد بخيارات كتير"
+          ],
+          [
+            "الناتج",
+            "كائن جاهز من خلال Interface، نوعه مخفي",
+            "كائن مكتمل بعد خطوات متسلسلة وتحقق أخير"
+          ],
+          [
+            "شكل الاستخدام",
+            "نداء واحد بمدخل يحدد النوع أو الإعداد",
+            "سلسلة دوال Fluent ثم Build"
+          ],
+          [
+            "مثال واقعي",
+            "اختيار بوابة دفع حسب المزود",
+            "تجهيز إيميل بمرفقات وقالب وموعد إرسال"
+          ],
+          [
+            "إمتى يبقى زيادة",
+            "التنفيذ واحد وثابت دائمًا",
+            "خصائص قليلة وواضحة تكفيها Constructor"
+          ],
+          [
+            "علاقته بـ SOLID",
+            "يعزل قرار الإنشاء عن المستهلك (DIP)",
+            "يفصل البناء عن التمثيل ويحمي سلامة الكائن"
+          ]
+        ]
+      },
+      "sortOrder": 3
+    },
+    {
+      "id": 39,
+      "trackSlug": "architecture",
+      "slug": "design-patterns-behavioral",
+      "title": "Design Patterns (2): السلوكية — Strategy وObserver وCommand وMediator وState",
+      "level": "متوسط",
+      "minutes": 38,
+      "summary": "تنظيم السلوك والتواصل بين الكائنات: تبديل خوارزميات، إشعارات، تغليف طلبات، CQRS، وحالات الكائن، وعلاقة كل ده بـ SOLID وبأنماط ASP.NET Core الجاهزة.",
+      "body": [
+        "لو الأنماط الإنشائية والهيكلية بتنظم إنشاء الكائنات وتركيبها، فالأنماط السلوكية بتنظم مين يعمل إيه وإزاي الكائنات تكلم بعضها. أغلب مشاكل الكود المتشابك سلوكية في الأصل: if طويلة لاختيار طريقة حساب، أو كلاس يعرف تفاصيل كل اللي حواليه عشان يبلغهم بتغيير، أو منطق تنفيذ الطلب ملزوق في زرار الواجهة. الأنماط السلوكية بتفك الاشتباك ده بتوزيع المسؤولية على كائنات صغيرة مركزة لكل منها دور واضح.",
+        "هتلاحظ إن كل نمط هنا ترجمة عملية لمبدأ من SOLID: Strategy وState بيحققوا Open/Closed لأنك تضيف سلوكًا جديدًا بكلاس جديد بدل تعديل شرط متشعب، وCommand وMediator بيفصلوا المسؤوليات ويقللوا الارتباط المباشر، وObserver بيخلي الناشر ميعرفش مين مهتم بالحدث أصلًا. فهم العلاقة دي أهم من حفظ أسماء الأنماط، لأنها بتخليك تتعرف على النمط المناسب من شكل الألم في الكود.",
+        "الخبر الحلو إنك بتستخدم أنماط سلوكية كل يوم من غير ما تسميها: الـ Middleware في ASP.NET Core سلسلة مسؤوليات، والـ Events والـ SignalR صورة من Observer، وأوامر MediatR تطبيق لـ Command وMediator معًا. الدرس ده بيربط الأسماء النظرية باللي في إيدك فعليًا، وبيوضح إمتى النمط يستاهل وإمتى دالة بسيطة أو Event عادي يكفي."
+      ],
+      "keyPoints": [
+        "Strategy: تبديل الخوارزمية وقت التشغيل من غير if متشعبة",
+        "Observer: إشعار المهتمين عند حدوث تغيير",
+        "Command: تغليف الطلب ككائن قابل للتخزين والتراجع",
+        "Mediator وCQRS: فصل الإرسال عن التنفيذ وفصل القراءة عن الكتابة",
+        "State وTemplate Method: سلوك حسب الحالة وهيكل ثابت بخطوات متغيرة",
+        "أنماط جاهزة في ASP.NET Core: Middleware وDI وOptions"
+      ],
+      "codeTitle": "Strategy لحساب الخصم + Command لتنفيذ الطلب",
+      "code": "public interface IDiscountStrategy\n{\n    decimal Apply(decimal total, Customer customer);\n}\n\npublic class NoDiscount : IDiscountStrategy\n{\n    public decimal Apply(decimal total, Customer c) => total;\n}\n\npublic class VipDiscount : IDiscountStrategy\n{\n    public decimal Apply(decimal total, Customer c) => total * 0.85m;\n}\n\npublic class CheckoutService(IDiscountStrategy discount)\n{\n    public decimal FinalTotal(Order order) =>\n        discount.Apply(order.Total, order.Customer);\n}\n\n// Command: الطلب نفسه كائن له بيانات وتنفيذ مستقل\npublic record PlaceOrderCommand(int CustomerId, List<OrderItem> Items);\n\npublic class PlaceOrderHandler(AppDbContext db)\n{\n    public async Task<int> HandleAsync(PlaceOrderCommand cmd)\n    {\n        var order = Order.Create(cmd.CustomerId, cmd.Items);\n        db.Orders.Add(order);\n        await db.SaveChangesAsync();\n        return order.Id;\n    }\n}",
+      "exercise": "عندك نظام شحن بثلاث طرق حساب تكلفة (عادي، سريع، مجاني فوق مبلغ معين) وشرط if بيكبر. حوّله إلى Strategy، وبعدين فكّر: لو حالة الطلب بتتغير (جديد، مدفوع، مشحون، ملغي) وكل حالة لها تصرفات مسموحة مختلفة، أنهِي نمط أنسب وليه؟ اكتب الكود والتعليل.",
+      "tags": [
+        "design-patterns",
+        "strategy",
+        "observer",
+        "command",
+        "mediator",
+        "cqrs",
+        "state",
+        "template-method",
+        "solid"
+      ],
+      "sections": [
+        {
+          "title": "Strategy: تبديل الخوارزمية وقت التشغيل من غير if متشعبة",
+          "explanation": "Strategy بيغلّف كل طريقة لتنفيذ مهمة في كلاس مستقل خلف Interface واحد، والكود المستهلك يختار الطريقة أو تُحقن له من بره. المشكلة اللي بيحلها مألوفة: حساب خصم أو ضريبة أو تكلفة شحن أو ترتيب نتائج، وكل نوع عميل أو بلد له قاعدة، فتتولد if/switch طويلة بتتعدل مع كل قاعدة جديدة وبتخاطر بكسر القواعد القديمة. مع Strategy كل قاعدة كلاس صغير قابل للاختبار لوحده، وإضافة قاعدة جديدة تعني كلاسًا جديدًا وتسجيله، من غير لمس الكود المستقر، وده Open/Closed بعينه. الاختيار ممكن يكون من إعدادات، أو من بيانات الطلب، أو Factory صغير يقرر حسب النوع. في C# أحيانًا تكفي دالة Func كاستراتيجية خفيفة لو المنطق سطرين، لكن لما القاعدة تكبر أو تحتاج اعتماديات واختبارات، الكلاس أوضح. احذر تحويل كل شرط بسيط لاستراتيجيات؛ شرطين ثابتين مش محتاجين نمط. العلامة إنك محتاجه: الشرط بيكبر بانتظام، أو نفس الاختيار مكرر في أماكن متعددة، أو اختبار قاعدة واحدة بيجبرك تجهز النظام كله من أوله لآخره في كل مرة.",
+          "example": "public interface IShippingCost\n{\n    decimal Calculate(Order order);\n}\n\npublic class StandardShipping : IShippingCost\n{\n    public decimal Calculate(Order o) => o.WeightKg * 10;\n}\n\npublic class FreeOverThreshold : IShippingCost\n{\n    public decimal Calculate(Order o) => o.Total >= 1000 ? 0 : o.WeightKg * 10;\n}\n\n// الاختيار من الإعدادات أو نوع العميل، والمستهلك لا يعرف التفاصيل\npublic class OrderService(IShippingCost shipping) { /* ... */ }",
+          "mistake": "غلطة شائعة: استراتيجيات بتشارك حالة قابلة للتعديل بين الطلبات. خلي كل Strategy عديمة حالة أو سجّلها بعمر مناسب في الـ DI، ومرّر بيانات الطلب كمعاملات."
+        },
+        {
+          "title": "Observer: إشعار المهتمين عند حدوث تغيير",
+          "explanation": "Observer بينظم علاقة واحد بكثير: كائن ناشر يعلن إن حدثًا حصل، ومهتمون مشتركون يستقبلوا الإشعار ويتصرفوا، من غير ما الناشر يعرف مين هم أو بيعملوا إيه. ده بيحل مشكلة الارتباط المباشر لما إتمام طلب مثلًا يحتاج إرسال إيميل وتحديث مخزون ومنح نقاط ولاء وتسجيل تحليلات؛ من غير النمط هتلاقي خدمة الطلبات تعرف كل الخدمات دي وتناديها واحدة واحدة، وأي مهتم جديد يعني تعديلها. مع Observer الخدمة تنشر حدث OrderPlaced، وكل مهتم يشترك ويعالج بطريقته، والإضافة تتم باشتراك جديد لا بتعديل الناشر. في .NET هتقابل النمط في الـ Events والـ Delegates، وفي SignalR لإشعار العملاء المتصلين، وفي Domain Events داخل DDD، وفي مكتبات الرسائل لما الحدث يعبر حدود العملية. نقاط الحذر: ترتيب المعالجين غير مضمون فلا تبنِ منطقًا يعتمد عليه، ومعالج بطيء أو فاشل ممكن يعطّل الناشر لو التنفيذ متزامن، ففكّر في المعالجة غير المتزامنة وإعادة المحاولة للأحداث المهمة، واحذر تسرب الذاكرة لما مشترك يعيش أطول من الناشر في التطبيقات طويلة العمر.",
+          "example": "// حدث داخل العملية: الناشر لا يعرف المعالجين\npublic record OrderPlaced(int OrderId, decimal Total);\n\npublic class OrderService(IEventPublisher events)\n{\n    public async Task PlaceAsync(Order order)\n    {\n        // حفظ الطلب أولًا...\n        await events.PublishAsync(new OrderPlaced(order.Id, order.Total));\n    }\n}\n\n// كل مهتم يعالج بطريقته: إيميل، نقاط ولاء، تحليلات\npublic class SendConfirmationEmail : IEventHandler<OrderPlaced> { /* ... */ }",
+          "mistake": "غلطة شائعة: تنفيذ آثار جانبية حاسمة (خصم مخزون، دفع) كمعالج حدث صامت يفشل من غير ما حد يحس. ما لا يحتمل الفشل الصامت يحتاج معاملة واضحة أو Outbox مع إعادة محاولة ومراقبة."
+        },
+        {
+          "title": "Command: تغليف الطلب ككائن قابل للتخزين والتراجع",
+          "explanation": "Command بيحوّل الطلب نفسه إلى كائن له بيانات، بدل ما يكون نداء دالة مباشر. الفرق يبان بسيط لكنه بيفتح إمكانيات كبيرة: تقدر تخزن الطلب في قائمة انتظار وتنفذه لاحقًا، تسجله للتدقيق، تعيد تنفيذه عند الفشل، تجمعه مع أوامر تانية، أو تدعم التراجع Undo لو كل أمر يعرف يعكس نفسه. أمثلة واقعية: أوامر محرر نصوص، عمليات بنكية مجدولة، مهام خلفية، وطلبات API في معمارية CQRS حيث كل عملية كتابة لها Command وHandler مستقل. الفصل بين «إيه المطلوب» و«إزاي يتنفذ ومين ينفذه» بيخلي الواجهة أو الـ Controller مجرد مرسل، ومنطق التنفيذ في Handler قابل للاختبار لوحده بمدخلات واضحة. كمان بيخلي إضافة سلوك عابر زي التحقق والتسجيل وقياس الزمن تتم حول كل الأوامر بشكل موحد بدل تكرارها في كل مكان. مش كل دالة تستاهل تبقى Command؛ لو العملية بسيطة ومباشرة ومش محتاجة تأجيل أو تدقيق أو تراجع، نداء خدمة عادي أنضف. العلامة: الطلب محتاج يسافر عبر الزمن أو الحدود، أو يتعامل معاملة موحدة مع طلبات تانية.",
+          "example": "// الطلب كائن بيانات، والتنفيذ في Handler منفصل\npublic record CancelOrderCommand(int OrderId, string Reason);\n\npublic class CancelOrderHandler(AppDbContext db, IEventPublisher events)\n{\n    public async Task HandleAsync(CancelOrderCommand cmd)\n    {\n        var order = await db.Orders.FindAsync(cmd.OrderId)\n            ?? throw new NotFoundException(\"الطلب غير موجود\");\n        order.Cancel(cmd.Reason); // قواعد الحالة داخل الكيان\n        await db.SaveChangesAsync();\n        await events.PublishAsync(new OrderCancelled(order.Id));\n    }\n}",
+          "mistake": "غلطة شائعة: Command بيحمل منطق تنفيذ واعتماديات جواه فيتحول لكلاس خدمة متنكر. خلي الأمر بيانات صافية، والتنفيذ كله في الـ Handler."
+        },
+        {
+          "title": "Mediator وCQRS: فصل الإرسال عن التنفيذ وفصل القراءة عن الكتابة",
+          "explanation": "Mediator بيحط وسيطًا بين المرسل والمنفذ: بدل ما الـ Controller يعرف الخدمة والـ Handler وكل اعتمادياته، يبعت طلبًا للوسيط وهو يوجّهه للمعالج الصحيح. ده بيقلل الارتباط وبيخلي إضافة سلوك عابر حول كل الطلبات سهلة من نقطة واحدة، زي التحقق من المدخلات والتسجيل والكاش وقياس الأداء، وهو ما تفعله مكتبات مثل MediatR بسلوكيات Pipeline. أما CQRS فهو فصل نموذج الكتابة عن نموذج القراءة: الأوامر تغيّر الحالة وتمر بقواعد البيزنس، والاستعلامات تقرأ بيانات مهيأة للعرض مباشرة من غير تحميل كيانات كاملة. الفصل ده مفيد لما القراءة أثقل بكتير من الكتابة أو أشكال العرض مختلفة عن نموذج التخزين، وبيسمح بتحسين كل جانب لوحده. لكن CQRS الكامل بقاعدتي بيانات ومزامنة بينهما تعقيد كبير لا يستاهله أغلب المشاريع؛ الصورة الخفيفة الشائعة هي نفس الداتابيز مع Commands وQueries منفصلة في الكود، وProjection للقراءة. ابدأ بالخفيف، ومتروحش للثقيل إلا بقياسات وحاجة حقيقية للتوسع أو اختلاف جذري بين نموذجي القراءة والكتابة في مشروعك الفعلي القائم لا في الخيال أو التوقعات البعيدة.",
+          "example": "// Controller يرسل فقط، والوسيط يوجّه\n[HttpPost(\"{id}/cancel\")]\npublic async Task<IActionResult> Cancel(int id, CancelRequest req, IMediator mediator)\n{\n    await mediator.Send(new CancelOrderCommand(id, req.Reason));\n    return NoContent();\n}\n\n// Query منفصلة للقراءة: Projection مباشر بلا كيانات كاملة\npublic record GetOrderSummaryQuery(int OrderId);\n// Handler يقرأ بـ Select وAsNoTracking ويرجع DTO جاهز للعرض",
+          "mistake": "غلطة شائعة: تطبيق CQRS كامل بقاعدتين ومزامنة أحداث في مشروع CRUD صغير. ابدأ بفصل الكود فقط، وخلّي التعقيد الإضافي ردًا على مشكلة مقاسة لا موضة معمارية."
+        },
+        {
+          "title": "State وTemplate Method: سلوك حسب الحالة وهيكل ثابت بخطوات متغيرة",
+          "explanation": "State بيعالج كائنًا سلوكه بيتغير حسب حالته: طلب جديد يقبل التعديل والإلغاء، مدفوع يقبل الشحن، مشحون لا يقبل الإلغاء، ملغي لا يقبل شيئًا تقريبًا. البديل السيئ شروط متشعبة على الحالة في كل دالة بتكبر وبتتناقض مع الوقت. في النمط كل حالة كلاس يعرف التصرفات المسموحة وانتقالاته للحالة التالية، فتتجمع قواعد كل حالة في مكان واحد وإضافة حالة جديدة لا تلمس الباقي. قريب منه Strategy في الشكل، والفرق أن Strategy اختيار خوارزمية من بره، بينما State انتقالات داخلية يقودها الكائن نفسه عبر عمره. أما Template Method فيثبّت هيكل خوارزمية في كلاس أساسي ويترك خطوات محددة للورثة: مثلًا معالجة ملف استيراد دائمًا قراءة ثم تحقق ثم حفظ ثم تقرير، لكن صيغة القراءة تختلف بين CSV وExcel. في C# الحديثة ممكن تحقق نفس الفكرة بتمرير دوال أو Interfaces صغيرة بدل الوراثة، والوراثة العميقة عمومًا أقل مرونة من التركيب. اختر State لما الحالات والانتقالات كتير ومهمة للبيزنس، وTemplate Method لما الهيكل ثابت فعلًا والاختلاف في خطوات محددة.",
+          "example": "public abstract class OrderState\n{\n    public virtual void Cancel(Order o) => throw new InvalidOperationException(\"لا يمكن الإلغاء في هذه الحالة\");\n    public virtual void Ship(Order o) => throw new InvalidOperationException(\"لا يمكن الشحن الآن\");\n}\n\npublic class PaidState : OrderState\n{\n    public override void Ship(Order o) => o.MoveTo(new ShippedState());\n    public override void Cancel(Order o) => o.MoveTo(new CancelledState()); // مع استرداد\n}\n\npublic class ShippedState : OrderState { /* الإلغاء والشحن مرفوضان افتراضيًا */ }",
+          "mistake": "غلطة شائعة: حالات كتير بلا انتقالات حقيقية أو قواعد مختلفة، فتتحول لملفات فارغة. لو الحالة مجرد قيمة للعرض، Enum مع تحقق بسيط في الكيان يكفي."
+        },
+        {
+          "title": "أنماط جاهزة في ASP.NET Core: Middleware وDI وOptions",
+          "explanation": "أجمل ما في تعلم الأنماط إنك تكتشف إن الإطار اللي بتستخدمه مبني عليها. الـ Middleware سلسلة Chain of Responsibility: كل حلقة تقرر تمرر الطلب للي بعدها أو توقفه، وترتيبها هو منطقها، عشان كده المصادقة قبل التفويض ومعالج الأخطاء أولًا. الـ Dependency Injection تطبيق لفكرة الاعتماد على تجريدات وحقن التنفيذ من بره، وبيجمع معاه Factory ضمنيًا لما الحاوية تنشئ الكائنات واعتمادياتها، وSingleton وScoped وTransient هي قرارات عمر النسخ. نمط Options بيغلّف إعدادات مكتوبة بقوة النوع بدل قراءة مفاتيح نصية متناثرة، فتكتشف أخطاء الإعداد بدري. الـ Filters والـ Interceptors صورة من Decorator حول تنفيذ الـ Action، والـ Hosted Services والـ Background Queue تطبيق لفكرة Command المؤجل، وSignalR مبني على Observer. فهم الخريطة دي بيخليك تستخدم الإطار بوعي: تعرف ليه ترتيب الـ Middleware مهم، وليه حقن Interface بيخلي الاختبار ممكن، وإمتى تضيف Decorator بنفسك حول خدمة بدل تعديلها. الأنماط مش مادة نظرية منفصلة عن شغلك اليومي؛ هي أسماء دقيقة لما تفعله أصلًا كل يوم.",
+          "example": "// Chain of Responsibility: ترتيب الحلقات هو المنطق\napp.UseExceptionHandler();      // يمسك أخطاء ما بعده\napp.UseSecurityHeaders();\napp.UseAuthentication();        // مين أنت؟\napp.UseAuthorization();         // مسموح لك بإيه؟\napp.MapControllers();\n\n// Options Pattern: إعدادات مكتوبة النوع بدل مفاتيح نصية\nbuilder.Services.Configure<JwtOptions>(builder.Configuration.GetSection(\"Jwt\"));",
+          "mistake": "غلطة شائعة: إعادة اختراع ما يوفره الإطار، زي كتابة حاوية DI يدوية أو نظام إعدادات خاص. اعرف أنماط الإطار أولًا وابنِ عليها، واكتب نمطك بس لما الإطار لا يغطي الحاجة."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين Strategy وState",
+        "headers": [
+          "وجه المقارنة",
+          "Strategy",
+          "State"
+        ],
+        "rows": [
+          [
+            "الفكرة",
+            "تبديل خوارزمية تنفيذ مهمة واحدة",
+            "تغيّر سلوك الكائن كله حسب حالته الحالية"
+          ],
+          [
+            "مين يختار",
+            "المستهلك أو الإعدادات من بره",
+            "الكائن نفسه ينتقل بين حالاته عبر عمره"
+          ],
+          [
+            "مثال",
+            "طريقة حساب خصم أو شحن",
+            "طلب: جديد، مدفوع، مشحون، ملغي"
+          ],
+          [
+            "الانتقالات",
+            "لا توجد انتقالات، اختيار ثابت غالبًا",
+            "انتقالات محكومة بقواعد بين الحالات"
+          ],
+          [
+            "شكل الكود",
+            "Interface وكلاس لكل خوارزمية",
+            "Interface وكلاس لكل حالة يعرف المسموح له"
+          ],
+          [
+            "إمتى يبقى زيادة",
+            "شرطان ثابتان بسيطان",
+            "حالة للعرض فقط يكفيها Enum"
+          ]
+        ]
+      },
+      "sortOrder": 4
+    },
+    {
+      "id": 40,
+      "trackSlug": "architecture",
+      "slug": "domain-driven-design",
+      "title": "Domain-Driven Design: لما الكود يتكلم لغة البيزنس",
+      "level": "متقدم",
+      "minutes": 40,
+      "summary": "Ubiquitous Language وEntity وValue Object وAggregate وDomain Events وBounded Context، والفرق بين Rich وAnemic Model، وإمتى DDD يستاهل تكلفته وإمتى لا.",
+      "body": [
+        "Domain-Driven Design أو DDD منهجية لبناء برمجيات معقدة بحيث يكون نموذج الكود انعكاسًا أمينًا لطريقة تفكير أهل البيزنس، مش مجرد جداول وشاشات CRUD. الفكرة المركزية إن أصعب جزء في المشاريع الكبيرة مش التقنية، لكن فهم القواعد: إمتى الطلب يقبل الإلغاء؟ مين يقدر يعتمد إجازة؟ إيه شروط استحقاق خصم؟ لو القواعد دي متناثرة في Controllers وخدمات وشاشات، أي تعديل بيبقى مغامرة. DDD بيجمعها في نموذج Domain واضح بلغة مشتركة مع الخبراء.",
+        "المنهجية لها جانب استراتيجي وجانب تكتيكي. الاستراتيجي بيقسم النظام الكبير إلى Bounded Contexts لكل منها نموذجه ولغته، ويرسم العلاقات بينها في Context Map. والتكتيكي بيقدم لبنات البناء داخل كل سياق: Entity وValue Object وAggregate وDomain Event وRepository، مع فرق مهم بين Application Service اللي بينسّق حالة استخدام كاملة (يجلب، ينادي الكيان، يحفظ، ينشر حدثًا) من غير قواعد بيزنس خاصة به، وDomain Service اللي بيحمل قاعدة بيزنس لا تنتمي طبيعيًا لكيان واحد، زي حساب سعر يتقاطع فيه العميل والمنتج والعروض. مش لازم تطبق الكل مرة واحدة؛ حتى أخذ فكرتين أو ثلاث — لغة موحدة، كيانات غنية بالقواعد، حدود اتساق واضحة — بيرفع جودة أغلب المشاريع.",
+        "في المقابل DDD له تكلفة حقيقية: وقت أطول في النمذجة، وملفات وطبقات أكثر، ومنحنى تعلم للفريق. لمشروع CRUD بسيط أو نموذج أولي سريع، التكلفة دي لا تستاهل. الدرس ده بيشرح اللبنات الأساسية بأمثلة طلبات وحجوزات وحسابات، وبيختم بمعايير عملية تقرر بيها: إمتى DDD استثمار رابح وإمتى يبقى تعقيدًا بلا عائد."
+      ],
+      "keyPoints": [
+        "Ubiquitous Language: نفس لغة البيزنس في الكلام والكود",
+        "Entity مقابل Value Object: هوية مستمرة مقابل قيمة بلا هوية",
+        "Aggregate وAggregate Root: حدود الاتساق والمعاملة الواحدة",
+        "Domain Events: إعلان ما حدث بدل ربط كل شيء ببعضه",
+        "Bounded Context: نفس الكلمة بمعانٍ مختلفة في سياقات مختلفة",
+        "Rich Model مقابل Anemic، وإمتى DDD يستاهل تكلفته"
+      ],
+      "codeTitle": "Aggregate غني بالقواعد: طلب يحمي حالته وينشر حدثًا",
+      "code": "public class Order // Aggregate Root\n{\n    private readonly List<OrderItem> _items = [];\n    private readonly List<IDomainEvent> _events = [];\n\n    public int Id { get; private set; }\n    public OrderStatus Status { get; private set; } = OrderStatus.New;\n    public IReadOnlyList<OrderItem> Items => _items;\n    public IReadOnlyList<IDomainEvent> Events => _events;\n    public Money Total => _items.Aggregate(Money.Zero, (sum, i) => sum + i.LineTotal);\n\n    public void AddItem(Product product, int quantity)\n    {\n        if (Status != OrderStatus.New)\n            throw new DomainException(\"لا يمكن تعديل طلب بعد تأكيده\");\n        _items.Add(new OrderItem(product.Id, product.Price, quantity));\n    }\n\n    public void Confirm()\n    {\n        if (_items.Count == 0)\n            throw new DomainException(\"لا يمكن تأكيد طلب فارغ\");\n        Status = OrderStatus.Confirmed;\n        _events.Add(new OrderConfirmed(Id, Total));\n    }\n}\n\n// Value Object: قيمة بلا هوية، تساويها بقيمتها\npublic record Money(decimal Amount, string Currency)\n{\n    public static Money Zero => new(0, \"EGP\");\n    public static Money operator +(Money a, Money b) =>\n        a.Currency == b.Currency ? new(a.Amount + b.Amount, a.Currency)\n                                 : throw new DomainException(\"عملات مختلفة\");\n}",
+      "exercise": "صمّم Aggregate لحجز قاعة تدريب: ما الكيان الجذري؟ ما الـ Value Objects (فترة زمنية، مبلغ)؟ ما القواعد التي يحميها (لا حجز متداخل، لا إلغاء قبل الموعد بساعتين)؟ وما الأحداث التي ينشرها؟ اكتب الكود الأساسي وحدد ما يبقى خارج الـ Aggregate ولماذا.",
+      "tags": [
+        "ddd",
+        "domain-driven-design",
+        "aggregate",
+        "value-object",
+        "domain-events",
+        "bounded-context",
+        "rich-model",
+        "clean-architecture"
+      ],
+      "sections": [
+        {
+          "title": "Ubiquitous Language: نفس لغة البيزنس في الكلام والكود",
+          "explanation": "اللغة الموحدة تعني إن المصطلحات اللي بيستخدمها خبير البيزنس في الاجتماعات هي نفسها أسماء الكلاسات والدوال والحالات في الكود، من غير ترجمة ذهنية بين عالمين. لو المحاسب بيقول «اعتماد الفاتورة» و«ترحيل القيد»، الكود يقول ApproveInvoice وPostEntry، مش UpdateStatus بقيمة 3. الفايدة عملية جدًا: سوء الفهم بيقل لأن الكلمة الواحدة لها معنى واحد متفق عليه، والمناقشات مع العميل بتتحول مباشرة لتصميم، واكتشاف تناقض في المصطلحات بيكشف غالبًا تناقضًا في فهم القواعد نفسها قبل ما يبقى Bug. بناء اللغة دي شغل مستمر: اسمع ألفاظ الخبراء، اسأل عن الفروق الدقيقة بين «إلغاء» و«إرجاع» و«استبدال»، ووثّق المعاني في قاموس صغير للمشروع، وعدّل الكود لما اللغة تتطور بدل ما تسيب أسماء قديمة مضللة. داخل كل Bounded Context اللغة موحدة، لكن نفس الكلمة ممكن تختلف بين سياقات، وده طبيعي ومتوقع. علامة نجاحها إن مطور جديد يقرأ الكود فيفهم البيزنس، وإن خبير البيزنس يسمع أسماء الدوال فيتعرف على عمليته فيها من غير شرح إضافي طويل أو ترجمة ذهنية مرهقة.",
+          "example": "// لغة تقنية غامضة تخفي القاعدة\norder.Status = 3;\nservice.Update(order);\n\n// لغة البيزنس نفسها في الكود\norder.Confirm();          // تأكيد الطلب بعد فحص بنوده\ninvoice.Approve(manager); // اعتماد الفاتورة بصلاحية مدير\nleaveRequest.Reject(\"رصيد غير كافٍ\");",
+          "mistake": "غلطة شائعة: أسماء عامة زي Data وInfo وProcess وManager لكل شيء. سمِّ الأشياء بأفعال ومصطلحات البيزنس الدقيقة، فالاسم الجيد نصف التوثيق."
+        },
+        {
+          "title": "Entity مقابل Value Object: هوية مستمرة مقابل قيمة بلا هوية",
+          "explanation": "الفرق الجوهري بين Entity وValue Object هو الهوية. الـ Entity له هوية مستمرة عبر الزمن: العميل رقم 42 يفضل نفس العميل حتى لو غيّر اسمه وعنوانه، والطلب يفضل نفس الطلب وهو ينتقل بين حالاته، فالمساواة بين كيانين بهويتهما لا بخصائصهما. أما الـ Value Object فلا هوية له، وقيمته في خصائصه: مبلغ مالي، عنوان، فترة زمنية، بريد إلكتروني؛ مبلغا 100 جنيه متساويان تمامًا وقابلان للتبادل، وأي تعديل ينتج قيمة جديدة بدل تعديل القديمة، فهو Immutable بطبيعته. التمييز ده بيبسّط التصميم جدًا: قواعد التحقق تعيش داخل الـ Value Object نفسه، فلا يوجد بريد إلكتروني غير صالح أو مبلغ بعملة مجهولة يتنقل في النظام، والعمليات الحسابية على المبالغ والفترات تبقى دوال واضحة بدل حسابات متناثرة. في C# الـ Records مناسبة جدًا للـ Value Objects لأن مساواتها بالقيمة افتراضيًا. اسأل عن كل مفهوم: هل يهمني تتبّع هذا الشيء بعينه عبر التغييرات؟ إن نعم فهو Entity، وإن كانت قيمته فقط ما يهم فهو Value Object. كثير من الحقول البدائية في الكيانات — نصوص وأرقام عارية — تستحق أن تصبح Value Objects تحمل قواعدها.",
+          "example": "// Value Objects تحمل قواعدها ولا تُنشأ بقيم فاسدة\npublic record EmailAddress\n{\n    public string Value { get; }\n    public EmailAddress(string value)\n    {\n        if (!value.Contains('@')) throw new DomainException(\"بريد غير صالح\");\n        Value = value.Trim().ToLowerInvariant();\n    }\n}\n\npublic record DateRange(DateOnly From, DateOnly To)\n{\n    public int Days => To.DayNumber - From.DayNumber + 1;\n    public bool Overlaps(DateRange other) => From <= other.To && other.From <= To;\n}",
+          "mistake": "غلطة شائعة: تمثيل كل شيء بنصوص وأرقام بدائية (Primitive Obsession) فتتناثر قواعد التحقق في كل مكان. حوّل المفاهيم ذات القواعد إلى Value Objects صغيرة."
+        },
+        {
+          "title": "Aggregate وAggregate Root: حدود الاتساق والمعاملة الواحدة",
+          "explanation": "الـ Aggregate مجموعة كائنات تُعامل كوحدة واحدة للاتساق: طلب وبنوده مثلًا، بحيث لا تُعدّل البنود إلا من خلال الطلب نفسه وهو الـ Aggregate Root، المدخل الوحيد من الخارج. الفكرة إن قواعد السلامة — مجموع الطلب، منع تعديل طلب مؤكد، حد أقصى للبنود — تُحمى في مكان واحد، ولا يستطيع كود خارجي أن يضع المجموعة في حالة متناقضة بتعديل جزء منها مباشرة. عمليًا: خصائص للقراءة فقط من الخارج، ودوال على الجذر تنفذ العمليات وتتحقق من القواعد، ومراجع للأجريجيتات الأخرى بالهوية فقط لا بكائنات كاملة، وRepository واحد لكل جذر. حدود الـ Aggregate هي أيضًا حدود المعاملة: ما داخلها يتسق فورًا في Transaction واحدة، وما خارجها يتسق لاحقًا غالبًا عبر أحداث. اختيار الحجم فنّ: كبير زيادة يعني قفلًا وتنافسًا وبطئًا وتحميل بيانات كثيرة لكل عملية، وصغير زيادة يعني قواعد متناثرة بين وحدات. القاعدة العملية: اجعل الـ Aggregate أصغر ما يمكن مع حماية قواعده الحقيقية، واسأل دائمًا ما الذي يجب أن يكون متسقًا في نفس اللحظة فعلًا.",
+          "example": "public class Order // الجذر: المدخل الوحيد\n{\n    private readonly List<OrderItem> _items = [];\n    public IReadOnlyList<OrderItem> Items => _items; // قراءة فقط من الخارج\n    public int CustomerId { get; private set; }     // مرجع بالهوية لا كائن كامل\n\n    public void RemoveItem(int productId)\n    {\n        if (Status != OrderStatus.New)\n            throw new DomainException(\"الطلب المؤكد لا يُعدَّل\");\n        _items.RemoveAll(i => i.ProductId == productId);\n    }\n}\n\n// Repository للجذر فقط، لا لبنوده\npublic interface IOrderRepository { Task<Order?> GetByIdAsync(int id); }",
+          "mistake": "غلطة شائعة: Aggregate عملاق يضم العميل وطلباته وفواتيره كلها فيُحمَّل كله لكل عملية صغيرة. قسّم حسب حدود الاتساق الفعلية، واربط بالهويات والأحداث."
+        },
+        {
+          "title": "Domain Events: إعلان ما حدث بدل ربط كل شيء ببعضه",
+          "explanation": "Domain Event إعلان بصيغة الماضي إن شيئًا مهمًا للبيزنس قد حدث: تم تأكيد الطلب، تم اعتماد الإجازة، انخفض المخزون عن الحد. الكيان ينشر الحدث عند وقوعه، ومعالجون آخرون يتصرفون: إرسال إشعار، تحديث تقرير، منح نقاط، أو بدء عملية في سياق آخر، من غير أن يعرف الكيان منهم أحدًا. ده بيحقق فصلًا نظيفًا بين قلب القواعد والآثار الجانبية، وبيخلي إضافة أثر جديد اشتراكًا جديدًا لا تعديلًا في الكيان. التسمية بالماضي مهمة لأن الحدث حقيقة وقعت لا طلب قابل للرفض؛ طلب التنفيذ مكانه Command. تقنيًا تُجمع الأحداث داخل الـ Aggregate أثناء العملية، وتُنشر بعد نجاح الحفظ حتى لا تعلن عن شيء لم يُحفظ، وفي الأنظمة الأكبر يُستخدم نمط Outbox لحفظ الحدث مع البيانات في معاملة واحدة ثم نشره بموثوقية مع إعادة محاولة. انتبه لحدود الاتساق: ما يحدث عبر حدث يحدث لاحقًا، فصمّم تجربة المستخدم والبيانات على تقبّل التأخير القصير، ولا تجعل قاعدة حاسمة فورية تعتمد على معالج حدث قد يتأخر أو يفشل بصمت. الأحداث أيضًا سجل تاريخي قيم للتدقيق وفهم ما جرى.",
+          "example": "public record OrderConfirmed(int OrderId, Money Total, DateTime OccurredAt) : IDomainEvent;\n\n// داخل الكيان عند التأكيد\n_events.Add(new OrderConfirmed(Id, Total, DateTime.UtcNow));\n\n// معالج مستقل: أثر جانبي لا يعرفه الكيان\npublic class AwardLoyaltyPoints : IEventHandler<OrderConfirmed>\n{\n    public Task HandleAsync(OrderConfirmed e) => /* منح نقاط حسب المبلغ */ Task.CompletedTask;\n}",
+          "mistake": "غلطة شائعة: نشر الحدث قبل حفظ البيانات فيصل المعالجون لبيانات غير موجودة أو ملغاة. انشر بعد نجاح الحفظ، أو استخدم Outbox للموثوقية الكاملة."
+        },
+        {
+          "title": "Bounded Context: نفس الكلمة بمعانٍ مختلفة في سياقات مختلفة",
+          "explanation": "الـ Bounded Context حدود صريحة داخلها نموذج ولغة بمعانٍ محددة، وخارجها قد تعني الكلمات نفسها أشياء مختلفة. كلمة «منتج» في سياق المبيعات تعني اسمًا وسعرًا ووصفًا تسويقيًا، وفي المخزون تعني رمزًا وكمية وموقع رف، وفي الشحن تعني وزنًا وأبعادًا. محاولة بناء نموذج واحد عملاق يرضي الجميع تنتج كلاسًا منتفخًا بخصائص نصفها فارغ دائمًا وقواعد متناقضة. الحل تقسيم النظام لسياقات لكل منها نموذجه المركز، وترجمة واعية عند الحدود بينها، ويرسم الـ Context Map العلاقات: من يعتمد على من، وأين توجد طبقة ترجمة Anti-Corruption Layer تحمي نموذجك من نموذج خارجي فوضوي أو قديم. السياق ليس بالضرورة خدمة مستقلة؛ ممكن يعيش داخل نفس التطبيق كوحدة منظمة بمجلدات وحدود واضحة، والتحويل لخدمات منفصلة قرار لاحق حسب الحاجة للتوسع أو استقلالية الفرق. علامات رسم الحدود: اختلاف معاني المصطلحات، اختلاف قواعد التغيير وسرعته، وفرق مختلفة مسؤولة. ابدأ بحدود منطقية داخل مشروع واحد، فهي أرخص بكثير من تقسيم فيزيائي مبكر يضيف شبكة وتوزيعًا وتعقيد تشغيل بلا عائد حقيقي.",
+          "example": "// نفس الكلمة، نموذجان مختلفان بحق\nnamespace Sales;\npublic class Product { public string Name; public Money Price; public string MarketingDescription; }\n\nnamespace Inventory;\npublic class Product { public string Sku; public int QuantityOnHand; public string ShelfLocation; }\n\n// عند الحد: ترجمة صريحة بدل مشاركة نموذج واحد منتفخ\nvar stockItem = new Inventory.Product { Sku = salesProduct.Sku, /* ... */ };",
+          "mistake": "غلطة شائعة: تقسيم كل سياق إلى Microservice من أول يوم. ابدأ بوحدات منطقية داخل تطبيق واحد، وافصل فيزيائيًا فقط عند حاجة مثبتة للتوسع أو الاستقلالية."
+        },
+        {
+          "title": "Rich Model مقابل Anemic، وإمتى DDD يستاهل تكلفته",
+          "explanation": "النموذج الفقير Anemic Model كيانات عبارة عن خصائص مكشوفة بلا سلوك، وكل القواعد في خدمات خارجية تعدّل الخصائص مباشرة، فيصبح الكيان مجرد حاوية بيانات والقواعد متناثرة وقابلة للتجاوز من أي مكان. النموذج الغني Rich Model عكسه: الكيان يحمي حالته بخصائص لا تُعدّل من الخارج ودوال بأسماء البيزنس تتحقق من القواعد قبل أي تغيير، فلا توجد حالة فاسدة يمكن الوصول لها. الفرق يظهر عند التعديل: في الغني تغيّر قاعدة الإلغاء في مكان واحد وكل المستدعين يستفيدون، وفي الفقير تطارد الشروط في كل خدمة وشاشة. أما قرار تبني DDD كاملًا فيعتمد على تعقيد القواعد وعمر المشروع: يستاهل لما القواعد كثيرة ومتغيرة ومتشابكة، والفريق كبير أو سيكبر، والتعاون مع خبراء بيزنس متاح. ولا يستاهل لمشروع CRUD بسيط أو نموذج أولي لاختبار فكرة أو أداة داخلية صغيرة، حيث هيكل بسيط نظيف أسرع وأوضح. الصورة الوسطى العملية لأغلب المشاريع: خذ من DDD لغته الموحدة وكياناته الغنية وحدود اتساقه، واترك التكتيكات الثقيلة حتى تطلبها مشكلة حقيقية. المعمارية الجيدة قرار اقتصادي قبل أن تكون ذوقًا تقنيًا.",
+          "example": "// Anemic: خصائص مكشوفة والقاعدة متناثرة بره\norder.Status = OrderStatus.Cancelled; // أي كود يقدر يعمل كده في أي وقت\n\n// Rich: القاعدة داخل الكيان ولا تُتجاوز\npublic void Cancel(string reason)\n{\n    if (Status == OrderStatus.Shipped)\n        throw new DomainException(\"طلب مشحون لا يُلغى، يُرجع بعد الاستلام\");\n    Status = OrderStatus.Cancelled;\n    _events.Add(new OrderCancelled(Id, reason));\n}",
+          "mistake": "غلطة شائعة: تطبيق DDD كامل بكل طبقاته على مشروع إدخال وعرض بسيط فيتضخم الكود بلا عائد. قس تعقيد القواعد أولًا، وخذ من المنهجية بقدر المشكلة."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين Entity وValue Object",
+        "headers": [
+          "وجه المقارنة",
+          "Entity",
+          "Value Object"
+        ],
+        "rows": [
+          [
+            "الهوية",
+            "له هوية مستمرة عبر الزمن",
+            "لا هوية، قيمته في خصائصه"
+          ],
+          [
+            "المساواة",
+            "بهويته حتى لو تغيرت خصائصه",
+            "بقيم خصائصه، والمتساويان قابلان للتبادل"
+          ],
+          [
+            "التعديل",
+            "يتغير عبر دوال تحمي قواعده",
+            "Immutable، التعديل ينتج قيمة جديدة"
+          ],
+          [
+            "أمثلة",
+            "عميل، طلب، حجز، فاتورة",
+            "مبلغ مالي، عنوان، فترة زمنية، بريد إلكتروني"
+          ],
+          [
+            "التخزين",
+            "صف بهوية في جدول",
+            "يُخزن غالبًا كجزء من كيانه المالك"
+          ],
+          [
+            "في C#",
+            "Class بهوية وخصائص محمية",
+            "Record مساواته بالقيمة افتراضيًا"
+          ]
+        ]
+      },
+      "sortOrder": 5
+    },
+    {
+      "id": 41,
+      "trackSlug": "architecture",
+      "slug": "how-code-compiles-runs",
+      "title": "رحلة الكود: من الكتابة لحد ما يشتغل فعليًا",
+      "level": "متوسط",
+      "minutes": 30,
+      "summary": "إيه اللي بيحصل ورا الكواليس: C# بتتحول IL، والـ JIT بيحولها Machine Code وقت التشغيل، وTypeScript بتتحول JavaScript قبل المتصفح.",
+      "body": [
+        "لما بتكتب كود C# وتدوس Build، الكود مش بيتحول مباشرة للغة المعالج. المترجم Roslyn بيقرأ الكود، يتأكد من الأنواع والقواعد، وبعدين يحوّله للغة وسيطة اسمها IL أو CIL، وبيحطها جوه ملف Assembly بامتداد .dll مع بيانات وصفية Metadata بتوصف الكلاسات والميثودز. عشان كده نفس الـ .dll ممكن يشتغل على Windows وLinux وmacOS: لأنه مش مربوط بمعالج معين، هو مربوط ببيئة تشغيل .NET اللي هتكمل المشوار.",
+        "وقت التشغيل بييجي دور الـ CLR، وهو قلب .NET Runtime. الـ CLR بيحمّل الـ Assembly، ولما ميثود تتنده لأول مرة، الـ JIT Compiler بيحوّل الـ IL بتاعها لـ Machine Code حقيقي يناسب المعالج الحالي، ويخزنه في الذاكرة عشان المرات الجاية يتنفذ مباشرة بسرعة الكود الأصلي. الـ CLR كمان مسؤول عن إدارة الذاكرة بالـ Garbage Collector، وعن الأمان والاستثناءات والـ Threads. يعني الأداء اللي بتشوفه هو مزيج: ترجمة وقت البناء وترجمة ذكية وقت التشغيل.",
+        "في الفرونت إند القصة مشابهة بس بأدوات مختلفة: TypeScript مش بتشتغل في المتصفح أصلًا، فأدوات زي esbuild وAngular CLI بتحوّلها لـ JavaScript عادية وقت الـ Build، مع تجميع الملفات وضغطها. المتصفح بعدها بيستخدم محرك JavaScript زي V8 في Chrome عشان ينفذ الكود، وV8 نفسه بيستخدم JIT لتحويل الأجزاء الساخنة لكود سريع. وعلى الموبايل مع Capacitor، نفس كود الويب بيشتغل جوه WebView، ففهم الرحلة دي بيخليك تعرف الخطأ جاي من أي مرحلة بالضبط."
+      ],
+      "keyPoints": [
+        "C# بتتحول أول مرة لـ IL مش Machine Code",
+        "الـ Assembly والـ .dll هي وحدة النشر في .NET",
+        "الـ CLR والـ JIT بيكملوا التحويل وقت التشغيل",
+        "الـ Garbage Collector بيدير الذاكرة بدل ما تديرها بنفسك",
+        "TypeScript بتتحول JavaScript قبل ما توصل المتصفح",
+        "المتصفح وV8 وWebView هم اللي بيشغلوا كود الفرونت فعليًا"
+      ],
+      "codeTitle": "شوف الرحلة بنفسك: بناء ونشر وتشغيل",
+      "code": "# 1) البناء: C# -> IL جوه .dll\ndotnet build\n\n# 2) النشر: تجهيز نسخة قابلة للتشغيل\ndotnet publish -c Release -o ./publish\n\n# 3) التشغيل: الـ CLR بيحمّل الـ dll والـ JIT بيترجم وقت الحاجة\ndotnet ./publish/DevAcademy.API.dll\n\n# في الفرونت: TypeScript -> JavaScript مضغوطة للمتصفح\nng build --configuration production",
+      "exercise": "ابني مشروع .NET صغير، وافتح فولدر bin ولاحظ ملفات .dll، وبعدين شغّل التطبيق من الـ .dll مباشرة بأمر dotnet، وقارن حجم ناتج ng build قبل وبعد وضع Production.",
+      "tags": [
+        "compiler",
+        "il",
+        "clr",
+        "jit",
+        "runtime",
+        "typescript",
+        "v8"
+      ],
+      "sections": [
+        {
+          "title": "C# بتتحول أول مرة لـ IL مش Machine Code",
+          "explanation": "لما تكتب كود C# وتعمل Build، المترجم Roslyn مش بيطلع كود معالج مباشرة، لكنه بيحوّل الكود للغة وسيطة اسمها IL، وهي تعليمات مجردة قريبة من مستوى منخفض لكنها مش مربوطة بمعالج Intel أو ARM ولا بنظام تشغيل معين. قبل التحويل، Roslyn بيحلل الكود وبيتأكد من سلامة الأنواع، فأخطاء كتير بتتلقط بدري وقت البناء بدل ما تفاجئك وقت التشغيل. فايدة الخطوة الوسيطة دي إن نفس الناتج يقدر يشتغل على أي منصة فيها .NET Runtime، وإن لغات مختلفة زي C# وF# ممكن تتكلم مع بعض لأنها كلها بتتحول لنفس الـ IL. كمان الـ IL بيحتفظ بمعلومات غنية عن الأنواع، وده اللي بيخلي Reflection وأدوات زي EF Core وSwagger تقرأ بنية الكود وقت التشغيل. الثمن إن فيه خطوة ترجمة تانية لازم تحصل قبل التنفيذ الفعلي، ودي مهمة الـ JIT. فهم النقطة دي بيشرح ليه ملف .dll واحد بيتنقل بين أنظمة، وليه أدوات فك الترجمة تقدر ترجع من الـ IL لكود قريب من الأصلي، فمتحطش أسرار جوه الكود أبدًا.",
+          "example": "// كودك\nint Add(int a, int b) => a + b;\n\n// الـ IL اللي بيطلع تقريبًا\n// ldarg.1   ; حمّل a\n// ldarg.2   ; حمّل b\n// add       ; اجمع\n// ret       ; ارجع بالنتيجة",
+          "mistake": "الغلطة الشائعة: اعتبار الـ .dll كودًا سريًا محميًا. الـ IL قابل للقراءة والفك بأدوات عادية، فأي مفتاح API أو كلمة سر جوه الكود تعتبر منشورة، ومكانها الصح متغيرات بيئة أو Secret Manager في الباك إند."
+        },
+        {
+          "title": "الـ Assembly والـ .dll هي وحدة النشر في .NET",
+          "explanation": "الـ Assembly هو وحدة البناء والنشر الأساسية في .NET، وغالبًا بيكون ملف .dll واحد لكل مشروع، أو .exe للتطبيق التنفيذي. جواه هتلاقي الـ IL بتاع الكلاسات، وMetadata بتوصف الأنواع والميثودز والخصائص، وموارد مضمنة أحيانًا، ومعلومات عن إصدار الـ Assembly والاعتماديات اللي محتاجها. لما مشروعك يعتمد على مكتبة NuGet، فإنت فعليًا بتربط Assembly جاهز، ووقت التشغيل الـ CLR بيحمّل الاعتماديات دي ويتأكد من توافقها. تقسيم الحل لعدة مشاريع زي Domain وApplication وInfrastructure معناه عمليًا عدة Assemblies بحدود واضحة، وده بيفرض اتجاه الاعتماديات: الطبقة الداخلية ما تعرفش الخارجية لأن مفيش مرجع بينهم أصلًا. كمان الـ Assembly هو حدود الـ internal access، فالكود الداخلي بيبقى مخفي عن باقي المشاريع. فهم الوحدة دي بيخليك تقرأ أخطاء التحميل صح، زي رسائل FileNotFound لما .dll ناقص، وبيفسر ليه النشر بيطلع فولدر مليان ملفات .dll جنب تطبيقك، وكل ملف فيهم قطعة من الصورة الكاملة لازم توصل مع بعضها بنفس الإصدارات المتوافقة. ولو حصل تعارض إصدارات بين مكتبتين، رسالة الخطأ وقت التحميل هتكون أول خيط تمشي وراه للتشخيص الصحيح بدل تخمين السبب من الصفر.",
+          "example": "DevAcademy.sln\n ├─ DevAcademy.Domain.dll          (كيانات وقواعد)\n ├─ DevAcademy.Application.dll     (خدمات وواجهات)\n ├─ DevAcademy.Infrastructure.dll  (EF Core وJWT)\n └─ DevAcademy.API.dll             (نقطة البداية)\n\n// كل مشروع = Assembly مستقل بحدود واضحة",
+          "mistake": "الغلطة الشائعة: نسخ ملف .exe أو .dll الرئيسي بس لجهاز تاني ونسيان باقي الاعتماديات. النشر الصح بأمر dotnet publish بيجمع كل الـ Assemblies المطلوبة وملفات الإعدادات في مكان واحد جاهز للنقل."
+        },
+        {
+          "title": "الـ CLR والـ JIT بيكملوا التحويل وقت التشغيل",
+          "explanation": "الـ CLR أو Common Language Runtime هو محرك التشغيل اللي بيستلم الـ IL ويحوّله لتنفيذ حقيقي. أول ما التطبيق يبدأ، الـ CLR بيحمّل الـ Assemblies المطلوبة، ولما ميثود تتنده لأول مرة، الـ JIT Compiler بيترجم الـ IL بتاعها لـ Machine Code مناسب للمعالج الحالي، ويحتفظ بالناتج في الذاكرة عشان النداءات الجاية تنفذ مباشرة من غير ترجمة تانية. الترجمة دي مش ساذجة: الـ JIT بيعمل تحسينات زي Inlining للميثودز الصغيرة وإلغاء فحوصات زايدة، وبيتعلم من سلوك التشغيل الفعلي مع Tiered Compilation، فيبدأ بترجمة سريعة وبعدين يعيد ترجمة الأجزاء الساخنة بتحسينات أقوى. عشان كده أول طلب على API ممكن يكون أبطأ من اللي بعده. الـ CLR مسؤول كمان عن إدارة الـ Threads والاستثناءات والأمان وتحميل الأنواع. النتيجة العملية إن أداء .NET قريب من الكود الأصلي بعد فترة إحماء قصيرة، وإن نفس التطبيق يستفيد تلقائيًا من قدرات المعالج اللي شغال عليه من غير ما تعيد بناءه لكل جهاز على حدة. وده كمان سبب إن أول تشغيل بعد النشر بيبقى أبطأ شوية من التشغيلات المستقرة اللي بعدها في بيئة الإنتاج الحقيقية.",
+          "example": "// أول نداء: JIT بيترجم الميثود لـ Machine Code\nvar total = CalculateTotal(order);\n\n// النداءات اللي بعدها: تنفيذ مباشر من الذاكرة\ntotal = CalculateTotal(order2);\ntotal = CalculateTotal(order3);",
+          "mistake": "الغلطة الشائعة: قياس أداء التطبيق من أول طلب أو أول تشغيل والحكم عليه إنه بطيء. ادي التطبيق فرصة إحماء، وقيس بعد استقرار الـ JIT، ولو البداية السريعة حرجة فكر في AOT أو ReadyToRun."
+        },
+        {
+          "title": "الـ Garbage Collector بيدير الذاكرة بدل ما تديرها بنفسك",
+          "explanation": "في لغات زي C كنت مسؤول تحجز الذاكرة وتحررها بنفسك، وأي نسيان يعني تسريب وأي تحرير بدري يعني انهيار. في .NET الـ Garbage Collector بيتابع الكائنات اللي على الـ Heap، وبيعرف مين لسه ليه مرجع حي ومين بقى غير قابل للوصول، فيحرر ذاكرة التاني تلقائيًا على فترات. الـ GC بيقسم الكائنات لأجيال: أغلب الكائنات بتموت صغيرة بسرعة، فبيفحص الجيل الأصغر كتير والكبير قليل، وده بيخلي التكلفة معقولة. لكن الإدارة التلقائية مش معناها الذاكرة بلا حدود: لو احتفظت بمراجع في قائمة ثابتة أو Cache بلا سقف أو اشتراكات أحداث ما اتفكتش، الكائنات هتفضل حية والذاكرة هتكبر. كمان الموارد غير المدارة زي ملفات واتصالات داتابيز وسوكيت لازم تقفلها بنفسك بـ using وIDisposable، لأن الـ GC بيحرر الذاكرة بس مش بيقفل الاتصال في وقته. فهم الـ GC بيخليك تكتب كود أخف: قلل التخصيصات الزايدة في المسارات الساخنة، واستخدم StringBuilder في التجميع الكبير، ومتخافش من كائنات قصيرة العمر لأنها رخيصة نسبيًا في التصميم ده.",
+          "example": "// الملف بيتقفل فورًا بـ using، مش مستني الـ GC\nusing var stream = File.OpenRead(path);\nusing var reader = new StreamReader(stream);\nvar text = await reader.ReadToEndAsync();\n\n// الكائنات العادية: الـ GC بيحررها لما مراجعها تختفي\nvar lesson = new Lesson { Title = \"JIT\" };",
+          "mistake": "الغلطة الشائعة: الاعتماد على الـ GC في قفل اتصالات الداتابيز والملفات، أو الاحتفاظ بكائنات في Static List وCache بلا حدود. استخدم using للموارد، وحط سقف ومدة انتهاء لأي كاش."
+        },
+        {
+          "title": "TypeScript بتتحول JavaScript قبل ما توصل المتصفح",
+          "explanation": "المتصفحات ما بتفهمش TypeScript، فالكود اللي بتكتبه لازم يعدي على مرحلة بناء تحوّله لـ JavaScript عادية. أدوات زي esbuild، اللي Angular CLI بيستخدمها في البناء الحديث، بتشيل الأنواع والـ Interfaces لأنها موجودة لخدمتك وقت التطوير بس، وبتحوّل الصيغ الحديثة لصيغ تدعمها المتصفحات المستهدفة، وبتجمع مئات الملفات في حزم Bundles قليلة، وبعدين تضغطها وتشيل الكود غير المستخدم بـ Tree Shaking. النتيجة إن اللي بيوصل للمستخدم ملفات JavaScript وCSS مضغوطة بأسماء فيها بصمة Hash للكاش. الأنواع القوية في TypeScript بتتلقط أخطاؤها وقت البناء، لكنها بتختفي تمامًا وقت التشغيل، فالبيانات اللي جاية من API لازم تتحقق منها فعليًا ومتنفعش تثق إنها مطابقة للنوع المعلن. فهم المرحلة دي بيشرح أخطاء البناء مقابل أخطاء التشغيل، وليه تعديل الكود من غير إعادة بناء أو مزامنة ما بيظهرش، وليه حجم الـ Bundle مهم لسرعة أول تحميل خصوصًا على موبايل وشبكة ضعيفة، وليه تقسيم الكود بـ Lazy Loading بيحسّن التجربة. وكل ما فهمت مرحلة البناء أكتر، قلت مفاجآت النشر وبقى تشخيص أخطاء الفرونت أسرع وأدق بكتير في شغلك اليومي.",
+          "example": "// TypeScript وقت التطوير\ninterface Lesson { id: number; title: string; }\nconst title: string = lesson.title;\n\n// JavaScript اللي بتوصل المتصفح فعلًا\nconst title = lesson.title; // الأنواع اختفت",
+          "mistake": "الغلطة الشائعة: الثقة إن بيانات الـ API مطابقة لنوع TypeScript المعلن. الأنواع بتختفي وقت التشغيل، فاتحقق من البيانات الخارجية فعليًا، ومتحطش أي سر في كود الفرونت لأنه بيتبني وبيوصل للمستخدم كاملًا."
+        },
+        {
+          "title": "المتصفح وV8 وWebView هم اللي بيشغلوا كود الفرونت فعليًا",
+          "explanation": "بعد ما JavaScript توصل، اللي بينفذها فعليًا هو محرك جوه المتصفح، أشهره V8 في Chrome وEdge، وفيه محركات تانية في Safari وFirefox. V8 مش مفسر ساذج: بيبدأ بتنفيذ سريع، وبعدين يراقب الكود اللي بيشتغل كتير ويحوّله بـ JIT لـ Machine Code محسّن، ولو افتراضاته عن أنواع البيانات اتغيرت بيرجع يفك التحسين. عشان كده كود ثابت الأنواع والأشكال بيبقى أسرع من كود بيغير شكل الكائنات كل شوية. المتصفح كمان بيدير حلقة الأحداث Event Loop: كودك بيشتغل على Thread رئيسي واحد مسؤول عن الرسم والتفاعل، فأي حساب تقيل أو حلقة لا نهائية بيجمد الواجهة كلها. على الموبايل مع Capacitor، نفس كود الويب بيشتغل جوه WebView، وهو متصفح مضمن جوه التطبيق، فالأداء والذاكرة أضيق من متصفح سطح المكتب، وأخطاء زي شاشة سودا غالبًا سببها خطأ JavaScript بدري أو حلقة إعادة بناء في القوالب. فهم الطبقة دي بيخليك تشخص صح: افتح الكونسول، اقرأ أول خطأ، وجرّب البناء النهائي نفسه قبل التسليم. الخطوات البسيطة دي بتوفر ساعات تخمين وبتحول الشاشة السودا الغامضة لخطأ واضح له سبب وحل معروفين.",
+          "example": "// حلقة تقيلة على الـ Thread الرئيسي = واجهة مجمدة\nwhile (Date.now() - start < 3000) { /* حساب تقيل */ }\n\n// الصح: شغل غير متزامن ونتائج على دفعات\nconst data = await fetchLessons();",
+          "mistake": "الغلطة الشائعة: اختبار التطبيق في وضع التطوير بس وتسليم بناء نهائي ما اتفتحش. جرّب ناتج البناء الفعلي، ولو APK استخرج أصول الويب منه وشغلها، وحط رسالة خطأ ظاهرة بدل شاشة سودا صامتة."
+        }
+      ],
+      "comparison": {
+        "title": "JIT مقابل AOT مقابل Interpreted",
+        "headers": [
+          "وجه المقارنة",
+          "JIT",
+          "AOT",
+          "Interpreted"
+        ],
+        "rows": [
+          [
+            "إمتى بيحصل التحويل؟",
+            "وقت التشغيل عند أول استخدام",
+            "قبل النشر بالكامل",
+            "أثناء التنفيذ سطرًا بسطر"
+          ],
+          [
+            "سرعة البداية",
+            "أبطأ في أول طلبات بسبب الإحماء",
+            "سريعة جدًا",
+            "سريعة البدء لكن تنفيذ أبطأ"
+          ],
+          [
+            "الأداء المستمر",
+            "عالي بعد تحسينات JIT",
+            "عالي وثابت",
+            "أضعف عادة"
+          ],
+          [
+            "قابلية النقل",
+            "ناتج وسيط محمول بين الأنظمة",
+            "ناتج مربوط بنظام ومعالج",
+            "الكود محمول أينما وُجد المفسر"
+          ],
+          [
+            "القيود",
+            "يحتاج Runtime على الجهاز",
+            "قيود على Reflection والديناميكية",
+            "يعتمد على المفسر وأدائه"
+          ],
+          [
+            "مثال",
+            ".NET CLR وJVM ومحرك V8",
+            "NativeAOT وRust وGo",
+            "Python وPHP"
+          ]
+        ]
+      },
+      "sortOrder": 6
+    },
+    {
+      "id": 42,
+      "trackSlug": "architecture",
+      "slug": "runtime-types",
+      "title": "أنواع الـ Runtime وطرق النشر: إمتى تختار إيه؟",
+      "level": "متوسط",
+      "minutes": 30,
+      "summary": "الفرق بين Compiled وInterpreted وJIT وAOT، وبين SDK وRuntime، وبين Framework-Dependent وSelf-Contained، وليه إصدار الـ Runtime ممكن يمنع تطبيقك يشتغل.",
+      "body": [
+        "كل لغة لازم توصل في الآخر لتعليمات يفهمها المعالج، لكن الطريق بيختلف. اللغات الـ Compiled زي C وRust بتتحول كلها لـ Machine Code قبل التشغيل، فتبدأ بسرعة لكن الناتج مربوط بنظام ومعالج معين. اللغات الـ Interpreted زي Python بتتنفذ سطر سطر بواسطة مفسر وقت التشغيل، فهي مرنة وسهلة النقل لكن أبطأ عادة. وبينهم حل وسط ذكي: JIT بيترجم وقت التشغيل للأجزاء اللي بتتنده فعلًا، وAOT بيترجم كل حاجة مقدمًا قبل النشر عشان بداية أسرع وملف تنفيذي مستقل.",
+        "في عالم .NET لازم تفرّق بين الـ SDK والـ Runtime: الـ SDK هو عدة التطوير الكاملة فيها المترجم وأدوات البناء وdotnet CLI، ومكانه جهاز المطور والسيرفرات اللي بتبني. الـ Runtime هو اللي التطبيق محتاجه عشان يشتغل بس، ومكانه جهاز المستخدم وسيرفر التشغيل. الخلط بينهم بيسبب مشاكل مشهورة: تطبيق مبني بـ .NET 8 يرفض يشتغل على جهاز عليه .NET 10 بس، لأن كل إصدار رئيسي له Runtime مستقل، أو يطلب Patch أحدث من المثبت فيقف قبل ما يبدأ أصلًا.",
+        "عند النشر عندك اختيارين كبار: Framework-Dependent يعني تنشر كودك بس وتعتمد على Runtime مثبت على الجهاز، فالناتج صغير والتحديثات الأمنية بتيجي مع تحديث الـ Runtime، لكنك رهينة للي مثبت عند العميل. وSelf-Contained يعني تحزم الـ Runtime مع تطبيقك، فالناتج أكبر لكنه بيشتغل على جهاز نضيف من غير أي تثبيت، وده أنسب لتطبيقات سطح المكتب والعملاء اللي ما تتحكمش في أجهزتهم. ومع NativeAOT تقدر تروح أبعد: ملف تنفيذي واحد سريع البداية، مقابل قيود على Reflection وبعض المكتبات."
+      ],
+      "keyPoints": [
+        "Compiled وInterpreted وJIT وAOT طرق مختلفة لنفس الهدف",
+        "الـ SDK للبناء والـ Runtime للتشغيل",
+        "Framework-Dependent أصغر وSelf-Contained أضمن",
+        "كل لغة ليها Runtime: CLR وJVM وNode والمتصفح",
+        "إصدار الـ Runtime وRoll-Forward بيحددوا التطبيق هيشتغل ولا لا",
+        "اختار نوع النشر حسب الجهاز والتحكم وحجم التحديثات"
+      ],
+      "codeTitle": "نفس التطبيق بثلاث طرق نشر مختلفة",
+      "code": "# Framework-Dependent: صغير، محتاج Runtime مثبت على الجهاز\ndotnet publish -c Release\n\n# Self-Contained: الـ Runtime محزوم مع التطبيق لجهاز Windows x64\ndotnet publish -c Release -r win-x64 --self-contained true\n\n# NativeAOT: ملف تنفيذي واحد سريع البداية (لو المشروع يدعمه)\ndotnet publish -c Release -r win-x64 -p:PublishAot=true\n\n# شوف إيه المثبت عندك فعليًا\ndotnet --list-runtimes\ndotnet --list-sdks",
+      "exercise": "انشر تطبيق .NET صغير بالطريقتين Framework-Dependent وSelf-Contained، وقارن حجم الناتج وعدد الملفات، وجرّب تشغيل النسخة الأولى على جهاز أو بيئة من غير .NET 8 ولاحظ رسالة الخطأ.",
+      "tags": [
+        "runtime",
+        "jit",
+        "aot",
+        "nativeaot",
+        "sdk",
+        "deployment",
+        "roll-forward"
+      ],
+      "sections": [
+        {
+          "title": "Compiled وInterpreted وJIT وAOT طرق مختلفة لنفس الهدف",
+          "explanation": "الهدف واحد: تعليمات يفهمها المعالج، لكن توقيت الترجمة بيفرق. في الـ Compiled التقليدي زي C وRust، كل الكود بيتحول لـ Machine Code قبل التشغيل، فالبداية فورية والأداء عالي والملف مستقل، لكن الناتج مربوط بنظام تشغيل ومعالج معين ولازم تبني لكل منصة. في الـ Interpreted زي Python، مفسر بيقرأ الكود وينفذه وقت التشغيل، فالنقل سهل والتعديل سريع، لكن الأداء أضعف عادة لأن الترجمة بتتكرر. الـ JIT حل وسط: بيوزع كود وسيط محمول، ويترجم وقت التشغيل الأجزاء المستخدمة فعلًا بتحسينات تناسب الجهاز الحالي، وده نموذج .NET وJava ومحركات JavaScript الحديثة. أما AOT فبيترجم كل حاجة مقدمًا قبل النشر، زي NativeAOT في .NET، فتكسب بداية سريعة وملفًا تنفيذيًا واحدًا وذاكرة أقل، مقابل قيود على Reflection والديناميكية وبناء أبطأ وحجم أكبر أحيانًا. مفيش اختيار أحسن مطلقًا: اسأل عن سرعة البداية، والأداء المستمر، وقابلية النقل، وقيود المكتبات، وطبيعة النشر، وبعدين اختار الطريقة اللي بتخدم قيودك الفعلية مش الموضة. والقرار الصح هنا بيتقاس بتجربة حقيقية على بيئة شبيهة بالإنتاج، مش بانطباع سريع من تشغيل محلي واحد.",
+          "example": "# JIT: توزيع IL والترجمة وقت التشغيل\ndotnet publish -c Release\n\n# AOT: ترجمة كاملة مقدمًا لملف تنفيذي\ndotnet publish -c Release -r win-x64 -p:PublishAot=true",
+          "mistake": "الغلطة الشائعة: اختيار AOT أو إعادة كتابة بلغة تانية لمجرد السرعة من غير قياس. قيس عنق الزجاجة الحقيقي الأول، فغالبًا الداتابيز والشبكة أبطأ بكتير من فرق الترجمة."
+        },
+        {
+          "title": "الـ SDK للبناء والـ Runtime للتشغيل",
+          "explanation": "الـ SDK هي عدة التطوير الكاملة: مترجم Roslyn، وأدوات البناء، وdotnet CLI، وقوالب المشاريع، ومكتبات الاستهداف اللي بتخليك تبني لإصدار معين. مكانها جهاز المطور وسيرفر البناء CI. الـ Runtime أخف: هو بيئة التشغيل اللي فيها الـ CLR والمكتبات الأساسية، وده كل اللي التطبيق محتاجه عشان يشتغل على جهاز العميل أو سيرفر الإنتاج. في ASP.NET Core فيه كمان Runtime مخصص اسمه Microsoft.AspNetCore.App فوق الأساسي Microsoft.NETCore.App، ولازم الاتنين يكونوا موجودين بإصدار متوافق. الخلط بينهم بيظهر في رسائل زي طلب تثبيت .NET رغم إن Visual Studio شغال عندك، لأن وجود SDK إصدار معين لا يعني وجود كل Runtimes الإصدارات التانية. تقدر تثبت أكتر من إصدار جنب بعض بأمان، وده طبيعي ومقصود. القاعدة العملية: على جهاز التطوير ثبت الـ SDK اللي بتبني بيه، وعلى سيرفر التشغيل ثبت الـ Runtime بس لو النشر Framework-Dependent، واتأكد دايمًا بأمر dotnet --list-runtimes قبل ما تلوم الكود على فشل الإقلاع. التمييز البسيط ده بيختصر وقت تشخيص طويل وبيمنع تثبيتات زايدة على أجهزة العملاء والسيرفرات.",
+          "example": "# إيه المثبت عندك فعليًا؟\ndotnet --list-sdks\ndotnet --list-runtimes\n\n# مثال ناتج:\n# Microsoft.NETCore.App 8.0.24\n# Microsoft.AspNetCore.App 8.0.24",
+          "mistake": "الغلطة الشائعة: تثبيت SDK على سيرفر الإنتاج أو افتراض إن وجود .NET 10 يغني عن Runtime بتاع .NET 8. كل إصدار رئيسي مستقل، وثبت على السيرفر اللي التطبيق محتاجه بس."
+        },
+        {
+          "title": "Framework-Dependent أصغر وSelf-Contained أضمن",
+          "explanation": "لما تنشر تطبيق .NET عندك طريقتين أساسيتين. Framework-Dependent بينشر كودك واعتمادياتك بس، وبيعتمد على Runtime مثبت مسبقًا على الجهاز، فالناتج صغير وسريع الرفع، وتحديثات الأمان في الـ Runtime بتوصل لتطبيقك لما الجهاز يتحدث، وده مناسب للسيرفرات اللي بتتحكم فيها وبتدير تحديثاتها. عيبه إنك رهينة للي مثبت عند العميل: إصدار ناقص أو أقدم من المطلوب يعني التطبيق مش هيبدأ أصلًا. Self-Contained بيحزم الـ Runtime كله مع تطبيقك لمعمارية ونظام محددين، فالناتج أكبر بعشرات الميجا، لكنه بيشتغل على جهاز نضيف من غير أي تثبيت، وبتتحكم في الإصدار بالضبط. عيبه إن تحديثات أمان الـ Runtime بقت مسؤوليتك: لازم تعيد النشر عشان توصل للعميل. الاختيار بيتحدد بسؤال بسيط: هل تتحكم في جهاز التشغيل؟ لو سيرفرك أو حاويات Docker فغالبًا Framework-Dependent أنضف، ولو تطبيق سطح مكتب عند عملاء بأجهزة متنوعة فـ Self-Contained أضمن وأقل مكالمات دعم. وفي الحالتين، وثّق طريقة النشر وخطواتها عشان النتيجة تتكرر بنفس الشكل كل مرة من غير مفاجآت أو اختلافات بين الأجهزة.",
+          "example": "# صغير، يعتمد على Runtime الجهاز\ndotnet publish -c Release -o ./out-fdd\n\n# أكبر، بيشتغل على جهاز نضيف Windows x64\ndotnet publish -c Release -r win-x64 --self-contained true -o ./out-scd",
+          "mistake": "الغلطة الشائعة: نشر Self-Contained لسيرفر بتتحكم فيه وتضخيم كل تحديث، أو Framework-Dependent لعملاء ما تعرفش أجهزتهم. طابق طريقة النشر مع درجة تحكمك في بيئة التشغيل."
+        },
+        {
+          "title": "كل لغة ليها Runtime: CLR وJVM وNode والمتصفح",
+          "explanation": "فكرة الـ Runtime مش خاصة بـ .NET: أغلب المنصات الحديثة عندها بيئة تشغيل بتدير الذاكرة والتنفيذ. Java بتتحول لـ Bytecode بيشتغل على JVM، وده شبيه جدًا بنموذج IL وCLR، وعشان كده لغات زي Kotlin وScala بتشارك نفس المنصة. JavaScript على السيرفر بتشتغل على Node.js، وهو محرك V8 مع مكتبات نظام وملفات وشبكة، بينما نفس اللغة في المتصفح بتشتغل على محرك المتصفح مع DOM وWeb APIs، فالكود المشترك لازم يحترم اختلاف البيئتين. Python عندها مفسر وبيئة تشغيل بتدير الكائنات والذاكرة، وPHP ليها محركها على السيرفر. حتى التطبيقات الأصلية المترجمة بالكامل بتعتمد على مكتبات نظام التشغيل. فهم التشابه ده بيخليك تنقل خبرتك بين المنصات: مفاهيم JIT والـ Garbage Collector وإدارة الاعتماديات وإصدارات البيئة بتتكرر بأسماء مختلفة. وبيفسر كمان ليه سؤال إيه الـ Runtime وإصداره هو أول سؤال تشخيصي لما تطبيق يشتغل عندك ويرفض يشتغل عند العميل، لأن الكود نفسه ممكن يكون سليم والبيئة هي المختلفة. وكل ما زادت خبرتك بالبيئات، بقيت أسرع في نقل الحلول بين المنصات والمشاريع المختلفة.",
+          "example": "C#   -> IL       -> CLR (.NET Runtime)\nJava -> Bytecode -> JVM\nJS   -> V8       -> Node.js أو المتصفح\nTS   -> JavaScript -> نفس بيئات JavaScript",
+          "mistake": "الغلطة الشائعة: افتراض إن كود JavaScript اللي اشتغل في Node هيشتغل بنفس الشكل في المتصفح أو WebView. البيئات مختلفة في الـ APIs المتاحة، فاختبر في البيئة المستهدفة فعليًا."
+        },
+        {
+          "title": "إصدار الـ Runtime وRoll-Forward بيحددوا التطبيق هيشتغل ولا لا",
+          "explanation": "تطبيق .NET بيطلب وقت الإقلاع إصدار Runtime محدد مكتوب في ملف runtimeconfig.json. القاعدة الافتراضية إن التطبيق المبني على .NET 8 بيشتغل على أي Patch أحدث من 8.0، لكنه مش بيقفز تلقائيًا لإصدار رئيسي تاني زي .NET 10، لأن التوافق بين الإصدارات الرئيسية مش مضمون بنفس الدرجة. عشان كده جهاز عليه .NET 10 بس هيرفض تشغيل تطبيق .NET 8 ويطلب تثبيت الإصدار الناقص، رغم إن الأحدث موجود. والمشكلة العكسية بتحصل لما SDK أحدث يبني التطبيق ويطلب Patch محدد عالي زي 8.0.34، والجهاز عليه 8.0.24 بس، فيفشل الإقلاع رغم وجود .NET 8. الحلول: تثبيت الـ Runtime المطلوب، أو ضبط TargetLatestRuntimePatch على false عشان الطلب يبقى 8.0.0 ويشتغل على أي Patch مثبت، أو تفعيل RollForward على LatestMajor لو قبلت تشغيل التطبيق على إصدار أحدث بعد اختبار التوافق. دي مش أعطال عشوائية، دي سياسة إصدارات مقصودة لحمايتك من تغييرات كاسرة صامتة. وفهم السياسة دي بيحول رسائل الإقلاع المخيفة لخطوات واضحة: ثبّت الناقص أو اضبط الإعداد المناسب.",
+          "example": "<!-- في ملف csproj: اشتغل على أي Patch من .NET 8 -->\n<TargetLatestRuntimePatch>false</TargetLatestRuntimePatch>\n\n<!-- أو اسمح بالقفز لإصدار رئيسي أحدث بعد الاختبار -->\n<RollForward>LatestMajor</RollForward>",
+          "mistake": "الغلطة الشائعة: إعادة تثبيت المشروع أو تغيير الكود لما تظهر رسالة طلب Runtime. اقرأ الرسالة: هي بتقول الإصدار المطلوب والمثبت فعليًا، والحل تثبيت الناقص أو ضبط سياسة الإصدار في المشروع."
+        },
+        {
+          "title": "اختار نوع النشر حسب الجهاز والتحكم وحجم التحديثات",
+          "explanation": "قرار النشر الصح بيبدأ من بيئة التشغيل مش من تفضيلك الشخصي. لو بتنشر على سيرفر أو حاوية Docker بتتحكم فيها، فـ Framework-Dependent مع صورة Runtime رسمية بيديك ناتجًا صغيرًا وتحديثات أمان مركزية وسهولة إدارة. لو بتسلم تطبيق سطح مكتب لعملاء بأجهزة متنوعة، فـ Self-Contained بيقلل مشاكل التثبيت والدعم، ولو البداية السريعة والحجم الواحد مهمين والمشروع متوافق، فـ NativeAOT خيار أقوى. لو التطبيق موبايل بـ Capacitor، فالنشر بيروح لمتاجر التطبيقات كـ AAB أو IPA، وكود الويب جواه بيشتغل في WebView، فاختبار الجهاز الحقيقي أهم من أي إعداد نشر. ولو فرونت إند ويب، فالناتج ملفات ثابتة على CDN مع كاش مدروس. اسأل نفسك: مين بيتحكم في الجهاز؟ حجم التحديث ووتيرته؟ مين مسؤول عن تحديثات الأمان؟ هل البداية السريعة حرجة؟ وهل المكتبات تدعم AOT؟ إجابات الأسئلة دي بتختار الطريقة، وبعدها وثّق القرار وخطوات النشر في README عشان أي حد في الفريق يعيد إنتاجه من غير تخمين. القرار الموثق والمبني على البيئة الفعلية بيحمي الفريق من إعادة نفس النقاش والمشاكل مع كل إصدار جديد.",
+          "example": "سيرفر بتتحكم فيه     -> Framework-Dependent أو Docker\nعميل بأجهزة متنوعة   -> Self-Contained\nبداية فورية وملف واحد -> NativeAOT لو متوافق\nموبايل Capacitor     -> AAB للمتجر + اختبار جهاز حقيقي",
+          "mistake": "الغلطة الشائعة: نسخ إعدادات نشر من مشروع تاني من غير مطابقة البيئة. طريقة نجحت على سيرفرك ممكن تفشل عند عميل، فاختبر الناتج النهائي على بيئة نضيفة شبيهة ببيئة العميل قبل التسليم."
+        }
+      ],
+      "comparison": {
+        "title": "Framework-Dependent مقابل Self-Contained",
+        "headers": [
+          "وجه المقارنة",
+          "Framework-Dependent",
+          "Self-Contained"
+        ],
+        "rows": [
+          [
+            "حجم الناتج",
+            "صغير، كودك بس",
+            "أكبر، الـ Runtime محزوم مع التطبيق"
+          ],
+          [
+            "محتاج تثبيت على الجهاز؟",
+            "أيوه، Runtime متوافق",
+            "لا، بيشتغل على جهاز نضيف"
+          ],
+          [
+            "التحكم في الإصدار",
+            "حسب المثبت على الجهاز",
+            "إصدار محدد إنت مختاره"
+          ],
+          [
+            "تحديثات أمان الـ Runtime",
+            "بتيجي مع تحديث الجهاز",
+            "مسؤوليتك تعيد النشر"
+          ],
+          [
+            "خطر فشل الإقلاع",
+            "عالي لو الإصدار ناقص أو أقدم",
+            "منخفض جدًا"
+          ],
+          [
+            "أنسب لـ",
+            "سيرفرات وحاويات بتتحكم فيها",
+            "عملاء وأجهزة متنوعة وتطبيقات سطح مكتب"
+          ]
+        ]
+      },
+      "sortOrder": 7
+    },
+    {
+      "id": 43,
+      "trackSlug": "angular",
+      "slug": "rxjs-observable-subscribe",
+      "title": "RxJS من الصفر: Observable وsubscribe وإدارة الاشتراكات",
+      "level": "متوسط",
+      "minutes": 30,
+      "summary": "يعني إيه Stream، والفرق بين Observable وPromise، وإزاي تشترك وتفك الاشتراك من غير تسريب ذاكرة، وHot مقابل Cold، وإشارات next وerror وcomplete.",
+      "body": [
+        "أغلب بيانات الواجهة مش قيمة ثابتة بتتاخد مرة وخلاص، دي قيم بتوصل مع الوقت: كل ضغطة زر، كل حرف في خانة بحث، كل رسالة شات جديدة، كل تحديث في سعر أو نتيجة مباراة. RxJS بيوصف النوع ده من البيانات باسم Stream، وبيخليك تتعامل معاه كسلسلة قيم تقدر تفلترها وتحولها وتدمجها وتتفاعل معاها لحظة وصولها، بدل ما تكتب كود متشعب من الـ callbacks والمتغيرات المؤقتة. الـ Observable هو الوصف نفسه: مصدر هيطلع صفر أو قيمة أو قيم كتير مع الوقت، وممكن يخلص بنجاح أو يقع بخطأ. فهم الفكرة دي هو أساس Angular الحديث، لأن HTTP والـ Router والـ Forms كلها بتتكلم بلغة Observable.",
+        "النقطة اللي بتفاجئ ناس كتير إن إنشاء Observable مش معناه إن الشغل بدأ. الـ Observable في الغالب كسول، يعني تعريف المصدر مجرد وصفة، والتنفيذ الفعلي بيبدأ لما تعمل subscribe. ساعتها بس طلب الـ HTTP بيتبعت أو الـ timer بيشتغل. وكل subscribe جديد على مصدر Cold بيعمل تنفيذ جديد مستقل، فلو اشتركت مرتين في نفس طلب HTTP هتبعت طلبين فعلًا. عشان كده لازم تفكر في الاشتراك كعقد: أنا طلبت البيانات، وأنا مسؤول أقفل العقد لما الصفحة تتقفل أو المكون يتمسح، وإلا الاشتراك يفضل عايش في الذاكرة ويستقبل قيم ويعدل في مكون مش موجود أصلًا، وده تسريب ذاكرة كلاسيكي بيبطأ التطبيق مع الوقت وبيعمل سلوك غريب صعب تتبعه.",
+        "Angular بيديك ثلاث طرق نضيفة لإدارة الاشتراك: الـ async pipe في الـ template بيشترك ويفك الاشتراك تلقائيًا مع عمر المكون، وtakeUntilDestroyed بيقفل الـ stream لما المكون يموت، والـ unsubscribe اليدوي لما تكون محتاج تحكم كامل. القاعدة العملية: فضّل async pipe لعرض البيانات، واستخدم takeUntilDestroyed لما الاشتراك في الكود، ومتسيبش subscribe من غير خطة إغلاق واضحة. ومع فهم Hot وCold وإشارات next وerror وcomplete هتقدر تقرأ أي كود RxJS وتتنبأ بسلوكه بدل ما تجربه وتستغرب. الدرس ده بيبني الأساس، والدرس اللي بعده بيكمل بالـ Operators والـ Subjects اللي هتستخدمها كل يوم."
+      ],
+      "keyPoints": [
+        "الـ Stream سلسلة قيم بتوصل مع الوقت، مش قيمة واحدة وخلاص",
+        "Observable وصف لمصدر البيانات، والتنفيذ بيبدأ عند subscribe",
+        "كل subscribe مسؤولية: unsubscribe أو async pipe أو takeUntilDestroyed",
+        "Hot Observable بيشارك القيم بين المشتركين، وCold بيبدأ شغل جديد لكل مشترك",
+        "الـ Observable له ثلاث إشارات: next وerror وcomplete",
+        "Promise مناسب لعملية واحدة، وObservable مناسب للأحداث والبيانات المتدفقة"
+      ],
+      "codeTitle": "بحث حي بـ Observable مع إغلاق تلقائي للاشتراك",
+      "code": "search$ = this.searchControl.valueChanges.pipe(\n  debounceTime(300),\n  distinctUntilChanged(),\n  switchMap(term => this.api.searchLessons(term ?? '')),\n  takeUntilDestroyed()\n);\n\n// في الـ template: الاشتراك والإلغاء تلقائيًا مع عمر المكون\n// @for (lesson of search$ | async; track lesson.id) { ... }",
+      "exercise": "اعمل خانة بحث في صفحة دروس: كل ما المستخدم يكتب، ابعت طلب بحث بعد ما يوقف كتابة 300ms، واعرض النتائج بـ async pipe. بعدين جرّب تشترك يدويًا من غير unsubscribe ولاحظ في الكونسول إن الطلبات بتتكرر بعد ما تسيب الصفحة وترجع، وصلّحها بـ takeUntilDestroyed.",
+      "tags": [
+        "rxjs",
+        "observable",
+        "subscribe",
+        "async-pipe",
+        "memory-leak"
+      ],
+      "sections": [
+        {
+          "title": "الـ Stream سلسلة قيم بتوصل مع الوقت، مش قيمة واحدة وخلاص",
+          "explanation": "الـ Stream فكرة بسيطة: بدل ما البيانات تبقى قيمة واحدة بتاخدها وتخلص، هي سلسلة قيم بتوصل على فترات وممكن متخلصش أبدًا. ضغطات الزر Stream، وحروف خانة البحث Stream، ورسائل الشات Stream، وحتى رد طلب HTTP ممكن يتشاف كـ Stream بيطلع قيمة واحدة وبعدين يخلص. لما تفكر بالطريقة دي، أسئلة كتير بتتحل لوحدها: إزاي أستنى المستخدم يوقف كتابة؟ دي عملية على Stream. إزاي أتجاهل النتيجة القديمة لو وصلت متأخر؟ دي عملية على Stream. إزاي أدمج حالة تسجيل الدخول مع بيانات الصفحة؟ دمج Streams. RxJS بيديك لغة كاملة لوصف العمليات دي بدل ما تدير توقيتات ومتغيرات حالة بنفسك. الفرق الجوهري عن المتغير العادي إن المتغير بيحتفظ بقيمة حالية بس، بينما الـ Stream بيوصف التغير نفسه عبر الزمن، فتقدر تتفاعل مع كل تغير لحظة حدوثه. في Angular هتلاقي الفكرة دي في كل مكان: valueChanges في الفورمات، وparams في الـ Router، وردود HttpClient، وأحداث Ionic. اللي يفهم الـ Stream بيقرأ كود Angular بسهولة، واللي يعامله كقيم ثابتة بيحارب الـ framework طول الوقت وبيكتب حلول ملتوية لمشاكل أصلها توقيت.",
+          "example": "// كل حرف يكتبه المستخدم قيمة جديدة في الـ stream\nthis.searchControl.valueChanges.subscribe(term => {\n  console.log('كلمة البحث الحالية:', term);\n});\n\n// رسائل شات بتوصل مع الوقت\nthis.chat.messages$.subscribe(msg => this.messages.push(msg));",
+          "mistake": "غلطة شائعة: تخزين آخر قيمة في متغير والتعامل معاها كأنها البيانات كلها، وبعدين الاستغراب إن الواجهة مش بتتحدث. الصح إنك تتفاعل مع الـ stream نفسه أو تعرضه بـ async pipe، ولو محتاج قيمة حالية استخدم BehaviorSubject أو Signal."
+        },
+        {
+          "title": "Observable وصف لمصدر البيانات، والتنفيذ بيبدأ عند subscribe",
+          "explanation": "الـ Observable في الغالب كسول، يعني مجرد إنشائه مش بيبدأ أي شغل. لما تكتب const req$ = this.http.get(url) إنت عملت وصفة طلب، لكن مفيش طلب اتبعت فعلًا. التنفيذ بيبدأ لحظة subscribe، وساعتها بس الـ HTTP بيتحرك أو الـ timer بيعد. النتيجة العملية مهمة جدًا: لو اشتركت مرتين في نفس الـ Observable البارد، الشغل هيتنفذ مرتين، يعني طلبين HTTP وردين منفصلين. ده بيحصل كتير لما تعرض نفس الـ stream في مكانين في الـ template بـ async pipe مرتين، أو تشترك في الكود وتعرضه كمان. الحل وقتها shareReplay(1) عشان المشتركين يشاركوا تنفيذ واحد وآخر نتيجة. الكسل ده ميزة مش عيب، لأنه بيخليك تبني وصف كامل للبيانات وتعدل عليه بالـ operators قبل ما أي حاجة تتنفذ، وبيخلي إلغاء الاشتراك معناه إلغاء الشغل نفسه، زي إلغاء طلب HTTP لما المستخدم يغير كلمة البحث بسرعة. افهمها كده: Observable خطة، وsubscribe زرار التشغيل، وكل ضغطة على الزرار بتشغل الخطة من الأول لو المصدر Cold. قبل ما تشترك اسأل نفسك: أنا عايز تنفيذ جديد فعلًا ولا مشاركة تنفيذ موجود؟",
+          "example": "const lessons$ = this.http.get<Lesson[]>('/api/lessons');\n// لسه مفيش طلب اتبعت\n\nlessons$.subscribe(list => console.log('أول اشتراك', list.length));\nlessons$.subscribe(list => console.log('تاني اشتراك = طلب تاني'));\n\n// مشاركة تنفيذ واحد وآخر نتيجة:\nconst shared$ = lessons$.pipe(shareReplay(1));",
+          "mistake": "غلطة شائعة: إنشاء Observable وتوقع إن الطلب اتبعت، أو الاشتراك مرتين والاستغراب من طلبين في تبويب Network. راجع دايمًا عدد الاشتراكات، واستخدم shareReplay(1) لما المشاركة مقصودة."
+        },
+        {
+          "title": "كل subscribe مسؤولية: unsubscribe أو async pipe أو takeUntilDestroyed",
+          "explanation": "كل subscribe بيفتح علاقة حية بين المصدر والمشترك، والعلاقة دي مش بتتقفل لوحدها إلا لو المصدر خلص أو وقع بخطأ. لو المكون اتمسح والاشتراك لسه عايش، الـ callback هتفضل تشتغل وتعدل في مكون مش موجود، وتستهلك ذاكرة، وممكن تعمل طلبات وآثار جانبية مكررة كل ما ترجع للصفحة. ده تسريب الذاكرة الأشهر في Angular، وأعراضه بطء تدريجي وسلوك بيتضاعف مع التنقل. الحلول مرتبة بالأفضلية: الـ async pipe في الـ template بيشترك ويفك تلقائيًا مع عمر المكون وبيحدث الواجهة، وهو الاختيار الأول لعرض البيانات. لو الاشتراك في الكود، takeUntilDestroyed من Angular الحديث بيقفل الـ stream لما المكون يموت من غير إدارة يدوية. والـ unsubscribe اليدوي على Subscription محفوظة ينفع لما محتاج تقفل في لحظة معينة قبل موت المكون. ملحوظة مهمة: طلبات HttpClient بتخلص لوحدها بعد الرد فتسريبها أقل خطورة، لكن streams الأحداث والـ Subjects والـ intervals والـ valueChanges عايشة طول ما إنت مش قافلها. القاعدة الذهبية: قبل ما تكتب subscribe، حدد مين هيقفل الاشتراك وإمتى، ولو الإجابة مش واضحة يبقى التصميم ناقص.",
+          "example": "// 1) الأفضل للعرض: async pipe\n// @for (l of lessons$ | async; track l.id) { {{ l.title }} }\n\n// 2) اشتراك في الكود مع إغلاق تلقائي\nthis.route.params.pipe(takeUntilDestroyed())\n  .subscribe(p => this.load(p['slug']));\n\n// 3) يدوي عند الحاجة\nprivate sub = this.ticker$.subscribe(t => this.tick(t));\nngOnDestroy() { this.sub.unsubscribe(); }",
+          "mistake": "غلطة شائعة: subscribe في ngOnInit من غير أي إغلاق، خصوصًا على valueChanges أو Subject عام. مع كل زيارة للصفحة يتولد اشتراك جديد والـ callback تتكرر. استخدم async pipe أو takeUntilDestroyed من أول مرة."
+        },
+        {
+          "title": "Hot Observable بيشارك القيم بين المشتركين، وCold بيبدأ شغل جديد لكل مشترك",
+          "explanation": "الفرق بين Hot وCold بيحدد هل المشتركين بيشاركوا نفس الشغل والقيم ولا كل واحد له نسخته. الـ Cold بيبدأ تنفيذ جديد لكل مشترك: طلب HTTP لكل subscribe، وكل مشترك يستقبل القيم من الأول. الـ Hot شغال أصلًا بغض النظر عن المشتركين وبيبث القيم لحظة حدوثها، واللي يشترك متأخر يفوته اللي فات، زي أحداث الضغط على زر أو رسائل بث مباشر أو Subject عام في Service. أمثلة Hot: fromEvent، وSubjects، وstreams الحالة المشتركة. أمثلة Cold: HttpClient، وof وfrom، وinterval لكل مشترك عداده الخاص. أهمية الفرق عملية جدًا: لو عندك stream حالة مستخدم واشترك فيه خمس مكونات، إنت عايزه Hot عشان كلهم يشوفوا نفس الحالة من غير خمس طلبات. ولو عندك طلب بحث، عايزه Cold عشان كل بحث جديد تنفيذ مستقل يقدر يتلغي. التحويل بينهم بيتم بـ share وshareReplay اللي بيخلوا Cold يتصرف كـ Hot بمشاركة التنفيذ، وshareReplay(1) بيضيف حفظ آخر قيمة للمشترك المتأخر. قبل ما تستخدم أي stream اسأل: ده Cold ولا Hot؟ وهل المشاركة مقصودة ولا هتعمل طلبات مكررة أو قيم ضايعة؟",
+          "example": "// Cold: كل اشتراك = طلب جديد\nconst req$ = this.http.get('/api/stats');\n\n// Hot: بث واحد، اللي يشترك متأخر يفوته اللي فات\nprivate events = new Subject<string>();\nevents$ = this.events.asObservable();\n\n// تحويل Cold لمشترك مع حفظ آخر قيمة\nconst stats$ = req$.pipe(shareReplay(1));",
+          "mistake": "غلطة شائعة: استخدام Subject عادي لحالة لازم أي مكون جديد يعرف قيمتها الحالية فورًا، فيظهر فاضي لحد أول تحديث. للحالة استخدم BehaviorSubject أو shareReplay(1)، وسيب Subject العادي للأحداث اللحظية."
+        },
+        {
+          "title": "الـ Observable له ثلاث إشارات: next وerror وcomplete",
+          "explanation": "الـ Observable بيكلم المشترك بثلاث إشارات بس: next لكل قيمة جديدة، وerror لو حصل خطأ، وcomplete لو المصدر خلص ومش هيبعت تاني. بعد error أو complete الـ stream بيقفل نهائيًا ومفيش قيم بعدهم، والاشتراك بيتنضف تلقائيًا. طلب HTTP الناجح بيبعت next مرة واحدة وبعدين complete، والفاشل بيبعت error. أما valueChanges فبيبعت next مع كل تغيير ومبيخلصش طول عمر الفورم. فهم الإشارات بيخليك تكتب subscribe كاملة صح: دالة للقيم، ودالة للخطأ تعرض رسالة مناسبة، ودالة للإكمال لو محتاج تعرف إن الشغل خلص زي إخفاء مؤشر تحميل. وبيفسر سلوك يفاجئ ناس كتير: لو حصل error في stream بحث من غير catchError، الـ stream كله يموت ومفيش بحث بعد كده مهما كتب المستخدم، لأن error إشارة نهائية. عشان كده معالجة الخطأ مكانها جوه الـ pipe بـ catchError بترجع بديل آمن، مش بس في subscribe. كمان complete مهمة في operators زي forkJoin اللي مستني كل المصادر تخلص. اتعامل مع الثلاث إشارات كعقد واضح: قيم، أو فشل نهائي، أو انتهاء طبيعي، وصمم كل stream على الأساس ده.",
+          "example": "this.api.getLesson(slug).subscribe({\n  next: lesson => this.lesson.set(lesson),\n  error: () => this.error.set('الدرس غير متاح حاليًا'),\n  complete: () => this.loading.set(false)\n});\n\n// HTTP: next مرة ثم complete\n// valueChanges: next متكرر ولا complete أثناء حياة الفورم",
+          "mistake": "غلطة شائعة: الاعتماد على error في subscribe لمعالجة خطأ بحث أو تحديثات متكررة، فالـ stream يموت من أول فشل. الصح catchError داخل الـ pipe ترجع قيمة بديلة وتخلي الـ stream عايش."
+        },
+        {
+          "title": "Promise مناسب لعملية واحدة، وObservable مناسب للأحداث والبيانات المتدفقة",
+          "explanation": "الـ Promise والـ Observable بيحلوا مشكلتين مختلفتين. الـ Promise عملية واحدة هتخلص مرة: نجاح بقيمة أو فشل بخطأ، وبيبدأ تنفيذه فور إنشائه، ومفيش إلغاء حقيقي له بعد ما يبدأ. ده مناسب لعملية منفصلة بسيطة زي قراءة ملف أو انتظار خطوة واحدة. الـ Observable أوسع: صفر أو قيم كتير مع الوقت، كسول لحد الاشتراك، وقابل للإلغاء بفك الاشتراك، ومعاه مكتبة operators للفلترة والتحويل والدمج وإعادة المحاولة. عشان كده Angular اختاره للـ HTTP رغم إن الرد قيمة واحدة، لأن إلغاء الطلب عند تغير البحث أو ترك الصفحة، ودمج الطلب مع أحداث الكتابة، وإعادة المحاولة، كلها عمليات طبيعية على stream ومؤلمة مع Promise. القاعدة العملية: لو الحدث بيتكرر أو بيتلغي أو بيندمج مع أحداث تانية، Observable. لو خطوة واحدة معزولة ومفيش إلغاء ولا تكرار، Promise يكفي وأبسط. وتقدر تحول بينهم عند الحدود: firstValueFrom لتحويل Observable لـ Promise لما تحتاج await في كود غير Angular، وfrom لتحويل Promise لـ Observable. المهم متخلطش النماذج في نص الشغل، اختار نموذج لكل طبقة والتزم بيه عشان الكود يفضل مفهوم وقابل للصيانة.",
+          "example": "// Promise: عملية واحدة\nconst file = await this.readFile();\n\n// Observable: أحداث متكررة قابلة للإلغاء والدمج\nthis.searchControl.valueChanges.pipe(\n  debounceTime(300),\n  switchMap(term => this.api.search(term))\n);\n\n// تحويل عند الحاجة فقط\nconst user = await firstValueFrom(this.api.me());",
+          "mistake": "غلطة شائعة: تحويل كل حاجة لـ Promise بـ toPromise أو firstValueFrom جوه المكونات، فتخسر الإلغاء والتحديث التلقائي وتدير حالات يدويًا. خليك في Observable داخل Angular وحول بس عند حدود مكتبات خارجية."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين Observable وPromise",
+        "headers": [
+          "وجه المقارنة",
+          "Observable",
+          "Promise"
+        ],
+        "rows": [
+          [
+            "عدد القيم",
+            "صفر أو واحدة أو قيم كتير مع الوقت",
+            "قيمة واحدة أو خطأ واحد"
+          ],
+          [
+            "بدء التنفيذ",
+            "كسول، يبدأ عند subscribe",
+            "يبدأ فور الإنشاء"
+          ],
+          [
+            "الإلغاء",
+            "unsubscribe يلغي الشغل والطلب",
+            "لا يوجد إلغاء حقيقي"
+          ],
+          [
+            "الأدوات",
+            "Operators للفلترة والدمج وإعادة المحاولة",
+            "then وcatch فقط"
+          ],
+          [
+            "أنسب استخدام",
+            "بحث حي، أحداث، HTTP قابل للإلغاء، حالة متدفقة",
+            "عملية واحدة معزولة بسيطة"
+          ],
+          [
+            "في Angular",
+            "HttpClient والـ Router والـ Forms",
+            "عند التعامل مع مكتبات خارجية فقط"
+          ]
+        ]
+      },
+      "sortOrder": 7
+    },
+    {
+      "id": 44,
+      "trackSlug": "angular",
+      "slug": "rxjs-operators-subjects",
+      "title": "RxJS Operators وSubjects: تحويل الـ Streams والتحكم في الطلبات",
+      "level": "متوسط",
+      "minutes": 35,
+      "summary": "map وfilter وtap، والفرق العملي بين switchMap وmergeMap وconcatMap وexhaustMap، وdebounce وdistinct، ومعالجة الأخطاء بـ catchError وretry، وSubject وBehaviorSubject وReplaySubject، وcombineLatest وforkJoin.",
+      "body": [
+        "قوة RxJS الحقيقية في الـ Operators: دوال صغيرة بتتركب في pipe وكل واحدة تعمل تحويل واحد واضح على الـ stream، زي خط إنتاج. map بيحول كل قيمة لشكل تاني، filter بيعدي اللي يحقق شرط بس، tap بيبص على القيمة من غير ما يغيرها وينفع للوج أو تحديث حالة جانبية. التركيب ده بيخلي الكود يقرأ كوصف للي بيحصل بالترتيب، بدل حلقات ومتغيرات وسيطة وحالات متداخلة. وكل ما المشكلة تكبر، الحل غالبًا operator مناسب في المكان الصح، مش كود إضافي حوالين الـ subscribe.",
+        "أخطر وأهم عيلة هي الـ flattening operators اللي بتحول كل قيمة لـ Observable داخلي، زي تحويل كل كلمة بحث لطلب HTTP. الفرق بينهم هو سياسة التعامل مع التداخل: switchMap بيلغي الطلب السابق وياخد الأحدث، وده الصح للبحث. mergeMap بيشغل الكل بالتوازي، وينفع لرفع ملفات مستقلة. concatMap بيستنى كل واحد يخلص قبل اللي بعده، وينفع لما الترتيب مهم زي حفظ تعديلات متتابعة. exhaustMap بيتجاهل أي جديد أثناء الشغل، وينفع لزر حفظ عشان الضغط المتكرر ميعملش طلبات مكررة. اختيار الغلط منهم بيبان كأخطاء غريبة: نتائج قديمة بتغطي جديدة، أو طلبات ضايعة، أو ترتيب مقلوب.",
+        "الجزء التاني هو الـ Subjects: Observable تقدر تبعت له قيم بنفسك بـ next، فهو جسر بين الأحداث والـ streams. Subject العادي بيبث للمشتركين الحاليين بس، BehaviorSubject بيحتفظ بآخر قيمة ويديها فورًا لأي مشترك جديد فهو مثالي لحالة التطبيق زي المستخدم الحالي، وReplaySubject بيعيد آخر عدد من القيم. ومع combineLatest لدمج أحدث قيم من مصادر شغالة، وforkJoin لانتظار مجموعة طلبات تخلص كلها مرة واحدة، وcatchError وretry لمعالجة الأخطاء من غير ما الـ stream يموت، بتبقى معاك صندوق العدة الكامل اللي بيغطي أغلب شغل الواجهات الحقيقي."
+      ],
+      "keyPoints": [
+        "Operators بتحول الـ Stream في pipe من غير ما تغير المصدر الأصلي",
+        "switchMap بيلغي السابق وينفع للبحث، وmergeMap بيشغل الكل بالتوازي",
+        "concatMap بيحافظ على الترتيب، وexhaustMap بيتجاهل الجديد أثناء الشغل",
+        "debounceTime وdistinctUntilChanged بيقللوا طلبات البحث الزائدة",
+        "catchError وretry بيخلوا الخطأ جزءًا متوقعًا من التصميم مش نهاية الـ Stream",
+        "Subject للبث، وBehaviorSubject للحالة الحالية، وReplaySubject لإعادة آخر قيم"
+      ],
+      "codeTitle": "بحث احترافي: debounce + switchMap + معالجة خطأ",
+      "code": "results$ = this.searchControl.valueChanges.pipe(\n  map(term => (term ?? '').trim()),\n  debounceTime(300),\n  distinctUntilChanged(),\n  switchMap(term => term.length < 2\n    ? of([])\n    : this.api.searchLessons(term).pipe(\n        catchError(() => of([]))   // الخطأ يرجع قائمة فاضية والـ stream يعيش\n      ))\n);",
+      "exercise": "ابنِ نفس خانة البحث بأربعة أشكال: مرة بـ switchMap ومرة mergeMap ومرة concatMap ومرة exhaustMap، واكتب بسرعة كلمات متتالية مع تأخير مصطنع في الـ API. لاحظ ترتيب النتائج في كل حالة واكتب في تعليق أنهي اختيار صح للبحث وليه، وأنهي واحد ينفع لزر حفظ وأنهي واحد لرفع ملفات.",
+      "tags": [
+        "rxjs",
+        "operators",
+        "switchmap",
+        "subject",
+        "behaviorsubject"
+      ],
+      "sections": [
+        {
+          "title": "Operators بتحول الـ Stream في pipe من غير ما تغير المصدر الأصلي",
+          "explanation": "الـ Operators دوال نقية بتاخد stream وترجع stream جديد معدل، وبتتركب بالترتيب جوه pipe من غير ما تغير المصدر الأصلي. map بيحول كل قيمة، زي استخراج اسم المستخدم من كائن كامل أو تنسيق تاريخ. filter بيعدي القيم اللي تحقق شرط ويرمي الباقي، زي تجاهل كلمات بحث أقصر من حرفين. tap بيمرر القيمة زي ما هي لكن ينفذ أثر جانبي في الطريق، زي تسجيل لوج أو تشغيل مؤشر تحميل أو تحديث Signal، وهو المكان الصح للآثار الجانبية بدل ما تخفيها جوه map. قوة التركيب إن كل خطوة صغيرة ومفهومة وقابلة للاختبار، والـ pipe كله بيقرأ كقصة: خد كلمة البحث، نضفها، استنى توقف الكتابة، تجاهل التكرار، وبعدين ابعت الطلب. ترتيب الـ operators بيغير المعنى، ففلترة قبل debounce غير بعدها، وcatchError مكانها بيحدد إيه اللي هيعيش بعد الخطأ. اكتب الـ pipe كوصف تصريحي للي عايزه يحصل، وسيب RxJS يدير التوقيت والاشتراكات. ولو لقيت نفسك بتكتب subscribe متداخلة جوه subscribe، فده علامة إن operator ناقص، غالبًا من عيلة switchMap وأخواتها.",
+          "example": "lessons$ = this.api.getLessons().pipe(\n  tap(() => this.loading.set(true)),\n  map(list => list.filter(l => l.isPublished)),\n  map(list => list.map(l => l.title)),\n  tap(() => this.loading.set(false))\n);",
+          "mistake": "غلطة شائعة: وضع آثار جانبية جوه map أو filter، أو subscribe متداخلة بدل flattening operator. الآثار الجانبية مكانها tap، والتحويل لـ Observable داخلي مكانه switchMap وأخواتها."
+        },
+        {
+          "title": "switchMap بيلغي السابق وينفع للبحث، وmergeMap بيشغل الكل بالتوازي",
+          "explanation": "لما كل قيمة في stream تتحول لطلب HTTP، بيظهر سؤال التداخل: لو وصلت قيمة جديدة والطلب السابق لسه مخلصش، نعمل إيه؟ switchMap بيجاوب: الغي السابق واشتغل على الأحدث بس. ده بالضبط سلوك البحث الحي، لأن نتيجة كلمة قديمة لو وصلت متأخر هتغطي نتيجة الكلمة الحالية وتعمل واجهة كذابة. الإلغاء هنا حقيقي، فك الاشتراك من الطلب السابق بيوقف طلب HTTP فعليًا في Angular. أما mergeMap فبيشغل كل طلب بالتوازي ويدمج النتائج بترتيب وصولها، وده صح لما العمليات مستقلة وكلها مهمة، زي رفع مجموعة ملفات أو تحميل تفاصيل عناصر منفصلة، لكنه غلط للبحث لأن الترتيب مش مضمون. الاختيار بينهم قرار منتج قبل ما يكون قرار كود: هل القيمة الجديدة تلغي القديمة ولا تكمل جنبها؟ لو كل ضغطة زر لازم تتنفذ، mergeMap. لو الأحدث بس هو المهم، switchMap. كمان راقب عدد الطلبات المتوازية مع mergeMap، لأنه ممكن يفتح عشرات الطلبات دفعة واحدة ويضغط السيرفر والمتصفح، وساعتها تقدر تحدد concurrency برقم. فهم السؤال ده بيمنع فئة كاملة من أخطاء التوقيت اللي بتظهر وتختفي وصعب إعادة إنتاجها.",
+          "example": "// بحث: الأحدث فقط، السابق يتلغي\nresults$ = term$.pipe(\n  switchMap(term => this.api.search(term))\n);\n\n// رفع ملفات مستقلة: الكل بالتوازي، بحد أقصى 3\nuploads$ = from(files).pipe(\n  mergeMap(file => this.api.upload(file), 3)\n);",
+          "mistake": "غلطة شائعة: استخدام mergeMap في البحث فتوصل نتيجة قديمة متأخرة وتغطي الجديدة. البحث مكانه switchMap، وmergeMap للعمليات المستقلة اللي كلها لازم تتنفذ."
+        },
+        {
+          "title": "concatMap بيحافظ على الترتيب، وexhaustMap بيتجاهل الجديد أثناء الشغل",
+          "explanation": "concatMap وexhaustMap بيكملوا عيلة سياسات التداخل. concatMap بيحط القيم في طابور وينفذها واحدة واحدة بالترتيب اللي وصلت بيه، فمفيش إلغاء ومفيش توازي. ده الصح لما الترتيب جزء من صحة البيانات، زي حفظ سلسلة تعديلات على نفس السجل، أو إرسال رسائل شات لازم توصل بترتيب كتابتها، أو خطوات معالجة متتابعة. تكلفته إن قيمة بطيئة تعطل اللي بعدها، فلو الترتيب مش مهم بيبقى بطء بلا مقابل. أما exhaustMap فبيتجاهل أي قيمة جديدة طول ما فيه شغل جارٍ، وبعد ما يخلص يرجع يستقبل. ده مثالي لأزرار الحفظ والإرسال وتسجيل الدخول، لأن الضغط المتكرر أثناء الطلب مش هيعمل طلبات مكررة ولا نسخ مزدوجة من البيانات، ومن غير ما تحتاج تعطيل الزر يدويًا وإعادة تفعيله في كل مسار خطأ. لخص العيلة في سؤال واحد: قيمة جديدة أثناء الشغل، ألغي القديم switch، ولا أشغل الكل merge، ولا أستنى بالترتيب concat، ولا أتجاهل الجديد exhaust؟ إجابتك على السؤال ده من طبيعة الميزة نفسها، واختيارها صح من الأول بيغنيك عن أعلام حالة وشروط متشابكة حوالين كل طلب.",
+          "example": "// حفظ متتابع بالترتيب\nsaveQueue$ = edits$.pipe(\n  concatMap(edit => this.api.save(edit))\n);\n\n// زر حفظ: تجاهل الضغطات أثناء الطلب\nsubmit$ = this.saveClicks$.pipe(\n  exhaustMap(() => this.api.submit(this.form.value))\n);",
+          "mistake": "غلطة شائعة: حماية زر الحفظ بمتغير loading يدوي وتنسى إعادة تصفيره عند الخطأ فيتجمد الزر. exhaustMap بيحلها تصريحيًا، وconcatMap هو الحل لما الترتيب مهم مش التوازي."
+        },
+        {
+          "title": "debounceTime وdistinctUntilChanged بيقللوا طلبات البحث الزائدة",
+          "explanation": "خانة البحث الحية من غير حماية بتبعت طلب مع كل حرف، فكلمة من ست حروف تعمل ست طلبات أغلبها بلا قيمة وتضغط السيرفر وتزحم الشبكة بنتائج هتترمي. debounceTime بيستنى فترة هدوء، غالبًا 250 إلى 400 مللي ثانية بعد آخر حرف، وبعدين يبعت القيمة الأخيرة بس، فالطلب بيطلع لما المستخدم يوقف كتابة فعلًا. distinctUntilChanged بيقارن القيمة الجديدة باللي قبلها ويرمي التكرار، فلو المستخدم مسح حرف ورجعه أو ضغط مسافة ورجع، مش هيتبعت نفس البحث تاني. ترتيبهم الصح: تنضيف النص بـ map وtrim، ثم debounce، ثم distinct، ثم switchMap للطلب. ولاحظ إن debounce بيأخر أول قيمة كمان، فلو البحث فوري عند اختيار من قائمة جاهزة ممكن تحتاج مسار منفصل. نفس الفكرة تنطبق على حفظ تلقائي أثناء الكتابة، وفلترة قوائم، وأي حدث متكرر بسرعة أكبر من قدرة الشغل اللي وراه. دي من أعلى التحسينات عائدًا بأقل كود: سطرين بيوفروا طلبات وبيخلوا الواجهة أهدى والنتائج أثبت، وبيبان أثرهم فورًا في تبويب Network. جرّب تقيس الفرق بنفسك في تبويب Network قبل الحماية وبعدها وهتشوف عدد الطلبات بيقل بشكل واضح.",
+          "example": "results$ = this.searchControl.valueChanges.pipe(\n  map(term => (term ?? '').trim()),\n  debounceTime(300),          // استنى توقف الكتابة\n  distinctUntilChanged(),     // نفس الكلمة؟ متبعتش تاني\n  switchMap(term => this.api.search(term))\n);",
+          "mistake": "غلطة شائعة: debounceTime بقيمة كبيرة زي ثانية كاملة فيحس المستخدم إن البحث بطيء، أو نسيان distinctUntilChanged فتتكرر نفس الطلبات. 300ms نقطة بداية متوازنة لمعظم خانات البحث."
+        },
+        {
+          "title": "catchError وretry بيخلوا الخطأ جزءًا متوقعًا من التصميم مش نهاية الـ Stream",
+          "explanation": "الخطأ في RxJS إشارة نهائية، فلو طلب بحث فشل والـ stream مات، البحث كله يقف لحد ما الصفحة تتحمل من جديد. catchError بيعالج ده بأنك تحطه في المكان الصح وترجع Observable بديل، زي قائمة فاضية أو آخر نتيجة معروفة أو قيمة افتراضية، فيكمل الـ stream عايش والقيم الجاية تشتغل عادي. مكان catchError بيفرق جدًا: جوه switchMap على طلب كل بحث، الخطأ يخص الطلب ده بس والبحث اللي بعده يشتغل. أما لو حطيته بره على الـ stream كله، فأول خطأ هيبدل الـ stream كله بالبديل وينهي الأصلي. أما retry فبيعبد الاشتراك تلقائيًا عدد مرات محدد، وينفع للأعطال المؤقتة زي انقطاع شبكة لحظي أو خطأ سيرفر عابر، لكنه خطر على عمليات مش آمنة التكرار زي إنشاء طلب شراء أو دفع، لأن إعادة المحاولة ممكن تكرر الأثر. استخدم retry بعدد صغير وتأخير متزايد، ومتعيدش أخطاء العميل زي 400 و401 لأنها مش هتتصلح بالتكرار. التصميم الناضج بيتوقع الفشل كحالة عادية: رسالة واضحة للمستخدم، وبديل آمن للبيانات، وstream يفضل عايش.",
+          "example": "results$ = term$.pipe(\n  switchMap(term => this.api.search(term).pipe(\n    retry({ count: 2, delay: 500 }),      // عطل مؤقت فقط\n    catchError(() => of([]))              // بديل آمن والبحث يعيش\n  ))\n);",
+          "mistake": "غلطة شائعة: catchError على الـ stream الخارجي كله فأول خطأ ينهي البحث نهائيًا، أو retry على عملية دفع فتتكرر. حط catchError جوه switchMap، وretry للأعطال المؤقتة والعمليات الآمنة بس."
+        },
+        {
+          "title": "Subject للبث، وBehaviorSubject للحالة الحالية، وReplaySubject لإعادة آخر قيم",
+          "explanation": "الـ Subject نوع خاص: Observable وObserver في نفس الوقت، يعني تقدر تشترك فيه وتبعت له قيم بـ next من الكود، فهو جسر بين الأحداث العادية وعالم الـ streams. Subject العادي بيبث للمشتركين الحاليين بس، واللي يشترك بعد الحدث يفوته، فهو مناسب لأحداث لحظية زي إشعار أو إغلاق نافذة. BehaviorSubject بيحتفظ بآخر قيمة ويديها فورًا لأي مشترك جديد، وله قيمة ابتدائية إجبارية، فهو النموذج الطبيعي لحالة التطبيق: المستخدم الحالي، حالة تسجيل الدخول، إعدادات الواجهة، وكل مكون جديد يعرف الحالة الحالية من غير ما يستنى تغيير. ReplaySubject بيحتفظ بآخر عدد محدد من القيم ويعيدها للمشترك الجديد، وينفع لسجل آخر رسائل أو أحداث لازم اللي يدخل متأخر يشوفها. قواعد استخدام مهمة: خلي الـ Subject خاصًا جوه الـ Service واعرض asObservable للخارج عشان محدش يبعت قيم من بره، ومتستخدمش Subject كبديل لكل حاجة، فبيانات HTTP مكانها stream من المصدر مش دفع يدوي. وفي Angular الحديث قارن دايمًا مع Signals للحالة المحلية البسيطة، وسيب Subjects للحالة المشتركة والأحداث اللي محتاجة operators. كمان combineLatest بيجمع أحدث قيمة من كل مصدر لما أي واحد يتغير، وforkJoin بيستنى مجموعة طلبات تخلص كلها ويرجع نتائجها مرة واحدة زي تحميل بيانات صفحة من كذا endpoint بالتوازي.",
+          "example": "export class AuthState {\n  private userSubject = new BehaviorSubject<User | null>(null);\n  user$ = this.userSubject.asObservable();   // قراءة فقط للخارج\n\n  setUser(user: User | null) { this.userSubject.next(user); }\n}\n\n// تحميل صفحة من كذا طلب بالتوازي\nforkJoin({\n  stats: this.api.stats(),\n  tracks: this.api.tracks()\n}).subscribe(({ stats, tracks }) => { /* ... */ });",
+          "mistake": "غلطة شائعة: تعريض الـ Subject نفسه للخارج فيقدر أي مكون يبعت قيم ويبوظ الحالة، أو استخدام Subject عادي لحالة لازم المشترك الجديد يعرفها. اخفي الـ Subject واعرض asObservable، واستخدم BehaviorSubject للحالة."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين switchMap وmergeMap وconcatMap وexhaustMap",
+        "headers": [
+          "وجه المقارنة",
+          "switchMap",
+          "mergeMap",
+          "concatMap / exhaustMap"
+        ],
+        "rows": [
+          [
+            "قيمة جديدة أثناء الشغل",
+            "يلغي السابق ويبدأ الأحدث",
+            "يشغل الكل بالتوازي",
+            "concat يستنى بالترتيب، exhaust يتجاهل الجديد"
+          ],
+          [
+            "ترتيب النتائج",
+            "الأحدث فقط",
+            "بترتيب الوصول، غير مضمون",
+            "concat مضمون، exhaust نتيجة واحدة جارية"
+          ],
+          [
+            "أنسب استخدام",
+            "بحث حي وفلترة",
+            "رفع ملفات وطلبات مستقلة",
+            "حفظ متتابع / زر حفظ وإرسال"
+          ],
+          [
+            "خطر الاختيار الغلط",
+            "فقدان عمليات لازم تتنفذ",
+            "نتائج قديمة وطلبات كتير متوازية",
+            "بطء الطابور / تجاهل مقصود لو أسيء فهمه"
+          ],
+          [
+            "مثال من مشروع",
+            "بحث دروس أثناء الكتابة",
+            "تحميل صور متعددة",
+            "رسائل شات بالترتيب / منع إرسال مكرر"
+          ],
+          [
+            "سؤال الاختيار",
+            "الأحدث يلغي القديم؟",
+            "الكل مستقل؟",
+            "الترتيب مهم؟ ولا تجاهل التكرار؟"
+          ]
+        ]
+      },
+      "sortOrder": 8
+    },
+    {
+      "id": 45,
+      "trackSlug": "architecture",
+      "slug": "testing-types-pyramid",
+      "title": "كل أنواع التيست: Unit وIntegration وE2E وهرم الاختبارات",
+      "level": "متوسط",
+      "minutes": 30,
+      "summary": "خريطة كاملة لأنواع الاختبارات: كل نوع بيختبر إيه، تكلفته وسرعته، وإزاي توزعهم صح بهرم الاختبارات بدل ما تكتب نوع واحد بس.",
+      "body": [
+        "أكبر غلطة في التيستنج إنك تعتبره نوع واحد. الحقيقة إن عندك عيلة كاملة: Unit Test بيختبر وحدة صغيرة معزولة زي Method أو Service، وIntegration Test بيختبر تعاون كذا مكون مع بعض زي Controller مع Service مع داتابيز، وE2E Test بيحاكي رحلة مستخدم كاملة من المتصفح لحد الداتابيز وراجع. وحواليهم أنواع تانية لأغراض محددة: Smoke للتأكد السريع إن التطبيق بيقوم، وRegression للتأكد إن إصلاح النهاردة ما كسرش شغل امبارح، وPerformance وLoad لقياس السلوك تحت ضغط، وSecurity لاكتشاف الثغرات، وUAT لقبول العميل نفسه للشغل. كل نوع بيجاوب على سؤال مختلف، ومفيش نوع بيغني عن الباقي.",
+        "هرم الاختبارات Test Pyramid بيقولك التوزيع الصح: قاعدة عريضة من Unit Tests لأنها سريعة ورخيصة وبتحدد مكان الغلطة بالضبط، وطبقة وسطى أصغر من Integration Tests لأنها أبطأ لكنها بتكشف مشاكل الربط بين المكونات، وقمة صغيرة جدًا من E2E Tests لأنها الأبطأ والأغلى والأكثر هشاشة. لو عكست الهرم وكتبت E2E بس، هتلاقي التيستات بتاخد ساعة وبتقع لأسباب تافهة، فالفريق يبطل يثق فيها ويتجاهلها، وده أسوأ من مفيش تيستات أصلًا. النسبة المشهورة تقريبًا 70% Unit و20% Integration و10% E2E، وهي إرشاد مش قانون.",
+        "في مشروع زي DevAcademy التوزيع العملي شكله كده: Unit Tests لحساب التقدم وقواعد الصلاحيات ومنطق الـ Services بـ Fake Repositories، وIntegration Tests لنداءات الـ API الحقيقية مع داتابيز اختبار عشان نتأكد إن الـ Routing والـ Auth والـ EF شغالين مع بعض، وE2E قليلة للرحلات الحرجة بس: تسجيل دخول، فتح درس، إكمال درس وظهور التقدم. وكل Bug يتصلح يتحول لتيست Regression يمنع رجوعه. كده التيستات بتشتغل في دقايق، ولما تقع بتعرف فورًا الغلطة في أنهي طبقة."
+      ],
+      "keyPoints": [
+        "Unit Test يختبر وحدة واحدة معزولة بسرعة",
+        "Integration Test يختبر تعاون المكونات مع بعض",
+        "E2E Test يحاكي رحلة مستخدم كاملة",
+        "هرم الاختبارات: كتير تحت وقليل فوق",
+        "Smoke وRegression وUAT لكل واحد وظيفة مختلفة",
+        "Performance وSecurity Testing قبل ما المشكلة توصل للمستخدم"
+      ],
+      "codeTitle": "نفس القاعدة على 3 مستويات: Unit ثم Integration",
+      "code": "// Unit: منطق حساب التقدم معزول تمامًا\n[Fact]\npublic void Progress_Percent_CalculatesCorrectly()\n{\n    var result = ProgressCalculator.Percent(completed: 7, total: 35);\n    Assert.Equal(20, result);\n}\n\n// Integration: نفس القاعدة عبر الـ API والداتابيز\n[Fact]\npublic async Task CompleteLesson_UpdatesProgress()\n{\n    var client = _factory.CreateClient();\n    var token = await LoginAsStudentAsync(client);\n    client.DefaultRequestHeaders.Authorization =\n        new AuthenticationHeaderValue(\"Bearer\", token);\n\n    var response = await client.PostAsync(\n        \"/api/progress/lessons/jwt-roles/complete\", null);\n\n    Assert.Equal(HttpStatusCode.OK, response.StatusCode);\n}",
+      "exercise": "خد Feature من مشروعك واكتب قائمة: إيه اللي هيتغطى Unit وإيه Integration وإيه E2E، وبرر كل اختيار بالتكلفة والسرعة. بعدين اكتب أول 3 Unit Tests فعليًا.",
+      "tags": [
+        "testing",
+        "unit-test",
+        "integration-test",
+        "e2e",
+        "test-pyramid"
+      ],
+      "sections": [
+        {
+          "title": "Unit Test يختبر وحدة واحدة معزولة بسرعة",
+          "explanation": "الـ Unit Test بيختبر أصغر وحدة منطق في الكود، غالبًا Method أو كلاس واحد، مع عزل كل اللي حواليه: مفيش داتابيز، مفيش شبكة، مفيش ملفات، مفيش ساعة حقيقية. الاعتماديات بتتبدل بنسخ وهمية انت متحكم فيها، فالتيست بيشتغل في أجزاء من الثانية وبيطلع نفس النتيجة كل مرة مهما كانت حالة الجهاز. قيمته الحقيقية إنه بيحدد مكان الغلطة بدقة: لما يقع، انت عارف إن المشكلة في الوحدة دي بالذات مش في الربط ولا البنية التحتية. وهو كمان توثيق حي لطريقة استخدام الكود والسلوك المتوقع منه. أفضل مرشحين له: حسابات، قواعد بيزنس، تحويلات بيانات، وفحوص صلاحيات منطقية. مثال: حساب نسبة التقدم من عدد الدروس المكتملة، أو قرار هل المستخدم يقدر يعدل درس مش بتاعه. لو الوحدة صعب عزلها، دي غالبًا إشارة إن تصميمها مربوط زيادة ومحتاج فصل اعتماديات بـ Interfaces. عمليًا، ابدأ بالوحدات اللي فيها قرارات: حسابات، قواعد صلاحيات، تحويلات، وحالات حدية زي صفر وقيم فارغة وحدود قصوى، لأن دي الأماكن اللي الأخطاء بتتخبى فيها. وكل ما لقيت نفسك محتاج تجهيز ضخم عشان تختبر Method واحدة، اعتبرها إشارة تصميم: الوحدة غالبًا شايلة مسؤوليات أكتر من اللازم أو مربوطة باعتماديات كان المفروض تتفصل ورا Interfaces أبسط.",
+          "example": "[Theory]\n[InlineData(0, 35, 0)]\n[InlineData(35, 35, 100)]\n[InlineData(7, 35, 20)]\npublic void Percent_Cases(int done, int total, int expected)\n    => Assert.Equal(expected, ProgressCalculator.Percent(done, total));",
+          "mistake": "كتابة Unit Test بينده داتابيز حقيقية أو API خارجي، فيبقى بطيء ومتقلب وبيقع لأسباب بره الكود. اعزل الاعتماديات أو سمّه Integration Test."
+        },
+        {
+          "title": "Integration Test يختبر تعاون المكونات مع بعض",
+          "explanation": "الـ Integration Test بيجاوب على سؤال مختلف: هل المكونات بتشتغل مع بعض فعلًا؟ Controller بيستقبل الطلب، Middleware بيفحص التوكن، Service بينفذ المنطق، Repository بيكلم الداتابيز، والرد بيترجع بالشكل الصح. كل قطعة ممكن تكون سليمة لوحدها والربط بينهم مكسور: Route غلط، ترتيب Middleware خاطئ، حقل بيضيع في الـ Serialization، أو Migration ناقصة. التيست ده أبطأ من الـ Unit لأنه بيشغل أجزاء حقيقية، لكنه أسرع وأثبت من E2E لأنه من غير متصفح. في ASP.NET Core الأداة القياسية WebApplicationFactory اللي بتشغل التطبيق كله في الذاكرة. ركز فيه على المسارات المهمة وحدود النظام: الـ Endpoints، الصلاحيات، والتكامل مع الداتابيز، وسيب تفاصيل المنطق الدقيقة للـ Unit Tests الأرخص. كده كل طبقة بتعمل شغلها من غير تكرار مكلف. نقطة مهمة في إعداده: جهز بيانات اختبار معروفة ومحددة قبل كل مجموعة، ونضف بعدها، عشان النتيجة ما تعتمدش على ترتيب التشغيل أو بقايا تيست سابق. ولو لقيت نفس السيناريو بيتكرر بمدخلات كتير، انقل التفاصيل لتحت في Unit Tests وسيب هنا حالة ممثلة واحدة تثبت إن السلسلة كلها متوصلة صح من الطلب للرد.",
+          "example": "[Fact]\npublic async Task GetTracks_ReturnsSeededTracks()\n{\n    var client = _factory.CreateClient();\n    var tracks = await client.GetFromJsonAsync<List<TrackDto>>(\"/api/tracks\");\n    Assert.Equal(6, tracks!.Count);\n}",
+          "mistake": "تكرار نفس سيناريوهات الـ Unit جوه Integration Tests بكل تفاصيلها، فتبقى بطيئة ومكررة. اختبر الربط والحدود هنا، والمنطق الدقيق تحت."
+        },
+        {
+          "title": "E2E Test يحاكي رحلة مستخدم كاملة",
+          "explanation": "الـ End-to-End Test بيحاكي مستخدم حقيقي من أول ضغطة لآخر نتيجة: يفتح الموقع في متصفح فعلي، يسجل دخول، يتنقل بين الصفحات، يكمل درس، ويشوف تقدمه اتحدث. هو الوحيد اللي بيختبر الفرونت والباك والداتابيز والشبكة مع بعض زي ما المستخدم هيعيشها بالضبط، فبيكشف مشاكل محدش غيره يشوفها: زر مش مربوط، صفحة بتقع بعد تسجيل الدخول، أو بيانات مش بتتحدث في الواجهة. لكنه الأغلى: أبطأ بمراحل، وأكثر هشاشة لأن أي تغيير شكلي أو بطء شبكة ممكن يوقعه، وتشخيص سبب وقوعه أصعب. عشان كده مكانه قمة الهرم: عدد قليل يغطي الرحلات الحرجة اللي لو وقعت الشغل يقف، زي الدخول والشراء وإكمال المهمة الأساسية، مش كل زر وكل صفحة. أدواته الأشهر Playwright وCypress. ولأنه غالي، عامله كأصل له ميزانية: كل رحلة جديدة لازم تبرر تكلفتها بخطورة السيناريو، وراجع المجموعة دوريًا واحذف اللي بقى مكرر أو هش بلا قيمة. كمان شغله على بيئة اختبار ببيانات ثابتة معروفة، لأن الاعتماد على بيانات متغيرة بيخلي الفشل عشوائي وبيهدم ثقة الفريق في النتائج بسرعة كبيرة.",
+          "example": "// Playwright: رحلة إكمال درس\nawait page.goto('/login');\nawait page.fill('#email', 'student@test.local');\nawait page.fill('#password', 'Test@12345');\nawait page.click('button:has-text(\"دخول\")');\nawait page.click('text=JWT والصلاحيات');\nawait page.click('button:has-text(\"إكمال الدرس\")');\nawait expect(page.locator('text=تقدمك')).toBeVisible();",
+          "mistake": "تغطية كل حاجة بـ E2E لأنه شكله واقعي، فتتحول المجموعة لعبء بطيء ومتقلب الفريق يتجاهله. خليه قليل وحرج بس."
+        },
+        {
+          "title": "هرم الاختبارات: كتير تحت وقليل فوق",
+          "explanation": "هرم الاختبارات نموذج لتوزيع مجهود التيستنج حسب التكلفة والسرعة والثبات. القاعدة العريضة Unit Tests: آلاف منها بتشتغل في ثواني وبتحدد الغلطة بدقة. الطبقة الوسطى Integration Tests أقل عددًا لأنها أبطأ، وبتغطي الربط بين المكونات والحدود الخارجية. القمة E2E Tests قليلة جدًا للرحلات الحرجة لأنها الأبطأ والأهش. المنطق اقتصادي: كل ما نزلت لتحت، التيست أرخص وأسرع وأوضح عند الفشل، فاكتب منه أكتر. عكس الهرم، اللي بيتسمى مخروط الآيس كريم، بيحصل لما فريق يعتمد على اختبار يدوي وE2E بس، فالاكتشاف يتأخر والتكلفة تعلى. النسب المشهورة سبعين عشرين عشرة إرشادية، والمهم المبدأ: ادفع التيست لأدنى مستوى يقدر يكشف الغلطة، ومتطلعش لفوق إلا لما تحت ميكفيش. الهرم كمان أداة نقاش مع الإدارة والعميل: بيشرح ليه الاستثمار في تيستات سريعة كتير أرخص من الاعتماد على اختبار يدوي متكرر أو رحلات متصفح طويلة. ولو مشروعك طبيعته تكاملات خارجية كتير، الطبقة الوسطى هتكبر طبيعيًا، وده مقبول طالما القرار واعي ومبني على مخاطرة حقيقية مش على عادة أو سهولة كتابة.",
+          "example": "توزيع عملي لمنصة تعليمية:\n- Unit (70%): حساب التقدم، قواعد الصلاحيات، تحويلات DTO\n- Integration (20%): Endpoints، Auth، EF مع داتابيز اختبار\n- E2E (10%): دخول، فتح درس، إكمال درس، بحث",
+          "mistake": "اعتبار النسب قانونًا صارمًا أو العكس تجاهلها تمامًا. هي بوصلة توزيع، والقرار النهائي حسب طبيعة المشروع ومخاطره."
+        },
+        {
+          "title": "Smoke وRegression وUAT لكل واحد وظيفة مختلفة",
+          "explanation": "التلاتة دول مش مستويات في الهرم، دول أغراض مختلفة. الـ Smoke Test فحص سريع سطحي بعد النشر: التطبيق بيقوم؟ الصفحة الرئيسية بتفتح؟ الـ Health Check بيرد؟ لو وقع، مفيش داعي تكمل باقي الفحوص. الـ Regression Test بيحمي شغل قديم من الكسر: كل Bug اتصلح بيتحول لتيست يفضل موجود، فلو رجع في أي تعديل مستقبلي التيست يقع فورًا، ودي من أعلى التيستات قيمة لأنها ذاكرة المشروع. أما UAT أو اختبار قبول المستخدم فهو تحقق العميل أو ممثله إن الشغل بيحقق احتياجه الفعلي، مش بس بيشتغل تقنيًا، وغالبًا بيتم على بيئة شبيهة بالإنتاج بسيناريوهات بيزنس حقيقية. الخلط بينهم بيضيع قيمتهم: Smoke مش بديل عن Regression، ونجاح التيستات التقنية مش معناه قبول العميل. الترتيب العملي بعد أي نشر: Smoke الأول كفحص حياة سريع، وبعده Regression الآلي كامل، وقبول المستخدم في مراحل الإصدارات المهمة بسيناريوهات مكتوبة ومتفق عليها قبل التنفيذ مش بعده. وكل ما زادت ذاكرة Regression عندك، بقى التعديل أأمن، لأن أخطاء الماضي محفوظة كتيستات بدل ما تعتمد على ذاكرة الأشخاص اللي ممكن يمشوا.",
+          "example": "// Regression: Bug قديم اتحول لتيست دائم\n[Fact]\npublic async Task Refresh_WithRevokedToken_RevokesAllSessions()\n{\n    // كان فيه Bug: إعادة استخدام Refresh قديم كانت بتعدي\n    var response = await RefreshAsync(revokedToken);\n    Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);\n}",
+          "mistake": "إصلاح Bug من غير تيست Regression يمنع رجوعه، فيرجع بعد شهور مع تعديل تاني ومحدش ياخد باله."
+        },
+        {
+          "title": "Performance وSecurity Testing قبل ما المشكلة توصل للمستخدم",
+          "explanation": "التيستات الوظيفية بتسأل: هل الشغل صح؟ لكن فيه سؤالين تانيين لا يقلوا أهمية: هل بيستحمل؟ وهل هو آمن؟ Performance وLoad Testing بيقيسوا زمن الاستجابة وسلوك النظام تحت عدد مستخدمين متزامنين، وبيكشفوا اختناقات زي استعلام بطيء أو غياب فهرس أو Thread Pool بيختنق، بأدوات زي k6 وJMeter، ولازم يتعملوا على بيئة وبيانات قريبة من الإنتاج وإلا النتائج وهمية. Security Testing بيدور على ثغرات زي صلاحيات ناقصة وIDOR وحقن SQL وتسريب بيانات، جزء منه آلي بأدوات فحص، وجزء يدوي باختبار اختراق. الفكرة المشتركة: اكتشاف المشكلة في بيئة اختبار أرخص بمراحل من اكتشافها من مستخدم أو مهاجم. مش لازم تبدأ بأدوات ضخمة، ابدأ بقياس أبطأ Endpoints وفحص صلاحيات كل Endpoint حساس بتيستات آلية. ابدأ صغير وعملي: قيس زمن أبطأ خمسة Endpoints تحت حمل متوقع، وحط حدود قبول واضحة زي زمن استجابة أقصى عند نسبة مئوية معينة، وكرر القياس مع كل إصدار مهم عشان تكتشف التدهور بدري. وفي الأمان، خلي فحص الصلاحيات وحقن البيانات وفحص الحزم الضعيفة جزءًا آليًا من خط الإنتاج بدل حدث سنوي منفصل.",
+          "example": "// k6: حمل بسيط على Endpoint الدروس\nimport http from 'k6/http';\nexport const options = { vus: 50, duration: '1m' };\nexport default function () {\n  http.get('http://localhost:5080/api/tracks');\n}",
+          "mistake": "قياس الأداء على جهاز التطوير ببيانات قليلة والاطمئنان للنتيجة. الحمل الحقيقي وبيانات بحجم الإنتاج بيغيروا الصورة تمامًا."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين Unit وIntegration وE2E Test",
+        "headers": [
+          "وجه المقارنة",
+          "Unit",
+          "Integration",
+          "E2E"
+        ],
+        "rows": [
+          [
+            "بيختبر إيه",
+            "وحدة واحدة معزولة",
+            "تعاون مكونات وحدود",
+            "رحلة مستخدم كاملة"
+          ],
+          [
+            "السرعة",
+            "أجزاء من الثانية",
+            "ثواني",
+            "عشرات الثواني أو أكتر"
+          ],
+          [
+            "تحديد مكان الغلطة",
+            "دقيق جدًا",
+            "متوسط",
+            "صعب، محتاج تحقيق"
+          ],
+          [
+            "الثبات",
+            "عالي وحتمي",
+            "عالي غالبًا",
+            "الأهش، حساس للشكل والشبكة"
+          ],
+          [
+            "العدد المناسب",
+            "الأكتر، قاعدة الهرم",
+            "متوسط",
+            "الأقل، رحلات حرجة بس"
+          ],
+          [
+            "مثال",
+            "حساب نسبة التقدم",
+            "POST إكمال درس يرجع 200",
+            "دخول ثم إكمال درس من المتصفح"
+          ]
+        ]
+      },
+      "sortOrder": 8
+    },
+    {
+      "id": 46,
+      "trackSlug": "architecture",
+      "slug": "unit-testing-mock",
+      "title": "Unit Testing عملي بـ xUnit وMock: اختبر السلوك من غير داتابيز",
+      "level": "متوسط",
+      "minutes": 35,
+      "summary": "إزاي تكتب Unit Test نظيف بـ AAA Pattern، والفرق الحقيقي بين Mock وStub وFake وSpy، واختبار Service كامل بـ Fake Repository، وحدود الـ Coverage.",
+      "body": [
+        "الـ Unit Test الجيد بيختبر وحدة واحدة: كلاس أو Method، مع عزل كل اعتمادياتها الخارجية زي الداتابيز والشبكة والملفات. العزل ده هو اللي بيخليه سريع، بيشتغل في أجزاء من الثانية، وحتمي، نتيجته ثابتة كل مرة. في .NET الأداة الأشهر xUnit، وبنية التيست القياسية هي AAA: Arrange تجهز المدخلات والاعتماديات الوهمية، Act تنفذ الفعل مرة واحدة، Assert تتحقق من النتيجة. لو التيست احتاج داتابيز حقيقية أو شبكة، هو مبقاش Unit Test وبقى Integration، وده مش عيب بس لازم تسميه باسمه عشان توقعات السرعة والثبات تختلف.",
+        "عشان تعزل الاعتماديات بتستخدم Test Doubles، وهي عيلة مش حاجة واحدة: الـ Stub بيرجع قيم جاهزة لما يتسأل، والـ Mock بيتأكد كمان إن النداء حصل بالطريقة المتوقعة، والـ Fake تنفيذ مبسط شغال فعلًا زي Repository في الذاكرة، والـ Spy بيسجل النداءات عشان تفحصها بعدين. مكتبات زي Moq وNSubstitute بتولد Mocks وStubs من الـ Interfaces، وده سبب إضافي لتصميم الكود على Interfaces أصلًا: الكود القابل للتيست هو نفسه الكود النظيف مفصول الاعتماديات. القاعدة الذهبية: اختبر السلوك اللي يهم المستخدم، مش تفاصيل التنفيذ الداخلية، عشان إعادة الهيكلة ما تكسرش التيستات من غير سبب.",
+        "في الفرونت، Angular بيقدم TestBed لاختبار Components وServices مع حقن اعتماديات وهمية، ونفس المبادئ بتنطبق: اعزل نداءات الـ HTTP بـ HttpTestingController أو Service وهمية، واختبر منطق الـ Component والحالة المعروضة. أما الـ Coverage فهو نسبة الكود اللي التيستات عدت عليه، مفيد كإنذار للمناطق المهملة، لكنه مش مقياس جودة: ممكن توصل 100% بتيستات ما بتتحققش من حاجة. الهدف الحقيقي تيستات بتقع لما السلوك يتكسر، وبتعدي لما يتصلح، وبتشتغل بسرعة كفاية إنك تشغلها مع كل تعديل."
+      ],
+      "keyPoints": [
+        "AAA: Arrange ثم Act ثم Assert",
+        "Mock وStub وFake وSpy مش نفس الحاجة",
+        "اختبر السلوك مش تفاصيل التنفيذ",
+        "اسم التيست يشرح السيناريو والنتيجة المتوقعة",
+        "Coverage رقم مفيد لكنه مش هدف في حد ذاته",
+        "TestBed لاختبار Components وServices في Angular"
+      ],
+      "codeTitle": "اختبار LessonService بـ Fake Repository وMoq",
+      "code": "[Fact]\npublic async Task GetLesson_ExistingSlug_ReturnsLesson()\n{\n    // Arrange\n    var repo = new FakeLessonRepository();\n    repo.Add(new Lesson { Slug = \"jwt-roles\", Title = \"JWT\" });\n    var service = new LessonService(repo, new MemoryCacheService());\n\n    // Act\n    var result = await service.GetBySlugAsync(\"jwt-roles\");\n\n    // Assert\n    Assert.Equal(\"JWT\", result.Title);\n}\n\n[Fact]\npublic async Task CreateLesson_DuplicateSlug_ThrowsConflict()\n{\n    var repo = new Mock<ILessonRepository>();\n    repo.Setup(r => r.SlugExistsAsync(\"jwt-roles\"))\n        .ReturnsAsync(true);\n    var service = new LessonService(repo.Object, Mock.Of<ICacheService>());\n\n    await Assert.ThrowsAsync<ConflictException>(() =>\n        service.CreateAsync(new CreateLessonRequest(\"jwt-roles\", \"x\")));\n}",
+      "exercise": "اختار Service من مشروعك واكتب 5 Unit Tests: حالة نجاح، حالة خطأ، حالة حدية. استخدم Fake مرة وMock مرة، وقارن إحساسك بكل واحد. شغلهم وتأكد إنهم بيخلصوا في ثواني.",
+      "tags": [
+        "testing",
+        "xunit",
+        "mock",
+        "moq",
+        "testbed",
+        "coverage"
+      ],
+      "sections": [
+        {
+          "title": "AAA: Arrange ثم Act ثم Assert",
+          "explanation": "AAA هي بنية التيست القياسية بتلات مراحل واضحة. Arrange: تجهز كل حاجة التيست محتاجها، الكائن تحت الاختبار واعتمادياته الوهمية والمدخلات. Act: تنفذ الفعل اللي بتختبره مرة واحدة بس، لأن تعدد الأفعال بيخلي سبب الفشل غامض. Assert: تتحقق من النتيجة المتوقعة، قيمة راجعة أو حالة اتغيرت أو استثناء اترمى. الفصل ده بيخلي التيست يقرأ كقصة قصيرة: given, when, then، وأي حد يفهمه بسرعة حتى بعد شهور. لو مرحلة Arrange بقت طويلة جدًا ومتكررة في كل تيست، دي إشارة لاستخراج Helper أو Builder مشترك، أو إن الكلاس نفسه اعتمادياته كتير ومحتاج تقسيم. ولو Assert فيها تحققات كتير غير مترابطة، غالبًا التيست بيختبر أكتر من سلوك ولازم يتقسم. التيست الجيد بيفشل لسبب واحد واضح. تعليقات المراحل التلاتة في الكود مفيدة للمبتدئين وبتخلي المراجعة أسرع، ومع الخبرة ممكن تستغنى عنها لو البنية واضحة بفواصل بصرية. المهم إن القارئ يميز فورًا فين التجهيز وفين الفعل وفين التحقق، وإن التيست ما يخلطش أفعال متعددة تخلي سبب الفشل محتاج تخمين أو تجارب متكررة للعزل.",
+          "example": "[Fact]\npublic void Percent_TotalZero_ReturnsZero()\n{\n    // Arrange\n    var completed = 5; var total = 0;\n    // Act\n    var result = ProgressCalculator.Percent(completed, total);\n    // Assert\n    Assert.Equal(0, result);\n}",
+          "mistake": "خلط التجهيز والتنفيذ والتحقق في كتلة واحدة، أو تنفيذ كذا فعل في تيست واحد، فيبقى الفشل مش معروف سببه."
+        },
+        {
+          "title": "Mock وStub وFake وSpy مش نفس الحاجة",
+          "explanation": "Test Doubles هو الاسم الجامع لبدائل الاعتماديات في التيست، وأنواعها بتفرق في الغرض. الـ Stub بيرجع إجابات جاهزة لما يتسأل، زي Repository بيقول الدرس موجود، وانت مهتم بالنتيجة بس. الـ Mock أذكى: بيتحقق كمان إن النداء حصل بالطريقة الصح، زي التأكد إن البريد اتبعت مرة واحدة، فهو بيختبر التفاعل مش الحالة. الـ Fake تنفيذ مبسط شغال فعلًا، زي Repository بيخزن في List بالذاكرة، مفيد لما السلوك محتاج حالة حقيقية عبر كذا نداء. الـ Spy بيسجل النداءات عشان تفحصها بعد التنفيذ. مكتبات Moq وNSubstitute بتولد Stubs وMocks من Interfaces بسهولة. القاعدة العملية: ابدأ بـ Stub أو Fake لاختبار النتائج، واستخدم Mock بس لما التفاعل نفسه هو المطلوب إثباته، لأن الإفراط في التحقق من النداءات بيخلي التيست هش ومربوط بالتنفيذ. اختيار النوع الصح بيفرق في صيانة المجموعة كلها: الاعتماد المفرط على Mocks بيخلي التيستات تعرف تفاصيل داخلية كتير، بينما Fake بسيط ممكن يخدم عشرات التيستات بسلوك ثابت ومفهوم. واسأل دايمًا: أنا مهتم بالنتيجة ولا بالتفاعل؟ الإجابة بتحدد الأداة، ولو الاتنين مهمين افصلهم في تيستين واضحين بدل تيست واحد ملخبط.",
+          "example": "// Stub: إجابة جاهزة\nrepo.Setup(r => r.GetBySlugAsync(\"x\")).ReturnsAsync(lesson);\n\n// Mock: التحقق من التفاعل نفسه\nemailMock.Verify(e => e.SendWelcomeAsync(user.Email), Times.Once);\n\n// Fake: تنفيذ مبسط بحالة حقيقية\nvar fakeRepo = new FakeLessonRepository();",
+          "mistake": "استخدام Mock والتحقق من كل نداء داخلي، فأي إعادة هيكلة بريئة تكسر التيستات رغم إن السلوك الخارجي سليم."
+        },
+        {
+          "title": "اختبر السلوك مش تفاصيل التنفيذ",
+          "explanation": "التيست الجيد بيعامل الكود كصندوق أسود: يديله مدخلات ويتحقق من مخرجات وآثار جانبية مهمة، من غير ما يعرف أو يهتم بالخطوات الداخلية. لو اختبرت التفاصيل، زي ترتيب نداءات خاصة أو أسماء متغيرات داخلية، التيست هيقع مع كل Refactoring حتى لو السلوك ما اتغيرش، فيتحول من شبكة أمان لعبء بيمنع تحسين الكود. العكس هو الهدف أصلًا: التيستات موجودة عشان تقدر تعيد هيكلة بثقة. عمليًا ده معناه تختبر عبر الـ Public API للكلاس أو الـ Service، وتتحقق من النتيجة النهائية وحالة البيانات المهمة، مش من كل نداء وسيط. استثناء وحيد: آثار جانبية هي نفسها المطلوب، زي إرسال بريد أو حذف كاش، دي سلوك مشروع التحقق منه. اسأل نفسك: لو غيرت التنفيذ الداخلي والسلوك ثابت، هل التيست المفروض يعدي؟ لو الإجابة لا، التيست مربوط زيادة. علامة عملية على الربط الزائد: لو تغيير اسم Method خاصة أو إعادة ترتيب خطوات داخلية بيوقع تيستات، فالتيستات بتختبر الشكل مش المعنى. أعد صياغتها حوالين مدخلات ومخرجات وآثار مهمة، وهتلاقي إعادة الهيكلة بقت أأمن وأسرع، وده أصلًا العائد الأساسي من وجود مجموعة تيستات محترمة في أي مشروع.",
+          "example": "// سلوك: النتيجة اللي تهم المستخدم\nvar result = await service.CompleteLessonAsync(userId, \"jwt-roles\");\nAssert.True(result.IsCompleted);\nAssert.Equal(1, result.CompletedCount);\n\n// مش تفاصيل: ترتيب النداءات الداخلية للـ Repository",
+          "mistake": "تيستات بتقع مع كل تعديل شكلي في الكود، فالفريق يبدأ يعدل التيستات عمياني أو يلغيها، وتضيع قيمتها."
+        },
+        {
+          "title": "اسم التيست يشرح السيناريو والنتيجة المتوقعة",
+          "explanation": "اسم التيست هو أول حاجة بتقراها لما يقع، فلازم يجاوب فورًا: إيه اللي اتختبر، تحت أنهي ظرف، وإيه المتوقع. الصيغة المشهورة: Method_Scenario_ExpectedResult، زي CreateLesson_DuplicateSlug_ThrowsConflict. الاسم الوصفي بيحول قائمة التيستات لتوثيق حي لمواصفات النظام، وبيخلي الفشل مفهوم من عنوانه قبل ما تفتح الكود. تجنب أسماء زي Test1 أو TestCreateLesson لأنها ما بتقولش حاجة. وكل تيست يركز على سيناريو واحد، فلو الاسم احتاج كلمة و كتير، غالبًا التيست بيختبر حاجتين. استخدم Theory مع InlineData لما نفس السلوك بيتكرر بمدخلات مختلفة، بدل نسخ التيست. وفي Angular نفس المبدأ مع describe وit: جمل وصفية بتقرأ كمواصفة. الاسم الجيد استثمار صغير بيفرق جدًا وقت الصيانة والتحقيق في فشل CI الساعة اتنين بالليل. الأسماء الوصفية بتفيد كمان بره الكود: تقارير CI وقوائم الفشل بتتقرأ من مديرين ومراجعين، والاسم الواضح بيختصر وقت فهم أثر أي فشل على الشغل. ولو الاسم صعب صياغته في جملة واحدة واضحة، دي غالبًا إشارة إن السيناريو نفسه مش محدد كفاية وإن التيست محتاج تقسيم أو إعادة تفكير في حدوده.",
+          "example": "[Fact] public void Login_WrongPassword_Returns401() { }\n[Fact] public void Login_LockedAccount_Returns423() { }\n[Fact] public void Refresh_RevokedToken_RevokesAllSessions() { }\n\n// بدل: Test1, TestLogin, LoginTest2",
+          "mistake": "أسماء غامضة زي TestService، فعند الفشل لازم تقرأ جسم التيست كله عشان تفهم إيه اللي اتكسر."
+        },
+        {
+          "title": "Coverage رقم مفيد لكنه مش هدف في حد ذاته",
+          "explanation": "الـ Code Coverage نسبة سطور أو فروع الكود اللي التيستات نفذتها، وبيتقاس بأدوات زي coverlet في .NET وIstanbul في Angular. قيمته الحقيقية إنه بيكشف المناطق المهملة تمامًا: كلاس مهم محدش اختبره، أو فرع خطأ عمره ما اتجرب. لكنه بيقيس التنفيذ مش التحقق: تيست بينده Method من غير أي Assert بيحقق تغطية كاملة وقيمة صفر. مطاردة نسبة مية في المية بتولد تيستات شكلية لكود تافه زي DTOs وGetters، وبتسرق الوقت من المنطق الخطر فعلًا. التعامل الصح: استخدمه كمؤشر وإنذار، ركز التغطية العالية على منطق البيزنس والصلاحيات والحسابات، واقبل تغطية أقل في كود الربط البسيط اللي بتغطيه Integration Tests. واسأل دايمًا السؤال الأهم من النسبة: لو كسرت السلوك ده عمدًا، هل فيه تيست هيقع؟ استخدم تقارير التغطية في مراجعة الكود كخريطة: المناطق الحمراء في منطق مهم تستاهل تيستات، والمناطق الحمراء في كود إعداد بسيط ممكن تتساب بوعي. واربط الرقم دايمًا بجودة التحقق، لأن تيست بلا Assert قوي مجرد مرور شكلي، بينما تيست واحد محكم على قاعدة خطرة أهم من عشرات التيستات السطحية.",
+          "example": "# قياس التغطية في .NET\ndotnet test --collect:\"XPlat Code Coverage\"\n\n# ركز على: Services، قواعد صلاحيات، حسابات\n# ومتطاردش 100% في DTOs وكود إعداد بسيط",
+          "mistake": "فرض 100% Coverage كهدف إداري، فيكتب الفريق تيستات بلا تحقق حقيقي لمجرد رفع الرقم."
+        },
+        {
+          "title": "TestBed لاختبار Components وServices في Angular",
+          "explanation": "في Angular، TestBed هو بيئة اختبار بتبني Module مصغر فيه الـ Component أو الـ Service تحت الاختبار مع اعتماديات وهمية بدل الحقيقية، بنفس آلية Dependency Injection بتاعة التطبيق. بتقدر تبدل Service الـ HTTP بنسخة وهمية بترجع بيانات جاهزة، أو تستخدم HttpTestingController لاعتراض الطلبات والتحقق منها من غير شبكة. التيستات بتتكتب بـ Jasmine أو Jest، وبنية describe وit الوصفية. ركز على منطق الـ Component: الحالة بتتغير صح؟ الزر بيظهر ويختفي حسب الصلاحية؟ الفورم بيرفض مدخلات غلط؟ وتجنب اختبار تفاصيل DOM الهشة وكلاسات الستايل. الـ Services اللي فيها منطق وحالة، زي AuthService وإدارة التوكن، تستاهل تغطية قوية لأن أخطاءها بتأثر على التطبيق كله. ونفس مبادئ الباك بتنطبق: اعزل، اختبر سلوك، واسم وصفي. خلي تيستات الفرونت سريعة وخفيفة: بدّل الشبكة والوقت والمؤقتات بنسخ متحكم فيها، وتجنب الانتظارات الحقيقية الطويلة. وركز على ما يراه المستخدم ويتفاعل معه: نصوص، أزرار مفعلة أو معطلة، رسائل خطأ، وتنقل صحيح، لأن دي العقد الحقيقي بين الواجهة والمستخدم، بينما تفاصيل التنفيذ الداخلية حرة تتغير مع أي تحسين.",
+          "example": "TestBed.configureTestingModule({\n  imports: [LessonPage],\n  providers: [\n    { provide: LessonService, useValue: fakeLessonService }\n  ]\n});\nconst fixture = TestBed.createComponent(LessonPage);\nfixture.detectChanges();\nexpect(fixture.nativeElement.textContent).toContain('JWT');",
+          "mistake": "اختبار Component بنداءات HTTP حقيقية للباك، فيبقى التيست بطيء ومتقلب. بدّل الـ Service أو اعترض الطلبات بـ HttpTestingController."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين Mock وStub وFake وSpy",
+        "headers": [
+          "وجه المقارنة",
+          "Stub",
+          "Mock",
+          "Fake",
+          "Spy"
+        ],
+        "rows": [
+          [
+            "الغرض",
+            "يرجع إجابات جاهزة",
+            "يتحقق إن النداء حصل صح",
+            "تنفيذ مبسط شغال فعلًا",
+            "يسجل النداءات للفحص بعدين"
+          ],
+          [
+            "بيختبر إيه",
+            "النتيجة والحالة",
+            "التفاعل نفسه",
+            "سلوك عبر كذا نداء",
+            "تفاعل، بعد التنفيذ"
+          ],
+          [
+            "مثال",
+            "Repository يقول الدرس موجود",
+            "التأكد إن البريد اتبعت مرة",
+            "Repository بيخزن في List",
+            "تسجيل نداءات خدمة إشعارات"
+          ],
+          [
+            "خطر الإفراط",
+            "قليل",
+            "تيست هش مربوط بالتنفيذ",
+            "منطق وهمي بيكبر ويحتاج صيانة",
+            "فحص تفاصيل زيادة"
+          ],
+          [
+            "إمتى تختاره",
+            "أغلب الحالات اليومية",
+            "أثر جانبي هو المطلوب",
+            "محتاج حالة حقيقية مبسطة",
+            "عايز تفحص من غير ما تفرض"
+          ]
+        ]
+      },
+      "sortOrder": 9
+    },
+    {
+      "id": 47,
+      "trackSlug": "architecture",
+      "slug": "integration-e2e-testing",
+      "title": "Integration وE2E Testing: من WebApplicationFactory لحد Playwright وCI",
+      "level": "متقدم",
+      "minutes": 35,
+      "summary": "اختبار الـ API الحقيقي كله بـ WebApplicationFactory، والفرق الحقيقي بين EF InMemory وSQLite وTestcontainers، واختبار الصلاحيات، ورحلات Playwright، وتشغيل كل ده في CI.",
+      "body": [
+        "الـ Unit Tests بتثبت إن كل قطعة شغالة لوحدها، لكن أغلب الكوارث بتحصل عند الربط: Routing غلط، Middleware بترتيب خاطئ، Serialization بيضيع حقل، أو صلاحية ناقصة على Endpoint. هنا ييجي Integration Test: في ASP.NET Core بتستخدم WebApplicationFactory عشان تشغل التطبيق الحقيقي كله في الذاكرة بنفس الـ Program والـ Middleware والـ Controllers، وتبعتله طلبات HTTP فعلية بـ HttpClient اختبار. كده بتختبر السلسلة كاملة من غير ما تنشر سيرفر، وبتقدر تبدل خدمات معينة بنسخ اختبار زي داتابيز مؤقتة أو خدمة بريد وهمية.",
+        "اختيار داتابيز التيست قرار له عواقب: EF InMemory سريع وبسيط لكنه مش داتابيز علائقية، فمش هيكشف مشاكل SQL ولا قيود ولا Transactions حقيقية، وممكن يعدي كود يقع على SQL Server. SQLite في الذاكرة أقرب للواقع لأنه محرك SQL حقيقي بقيود، لكن لهجته مختلفة عن SQL Server في حاجات زي أنواع البيانات وبعض الدوال. Testcontainers بيشغل SQL Server حقيقي في Docker مؤقت لكل تشغيل، فهو الأقرب للإنتاج والأبطأ والأثقل إعدادًا. القاعدة العملية: InMemory أو SQLite للسرعة اليومية، وTestcontainers لما سلوك الداتابيز نفسه جزء من اللي بتختبره، خصوصًا Migrations والاستعلامات المعقدة.",
+        "فوق ده طبقة E2E رفيعة بأدوات زي Playwright بتفتح متصفح حقيقي وتمشي رحلة مستخدم: تسجيل، دخول، فتح درس، إكماله، ورؤية التقدم. دي أغلى التيستات وأبطأها، فخليها للرحلات الحرجة بس، واكتبها بمحددات ثابتة زي النصوص والأدوار مش كلاسات CSS الهشة. وفي الآخر كل الطبقات دي لازم تشتغل تلقائيًا في CI مع كل Push أو Pull Request، وتبقى بوابة: لو تيست وقع، الدمج يقف. التيست اللي بيشتغل على جهازك بس، ومش في الـ Pipeline، هيتنسى ويتعطل مع الوقت."
+      ],
+      "keyPoints": [
+        "WebApplicationFactory يشغّل الـ API الحقيقي في التيست",
+        "InMemory سريع لكنه مش SQL Server",
+        "Testcontainers: داتابيز حقيقية مؤقتة لكل تشغيل",
+        "اختبر Auth والصلاحيات: 401 و403 و200",
+        "Playwright لرحلات E2E في متصفح حقيقي",
+        "التيستات في CI بوابة قبل الدمج والنشر"
+      ],
+      "codeTitle": "Integration Test كامل: مصنع + داتابيز اختبار + صلاحيات",
+      "code": "public class ApiFactory : WebApplicationFactory<Program>\n{\n    protected override void ConfigureWebHost(IWebHostBuilder builder)\n    {\n        builder.UseEnvironment(\"Testing\");\n        builder.ConfigureServices(services =>\n        {\n            // استبدال SQL Server بداتابيز اختبار معزولة\n            services.RemoveAll<DbContextOptions<AppDbContext>>();\n            services.AddDbContext<AppDbContext>(o =>\n                o.UseSqlite(\"DataSource=:memory:\"));\n        });\n    }\n}\n\n[Fact]\npublic async Task AdminEndpoint_AsStudent_Returns403()\n{\n    var client = _factory.CreateClient();\n    var token = await LoginAsync(client, \"student@test.local\");\n    client.DefaultRequestHeaders.Authorization =\n        new AuthenticationHeaderValue(\"Bearer\", token);\n\n    var response = await client.PostAsJsonAsync(\n        \"/api/admin/lessons\", new { slug = \"x\", title = \"y\" });\n\n    Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);\n}",
+      "exercise": "اعمل مشروع Tests منفصل، شغل WebApplicationFactory على مشروعك، واكتب 4 Integration Tests: Endpoint عام يرجع 200، محمي من غير توكن يرجع 401، طالب على Endpoint أدمن يرجع 403، وأدمن ينجح. بعدين شغلهم من سطر الأوامر بـ dotnet test.",
+      "tags": [
+        "testing",
+        "integration-test",
+        "webapplicationfactory",
+        "testcontainers",
+        "playwright",
+        "ci"
+      ],
+      "sections": [
+        {
+          "title": "WebApplicationFactory يشغّل الـ API الحقيقي في التيست",
+          "explanation": "WebApplicationFactory من حزمة Microsoft.AspNetCore.Mvc.Testing بيشغل تطبيقك الحقيقي كله داخل عملية التيست: نفس Program.cs، نفس Middleware بالترتيب، نفس Controllers والـ DI والـ Serialization، ويديك HttpClient تبعت بيه طلبات فعلية من غير ما تفتح بورت أو تنشر سيرفر. القوة الحقيقية في ConfigureWebHost: تقدر تستبدل خدمات معينة بنسخ اختبار، زي داتابيز مؤقتة بدل SQL Server الإنتاج، أو خدمة بريد وهمية، أو إعدادات JWT خاصة بالتيست، بينما باقي التطبيق حقيقي بالكامل. كده التيست بيكشف مشاكل الربط: Route مش موجود، ترتيب Middleware غلط بيخلي كل حاجة 401، أو حقل بيضيع في JSON. شرط عملي: الـ Program لازم يكون متاحًا لمشروع التيست، وغالبًا بتضيف partial class Program في آخر الملف. واعزل حالة كل تيست أو كل مجموعة عشان التيستات ما تلوثش بعضها ببيانات مشتركة. من مزاياه كمان إنك تقدر تعمل أكتر من نسخة بإعدادات مختلفة لسيناريوهات خاصة، زي تفعيل أو تعطيل Feature، من غير ما تلمس كود الإنتاج. وحافظ على سرعته بإعادة استخدام المصنع عبر مجموعة التيستات بدل إنشاء تطبيق جديد لكل تيست، مع عزل البيانات والحالة عشان السرعة ما تجيش على حساب الثبات.",
+          "example": "public class ApiFactory : WebApplicationFactory<Program>\n{\n    protected override void ConfigureWebHost(IWebHostBuilder b)\n    {\n        b.UseEnvironment(\"Testing\");\n        b.ConfigureServices(s =>\n            s.AddSingleton<IEmailSender, FakeEmailSender>());\n    }\n}",
+          "mistake": "مشاركة نفس الداتابيز والحالة بين كل التيستات، فتيست يلوث التاني وتظهر فشلات عشوائية حسب ترتيب التنفيذ."
+        },
+        {
+          "title": "InMemory سريع لكنه مش SQL Server",
+          "explanation": "مزود EF Core InMemory بيخزن الكائنات في ذاكرة العملية، فهو سريع جدًا وبسيط الإعداد وممتاز لتيستات منطق الـ Services والـ Repositories الأساسية. لكنه مش محرك داتابيز علائقية أصلًا: مفيش SQL بيتنفذ، مفيش قيود Unique وForeign Key بتتفرض بنفس الطريقة، مفيش Transactions حقيقية، وسلوك الاستعلامات ممكن يختلف عن SQL Server في الترجمة والأداء وحساسية حالة الأحرف. النتيجة الخطرة: تيستات خضراء وكود بيقع في الإنتاج أول ما يقابل الداتابيز الحقيقية، خصوصًا مع استعلامات معقدة أو Migrations. SQLite في الذاكرة خطوة أقرب لأنه محرك SQL فعلي بقيود حقيقية، لكن لهجته وأنواعه مختلفة عن SQL Server. القاعدة: استخدم InMemory للسرعة في ما لا يعتمد على سلوك الداتابيز، ومتثقش فيه كدليل إن الـ SQL والمخطط سليمين. الخطر الأكبر فيه نفسي: مجموعة خضراء سريعة بتدي إحساس أمان زائف. عالجه بوعي صريح في الفريق بحدوده، وبطبقة Integration أصغر على محرك أقرب للواقع للمسارات اللي تعتمد على الداتابيز فعلًا. كده بتاخد سرعته في مكانها الصح من غير ما تبني قرارات نشر على دليل ناقص.",
+          "example": "services.AddDbContext<AppDbContext>(o =>\n    o.UseInMemoryDatabase(\"tests-\" + Guid.NewGuid()));\n\n// سريع وبسيط، لكنه مش هيكشف:\n// - قيد Unique مكسور  - SQL غير قابل للترجمة\n// - مشاكل Transactions وLocking",
+          "mistake": "اعتبار نجاح تيستات InMemory دليلًا إن الـ Migrations والاستعلامات هتشتغل على SQL Server، واكتشاف العكس في الإنتاج."
+        },
+        {
+          "title": "Testcontainers: داتابيز حقيقية مؤقتة لكل تشغيل",
+          "explanation": "Testcontainers مكتبة بتشغل خدمات حقيقية في حاويات Docker مؤقتة أثناء التيست: SQL Server فعلي بنفس الإصدار تقريبًا، أو Redis، أو أي خدمة خارجية، وبعدين ترميها. كده بتختبر الـ Migrations والقيود والاستعلامات والـ Transactions على المحرك الحقيقي، وبتكشف فروق اللهجة والسلوك اللي InMemory وSQLite بيخفوها. الثمن: إعداد أثقل، احتياج Docker على جهاز التطوير وفي CI، وبدء أبطأ بثواني أو دقائق لتشغيل الحاوية، فمش منطقي لكل تيست صغير. الاستخدام الذكي: حاوية واحدة مشتركة لمجموعة التيستات مع عزل البيانات بينها، وتشغيلها في CI كمرحلة مستقلة. اختارها لما سلوك الداتابيز نفسه جزء من المخاطرة: مخطط معقد، استعلامات أداء حساسة، أو اعتماد على خصائص SQL Server المحددة. هي أعلى مستويات الثقة في اختبار الداتابيز. في CI اتأكد إن بيئة التشغيل بتدعم Docker وإن سحب الصور مش هيبقى عنق زجاجة في كل مرة، باستخدام تخزين مؤقت للصور ومراحل منفصلة واضحة. واستثمر إعداده مرة واحدة صح: Helper مشترك بيجهز الحاوية والمخطط والبيانات الأساسية، فيبقى كتابة تيست جديد بعدها سهلة وسريعة على أي مطور في الفريق.",
+          "example": "var container = new MsSqlBuilder()\n    .WithImage(\"mcr.microsoft.com/mssql/server:2022-latest\")\n    .Build();\nawait container.StartAsync();\n\nservices.AddDbContext<AppDbContext>(o =>\n    o.UseSqlServer(container.GetConnectionString()));",
+          "mistake": "تشغيل حاوية جديدة لكل تيست لوحده فتبقى المجموعة بطيئة جدًا. شارك الحاوية واعزل البيانات، أو شغلها لمرحلة CI محددة."
+        },
+        {
+          "title": "اختبر Auth والصلاحيات: 401 و403 و200",
+          "explanation": "أخطر أخطاء الـ API مش إنها تقع، إنها تسمح للي ما يستحقش. عشان كده اختبار الصلاحيات لازم يكون منهجي لكل Endpoint حساس بتلات حالات على الأقل: من غير توكن أصلًا يرجع 401، بتوكن مستخدم عادي على Endpoint أدمن يرجع 403، وبصلاحية صح يرجع 200 وينفذ فعلًا. وضيف حالة الملكية IDOR: مستخدم بيطلب بيانات مستخدم تاني بمعرفه، لازم يترفض أو يرجع 404 حسب تصميمك، لأن تسجيل الدخول وحده مش تصريح. وحالات التوكن المنتهي والمزور والمعدل. التيستات دي رخيصة نسبيًا بـ WebApplicationFactory وبتحمي من فئة ثغرات كاملة بتظهر في تقارير اختبار الاختراق. اعمل Helper بيسجل دخول بمستخدم اختبار ويرجع توكن جاهز، وخلي إضافة Endpoint جديد من غير تيست صلاحية حاجة ملحوظة في مراجعة الكود. وسّع المصفوفة بحالات واقعية من تقارير الاختراق: دور معدل يدويًا في الطلب، معرف مستخدم تاني في الرابط، وتوكن منتهي أو بتوقيع غلط. وكل Endpoint جديد يعدي على نفس القائمة قبل الدمج، لأن الصلاحية المنسية على Endpoint واحد كفاية لفتح باب كامل مهما كانت باقي المنظومة محكمة.",
+          "example": "[Theory]\n[InlineData(null, HttpStatusCode.Unauthorized)]\n[InlineData(\"student\", HttpStatusCode.Forbidden)]\n[InlineData(\"admin\", HttpStatusCode.OK)]\npublic async Task CreateLesson_Permissions(string? role, HttpStatusCode expected)\n{\n    var client = await ClientAsAsync(role);\n    var res = await client.PostAsJsonAsync(\"/api/admin/lessons\", payload);\n    Assert.Equal(expected, res.StatusCode);\n}",
+          "mistake": "اختبار حالة النجاح بس وافتراض إن الصلاحيات شغالة، بينما Endpoint منسي من غير Authorize بيعدي للكل."
+        },
+        {
+          "title": "Playwright لرحلات E2E في متصفح حقيقي",
+          "explanation": "Playwright أداة أتمتة متصفح من مايكروسوفت بتشغل Chromium وFirefox وWebKit حقيقيين، وبتتحكم فيهم بكود: تنقل، املأ فورمات، اضغط، واستنى عناصر تظهر، مع انتظار تلقائي ذكي بيقلل التقلب المشهور في تيستات المتصفح. قيمتها إنها بتختبر التجربة كما يعيشها المستخدم: الفرونت والباك والشبكة مع بعض، وبتقدر تصور Screenshot وفيديو وتتبع عند الفشل يسهل التشخيص. اكتب المحددات بمعايير ثابتة يفهمها المستخدم: النص الظاهر، الدور، والـ Label، وتجنب كلاسات CSS وترتيب العناصر الهش. وخلي الرحلات قليلة وحرجة: دخول، مهمة أساسية، خروج، لأن كل رحلة تكلفة صيانة ووقت تشغيل. وجهز بيانات اختبار معروفة قبل التشغيل بدل الاعتماد على حالة بيئة متغيرة. E2E الناجح قليل العدد عالي القيمة، مش بديل عن طبقات الهرم اللي تحته. استفد من أدواته عند الفشل: لقطة شاشة وتتبع زمني بيوريك الخطوات وحالة الصفحة والشبكة، فالتشخيص بيبقى دقائق بدل ساعات تخمين. وشغل الرحلات على متصفح واحد أساسيًا في كل دمج، ووسع لمتصفحات تانية في تشغيلات مجدولة أو قبل إصدارات مهمة، عشان توازن بين الثقة ووقت خط الإنتاج.",
+          "example": "test('طالب يكمل درس ويشوف تقدمه', async ({ page }) => {\n  await page.goto('/login');\n  await page.getByLabel('البريد').fill('student@test.local');\n  await page.getByLabel('كلمة السر').fill('Test@12345');\n  await page.getByRole('button', { name: 'دخول' }).click();\n  await page.getByText('JWT والصلاحيات').click();\n  await page.getByRole('button', { name: 'إكمال الدرس' }).click();\n  await expect(page.getByText(/تقدمك/)).toBeVisible();\n});",
+          "mistake": "محددات هشة بكلاسات CSS ومسارات DOM طويلة، فأي تعديل شكلي بسيط يكسر التيستات رغم إن التجربة سليمة."
+        },
+        {
+          "title": "التيستات في CI بوابة قبل الدمج والنشر",
+          "explanation": "التيستات اللي بتشتغل على جهاز مطور واحد بس قيمتها بتتآكل: بتتنسى، وبتتعطل مع تغير البيئة، ومحدش يعرف إنها واقعة. الـ Continuous Integration بيحل ده بتشغيل آلي مع كل Push وPull Request على بيئة نظيفة موحدة، وبيخلي النجاح شرطًا للدمج، فالكود المكسور ما يوصلش للفرع الرئيسي أصلًا. رتب المراحل حسب السرعة: Build ثم Unit Tests السريعة، ثم Integration، ثم E2E القليلة، عشان الفشل الواضح يظهر بدري ورخيص. وخلي تقارير الفشل واضحة بسجلات ولقطات شاشة للـ E2E. أهم قاعدة ثقافية: تيست أحمر يعني وقف وحقق، مش إعادة تشغيل لحد ما يعدي ولا تعطيله بصمت، لأن التيست المتقلب اللي الفريق يتجاهله أسوأ من غيابه. مع الوقت، البوابة دي هي اللي بتخلي الفريق يعدل ويعيد هيكلة بثقة. البوابة الناجحة سريعة بما يكفي إن المطور يستناها، وواضحة بما يكفي إنه يفهم الفشل من أول نظرة، وثابتة بما يكفي إنه يثق فيها. راقب زمن خط الإنتاج ونسبة الفشل المتقلب كمؤشرات صحة، وعالج البطء والتقلب كديون تقنية حقيقية، لأن بوابة بطيئة أو كاذبة هتتخطى عاجلًا أو آجلًا.",
+          "example": "# GitHub Actions: بوابة تيستات\n- run: dotnet build\n- run: dotnet test --filter Category=Unit\n- run: dotnet test --filter Category=Integration\n- run: npx playwright test   # رحلات حرجة بس",
+          "mistake": "إعادة تشغيل CI لحد ما التيست المتقلب يعدي بالصدفة، بدل إصلاح سبب التقلب، فتضيع الثقة في البوابة كلها."
+        }
+      ],
+      "comparison": {
+        "title": "الفرق بين InMemory وSQLite وTestcontainers لداتابيز التيست",
+        "headers": [
+          "وجه المقارنة",
+          "EF InMemory",
+          "SQLite In-Memory",
+          "Testcontainers"
+        ],
+        "rows": [
+          [
+            "المحرك",
+            "كائنات في الذاكرة، مش SQL",
+            "محرك SQL حقيقي خفيف",
+            "SQL Server حقيقي في Docker"
+          ],
+          [
+            "السرعة والإعداد",
+            "الأسرع والأبسط",
+            "سريع وإعداد بسيط",
+            "الأبطأ، محتاج Docker"
+          ],
+          [
+            "القيود والـ Transactions",
+            "لا تفرض كالداتابيز",
+            "قيود حقيقية غالبًا",
+            "سلوك الإنتاج بالكامل"
+          ],
+          [
+            "يكشف مشاكل Migrations وSQL",
+            "لا",
+            "جزئيًا، لهجة مختلفة",
+            "نعم، بنفس المحرك"
+          ],
+          [
+            "الاستخدام المناسب",
+            "منطق Services سريع",
+            "Integration يومي متوازن",
+            "مخطط واستعلامات حساسة وCI"
+          ]
+        ]
+      },
+      "sortOrder": 10
     }
   ],
   "questions": [
     {
       "id": 1,
       "sortOrder": 1,
-      "topic": "dotnet",
-      "level": "Junior",
-      "question": "إيه الفرق بين Class وInterface وإمتى تستخدم كل واحد؟",
-      "answer": "الـ Class تنفيذ فعلي فيه حالة وسلوك، والـ Interface عقد بيحدد إيه اللي التنفيذ يقدمه من غير ما يقول إزاي. تستخدم Interface لما عايز تبدل التنفيذ أو تختبره بـ Mock أو تفصل طبقات، وClass لما عندك تنفيذ واحد واضح. في Clean Architecture الـ Application تعرّف Interfaces والـ Infrastructure تنفذها.",
-      "tip": "اذكر مثال من مشروعك: ILessonRepository وتنفيذه بـ EF Core."
+      "topic": "management",
+      "level": "Tech Lead",
+      "question": "إزاي تقدّر وقت تنفيذ Feature جديدة؟ وإيه الفرق بين التقدير بالساعات وStory Points؟",
+      "answer": "بقسّم الـFeature لمهام صغيرة واضحة، وبقدّر كل مهمة مع الفريق بناءً على تعقيدها والمخاطر وعدم اليقين، مش على سرعة شخص معين. Story Points وحدة نسبية للمقارنة بين المهام، بينما الساعات تقدير زمني مباشر ينفع أكتر للمهام الصغيرة المعروفة. بعد كده بحوّل النقاط لموعد متوقع باستخدام Velocity الفريق الفعلية، وبضيف هامش للمخاطر والاجتماعات ومراجعة الكود والاختبار.",
+      "detail": "التطبيق العملي يبدأ بفهم المطلوب وكتابة Acceptance Criteria، ثم تقسيم الشغل إلى مهام يمكن إنهاؤها ومراجعتها خلال يوم أو يومين. في جلسة Planning Poker كل مطور يختار رقمًا من سلسلة فيبوناتشي، والاختلاف الكبير بين الأرقام مهم لأنه يكشف افتراضات مختلفة يجب مناقشتها قبل الاتفاق. الفرق الجوهري أن الساعة تقيس مدة متوقعة وتتأثر بمهارة المنفذ والمقاطعات، أما النقطة فتقيس حجم العمل والتعقيد وعدم اليقين مقارنة بمهام سابقة. لا يصح تحويل النقطة لساعات بقاعدة ثابتة مثل كل نقطة تساوي يومًا، لأن العلاقة تختلف بين الفرق وتتغير مع الوقت. الأفضل استخدام نطاق تقديري مثل من خمسة إلى ثمانية أيام بدل رقم واحد وهمي الدقة، وتحديث التقدير بعد أول تجربة أو Spike تقني. من الأخطاء الشائعة نسيان وقت الاختبار والنشر ومراجعة الكود وإصلاح الأخطاء، أو الضغط على الفريق لتقليل الرقم دون تقليل النطاق. التقدير الجيد ليس وعدًا مقدسًا، بل أداة لاتخاذ قرار ومتابعة الانحراف مبكرًا.",
+      "example": "في مشروع تطبيق حضور بـIonic و.NET طلب العميل إضافة بصمة الوجه. قسّم الفريق العمل إلى تسجيل صورة، وربط خدمة تحقق، وحفظ النتيجة، وشاشات الخطأ، واختبارات. قدّروا المهمة بثماني نقاط مقارنة بميزة تسجيل الدخول، وبعد عمل Spike اكتشفوا أن الإضاءة الضعيفة تحتاج معالجة إضافية فرفعوا النطاق وأبلغوا مدير المشروع قبل الالتزام بموعد.",
+      "followUps": [
+        "إمتى تستخدم Spike قبل التقدير؟",
+        "تعمل إيه لو الإدارة ضغطت عليك تقلل التقدير للنص؟"
+      ],
+      "tip": "اشرح طريقة التقدير والمخاطر، ومتقدمش رقمًا واحدًا كأنه حقيقة مؤكدة."
     },
     {
       "id": 2,
       "sortOrder": 2,
-      "topic": "dotnet",
-      "level": "Junior",
-      "question": "يعني إيه async/await وليه مهم في Web API؟",
-      "answer": "الـ async بيحرر الـ Thread أثناء انتظار عمليات I/O زي الداتابيز والشبكة، فالسيرفر يخدم طلبات أكتر بنفس الموارد. هو مش بيخلي العملية نفسها أسرع. لازم السلسلة كلها تبقى async مع CancellationToken، وتجنب .Result و.Wait() لأنهم ممكن يجمدوا الـ Thread ويعملوا Deadlock.",
-      "tip": "فرّق بين سرعة العملية الواحدة وعدد الطلبات المتزامنة."
+      "topic": "management",
+      "level": "Project Manager",
+      "question": "إزاي تقدّر تكلفة ومدة مشروع لسه متطلباته مش واضحة بالكامل؟",
+      "answer": "مش بدي سعرًا وموعدًا نهائيين بناءً على تخمين، بل بقسّم المشروع لمراحل وأبدأ بمرحلة اكتشاف قصيرة لفهم المتطلبات والمخاطر. بعدها أقدّر نطاقًا للتكلفة والمدة بثلاثة سيناريوهات: متفائل ومتوقع ومتشائم، مع توضيح الافتراضات والاستثناءات. لو العميل عايز عقدًا ثابتًا، لازم النطاق يكون محددًا جدًا، أما لو المتطلبات متغيرة فالأفضل نموذج Time and Material أو دفعات مرتبطة بمراحل قابلة للقياس.",
+      "detail": "أول خطوة هي جمع أصحاب المصلحة وتحديد الهدف التجاري والمستخدمين والعمليات الأساسية والقيود مثل الميزانية وموعد الإطلاق والأنظمة الخارجية. ثم نرسم خريطة للميزات ونصنفها إلى أساسية ومهمة وكمالية، ونحدد ما لا نعرفه ويحتاج بحثًا أو نموذجًا أوليًا. التقدير بثلاث نقاط يستخدم المتفائل والمتوقع والمتشائم لحساب قيمة أقرب للواقع وإظهار أثر المخاطر بدل إخفائها. الفرق بين Fixed Price وTime and Material أن الأول ينقل مخاطرة التغيير للمورد فيرفع السعر أو يتشدد في النطاق، بينما الثاني يعطي مرونة للعميل لكنه يحتاج متابعة مستمرة للتكلفة والأولويات. يجب كتابة الافتراضات صراحة، مثل عدد الشاشات والتقارير واللغات ومسؤولية العميل عن توفير البيانات والاعتمادات في مواعيد محددة. من الأخطاء الشائعة نسخ تقدير مشروع مشابه دون مقارنة التعقيد، أو نسيان تكاليف الاستضافة والتراخيص والدعم والتدريب والاختبار الأمني. في النهاية يقدَّم التقدير كقرار تجاري له بدائل، فإذا انخفضت الميزانية يجب تقليل النطاق أو الجودة أو تمديد المدة.",
+      "example": "عميل طلب منصة تعليمية بـAngular و.NET دون تحديد هل توجد مدفوعات وشهادات وبث مباشر. اقترح مدير المشروع أسبوعين للاكتشاف وبناء نموذج للشاشات الأساسية، ثم قدّم ثلاث باقات: نسخة أولى بالدروس والاختبارات، ونسخة موسعة بالمدفوعات، ونسخة كاملة بالبث. بهذا اختار العميل بناءً على قيمة كل مرحلة بدل توقيع عقد غامض.",
+      "followUps": [
+        "إيه بنود لازم تتكتب في عرض السعر لحماية الطرفين؟",
+        "إمتى ترفض مشروع Fixed Price؟"
+      ],
+      "tip": "اربط التقدير بالافتراضات والنطاق، وقول بوضوح إن تغيير أي افتراض يغير السعر والمدة."
     },
     {
       "id": 3,
       "sortOrder": 3,
-      "topic": "dotnet",
-      "level": "Junior",
-      "question": "إيه الفرق بين Value Type وReference Type في C#؟",
-      "answer": "الـ Value Type زي int وstruct بيخزن القيمة نفسها وبيتنسخ عند الإسناد، والـ Reference Type زي class وstring بيخزن مرجع للكائن في الـ Heap فالإسناد بينسخ المرجع وبيشارك نفس الكائن. string حالة خاصة: Reference لكنه Immutable فأي تعديل بيخلق نسخة جديدة.",
-      "tip": "مثال عملي على تعديل كائن من مرجعين يوضح الفكرة."
+      "topic": "management",
+      "level": "Project Manager",
+      "question": "إزاي تخطط لمشروع برمجي وتقسّم الشغل من أول يوم لحد التسليم؟",
+      "answer": "ببدأ بالهدف والنطاق ومعايير النجاح، ثم أقسّم العمل إلى مراحل وEpics وFeatures وقصص مستخدم ومهام تقنية صغيرة. بعدها أحدد التبعيات والمسار الحرج والموارد والمخاطر، وأضع Milestones قابلة للعرض على العميل بدل الاعتماد على نسبة إنجاز غامضة. الخطة لازم تكون حية وتتحدث أسبوعيًا بناءً على ما تم إنجازه فعليًا، مع إبقاء التفاصيل القريبة واضحة والتفاصيل البعيدة على مستوى أعلى.",
+      "detail": "التقسيم الجيد يربط كل مهمة بنتيجة يمكن اختبارها، لا بمجرد نشاط مثل العمل على قاعدة البيانات. نستخدم Work Breakdown Structure لتفكيك المشروع، ثم نرتب العناصر حسب القيمة والتبعيات والمخاطر، فالأجزاء الخطرة أو غير المعروفة تأتي مبكرًا. الفرق بين الخطة التنبؤية والخطة الرشيقة أن الأولى تحاول تثبيت التفاصيل من البداية وتناسب النطاق المستقر، بينما الثانية تثبت الهدف والمراحل وتترك تفاصيل التنفيذ تتطور مع التعلم. يجب تحديد Definition of Done لكل مستوى، ومالك لكل مهمة، وتاريخ بداية ونهاية، ومدخلات مطلوبة من العميل حتى لا يتوقف الفريق في انتظار اعتماد أو بيانات. المسار الحرج هو سلسلة المهام التي يؤخر أي تأخير فيها موعد التسليم، لذلك تتم متابعتها باهتمام أكبر من المهام ذات الهامش الزمني. من الأخطاء الشائعة إسناد كل المهام لأقوى مطور، أو تجاهل الإجازات والاجتماعات والدعم، أو اعتبار مهمة منتهية قبل الاختبار والقبول. الخطة الناجحة تظهر التقدم والمخاطر والقرارات المطلوبة، لا مجرد مخطط ملون.",
+      "example": "في مشروع نظام مخازن قسّم المدير العمل إلى إدارة الأصناف، وحركات المخزون، والجرد، والتقارير، والصلاحيات. بدأ بحركات المخزون لأن التقارير والجرد يعتمدان عليها، وجعل أول Milestone بعد أربعة أسابيع عرضًا عمليًا لإدخال صنف وصرفه ومراجعة الرصيد. عندما تأخر اعتماد شكل التقارير، نقل الفريق مؤقتًا لمهام الصلاحيات دون تعطيل المسار الحرج.",
+      "followUps": [
+        "إيه الفرق بين Milestone وDeliverable؟",
+        "إزاي تتعامل مع مهمة معتمدة على طرف خارجي متأخر؟"
+      ],
+      "tip": "اعرض خطة فيها قيمة وتبعيات ومخاطر، مش مجرد قائمة مهام وتواريخ."
     },
     {
       "id": 4,
       "sortOrder": 4,
-      "topic": "dotnet",
-      "level": "Mid",
-      "question": "اشرح Lifetimes الـ Dependency Injection وغلطة Captive Dependency.",
-      "answer": "Singleton نسخة واحدة طول عمر التطبيق، Scoped نسخة لكل Request، Transient نسخة جديدة كل طلب. الـ DbContext لازم Scoped. Captive Dependency لما Singleton يمسك Scoped فيعيش بعده ويشارك حالة بين مستخدمين أو يضرب ObjectDisposed. القاعدة: الخدمة عمرها قد أقصر اعتمادياتها.",
-      "tip": "اذكر إن الـ Cache Singleton آمن لأنه Thread-Safe وعديم حالة مستخدم."
+      "topic": "management",
+      "level": "Tech Lead",
+      "question": "إزاي تخطط Sprint وتحدد Capacity الفريق من غير ما تحمّله فوق طاقته؟",
+      "answer": "بحسب السعة الفعلية بعد خصم الإجازات والاجتماعات والدعم وإصلاح الأخطاء العاجلة، مش بعدد ساعات العمل النظرية. بنختار هدف Sprint واحدًا واضحًا، ثم نسحب قصصًا مرتبة حسب الأولوية حتى نصل لسعة واقعية مع ترك هامش للطوارئ. كل قصة لازم تكون مفهومة ومقسمة وقابلة للاختبار، ولو ظهر شغل غير مخطط بنعيد ترتيب الأولويات بشفافية بدل إضافة كل شيء فوق الخطة.",
+      "detail": "سعة الفريق ليست عدد المطورين مضروبًا في أيام السبرينت، لأن المراجعات والاجتماعات والمناوبات والدعم والمقاطعات تستهلك جزءًا حقيقيًا من الوقت. ننظر إلى Velocity آخر ثلاث دورات كمؤشر تقريبي، لكن لا نستخدمه كهدف يجب تجاوزه كل مرة. الفرق بين Capacity وVelocity أن السعة هي الوقت المتاح مستقبلًا، بينما السرعة هي ما أنجزه الفريق فعليًا في الماضي. قبل السحب نتأكد أن القصص لها Acceptance Criteria وتصميم أو قرارات تقنية كافية، وأن التبعيات الخارجية جاهزة. من المفيد ترك نسبة من السعة للديون التقنية والتحسينات، ونسبة أخرى للعيوب والدعم، حتى لا تتراكم المشكلات. إذا دخل طلب عاجل في منتصف السبرينت، يقارن Product Owner قيمته بما سيخرج من الخطة ويعلن القرار للجميع. من الأخطاء الشائعة ملء السعة بنسبة مئة بالمئة، أو قبول قصص ضخمة لا يمكن إنهاؤها، أو قياس نجاح السبرينت بعدد المهام بدل تحقيق الهدف. في نهاية الدورة نراجع ما اكتمل وما لم يكتمل وأسباب الانحراف لتحسين التخطيط التالي.",
+      "example": "فريق من أربعة مطورين كان يخطط لأربعين نقطة كل Sprint وينجز خمسة وعشرين فقط. بعد خصم الدعم والاجتماعات وإجازة أحد الأعضاء، خططوا لست وعشرين نقطة وتركوا وقتًا للعيوب. حققوا هدف إطلاق شاشة الطلبات في موعده، وتحسنت ثقة العميل لأن الالتزامات أصبحت واقعية.",
+      "followUps": [
+        "تعمل إيه لو قصة لم تكتمل في نهاية السبرينت؟",
+        "إزاي توازن بين Features جديدة وTechnical Debt؟"
+      ],
+      "tip": "اتكلم عن هدف السبرينت والسعة الحقيقية، مش عن تعظيم عدد النقاط."
     },
     {
       "id": 5,
       "sortOrder": 5,
-      "topic": "dotnet",
-      "level": "Mid",
-      "question": "إزاي تتعامل مع N+1 Problem في EF Core؟",
-      "answer": "بتظهر لما تجيب قائمة وبعدين لكل عنصر Query منفصلة لعلاقة. الحل Include للعلاقات المطلوبة أو الأفضل Select Projection بيجيب الأعمدة اللازمة في Query واحدة، مع AsNoTracking للقراءة. باكتشفها من EF Logging وعدّ الـ Queries لصفحة واحدة.",
-      "tip": "اذكر إنك بتتحقق باللوجات مش بالتخمين."
+      "topic": "management",
+      "level": "Project Manager",
+      "question": "إيه الفرق بين Agile وScrum وKanban؟ وإمتى تختار كل واحد؟",
+      "answer": "Agile عقلية ومبادئ للعمل التكيفي وتسليم قيمة على دفعات، وليست منهجية واحدة. Scrum إطار محدد بأدوار واجتماعات ودورات زمنية ثابتة تسمى Sprints، ويناسب تطوير منتج تتغير أولوياته لكن يمكن التخطيط له على فترات قصيرة. Kanban نظام لتدفق العمل وتصويره وتقليل العمل الجاري، ويناسب الدعم والعمليات والطلبات المستمرة التي لا تنتظر بداية دورة جديدة.",
+      "detail": "كثير من الفرق تقول إنها Agile لمجرد أنها تستخدم لوحة مهام، بينما جوهر المرونة هو التغذية الراجعة السريعة وتعديل الخطة بناءً على التعلم. Scrum يفرض إيقاعًا واضحًا: تخطيط واجتماع يومي ومراجعة وتحسين، وله أدوار Product Owner وScrum Master وفريق التطوير. Kanban لا يفرض أدوارًا أو دورات ثابتة، لكنه يركز على حدود Work in Progress وقياس زمن التدفق واكتشاف الاختناقات. الفرق العملي أن Scrum يسأل ماذا سنلتزم بإنجازه خلال الدورة، بينما Kanban يسأل كيف نجعل كل طلب يتحرك بسلاسة من البداية للنهاية. يمكن الجمع بينهما فيما يسمى Scrumban، لكن يجب الحفاظ على هدف واضح وعدم أخذ الاجتماعات فقط دون الانضباط. اختيار الأسلوب يعتمد على طبيعة الطلبات واستقرار الأولويات وحاجة العميل للتنبؤ وسرعة الاستجابة. من الأخطاء الشائعة تغيير الأولويات كل يوم ثم ادعاء العمل بـScrum، أو استخدام Kanban بلا حدود للعمل الجاري فيتحول لمجرد قائمة مزدحمة. النجاح يقاس بقصر زمن التسليم وجودة المنتج ورضا العميل، لا بعدد الاجتماعات.",
+      "example": "فريق تطوير منصة حجز استخدم Scrum لدورات أسبوعين لبناء ميزات جديدة، بينما فريق الدعم استخدم Kanban لاستقبال الأعطال وطلبات العملاء يوميًا. بهذا حصل تطوير المنتج على التزام واضح، ولم تنتظر الأعطال العاجلة بداية Sprint جديد.",
+      "followUps": [
+        "هل ينفع تستخدم Scrum من غير Product Owner حقيقي؟",
+        "إيه أهم مؤشرات Kanban؟"
+      ],
+      "tip": "ابدأ بأن Agile عقلية، وبعدين قارن Scrum وKanban من حيث الإيقاع والالتزام وتدفق العمل."
     },
     {
       "id": 6,
       "sortOrder": 6,
-      "topic": "dotnet",
-      "level": "Senior",
-      "question": "إمتى تطبق Clean Architecture وإمتى تبقى Over-Engineering؟",
-      "answer": "تطبقها لما المشروع هيعيش ويكبر وفريق هيشتغل عليه ومنطق البيزنس معقد أو قابل للتغيير، لأنها بتعزل البيزنس عن الداتابيز والويب وتسهل التيست وتبديل البنية التحتية. لمشروع صغير أو نموذج أولي سريع، طبقات كتير بتبطئ وتزود ملفات بلا عائد، وساعتها هيكل أبسط أنضف. القرار حسب عمر المشروع وتعقيده مش حسب الموضة.",
-      "tip": "المقابل بيقيس حكمك الهندسي، اذكر تكلفة وعائد كل اختيار."
+      "topic": "management",
+      "level": "Tech Lead",
+      "question": "إيه فايدة اجتماعات Scrum اليومية والتخطيط والمراجعة والRetrospective؟ وإزاي تمنعها تبقى مضيعة وقت؟",
+      "answer": "كل اجتماع له هدف مختلف: التخطيط للالتزام بهدف السبرينت، واليومي لتنسيق العمل وكشف العوائق، والمراجعة لعرض النتيجة وأخذ ملاحظات العميل، والRetrospective لتحسين طريقة عمل الفريق. عشان تكون فعالة لازم لها وقت محدد وأجندة ومدخلات جاهزة وقرارات ومسؤوليات واضحة. لو الاجتماع لا ينتج قرارًا أو يزيل عائقًا أو يوضح أولوية، فهو يحتاج إعادة تصميم أو إلغاء.",
+      "detail": "الاجتماع اليومي ليس تقرير حالة للمدير، بل فرصة للفريق لتنسيق اليوم التالي وطلب المساعدة مبكرًا. الأفضل التركيز على هدف السبرينت والعوائق بدل سرد كل ما فعله كل شخص بالتفصيل. اجتماع التخطيط يحتاج Backlog مرتبًا وقصصًا مفهومة وسعة معروفة، وإلا يتحول لنقاش طويل حول متطلبات غير جاهزة. المراجعة تعرض برنامجًا يعمل فعليًا على بيئة اختبار، وتجمع ملاحظات أصحاب المصلحة لتعديل الأولويات، ولا ينبغي أن تكون عرض شرائح عن خطط مستقبلية فقط. أما Retrospective فهدفه تحسين العملية، ويجب اختيار إجراء أو إجراءين قابلين للتنفيذ ومتابعتهما في الدورة التالية. الفرق بين المراجعة والRetrospective أن الأولى تناقش المنتج، والثانية تناقش طريقة العمل والتعاون. من الأخطاء الشائعة دعوة أشخاص بلا دور، وغياب صاحب قرار، والسماح بالنقاشات الجانبية الطويلة، وعدم تسجيل القرارات. الاجتماع الجيد ينتهي بمن سيفعل ماذا ومتى، ويقلل الاجتماعات اللاحقة بدل زيادتها.",
+      "example": "كان الاجتماع اليومي لفريق Angular و.NET يستغرق أربعين دقيقة. غيّروا الصيغة للتركيز على العوائق والمهام القريبة من الإنهاء، ونقلوا النقاشات التقنية لاجتماعات صغيرة بعدها. أصبح الاجتماع عشر دقائق، وظهر عائق اعتماد واجهة الدفع مبكرًا بدل اكتشافه قبل التسليم بيوم.",
+      "followUps": [
+        "تعمل إيه لو عضو بيحوّل الاجتماع اليومي لشرح طويل؟",
+        "إزاي تقيس فاعلية Retrospective؟"
+      ],
+      "tip": "اربط كل اجتماع بنتيجة وقرار، واذكر احترام الوقت ووضوح المسؤوليات."
     },
     {
       "id": 7,
       "sortOrder": 7,
-      "topic": "dotnet",
-      "level": "Senior",
-      "question": "API بطيئة تحت الضغط، هتشخص وتصلح إزاي بالترتيب؟",
-      "answer": "أبدأ بقياس: Logs وMetrics وTracing أعرف أبطأ Endpoints والزمن رايح فين، داتابيز ولا كود ولا شبكة. أراجع الـ Queries والخطط والفهارس، ثم الكاش للمحتوى المتكرر، ثم تقليل البيانات المرجعة وPagination، ثم فحص Blocking calls وThread Pool، وأخيرًا التوسع الأفقي وRedis لو أكتر من سيرفر. كل خطوة بقياس قبل وبعد.",
-      "tip": "رتب من الأرخص للأغلى واذكر أدوات قياس حقيقية."
+      "topic": "management",
+      "level": "Tech Lead",
+      "question": "إيه هي حدود WIP في Kanban وليه تقليل الشغل الجاري بيخلي التسليم أسرع؟",
+      "answer": "حدود WIP هي حد أقصى لعدد المهام الموجودة في مرحلة معينة مثل التطوير أو المراجعة أو الاختبار. تقليل العمل الجاري يقلل تبديل السياق والانتظار، ويكشف الاختناقات مبكرًا، فيصل كل طلب للإنتاج أسرع رغم أن عدد المهام المفتوحة أقل. القاعدة العملية هي إنهاء العمل القريب من الاكتمال قبل بدء عمل جديد، ومساعدة المرحلة المزدحمة بدل زيادة الضغط عليها.",
+      "detail": "عندما يبدأ كل مطور مهمة مختلفة، تبدو الحركة كثيرة لكن الإنجاز الفعلي يتأخر لأن المهام تنتظر المراجعة والاختبار والاعتماد. حدود WIP تجبر الفريق على التعاون وإنهاء ما بدأ، وتجعل المشكلة ظاهرة عندما تمتلئ مرحلة معينة. الفرق بين الاستغلال الكامل للأفراد وتدفق العمل أن الأول قد يبقي الجميع مشغولين لكنه يطيل زمن تسليم كل طلب، بينما الثاني يركز على سرعة وصول القيمة للعميل. نبدأ بحدود بسيطة مثل مهمتين لكل مطور في التطوير وثلاث مهام في المراجعة، ثم نعدلها بناءً على زمن الدورة والاختناقات. يجب تعريف سياسات واضحة لكل عمود، مثل ما الذي يجعل المهمة جاهزة للمراجعة وما الذي يمنع نقلها للاختبار. من الأخطاء الشائعة وضع حدود شكلية ثم تجاوزها عند كل طلب عاجل، أو اعتبار كل شيء عاجلًا فتفقد الأولويات معناها. مؤشرات مفيدة تشمل Lead Time وCycle Time وThroughput وعمر المهام الجارية. الهدف ليس إبطاء الناس، بل تقليل الانتظار وإعادة العمل.",
+      "example": "كان لدى فريق موبايل اثنتا عشرة مهمة في التطوير ولا شيء يصل للاختبار. وضعوا حدًا بست مهام تطوير وثلاث للمراجعة، فبدأ المطورون يساعدون في مراجعة واختبار المهام العالقة. خلال أسبوعين انخفض متوسط زمن تسليم المهمة من تسعة أيام إلى خمسة.",
+      "followUps": [
+        "إزاي تحدد حد WIP المناسب لأول مرة؟",
+        "تعمل إيه لو الإدارة طلبت بدء مهام كتير بالتوازي؟"
+      ],
+      "tip": "اشرح أن الهدف إنهاء العمل لا بدء عمل أكثر، وادعم كلامك بمؤشر زمن التدفق."
     },
     {
       "id": 8,
       "sortOrder": 8,
-      "topic": "angular",
-      "level": "Junior",
-      "question": "إيه الفرق بين Component وService في Angular؟",
-      "answer": "الـ Component مسؤول عن العرض والتفاعل في جزء من الواجهة، والـ Service مسؤول عن منطق وبيانات مشتركة زي نداء API أو حالة عامة. فصلهم بيخلي الـ Component خفيف وقابل لإعادة الاستخدام والـ Service قابل للاختبار والمشاركة بين صفحات.",
-      "tip": "مثال: LessonService بيجلب البيانات وLessonsPage بيعرضها."
+      "topic": "management",
+      "level": "Project Manager",
+      "question": "إزاي تدير مخاطر المشروع قبل ما تتحول لمشاكل حقيقية؟",
+      "answer": "بحدد المخاطر من بداية المشروع مع الفريق والعميل، وأقيّم كل خطر باحتمال حدوثه وتأثيره على الوقت والتكلفة والجودة. لكل خطر مهم أضع مالكًا وخطة وقاية وخطة بديلة ومؤشر إنذار مبكر وموعدًا لمراجعته. إدارة المخاطر عملية مستمرة في الاجتماعات الأسبوعية، مش جدول يتعمل مرة ويتنسي، وأصعّد الخطر مبكرًا قبل أن يصبح تأخيرًا مؤكدًا.",
+      "detail": "المخاطر قد تكون تقنية مثل الاعتماد على خدمة خارجية، أو تجارية مثل تأخر اعتماد العميل، أو بشرية مثل ترك مطور رئيسي، أو قانونية وأمنية. نستخدم سجل مخاطر يوضح الوصف والسبب والأثر والاحتمال والمالك والإجراءات وتاريخ المراجعة. الفرق بين الخطر والمشكلة أن الخطر حدث محتمل لم يقع بعد، أما المشكلة فقد وقعت وتحتاج حلًا فوريًا. الاستجابات الممكنة تشمل التجنب بتغيير التصميم، والتقليل بعمل نموذج أولي، والنقل بعقد أو تأمين، والقبول مع احتياطي زمني أو مالي. الاحتياطي يجب أن يرتبط بمخاطر محددة، لا أن يكون نسبة عشوائية تستهلك دون رقابة. مؤشرات الإنذار مثل تأخر رد العميل مرتين أو فشل اختبارات التكامل تساعد على التحرك قبل فوات الأوان. من الأخطاء الشائعة إخفاء المخاطر خوفًا من إزعاج الإدارة، أو كتابة مخاطر عامة مثل تأخر المشروع دون سبب قابل للإدارة. كلما ظهر الخطر مبكرًا كانت البدائل أرخص وأكثر.",
+      "example": "في مشروع بوابة دفع كان الخطر الأكبر تأخر تفعيل حساب التاجر واعتماد البنك. وضع المدير موعدًا مبكرًا لتقديم المستندات، وبدأ الفريق ببيئة اختبار ومحاكاة للردود، وجهز خطة لإطلاق المنصة دون دفع إلكتروني مؤقتًا. عندما تأخر الاعتماد أسبوعًا، استمر التطوير ولم يتوقف المشروع كله.",
+      "followUps": [
+        "إيه الفرق بين Contingency وManagement Reserve؟",
+        "إمتى تصعّد خطر للإدارة العليا؟"
+      ],
+      "tip": "اذكر مالك الخطر وخطة الوقاية والبديل ومؤشر الإنذار، مش مجرد قائمة مخاطر."
     },
     {
       "id": 9,
       "sortOrder": 9,
-      "topic": "angular",
-      "level": "Junior",
-      "question": "يعني إيه Data Binding وأنواعه؟",
-      "answer": "ربط بيانات الـ Component بالواجهة: Interpolation لعرض قيمة، Property Binding لتمرير قيمة لخاصية عنصر، Event Binding لسماع حدث زي click، وTwo-Way Binding للربط في الاتجاهين وغالبًا مع الفورمات. فهم الاتجاه بيمنع أخطاء كتير في تحديث الواجهة.",
-      "tip": "اذكر مثال لكل نوع بسرعة."
+      "topic": "management",
+      "level": "Project Manager",
+      "question": "إزاي تفرق بين مشكلة وخطر وافتراض واعتمادية في إدارة المشروع؟",
+      "answer": "المشكلة حدثت بالفعل وتحتاج إجراءً فوريًا، أما الخطر فحدث محتمل قد يؤثر مستقبلًا. الافتراض شيء نعتبره صحيحًا للتخطيط ويجب التحقق منه، والاعتمادية علاقة تجعل مهمة تنتظر مهمة أو طرفًا آخر. التمييز مهم لأن لكل نوع طريقة متابعة مختلفة: حل للمشكلة، وخطة وقاية للخطر، وتحقق من الافتراض، وجدولة وتنسيق للاعتمادية.",
+      "detail": "في اجتماعات المتابعة قد تختلط الأنواع الأربعة فتضيع المسؤولية. إذا توقفت بيئة الاختبار اليوم فهذه مشكلة تحتاج مالكًا وموعد حل. إذا كان احتمال توقفها متكررًا بسبب ضعف الخادم فهذا خطر يحتاج تقليلًا أو بديلًا. افتراض أن العميل سيوفر البيانات خلال أسبوع يجب توثيقه وربطه بتاريخ تحقق، لأن فشله قد يغير الخطة. الاعتمادية قد تكون داخلية مثل انتظار واجهة برمجية، أو خارجية مثل اعتماد جهة حكومية، وتحتاج تنسيقًا ومواعيد وبدائل. الفرق بين الافتراض والخطر أن الافتراض أساس بنينا عليه الخطة، بينما الخطر حدث غير مؤكد له أثر سلبي أو إيجابي. يجب مراجعة السجلات دوريًا وتحويل الخطر الذي وقع إلى مشكلة، والافتراض الذي ثبت خطؤه إلى تغيير في النطاق أو الجدول. من الأخطاء الشائعة تسجيل كل شيء كخطر، أو عدم تسمية مالك وتاريخ متابعة. الإدارة الجيدة تجعل هذه العناصر ظاهرة قبل أن تؤثر في المسار الحرج.",
+      "example": "في مشروع تطبيق توصيل كان افتراض الفريق أن خرائط الطرف الثالث تدعم العربية بالكامل. سجلوا التحقق كمهمة في أول أسبوع، واكتشفوا ضعف البحث بالعربية. تحول الافتراض الخاطئ إلى قرار باستخدام مزود آخر قبل بناء شاشات التتبع، بدل اكتشاف المشكلة قبل الإطلاق.",
+      "followUps": [
+        "إيه مثال على خطر إيجابي أو فرصة؟",
+        "إزاي تتابع الاعتماديات الخارجية؟"
+      ],
+      "tip": "ادّي مثالًا سريعًا لكل مصطلح، وبيّن اختلاف طريقة التعامل مع كل واحد."
     },
     {
       "id": 10,
       "sortOrder": 10,
-      "topic": "angular",
-      "level": "Junior",
-      "question": "إيه فايدة track في @for؟",
-      "answer": "بتدي كل عنصر هوية ثابتة بمفتاح زي Id، فـ Angular يعيد استخدام عناصر DOM اللي متغيرتش بدل ما يدمر ويبني القائمة كلها عند أي تحديث. من غيرها الأداء بيقع والقوائم الكبيرة ممكن تجمد الصفحة خصوصًا مع إعادة بناء Arrays كل دورة.",
-      "tip": "اربطها بتجربة قائمة كبيرة بطيئة وحلها."
+      "topic": "management",
+      "level": "Project Manager",
+      "question": "العميل بيغير المتطلبات كل شوية، تتعامل معاه إزاي من غير ما المشروع ينهار؟",
+      "answer": "أول حاجة أفرّق بين تغيير حقيقي في الحاجة وبين غموض في المتطلب الأصلي أو خطأ يجب إصلاحه. كل تغيير مهم يمر بتحليل أثر على الوقت والتكلفة والجودة والمخاطر، ثم يختار العميل تنفيذه الآن أو تأجيله أو استبدال شيء آخر به. بنوثق القرار ونحدّث الخطة والBacklog، ونعرض نسخًا عاملة بانتظام حتى تظهر التغييرات مبكرًا بدل تراكمها قبل التسليم.",
+      "detail": "التغيير ليس عدوًا دائمًا، فقد يعني أن العميل تعلم من السوق أو اكتشف حاجة أهم. المشكلة تبدأ عندما يدخل التغيير للفريق مباشرة دون أولوية أو تقدير أو حذف مقابل. عملية Change Control لا تعني بيروقراطية طويلة، بل نموذجًا بسيطًا يوضح سبب التغيير وقيمته وأثره والبدائل وصاحب القرار. الفرق بين Bug وتغيير أن العيب هو عدم مطابقة ما تم الاتفاق عليه، أما التغيير فهو سلوك جديد لم يكن في النطاق. في العقود ثابتة السعر يكون التوثيق والموافقة على التكلفة أساسيين، بينما في العمل الرشيق يمكن إعادة ترتيب Backlog ما دام إجمالي السعة ثابتًا. يجب حماية هدف الإصدار الحالي وتأجيل الطلبات غير العاجلة لإصدار لاحق. من الأخطاء الشائعة قول نعم لكل شيء لإرضاء العميل ثم تسليم منتج متأخر وضعيف، أو رفض كل تغيير بعناد فيفقد المنتج قيمته. الحوار الأفضل يعرض مقايضات واضحة ويجعل العميل شريكًا في القرار.",
+      "example": "أثناء بناء نظام حجوزات طلب العميل إضافة محادثة فورية قبل الإطلاق بأسبوعين. حلل الفريق الأثر ووجد أنه سيؤخر الدفع والتنبيهات. اختار العميل إطلاق الحجز والدفع أولًا، ووضع المحادثة في الإصدار التالي بعد قياس استخدام العملاء للبريد والهاتف.",
+      "followUps": [
+        "إزاي تتعامل مع تغيير شفهي من مدير العميل؟",
+        "إمتى يكون التغيير سببًا لإعادة التفاوض على العقد؟"
+      ],
+      "tip": "متقولش هنرفض التغيير، قول هنقيّم أثره ونعرض بدائل ومقايضات واضحة."
     },
     {
       "id": 11,
       "sortOrder": 11,
-      "topic": "angular",
-      "level": "Mid",
-      "question": "Signals مقابل RxJS: تستخدم كل واحد إمتى؟",
-      "answer": "Signals للحالة المحلية والقيم المشتقة بـ computed، بسيطة ومتزامنة وAngular بيحدث المتأثر بس. RxJS للتدفقات الزمنية: HTTP وأحداث وبحث بـ debounce وswitchMap وWebSocket. الخلط الصح: HTTP بـ Observable والنتيجة تخزن في Signal للعرض.",
-      "tip": "اذكر switchMap في البحث كمثال RxJS لا يعوضه Signal."
+      "topic": "management",
+      "level": "Project Manager",
+      "question": "إيه هو Scope Creep وإزاي تمنعه؟",
+      "answer": "Scope Creep هو توسع تدريجي غير مضبوط في نطاق المشروع من خلال طلبات صغيرة تبدو بسيطة لكنها تستهلك الوقت والميزانية. أمنعه بتعريف نطاق واضح وما هو خارج النطاق، وBacklog مرتب، وعملية تغيير بسيطة، ومراجعة أثر كل طلب على الهدف والموعد. أي إضافة جديدة لازم يقابلها تأجيل أو حذف أو زيادة موارد أو تمديد مدة، وإلا فالجودة هي التي ستدفع الثمن.",
+      "detail": "خطورة Scope Creep أنه لا يأتي كطلب ضخم واحد، بل كتعديلات متفرقة مثل تقرير إضافي وحقل جديد وصلاحية خاصة وتنبيه آخر. كل طلب قد يبدو ساعة عمل، لكنه يحتاج تحليلًا وتصميمًا واختبارًا وتوثيقًا ونشرًا ودعمًا. لذلك يجب تقييم الأثر الكامل لا وقت كتابة الكود فقط. الفرق بين نمو النطاق الصحي والتوسع العشوائي أن الأول قرار واعٍ بقيمة ومقايضة، والثاني تراكم بلا مالك ولا أولوية. وجود Product Owner واحد يرتب الأولويات يمنع تلقي الفريق أوامر متعارضة من عدة مديرين. كما تساعد العروض الدورية على اكتشاف الطلبات مبكرًا وربطها بإصدارات مستقبلية. يجب تسجيل الطلبات المؤجلة حتى يشعر العميل أنها لم تُنسَ، مع مراجعتها عند تخطيط كل إصدار. من الأخطاء الشائعة قبول التعديلات في الاجتماعات دون تحديث الخطة، أو اعتبار رفض الإضافة الفورية رفضًا نهائيًا. حماية النطاق تعني حماية موعد الإطلاق وقيمة المنتج الأساسية.",
+      "example": "في مشروع إدارة عيادات بدأت الطلبات بتقارير إضافية ثم تأمين طبي ثم تطبيق للمريض، وكلها قبل تسليم الحجز الأساسي. جمع مدير المشروع الطلبات في قائمة إصدار ثانٍ، وأبقى الإصدار الأول للحجز والملفات والفواتير. أُطلق النظام في موعده، ثم اختيرت الإضافات بناءً على استخدام الأطباء الحقيقي.",
+      "followUps": [
+        "إزاي تقول لا للعميل بطريقة مهنية؟",
+        "إيه دور Definition of Done في منع توسع النطاق؟"
+      ],
+      "tip": "ركز على المقايضة: كل إضافة لها ثمن في الوقت أو النطاق أو الموارد."
     },
     {
       "id": 12,
       "sortOrder": 12,
-      "topic": "angular",
-      "level": "Mid",
-      "question": "إزاي تدير التوكن وتجديد الجلسة في Angular بأمان؟",
-      "answer": "Access Token قصير في الذاكرة، Refresh في HttpOnly Cookie، وInterceptor يضيف الهيدر ويتعامل مع 401 بتجديد مرة واحدة وإعادة الطلب الأصلي، والطلبات المتوازية تستنى نفس التجديد. مفيش توكن طويل في localStorage، والـ Guard للتجربة والحماية الحقيقية في الباك.",
-      "tip": "اذكر سباق التجديدات المتوازية وحله."
+      "topic": "management",
+      "level": "Project Manager",
+      "question": "إزاي ترتب أولويات الميزات؟ وإيه الفرق بين MoSCoW وWSJF؟",
+      "answer": "برتب الميزات حسب القيمة للمستخدم والعمل، والجهد، والمخاطر، والاعتماديات، ومواعيد الالتزام الخارجية. MoSCoW يصنف الطلبات إلى Must وShould وCould وWon't، وهو بسيط ومناسب لاتفاق الإطلاق الأول. WSJF يحسب تكلفة التأخير مقسومة على حجم العمل، فيساعد على تقديم الأعمال ذات القيمة العاجلة والصغيرة نسبيًا، لكنه يحتاج تقديرات منضبطة ولا يلغي الحكم البشري.",
+      "detail": "الأولوية لا تعني صوت أعلى مدير، بل قرارًا مبنيًا على أثر تجاري ومستخدمين ومخاطر. نبدأ بهدف الإصدار، ثم نقيم كل ميزة من حيث الإيراد أو خفض التكلفة أو الالتزام القانوني أو تقليل المخاطر. MoSCoW مفيد عندما نحتاج تحديد الحد الأدنى القابل للإطلاق، لكن خطورته أن يصنف الجميع كل شيء Must. لذلك نضع سعة محدودة لفئة Must ونطلب مقايضات. WSJF مناسب عندما توجد عناصر كثيرة متنافسة، لأنه يقارن قيمة التأخير بحجم التنفيذ، فيتقدم عمل صغير يفتح قيمة كبيرة على مشروع ضخم بطيء العائد. الفرق أن MoSCoW تصنيف نوعي سريع، بينما WSJF ترتيب كمي نسبي يحتاج بيانات وتقديرات. يجب أيضًا مراعاة الاعتماديات التقنية والتعلم، فقد تسبق ميزة أقل قيمة لأنها تفتح الطريق لغيرها أو تقلل خطرًا كبيرًا. من الأخطاء الشائعة ترتيب الأولويات مرة واحدة وعدم مراجعتها بعد ملاحظات المستخدمين. الأولويات الجيدة تتغير مع المعلومات الجديدة، لكن هدف الإصدار الحالي يظل مستقرًا قدر الإمكان.",
+      "example": "في منصة تجارة إلكترونية صنف الفريق الدفع وتتبع الطلب كـMust، والكوبونات كـShould، وبرنامج النقاط كـCould. عند مقارنة الكوبونات بتحسين البحث، أظهر WSJF أن تحسين البحث أصغر حجمًا ويؤثر في مبيعات يومية، فتقدم في الخطة رغم أن الكوبونات كانت طلبًا أقدم.",
+      "followUps": [
+        "تعمل إيه لو كل أصحاب المصلحة قالوا طلباتهم Must؟",
+        "إزاي تدخل الديون التقنية في ترتيب الأولويات؟"
+      ],
+      "tip": "اشرح معيار القيمة وتكلفة التأخير، ومتعتمدش على طريقة واحدة كأنها قانون."
     },
     {
       "id": 13,
       "sortOrder": 13,
-      "topic": "angular",
-      "level": "Senior",
-      "question": "تطبيق Angular بقى بطيء، خطتك للتحسين؟",
-      "answer": "أقيس الأول: حجم الـ Bundle وLazy Loading للمسارات، ثم Change Detection وOnPush وSignals وتقليل إعادة البناء، track للقوائم، صور مضغوطة وVirtual Scroll للقوائم الطويلة، وتقليل طلبات الشبكة بالكاش والـ Pagination. كل تحسين بقياس قبل وبعد بأدوات المتصفح وLighthouse.",
-      "tip": "رتب حسب الأثر واذكر قياسات حقيقية."
+      "topic": "management",
+      "level": "Project Manager",
+      "question": "المشروع هيتأخر عن موعد التسليم، تبلغ العميل إزاي وتتصرف؟",
+      "answer": "ببلغ العميل مبكرًا بمجرد ما البيانات تؤكد وجود خطر حقيقي، مش قبل الموعد بيوم. بعرض سبب التأخير بالأدلة، والأثر على النطاق والموعد، وبدائل عملية مثل تقليل ميزات، أو تسليم مرحلي، أو زيادة موارد مؤقتة، أو تمديد الموعد. بعد اختيار البديل أحدّث الخطة وأتابع التقدم بمؤشرات أسبوعية حتى نستعيد الثقة.",
+      "detail": "إخفاء التأخير أخطر من التأخير نفسه لأنه يسلب العميل فرصة اتخاذ قرار. يجب أولًا التحقق من حجم الانحراف: ما الذي اكتمل فعلًا، وما المتبقي، وما أسباب البطء، وهل المشكلة في النطاق أم الموارد أم الاعتماديات أم الجودة. ثم نقدم توقعًا بنطاق زمني لا موعدًا جديدًا متفائلًا بلا أساس. زيادة عدد المطورين ليست دائمًا حلًا، لأن تعليمهم المشروع وتنسيق العمل قد يبطئ الفريق الحالي، خاصة في الأجزاء المترابطة. تقليل النطاق غالبًا أسرع أثرًا إذا حافظنا على القيمة الأساسية، والتسليم المرحلي يسمح للعميل بالاستفادة والاختبار مبكرًا. العمل الإضافي المستمر قد ينقذ موعدًا قريبًا لكنه يرفع الأخطاء والإرهاق وترك الموظفين. يجب توثيق القرار وتعديل العقد أو خطة الإصدار إذا لزم. من الأخطاء الشائعة لوم الفريق أمام العميل، أو تقديم أعذار عامة، أو الوعد بتعويض التأخير دون خطة قابلة للقياس. الشفافية مع خطة تصحيح تحافظ على العلاقة أكثر من المفاجآت.",
+      "example": "قبل إطلاق تطبيق طلبات بثلاثة أسابيع ظهر أن تكامل الدفع يحتاج اعتمادًا إضافيًا. أبلغ المدير العميل فورًا وعرض إطلاق الطلب والدفع عند الاستلام أولًا، ثم الدفع الإلكتروني بعد الاعتماد. وافق العميل لأن المبيعات لم تتوقف، وتم تفعيل الدفع الإلكتروني بعد أسبوعين من الإطلاق.",
+      "followUps": [
+        "إمتى تكون زيادة الفريق حلًا مناسبًا فعلًا؟",
+        "إزاي تحسب موعد تسليم جديد بثقة أعلى؟"
+      ],
+      "tip": "بلغ بدري، واعرض سببًا وبدائل وأثر كل بديل، ومتوعدش بموعد جديد من غير خطة."
     },
     {
       "id": 14,
       "sortOrder": 14,
-      "topic": "angular",
-      "level": "Senior",
-      "question": "إزاي تنظم مشروع Angular كبير لفريق؟",
-      "answer": "تقسيم حسب Features لا حسب أنواع ملفات، كل Feature بمساراتها وخدماتها كسولة التحميل، Shared للمكونات المشتركة فعلًا، Core للخدمات العالمية والInterceptors، قواعد تسمية وLint ومراجعة كود، وحدود واضحة تمنع اعتماد دائري بين الأقسام.",
-      "tip": "اذكر إن التنظيم بيخدم التغيير الآمن لا الشكل."
+      "topic": "management",
+      "level": "Tech Lead",
+      "question": "مشروع متأخر والجودة بتقع، إزاي تعمل خطة إنقاذ واقعية؟",
+      "answer": "بوقف إضافة ميزات غير أساسية مؤقتًا، وأراجع العمل المتبقي والعيوب الحرجة والاختناقات مع الفريق. بنركز على مسار واحد للإطلاق: أهم قصص، إصلاح الأخطاء المؤثرة، أتمتة اختبارات للمسارات الحرجة، ومراجعات كود أسرع وأصغر. بنتابع التقدم يوميًا بمهام منتهية فعليًا لا بنسبة إنجاز، ونزيل العوائق أو نصعّدها فورًا.",
+      "detail": "خطة الإنقاذ تبدأ بتشخيص لا بضغط الفريق. نراجع لوحة العمل لمعرفة أين تتراكم المهام: تحليل، تطوير، مراجعة، اختبار، أو اعتماد العميل. قد يكون الحل تقليل العمل الجاري ومساعدة مرحلة الاختبار بدل بدء ميزات جديدة. نعيد تقدير المتبقي بناءً على سرعة الإنجاز الأخيرة، ونفصل ما يجب إطلاقه عما يمكن تأجيله. الجودة لا تتحسن بطلب الحذر فقط، بل باختبارات آلية للسيناريوهات الحرجة، وبيئة اختبار مستقرة، ومعايير قبول واضحة، ومراجعة تغييرات صغيرة. الفرق بين تسريع العمل وتكثيف الضغط أن التسريع يزيل الانتظار وإعادة العمل، بينما الضغط يزيد ساعات العمل والأخطاء. يجب حماية الفريق من المقاطعات والاجتماعات غير الضرورية وتحديد صاحب قرار واحد. من الأخطاء الشائعة إعادة كتابة أجزاء كبيرة أثناء الأزمة، أو دمج فروع ضخمة قبل الإطلاق، أو تأجيل الاختبار للنهاية. نضع نقاط تحقق قصيرة ونعلن التقدم والمخاطر باستمرار حتى يستعيد الجميع السيطرة.",
+      "example": "كان فريق نظام موارد بشرية يضيف تقارير جديدة بينما تتراكم أخطاء الرواتب. أوقفوا التقارير أسبوعين، وشكلوا مجموعة صغيرة لإصلاح حسابات الراتب وكتابة اختبارات آلية لها، بينما تولى آخرون مراجعة الكود والاختبار. انخفضت العيوب الحرجة وتم إطلاق وحدة الرواتب قبل التقارير الإضافية.",
+      "followUps": [
+        "إزاي تفرق بين عيب حرج وعيب يمكن تأجيله؟",
+        "إمتى تقرر تأجيل الإطلاق بدل تقليل النطاق؟"
+      ],
+      "tip": "ابدأ بالتشخيص وتقليل العمل الجاري، مش بمطالبة الفريق بساعات إضافية."
     },
     {
       "id": 15,
       "sortOrder": 15,
-      "topic": "ionic",
-      "level": "Junior",
-      "question": "إيه الفرق بين Ionic وCapacitor؟",
-      "answer": "Ionic مكتبة واجهات ومكونات موبايل بتقنيات الويب، وCapacitor هو الجسر الأصلي اللي بيغلف تطبيق الويب في تطبيق موبايل ويدي وصول لخصائص الجهاز عبر Plugins زي الكاميرا والتخزين والإشعارات.",
-      "tip": "مثال Plugin واحد بيوضح دور Capacitor."
+      "topic": "management",
+      "level": "Tech Lead",
+      "question": "إيه هي الديون التقنية Technical Debt؟ وإمتى تدفعها وإمتى تأجلها؟",
+      "answer": "الدين التقني هو تكلفة مستقبلية نتحملها عندما نختار حلًا سريعًا أو نؤجل تحسينًا مهمًا في الكود أو البنية أو الاختبارات. مش كل دين سيئ؛ أحيانًا يكون مقصودًا للوصول للسوق بسرعة مع خطة سداد واضحة. بدفع الدين عندما يبطئ التطوير أو يسبب أخطاء متكررة أو يعرض الأمان للخطر، وأؤجله إذا كان في جزء نادر التغيير أو سيتم استبداله قريبًا.",
+      "detail": "يجب تصنيف الدين حسب أثره واحتمال لمس الجزء المتأثر. كود معقد في وحدة تتغير أسبوعيًا أخطر من كود قديم مستقر لا يلمسه أحد. نقيس الأثر بزمن تنفيذ التغييرات، وعدد العيوب، وصعوبة الاختبار، ومخاطر الأمان والأداء. الفرق بين الدين المقصود والعشوائي أن الأول قرار موثق له سبب وموعد مراجعة، بينما الثاني تراكم إهمال بلا مالك. السداد لا يعني إعادة كتابة النظام كله، بل تحسينات تدريجية مثل استخراج خدمة، وإضافة اختبارات قبل التعديل، وتوحيد معالجة الأخطاء، وترقية مكتبات خطرة. تخصيص نسبة ثابتة من سعة كل Sprint للتحسينات يمنع تراكم الدين، مع ربط كل عمل بقيمة واضحة. من الأخطاء الشائعة اعتبار كل كود لا يعجبنا دينًا، أو طلب إعادة كتابة كاملة دون فهم سلوك النظام الحالي. كما أن تأجيل تحديثات الأمان ليس دينًا عاديًا بل مخاطرة يجب معالجتها بسرعة. القرار الصحيح يوازن سرعة التسليم اليوم مع تكلفة التغيير غدًا.",
+      "example": "في تطبيق Angular و.NET كان منطق الصلاحيات مكررًا في كل Controller وسبب أخطاء متكررة. لم يعيد الفريق كتابة النظام، بل خصص جزءًا من ثلاث دورات لاستخراج Policy واختبارات لها ونقل الوحدات تدريجيًا. انخفض زمن إضافة صلاحية جديدة من يومين إلى ساعات.",
+      "followUps": [
+        "إزاي تقنع الإدارة بتخصيص وقت للديون التقنية؟",
+        "إيه علامات أن الدين أصبح خطرًا على المشروع؟"
+      ],
+      "tip": "اتكلم عن أثر الدين على السرعة والجودة والمخاطر، مش عن نظافة الكود كهدف مجرد."
     },
     {
       "id": 16,
       "sortOrder": 16,
-      "topic": "ionic",
-      "level": "Junior",
-      "question": "خطوات بناء APK من مشروع Ionic؟",
-      "answer": "تثبيت الحزم، ng build لبناء الويب، npx cap sync android لنقل الويب والمزامنة، ثم البناء من Android Studio أو Gradle. للتجربة APK وللنشر على Google Play بنبني AAB موقّع. نسيان cap sync أشهر سبب لعدم ظهور التعديلات.",
-      "tip": "اذكر الفرق بين APK وAAB."
+      "topic": "management",
+      "level": "Tech Lead",
+      "question": "إمتى تعمل Refactoring وإمتى تعيد كتابة النظام Rewrite؟ وإيه الفرق؟",
+      "answer": "Refactoring تحسين داخلي تدريجي مع الحفاظ على السلوك الخارجي، ويناسب عندما يكون النظام مفهومًا وقابلًا للاختبار لكنه صعب التعديل. Rewrite استبدال واسع للنظام أو جزء كبير منه، ولا ألجأ له إلا إذا كانت التقنية غير مدعومة أو البنية تمنع متطلبات أساسية أو تكلفة الإصلاح أعلى بوضوح. حتى في إعادة الكتابة أفضل الاستبدال التدريجي واجهة بعد واجهة بدل إيقاف العمل شهورًا.",
+      "detail": "إعادة الكتابة تبدو جذابة لأن الكود القديم مزعج، لكنها تخفي سنوات من قواعد العمل والحالات الاستثنائية التي لا تظهر في الوثائق. قبل القرار نقارن تكلفة التطوير الحالي، ومعدل العيوب، وقدرة التوظيف، ودعم التقنية، ومخاطر التوقف. Refactoring الآمن يحتاج اختبارات توصيف تثبت السلوك الحالي، ثم تغييرات صغيرة قابلة للمراجعة والرجوع. الفرق أن Refactoring لا يغير ما يراه المستخدم، بينما Rewrite قد يغير السلوك والتقنية والبيانات معًا فيزيد المخاطر. أسلوب Strangler Fig يبني أجزاء جديدة حول النظام القديم وينقل المستخدمين تدريجيًا، فيحقق قيمة مبكرة ويقلل احتمال فشل الإطلاق الكبير. قد تكون إعادة الكتابة مبررة إذا كان النظام صغيرًا، أو التقنية انتهى دعمها، أو متطلبات الأداء والأمان مستحيلة في البنية الحالية. من الأخطاء الشائعة تقدير إعادة الكتابة بزمن كتابة الميزات الظاهرة فقط ونسيان التقارير والصلاحيات والبيانات والتكاملات. القرار يجب أن يكون تجاريًا وتقنيًا معًا، مع خطة ترحيل واختبار وقبول واضحة.",
+      "example": "نظام فواتير قديم كان بطيئًا لكنه يحتوي قواعد ضريبية معقدة. بدل إعادة كتابته كاملًا، أضاف الفريق اختبارات للحسابات، واستخرج محرك الفواتير لخدمة جديدة، ثم نقل واجهات Angular تدريجيًا. استمر العمل دون توقف، وتم إيقاف الجزء القديم بعد التأكد من تطابق النتائج.",
+      "followUps": [
+        "إزاي تحمي نفسك أثناء Refactoring كبير؟",
+        "إيه مؤشرات نجاح قرار Rewrite؟"
+      ],
+      "tip": "فضّل التحسين التدريجي، وبرر إعادة الكتابة بتكلفة ومخاطر واضحة لا بالانزعاج من الكود القديم."
     },
     {
       "id": 17,
       "sortOrder": 17,
-      "topic": "ionic",
-      "level": "Mid",
-      "question": "ليه بيانات الصفحة مش بتتحدث لما ترجع لها في Ionic؟",
-      "answer": "لأن Ionic بيحتفظ بالصفحات في Stack فـ ngOnInit بيشتغل مرة واحدة. تحديث البيانات مكانه ionViewWillEnter اللي بيشتغل كل ظهور. وتمرر Id في المسار وتجلب البيانات في الصفحة بدل تمرير كائنات في الذاكرة.",
-      "tip": "دي غلطة واقعية، احكيها كتجربة."
+      "topic": "management",
+      "level": "Tech Lead",
+      "question": "إزاي تعمل Code Review فعال يرفع الجودة من غير ما يعطل الفريق؟",
+      "answer": "بخلي التغييرات صغيرة ومركزة، ولكل Pull Request وصف وسبب وطريقة اختبار وربط بالمهمة. المراجعة تركز على صحة المنطق والأمان والأداء وقابلية الصيانة والاختبارات، بينما الأسلوب والتنسيق تتولاه أدوات تلقائية. بنتفق على زمن استجابة للمراجعة، ونفرق بين ملاحظة مانعة واقتراح اختياري، ونراجع باحترام يركز على الكود لا الشخص.",
+      "detail": "مراجعة الكود ليست بوابة عقاب، بل وسيلة لنشر المعرفة واكتشاف الأخطاء قبل الإنتاج. التغييرات الضخمة يصعب فهمها فتتحول المراجعة لموافقة شكلية، لذلك نقسم العمل إلى أجزاء صغيرة قابلة للاختبار والدمج. قائمة مراجعة مختصرة تساعد على فحص التحقق من المدخلات والصلاحيات ومعالجة الأخطاء والسجلات والاستعلامات والاختبارات. الفرق بين التعليق المانع والاقتراح أن الأول يمنع الدمج لوجود خطر أو خطأ، والثاني تحسين يمكن تنفيذه لاحقًا. يجب أن يشرح المراجع سبب الملاحظة ويقترح بديلًا عند الإمكان، وأن يرد المؤلف بتوضيح أو تعديل دون حساسية. الأتمتة مثل Build وLint واختبارات الوحدة وفحص الأمان تمنع إضاعة وقت البشر في أمور آلية. من الأخطاء الشائعة تأخير المراجعة أيامًا، أو إعادة كتابة الحل بالكامل حسب ذوق المراجع، أو الموافقة دون تشغيل الاختبارات. قياس زمن المراجعة وعدد العيوب الهاربة يساعد على تحسين العملية. الهدف تدفق سريع بجودة عالية، لا عدد كبير من التعليقات.",
+      "example": "كان فريق .NET يدمج Pull Requests من ألفي سطر بعد انتظار ثلاثة أيام. اتفقوا على تغييرات أصغر، ووصف إلزامي، ومراجعة خلال يوم عمل، وتشغيل اختبارات تلقائي. اكتشفت المراجعات ثغرة صلاحيات قبل الإنتاج، وانخفض زمن الدمج رغم زيادة عدد المراجعات.",
+      "followUps": [
+        "تعمل إيه لو مطور كبير رفض ملاحظات المراجعة؟",
+        "كم مراجع تحتاج لكل تغيير؟"
+      ],
+      "tip": "اذكر صغر التغيير والأتمتة وزمن الاستجابة واحترام الزملاء."
     },
     {
       "id": 18,
       "sortOrder": 18,
-      "topic": "ionic",
-      "level": "Mid",
-      "question": "إزاي تخزن توكن الجلسة بأمان على الموبايل؟",
-      "answer": "في Secure Storage المدعوم بـ Android Keystore وiOS Keychain، مش localStorage. والأسرار الحقيقية في الباك إند أصلًا لأن أي حاجة في التطبيق قابلة للاستخراج. مع HTTPS فقط وإعدادات Capacitor بلا cleartext.",
-      "tip": "اربطها بتقارير اختبار اختراق حقيقية."
+      "topic": "management",
+      "level": "Tech Lead",
+      "question": "إزاي تبني فريق تطوير قوي وتطور مهارات المطورين؟",
+      "answer": "ببدأ بتوضيح الأدوار والتوقعات وهدف المنتج، وبوزع العمل بحيث يجمع بين نقاط قوة كل شخص وفرص تعلم محسوبة. بنستخدم مراجعة كود وPair Programming وجلسات مشاركة معرفة وخطط تطوير فردية مرتبطة بمهام حقيقية. كمان بحمي الفريق من المقاطعات وأزيل العوائق وأعطي ملاحظات سريعة ومحددة، لأن النمو يحتاج مسؤولية ودعمًا في الوقت نفسه.",
+      "detail": "الفريق القوي ليس مجموعة نجوم منفصلين، بل أشخاص يفهمون الهدف ويثقون ببعضهم ويستطيعون تغطية غياب أي عضو. توزيع المعرفة مهم حتى لا يصبح مطور واحد نقطة فشل وحيدة في وحدة حرجة. Pair Programming مفيد في المهام المعقدة أو نقل الخبرة، لكنه ليس ضروريًا لكل مهمة بسيطة؛ الفرق بينه وبين مراجعة الكود أن الأول تعاون لحظي أثناء البناء، والثانية فحص بعد كتابة التغيير. خطط التطوير يجب أن ترتبط بهدف قابل للملاحظة، مثل قيادة تصميم خدمة أو تحسين اختبارات الأداء، لا مجرد حضور دورة. الاجتماعات الفردية المنتظمة تكشف العوائق والطموحات ومشكلات الحمل قبل تفاقمها. من الأخطاء الشائعة إسناد كل العمل الصعب للأقوى حتى يحترق، وترك الجدد في مهام هامشية فلا يتطورون. كما يجب توثيق القرارات والعمليات حتى لا تعتمد المعرفة على الذاكرة. قياس النمو يكون بجودة التسليم والاستقلالية والتعاون، لا بعدد الشهادات فقط.",
+      "example": "في فريق Angular كان مطور واحد فقط يفهم نظام الصلاحيات. جعله القائد يراجع تصميمًا مع مطورين آخرين، ووزع مهام الصلاحيات عليهم مع مراجعة دقيقة. بعد شهرين أصبح ثلاثة أشخاص قادرين على تعديل النظام، ولم يتوقف العمل أثناء إجازة الخبير.",
+      "followUps": [
+        "إزاي تتعامل مع مطور موهوب لكنه لا يشارك المعرفة؟",
+        "إمتى يكون Pair Programming مضيعة للوقت؟"
+      ],
+      "tip": "اربط تطوير الأفراد بأهداف الفريق وتقليل الاعتماد على شخص واحد."
     },
     {
       "id": 19,
       "sortOrder": 19,
-      "topic": "ionic",
-      "level": "Senior",
-      "question": "تطبيق Ionic بيفتح على شاشة سودا، هتشخص إزاي؟",
-      "answer": "أعيد الإنتاج في المتصفح وأقرأ أخطاء الكونسول أولًا بدل التخمين. أشهر الأسباب: Getter في Template بيبني Arrays كل دورة فيجمد الصفحة، وأيقونات غير مسجلة بـ addIcons ترجع 404. الحل computed أو Property مخزنة مع track وتسجيل الأيقونات، ورسالة خطأ ظاهرة في index.html، واختبار البناء النهائي قبل التسليم.",
-      "tip": "أظهر منهج تشخيص لا قائمة تخمينات."
+      "topic": "management",
+      "level": "Tech Lead",
+      "question": "حصل خلاف بين مطورين على تصميم تقني، تحله إزاي؟",
+      "answer": "بسمع كل طرف وأفصل الخلاف التقني عن الشخصي، ثم أحدد معايير القرار مثل الأداء والأمان وقابلية الصيانة وتكلفة التنفيذ والموعد. بنقارن البدائل بأدلة أو نموذج صغير إذا لزم، وبعد القرار نوثقه ونلتزم به كفريق مع تحديد موعد لمراجعته إذا ظهرت بيانات جديدة. لو الخلاف سلوكي أو متكرر أتدخل مبكرًا بحدود واضحة ومتابعة.",
+      "detail": "الخلاف التقني الصحي مفيد لأنه يكشف مخاطر وبدائل، لكنه يصبح ضارًا عندما يتحول لصراع مكانة أو تعطيل. أول خطوة هي صياغة المشكلة والقيود، ثم طلب من كل طرف عرض مزايا وعيوب حله وحل الطرف الآخر بإنصاف. استخدام ADR لتوثيق القرار وسياقه وبدائله يمنع إعادة النقاش كل أسبوع. الفرق بين الإجماع والقرار المسؤول أن الإجماع قد يعطل العمل، بينما يستمع القائد ثم يقرر ويتحمل المسؤولية عندما لا يتفق الجميع. النماذج الأولية والقياسات أفضل من الجدل النظري في قضايا الأداء أو تجربة الاستخدام. يجب ألا يسمح القائد بالسخرية أو إخفاء المعلومات أو تجاوز مراجعة الكود. إذا كان الخلاف حول أسلوب العمل أو الاحترام، نتحدث على انفراد ونصف السلوك وأثره والتوقع المطلوب. من الأخطاء الشائعة تجاهل التوتر حتى ينفجر، أو الانحياز للأقدم دون دليل. بعد الحل نتابع الالتزام ونعيد بناء الثقة بمهام مشتركة ونجاحات صغيرة.",
+      "example": "اختلف مطوران حول استخدام SignalR أو Polling لتحديث حالة الطلبات. اتفق الفريق على قياس عدد الاتصالات وزمن التحديث وتكلفة الخادم في نموذج صغير. أظهر القياس أن Polling كل ثلاثين ثانية يكفي للنسخة الأولى، فوثقوا القرار وخطة الانتقال إلى SignalR عند زيادة الحمل.",
+      "followUps": [
+        "تعمل إيه لو الخلاف بقى شخصي وبيأثر على الفريق؟",
+        "إمتى تصعّد الخلاف للإدارة؟"
+      ],
+      "tip": "حوّل الخلاف لمعايير وبيانات وقرار موثق، وافصل الأشخاص عن الأفكار."
     },
     {
       "id": 20,
       "sortOrder": 20,
-      "topic": "ionic",
-      "level": "Senior",
-      "question": "إمتى تختار Ionic وإمتى Native أو Flutter؟",
-      "answer": "Ionic ممتاز لما الفريق يعرف Angular والتطبيق أعمال أو محتوى أو شات وسرعة التطوير مهمة. Native أو Flutter أفضل لرسوميات ثقيلة وأداء قصوى وخصائص جهاز عميقة. القرار حسب الفريق وطبيعة التطبيق وميزانية الصيانة، لا حسب الحماس.",
-      "tip": "اذكر تكلفة الصيانة طويلة المدى."
+      "topic": "management",
+      "level": "Tech Lead",
+      "question": "إزاي توظف مطور وتقيّمه في المقابلة من غير ما تعتمد على أسئلة حفظ؟",
+      "answer": "ببدأ بتحديد ما يحتاجه الدور فعليًا من مهارات تقنية وتعاون ومسؤولية، ثم أستخدم أسئلة عملية وسيناريوهات من العمل الحقيقي ومراجعة كود أو مهمة قصيرة عادلة. بقيّم طريقة التفكير والتواصل والتعامل مع الغموض، مش الوصول لحل مثالي فقط. بنستخدم معايير تقييم موحدة بين المرشحين ونراجع الانطباعات بالأدلة لتقليل التحيز.",
+      "detail": "وصف الوظيفة يجب أن يفرق بين المهارات الأساسية وما يمكن تعلمه بعد التوظيف. مقابلة جيدة تتضمن مناقشة مشروع سابق: ما المشكلة، وما دور المرشح، وما القرارات والبدائل، وكيف قاس النتيجة. التمرين العملي القصير يكشف كتابة الكود والاختبار والتعامل مع المتطلبات، بينما أسئلة الخوارزميات المعزولة قد لا تعكس عمل تطوير تطبيقات الأعمال. الفرق بين المعرفة والخبرة أن المعرفة هي ذكر المصطلح، والخبرة هي شرح متى تستخدمه ومتى تتجنبه وما تكلفته. يجب إعطاء المرشح وقتًا وبيئة عادلة وعدم طلب عمل إنتاجي مجاني طويل. لجنة المقابلة تتفق مسبقًا على Rubric بدرجات وملاحظات، ويناقش كل مقيّم دليله بدل الانطباع العام. أسئلة الثقافة تعني التعاون والمسؤولية واحترام الجودة، لا تشابه الشخصية مع الفريق. من الأخطاء الشائعة توظيف الأقوى تقنيًا رغم ضعف التواصل، أو رفض مرشح قابل للنمو بسبب نقص أداة يمكن تعلمها. بعد التوظيف تساعد خطة أول تسعين يومًا على التحقق من الاختيار ودعم النجاح.",
+      "example": "لتوظيف مطور .NET أعطى الفريق المرشحين Endpoint فيه مشكلات صلاحيات وأداء وطلبوا مراجعته واقتراح إصلاح واختبارات. مرشح لم يحفظ تعريفًا نظريًا لكنه اكتشف تسرب بيانات وشرح خطة إصلاح آمنة، فكان اختياره أفضل من مرشح أجاب بسرعة دون فهم المخاطر.",
+      "followUps": [
+        "إزاي تقيّم مهارات التواصل عند مطور؟",
+        "إيه الفرق بين Junior وMid وSenior في التقييم؟"
+      ],
+      "tip": "قيّم التفكير والعمل الحقيقي والتعاون بمعايير موحدة، مش الحفظ والانطباع."
     },
     {
       "id": 21,
       "sortOrder": 21,
-      "topic": "sql",
-      "level": "Junior",
-      "question": "الفرق بين INNER JOIN وLEFT JOIN؟",
-      "answer": "INNER بيجيب المتطابق في الجدولين بس، LEFT بيجيب كل صفوف الجدول الشمال حتى بلا مقابل ويملى أعمدة اليمين NULL. مثال: كل المسارات بعدد دروسها حتى لو مسار فاضي يبقى LEFT JOIN مع COUNT لعمود الدرس.",
-      "tip": "مثال عملي واحد يكفي."
+      "topic": "management",
+      "level": "Project Manager",
+      "question": "عندك مطور أداؤه ضعيف أو بيأخر الفريق، تتعامل معاه إزاي؟",
+      "answer": "بجمع أمثلة محددة وأتحقق أولًا هل المشكلة مهارة أم وضوح مهام أم حمل زائد أم ظروف شخصية أم ضعف التزام. بنتفق على توقعات وخطة تحسين قصيرة بدعم ومهام مناسبة ومؤشرات واضحة ومواعيد متابعة. لو استمر الأداء دون تحسن رغم الدعم والإنذار العادل، أشرك الموارد البشرية وأتخذ قرارًا يحمي الفريق والمشروع.",
+      "detail": "التعامل العادل يبدأ بالحقائق لا الانطباعات. نراجع جودة العمل والالتزام بالمواعيد والتواصل وأثر التأخير، ونقارنها بتوقعات الدور لا بأفضل شخص في الفريق. قد يكون السبب غموض المتطلبات أو نقص التدريب أو إسناد مهام أكبر من الخبرة، وهنا مسؤولية القائد توفير الدعم وإعادة توزيع العمل. خطة التحسين يجب أن تتضمن أهدافًا قابلة للقياس، مثل إنهاء مهام محددة بجودة مقبولة وحضور المراجعات والرد على العوائق في وقت معين. الفرق بين التدريب والإنذار أن التدريب يبني مهارة، بينما الإنذار يوضح أن استمرار السلوك له عواقب وظيفية. الاجتماعات الفردية الأسبوعية تمنع المفاجآت وتمنح الموظف فرصة لشرح العوائق. من الأخطاء الشائعة الشكوى للفريق بدل مواجهة الشخص، أو نقل عمله سرًا للآخرين فيزيد احتراقهم، أو الانتظار حتى تقييم سنوي. إذا لم يتحسن الأداء، قد يكون تغيير الدور أو إنهاء العلاقة هو القرار الصحيح، ويجب توثيقه واحترام السياسات. حماية الفريق والعدالة للفرد هدفان متكاملان.",
+      "example": "مطور جديد كان يتأخر في مهام Angular ولا يطلب المساعدة. اكتشف القائد أنه لا يفهم إدارة الحالة، فأسند له مهام أصغر مع Pair Programming ومراجعة يومية قصيرة. بعد ستة أسابيع أصبح ينهي مهامه ويطلب المساعدة مبكرًا، فلم تكن المشكلة ضعف التزام بل نقص دعم.",
+      "followUps": [
+        "إمتى تعتبر خطة التحسين فاشلة؟",
+        "إزاي تمنع احتراق باقي الفريق أثناء دعم عضو ضعيف؟"
+      ],
+      "tip": "شخّص السبب، وادعم بخطة واضحة، وتابع بأمثلة ومؤشرات لا بانطباعات."
     },
     {
       "id": 22,
       "sortOrder": 22,
-      "topic": "sql",
-      "level": "Junior",
-      "question": "الفرق بين WHERE وHAVING؟",
-      "answer": "WHERE بيفلتر الصفوف قبل التجميع ويستخدم الفهارس، HAVING بيفلتر المجموعات بعد GROUP BY على نتائج تجميع زي COUNT أكبر من قيمة. فلترة عمود عادي مكانها WHERE دايمًا لأداء أفضل.",
-      "tip": "اذكر ترتيب التنفيذ المنطقي للاستعلام."
+      "topic": "management",
+      "level": "Tech Lead",
+      "question": "إزاي تبني استراتيجية جودة وTesting للمشروع؟ وإيه الفرق بين أنواع الاختبارات؟",
+      "answer": "ببدأ بتحديد المخاطر والمسارات الحرجة للمستخدم، ثم أبني هرم اختبارات: اختبارات وحدة كثيرة وسريعة، واختبارات تكامل للواجهات وقاعدة البيانات، وعدد أقل من اختبارات End-to-End للرحلات الأساسية. بنضيف اختبارات أمان وأداء وقبول حسب طبيعة المشروع، ونربط الاختبارات بخط CI بحيث تمنع دمج تغيير كاسر. الجودة مسؤولية الفريق كله، مش مرحلة أخيرة عند فريق QA فقط.",
+      "detail": "اختبار الوحدة يتحقق من منطق صغير معزول ويعمل بسرعة، واختبار التكامل يتحقق من تعاون مكونات مثل API وقاعدة البيانات، واختبار End-to-End يحاكي رحلة مستخدم كاملة لكنه أبطأ وأكثر هشاشة. الفرق بين التحقق والقبول أن الأول يسأل هل بنينا المنتج بصورة صحيحة، والثاني هل بنينا المنتج الصحيح للمستخدم. لا نهدف لتغطية مئة بالمئة كرقم شكلي، بل لتغطية قواعد العمل والمخاطر والحالات الحدية. بيانات الاختبار وبيئة مستقرة وأتمتة التشغيل عناصر أساسية، وإلا تصبح الاختبارات عبئًا يتم تجاهله. اختبارات الأداء تقيس الحمل وزمن الاستجابة، واختبارات الأمان تبحث عن الصلاحيات وتسرب البيانات والثغرات المعروفة. يجب أن تكون معايير القبول مكتوبة قبل التنفيذ حتى يعرف المطور والمختبر معنى الانتهاء. من الأخطاء الشائعة الاعتماد على الاختبار اليدوي قبل الإطلاق فقط، أو كتابة اختبارات هشة مرتبطة بتفاصيل الواجهة. مؤشرات مفيدة تشمل العيوب الهاربة للإنتاج وزمن إصلاحها ونسبة الاختبارات الناجحة بثبات. استراتيجية الجودة توازن المخاطر وتكلفة الاختبار وسرعة التسليم.",
+      "example": "في نظام دفع كتب الفريق اختبارات وحدة لحساب الخصومات، واختبارات تكامل لمعاملات قاعدة البيانات، واختبار End-to-End واحدًا لرحلة شراء ناجحة وآخر لفشل الدفع. عندما غيروا بوابة الدفع، اكتشفت الاختبارات تكرار خصم قبل وصوله للعملاء.",
+      "followUps": [
+        "إيه نسبة تغطية كود مناسبة؟",
+        "إمتى يكون الاختبار اليدوي أفضل من الأتمتة؟"
+      ],
+      "tip": "اربط كل نوع اختبار بخطر محدد، ومتخليش نسبة التغطية هي الهدف الوحيد."
     },
     {
       "id": 23,
       "sortOrder": 23,
-      "topic": "sql",
-      "level": "Junior",
-      "question": "يعني إيه Primary Key وForeign Key؟",
-      "answer": "الـ Primary Key معرف فريد لكل صف ومبيتكررش ومش NULL، والـ Foreign Key بيربط صف بصف في جدول تاني وبيمنع علاقات يتيمة زي درس بمسار غير موجود. القيود في الداتابيز خط دفاع أخير عن سلامة البيانات.",
-      "tip": "اربطها بعلاقة Tracks وLessons."
+      "topic": "management",
+      "level": "Tech Lead",
+      "question": "إزاي تدير إصدارات ونشر Deploy بأمان؟ وإيه الفرق بين Blue-Green وCanary وFeature Flags؟",
+      "answer": "بنستخدم إصدارات مرقمة وسجل تغييرات وبيئة اختبار قريبة من الإنتاج وخط نشر آلي يبني ويختبر وينشر بنفس الطريقة كل مرة. Blue-Green يشغّل نسختين ويحوّل الحركة للجديدة بعد التأكد، وCanary يطلق لجزء صغير من المستخدمين أولًا، وFeature Flags تفعّل ميزة أو تعطلها دون نشر جديد. بنجهز خطة رجوع ومراقبة للأخطاء والأداء بعد كل إصدار.",
+      "detail": "النشر الآمن يبدأ من كود مدمج في فرع رئيسي مستقر، واختبارات آلية، ومراجعة تغييرات قاعدة البيانات بحيث تكون متوافقة مع النسخة السابقة أثناء الانتقال. Blue-Green يقلل زمن التوقف ويسهل الرجوع بتحويل الحركة، لكنه يحتاج بنية مضاعفة وتنسيقًا للبيانات. Canary يكشف مشكلات حقيقية على شريحة صغيرة قبل التعميم، لكنه يحتاج مراقبة دقيقة وقدرة على فصل المستخدمين. Feature Flags تفصل نشر الكود عن إطلاق الميزة، فتسمح بتجربة تدريجية وإيقاف فوري، لكن تراكم الأعلام القديمة يزيد تعقيد الكود ويجب حذفها. الفرق بين Rollback وRoll Forward أن الأول يعود لنسخة سابقة، والثاني يصدر إصلاحًا جديدًا عندما يكون الرجوع صعبًا بسبب البيانات. يجب تحديد مالك للإصدار وقائمة تحقق وموعد مناسب ومراقبة لمعدل الأخطاء وزمن الاستجابة واستهلاك الموارد. من الأخطاء الشائعة النشر اليدوي من جهاز مطور، أو تغيير قاعدة البيانات والكود بصورة غير متوافقة، أو عدم اختبار خطة الرجوع. الإصدارات الصغيرة المتكررة أقل خطورة من إصدار ضخم نادر.",
+      "example": "أطلق فريق تطبيق موبايل ميزة دفع جديدة بعلم Feature Flag لخمسة بالمئة من المستخدمين. ارتفعت أخطاء بنك معين، فعطلوا الميزة فورًا دون تحديث التطبيق، وأصلحوا المشكلة ثم وسعوا الإطلاق تدريجيًا. بقيت باقي الخدمات تعمل دون انقطاع.",
+      "followUps": [
+        "إزاي تتعامل مع Migration قاعدة بيانات أثناء النشر؟",
+        "إيه مؤشرات توقف الإطلاق فورًا؟"
+      ],
+      "tip": "اشرح الفصل بين النشر والإطلاق، وخطة المراقبة والرجوع قبل ذكر الأدوات."
     },
     {
       "id": 24,
       "sortOrder": 24,
-      "topic": "sql",
-      "level": "Mid",
-      "question": "إمتى تضيف Index وإيه تكلفته؟",
-      "answer": "لأعمدة بتتفلتر وترتب وتربط كتير في استعلامات متكررة بطيئة، بعد تأكيد من Execution Plan وLogical Reads. التكلفة مساحة وبطء كتابة لأن كل إدخال وتحديث بيحدث الفهارس. فهرس مركب بترتيب أعمدة مدروس وINCLUDE لأعمدة القراءة ممكن يخدم استعلام كامل.",
-      "tip": "اذكر قياس قبل وبعد لا إضافة عمياء."
+      "topic": "management",
+      "level": "Tech Lead",
+      "question": "قد إيه توثيق يحتاجه المشروع؟ وإيه الفرق بين توثيق مفيد وتوثيق بيضيع الوقت؟",
+      "answer": "بنوثق ما يحتاجه شخص جديد لتشغيل المشروع وفهم القرارات والعمليات الحرجة: README، وطريقة الإعداد والنشر، وبنية النظام، وواجهات API، وقرارات معمارية مهمة، وإجراءات الطوارئ. التوثيق المفيد قريب من الكود ومحدث وله مالك، بينما التوثيق الضار يكرر الكود أو يصف تفاصيل تتغير يوميًا ولا يراجعها أحد. القاعدة أن نوثق السبب والسياق والقرار، لا كل سطر تنفيذي.",
+      "detail": "التوثيق الجيد يقلل الاعتماد على أشخاص بعينهم ويسرع إدخال أعضاء جدد وحل الحوادث. README يجب أن يشرح هدف المشروع ومتطلباته وخطوات التشغيل والاختبار والنشر والمتغيرات البيئية دون أسرار. قرارات المعمارية توثق في ADR قصير يوضح السياق والبدائل والقرار والعواقب، لأن الكود يظهر ماذا حدث ولا يظهر لماذا اخترناه. توثيق API يمكن توليده من الكود مع أمثلة وأخطاء متوقعة، بينما أدلة التشغيل Runbooks تشرح التعامل مع تعطل خدمة أو امتلاء قرص أو فشل دفع. الفرق بين التوثيق الداخلي وتوثيق المستخدم أن الأول يساعد الفريق على البناء والصيانة، والثاني يساعد العميل على الاستخدام. يجب مراجعة الوثائق عند تغيير السلوك وربطها بمراجعة الكود. من الأخطاء الشائعة كتابة مجلد ضخم قبل فهم المنتج، أو ترك وثائق قديمة مضللة، أو توثيق كلمات سر ومفاتيح. التوثيق الناجح يجيب عن أسئلة متكررة ويختصر زمن البحث، ويتم قياسه بسهولة تشغيل المشروع وحل المشكلات.",
+      "example": "انضم مطور جديد لمشروع .NET ووجد README بخطوات قاعدة البيانات والمتغيرات وبيانات اختبار آمنة، فشغّل النظام في ساعة. عندما تعطلت خدمة الإشعارات لاحقًا، اتبع الفريق Runbook لفحص الطابور وإعادة المحاولة بدل انتظار المهندس الذي بنى الخدمة.",
+      "followUps": [
+        "مين مسؤول عن تحديث التوثيق؟",
+        "إيه الفرق بين ADR وDesign Document؟"
+      ],
+      "tip": "وثّق التشغيل والقرارات والطوارئ، وخلّي التوثيق قريبًا من الكود ومحدثًا."
     },
     {
       "id": 25,
       "sortOrder": 25,
-      "topic": "sql",
-      "level": "Mid",
-      "question": "إزاي تمنع SQL Injection؟",
-      "answer": "بـ Parameters دايمًا: القيمة منفصلة عن جملة SQL فمتتفسرش ككود. EF Core LINQ بيعمل ده تلقائيًا، والخطر في بناء SQL بلصق نصوص أو FromSqlRaw غير مُعامَل. مع حساب داتابيز أقل صلاحيات كطبقة إضافية.",
-      "tip": "اذكر إن التنقية اليدوية مش حل."
+      "topic": "management",
+      "level": "Project Manager",
+      "question": "إزاي تدير اجتماع فعال وتتابع القرارات بعده؟",
+      "answer": "بحدد هدف الاجتماع والقرار المطلوب قبل دعوة الناس، وأرسل أجندة ومواد قصيرة مسبقًا، وأدعو فقط أصحاب القرار ومن لديهم معلومات ضرورية. أثناء الاجتماع ألخص النقاش وأفصل القرار عن النقاشات الجانبية، وفي النهاية نراجع من سيفعل ماذا ومتى. بعد الاجتماع أرسل ملخصًا قصيرًا وأتابع الإجراءات في لوحة العمل حتى لا تتحول القرارات لكلام منسي.",
+      "detail": "الاجتماع الفعال يبدأ بسؤال: ما النتيجة التي نحتاجها؟ قد تكون قرارًا أو حل مشكلة أو مشاركة معلومات، وإذا كانت المعلومات فقط فيمكن إرسالها مكتوبة. الأجندة الجيدة تحدد الموضوعات والوقت وصاحب كل بند والمدخلات المطلوبة. أثناء الاجتماع يساعد الميسر على إشراك الأصوات الهادئة ومنع شخص واحد من السيطرة، وتسجيل الاعتراضات والمخاطر. الفرق بين القرار والإجراء أن القرار اختيار اتجاه، والإجراء مهمة محددة بمالك وموعد. يجب تسمية مالك واحد لكل إجراء حتى لا تضيع المسؤولية بين الجميع. الاجتماعات المتكررة تحتاج مراجعة دورية: هل ما زالت مفيدة، وهل يمكن تقصيرها أو دمجها أو إلغاؤها؟ من الأخطاء الشائعة دعوة فريق كامل لسماع تحديثات لا تخصه، وغياب صاحب القرار، وإنهاء الاجتماع بعبارة سنتابع لاحقًا. المتابعة تكون بمراجعة الإجراءات المفتوحة في بداية الاجتماع التالي وتصعيد المتأخر مبكرًا. احترام وقت الناس يبني ثقافة تركيز ويقلل المقاطعات.",
+      "example": "اجتماع متابعة مشروع كان يضم عشرين شخصًا ويستغرق ساعة. قسّمه المدير إلى تحديث مكتوب أسبوعي واجتماع قرارات من ثلاثين دقيقة لسبعة أشخاص فقط. كل إجراء سجل في لوحة العمل بمالك وتاريخ، وانخفضت القرارات المعلقة بصورة واضحة.",
+      "followUps": [
+        "تعمل إيه لو صاحب القرار مش بيحضر الاجتماعات؟",
+        "إمتى تلغي اجتماعًا متكررًا؟"
+      ],
+      "tip": "كل اجتماع له هدف ومالك قرار وإجراءات بمواعيد، وإلا استبدله برسالة مكتوبة."
     },
     {
       "id": 26,
       "sortOrder": 26,
-      "topic": "sql",
-      "level": "Senior",
-      "question": "Query كانت سريعة وبقت بطيئة مع نمو البيانات، خطتك؟",
-      "answer": "أراجع الخطة الفعلية والـ Logical Reads، أدور على Scans على جداول كبيرة وفرق تقدير الصفوف، أراجع الفهارس والإحصائيات، وأقلل الأعمدة والصفوف المرجعة وPagination، وأفكر في كاش أو إعادة تصميم لو النمط تغير. كل تغيير بقياس ومتابعة بعد النشر.",
-      "tip": "اذكر Parameter Sniffing كاحتمال متقدم."
+      "topic": "management",
+      "level": "Project Manager",
+      "question": "إزاي تقيس نجاح المشروع؟ وإيه خطورة الاعتماد على Velocity بس؟",
+      "answer": "بقيس النجاح من أربع زوايا: قيمة تحققت للمستخدم والعمل، والتسليم في الوقت والميزانية، وجودة المنتج واستقراره، وصحة الفريق وقابليته للاستمرار. مؤشرات مثل زمن التسليم والعيوب الهاربة ورضا العميل واستخدام الميزة أهم من عدد النقاط. Velocity مفيدة للتوقع داخل الفريق، لكنها تفسد إذا تحولت لهدف أو وسيلة مقارنة بين فرق مختلفة.",
+      "detail": "المشروع قد يسلم في موعده لكنه لا يستخدم، أو يحقق ميزات كثيرة بجودة ضعيفة ترفع تكلفة الدعم. لذلك نربط المؤشرات بهدف العمل، مثل زيادة إتمام الطلبات أو خفض زمن معالجة طلب أو تقليل الأخطاء. مؤشرات التسليم تشمل Lead Time ونسبة الالتزامات المحققة وعمر العمل الجاري. مؤشرات الجودة تشمل العيوب في الإنتاج وزمن الإصلاح وتكرار الحوادث. مؤشرات صحة الفريق تشمل الحمل والإرهاق ودوران الموظفين والقدرة على التعلم. الفرق بين مؤشر قيادي ومؤشر لاحق أن الأول ينذر مبكرًا مثل تراكم المراجعات، والثاني يظهر النتيجة بعد حدوثها مثل شكاوى العملاء. Velocity تقيس نقاطًا أنجزها فريق معين، فإذا ضغطنا لزيادتها قد يضخم الفريق التقديرات أو يضحي بالجودة. كما لا يصح مقارنة فرق مختلفة لأن النقطة وحدة محلية. من الأخطاء الشائعة عرض لوحة مؤشرات ضخمة بلا قرارات، أو قياس نشاط الأفراد بدل نتائج الفريق. المؤشر الجيد يقود لسؤال وتحسين، لا للعقاب.",
+      "example": "فريق زادت سرعته من ثلاثين إلى خمس وأربعين نقطة، لكن عيوب الإنتاج تضاعفت واستخدام الميزة كان ضعيفًا. غيّر المدير لوحة المتابعة لتشمل زمن التسليم والعيوب ورضا العميل ونسبة استخدام الميزة، فاكتشفوا أنهم يبنون تقارير لا يحتاجها المستخدمون.",
+      "followUps": [
+        "إيه الفرق بين Output وOutcome؟",
+        "إزاي تقيس رضا العميل بصورة عملية؟"
+      ],
+      "tip": "قيس القيمة والجودة والتسليم وصحة الفريق، ومتخليش Velocity هدفًا في حد ذاتها."
     },
     {
       "id": 27,
       "sortOrder": 27,
-      "topic": "sql",
-      "level": "Senior",
-      "question": "إزاي تتعامل مع تحديثات متزامنة وDeadlocks؟",
-      "answer": "Transactions قصيرة وترتيب وصول ثابت للموارد يقلل Deadlocks، وإعادة محاولة عند حدوثه. لمنع Lost Update أستخدم Optimistic Concurrency بـ RowVersion وأرجع 409 عند التعارض. وأختار مستوى عزل يناسب الحالة بدل الأقوى دايمًا لأنه بيكلف أداء.",
-      "tip": "فرّق بين منع التعارض وكشفه."
+      "topic": "management",
+      "level": "Project Manager",
+      "question": "إزاي تتواصل مع أصحاب المصلحة وتكتب تقرير حالة يفهمه غير التقنيين؟",
+      "answer": "بحدد كل صاحب مصلحة وما يحتاج معرفته أو اتخاذ قرار بشأنه، ثم أقدم تحديثًا منتظمًا بلغة العمل لا المصطلحات التقنية. تقرير الحالة يوضح ما تحقق، وما القادم، وحالة الوقت والميزانية والنطاق، وأهم المخاطر والقرارات المطلوبة ومواعيدها. بستخدم مؤشرًا بسيطًا مثل أخضر وأصفر وأحمر مع تفسير، ولا أخفي المشكلات حتى تتفاقم.",
+      "detail": "أصحاب المصلحة ليسوا جمهورًا واحدًا؛ المدير التنفيذي يهتم بالقيمة والمخاطر، والمستخدم يهتم بسير العمل، والفريق التقني يهتم بالتفاصيل والاعتماديات. لذلك قد تختلف الرسالة لكن الحقائق واحدة. التقرير الجيد يبدأ بالنتيجة لا بقائمة أنشطة، مثل اكتملت رحلة الحجز وبدأ اختبار الدفع، بدل عملنا على واجهات وخدمات. يجب توضيح الانحراف عن الخطة وسببه وخطة المعالجة والقرار المطلوب من القارئ. الفرق بين الإبلاغ والتصعيد أن الإبلاغ مشاركة حالة، والتصعيد طلب تدخل لأن المشكلة تتجاوز صلاحيات الفريق. الاجتماعات والعروض الحية تكمل التقارير المكتوبة وتمنح فرصة للأسئلة. من الأخطاء الشائعة إرسال تفاصيل تقنية كثيرة تخفي الرسالة الأساسية، أو استخدام نسبة إنجاز تسعين بالمئة لأسابيع، أو مفاجأة الإدارة بتأخير كبير. الشفافية المبكرة تسمح بتغيير الأولويات أو توفير موارد. كما يجب تسجيل القرارات والاعتمادات حتى لا يعاد فتحها دون سبب. التواصل الناجح يقلل المفاجآت ويجعل كل طرف يعرف دوره التالي.",
+      "example": "في مشروع منصة تعليمية كان التقرير يذكر أسماء جداول وخدمات فلا يفهمه العميل. غيّره المدير إلى ما يمكن للطالب فعله الآن، وما سيظهر في العرض القادم، وخطر تأخر بوابة الدفع، وقرار مطلوب بشأن الإطلاق المرحلي. أصبحت الاجتماعات أقصر والقرارات أسرع.",
+      "followUps": [
+        "إمتى تستخدم حالة حمراء في التقرير؟",
+        "إزاي تبلغ عن خبر سيئ للإدارة العليا؟"
+      ],
+      "tip": "اتكلم بلغة القيمة والأثر والقرار المطلوب، وبلغ عن المخاطر بدري."
     },
     {
       "id": 28,
       "sortOrder": 28,
-      "topic": "ai",
-      "level": "Junior",
-      "question": "إزاي تستخدم AI في شغلك اليومي كمطور؟",
-      "answer": "للشرح والتخطيط قبل التنفيذ، توليد كود نمطي وTests، مراجعة كود واكتشاف ثغرات، وتلخيص توثيق. بشرط فهم واختبار أي مخرجات، وعدم وضع أسرار أو بيانات عملاء في أدوات خارجية.",
-      "tip": "اذكر مثال مهمة وفرت وقتًا فعلًا."
+      "topic": "management",
+      "level": "Project Manager",
+      "question": "إيه الفرق بين Tech Lead وProject Manager وProduct Owner؟",
+      "answer": "Tech Lead مسؤول عن القيادة التقنية وجودة التصميم والكود وتطوير الفريق تقنيًا، وغالبًا يشارك في التنفيذ. Project Manager مسؤول عن خطة المشروع والوقت والميزانية والمخاطر والتنسيق بين الأطراف. Product Owner مسؤول عن قيمة المنتج وأولويات Backlog وتمثيل احتياجات المستخدم والعمل. الأدوار تتكامل، والخلط بينها يسبب قرارات متناقضة أو تحميل شخص واحد كل شيء.",
+      "detail": "في فريق صغير قد يجمع شخص بين دورين، لكن يجب أن تكون المسؤوليات واضحة حتى لا تتعارض. Product Owner يقرر ماذا نبني ولماذا وبأي ترتيب، لكنه لا يفرض تصميمًا تقنيًا غير آمن. Tech Lead يقرر كيف نبني بصورة مستدامة، ويراجع المعمارية والمخاطر التقنية ويساعد الفريق على النمو، لكنه لا يغير أولويات العمل منفردًا. Project Manager يتابع هل سنسلم في الوقت والميزانية، ويدير الاعتماديات والمخاطر والتواصل، لكنه لا يجب أن يضغط لتجاوز الجودة أو يعد بمواعيد دون الفريق. الفرق بين مدير المشروع ومدير المنتج أن الأول يركز على تنفيذ مشروع محدد، والثاني على نجاح منتج مستمر في السوق، وقد يقترب دوره من Product Owner حسب الشركة. اجتماعات الأولويات تحتاج صوت القيمة والتقنية والخطة معًا. من الأخطاء الشائعة اعتبار Tech Lead مجرد أقوى مبرمج، أو Project Manager مراسل اجتماعات، أو Product Owner كاتب طلبات العميل دون سلطة قرار. وضوح الأدوار يسرع القرار ويقلل الصراع.",
+      "example": "في مشروع تطبيق بنكي قرر Product Owner تقديم التحويل الفوري على كشف الحساب المصور لقيمته للعملاء. أوضح Tech Lead مخاطر الأمان والحاجة لاختبارات إضافية، وعدّل Project Manager خطة الإطلاق والميزانية والتواصل مع إدارة الامتثال. كل دور اتخذ قراره في مجاله دون تجاوز الآخرين.",
+      "followUps": [
+        "هل ينفع Tech Lead يكون Project Manager في نفس الوقت؟",
+        "مين صاحب قرار تأجيل ميزة؟"
+      ],
+      "tip": "لخصها في ماذا ولماذا، وكيف، ومتى وبكم، مع مثال على تكامل الأدوار."
     },
     {
       "id": 29,
       "sortOrder": 29,
-      "topic": "ai",
-      "level": "Junior",
-      "question": "إيه مكونات Prompt قوي لطلب كود؟",
-      "answer": "سياق المشروع ونسخه، المطلوب بدقة، قيود زي بلا مكتبات إضافية ومعالجة أخطاء، شكل المخرجات، ومثال على نمط المشروع. وطلب خطة قبل الكود في المهام الكبيرة وانتقاد الحل وحالات الحافة.",
-      "tip": "اعرض قالبًا مختصرًا من ذاكرتك."
+      "topic": "management",
+      "level": "Tech Lead",
+      "question": "إزاي تتخذ قرارًا معماريًا مهمًا وتوثقه؟ وإيه الفرق بين قرار قابل للعكس وقرار صعب الرجوع فيه؟",
+      "answer": "ببدأ بالمشكلة والقيود ومتطلبات الجودة مثل الأداء والأمان وقابلية التوسع، ثم أقارن بدائل واقعية بمزاياها وعيوبها وتكلفتها. القرارات القابلة للعكس أتخذها بسرعة وبتجربة صغيرة، أما الصعبة مثل قاعدة البيانات أو حدود الخدمات فتستحق دراسة ومشاركة أوسع. بوثق القرار في ADR يوضح السياق والبدائل والسبب والعواقب وموعد مراجعة عند تغير الظروف.",
+      "detail": "القرار المعماري الجيد ليس اختيار أحدث تقنية، بل ملاءمة الحل لقيود العمل والفريق والتشغيل. نحدد السيناريوهات المهمة: عدد المستخدمين، وحجم البيانات، وزمن الاستجابة، ومتطلبات الأمان، وقدرة الفريق على الصيانة. ثم نقيم بدائل مثل Monolith منظم أو خدمات مصغرة من حيث سرعة التطوير والتعقيد التشغيلي والاستقلالية. الفرق بين القرار القابل للعكس والصعب أن الأول يمكن تغييره بتكلفة محدودة مثل مكتبة تسجيل، والثاني يؤثر في البيانات والعقود والفرق لسنوات. لذلك لا نعامل كل القرارات بنفس البطء. النماذج الأولية واختبارات الحمل تقلل التخمين في النقاط الخطرة. ADR قصير يمنع إعادة الجدل ويشرح للأعضاء الجدد لماذا اخترنا الحل، لكنه لا يمنع تغيير القرار إذا ظهرت أدلة جديدة. من الأخطاء الشائعة تصميم نظام ضخم لاحتياج مستقبلي غير مؤكد، أو تجاهل تكلفة المراقبة والنسخ الاحتياطي والأمان. المعمارية الناجحة تتطور تدريجيًا وتحافظ على خيارات المستقبل دون تعقيد زائد اليوم.",
+      "example": "فريق منصة تعليمية فكر في تقسيم النظام لخدمات مصغرة من أول يوم. بعد دراسة حجم الفريق والحمل، اختاروا Monolith منظمًا بحدود وحدات واضحة ووثقوا القرار. عندما زاد الحمل على خدمة الفيديو لاحقًا، فصلوها وحدها بدل تحمل تعقيد شبكة خدمات كاملة منذ البداية.",
+      "followUps": [
+        "إمتى تكون Microservices اختيارًا خاطئًا؟",
+        "إيه عناصر ADR الجيد؟"
+      ],
+      "tip": "قارن بدائل بقيود حقيقية، وسرّع القرارات القابلة للعكس وادرس الصعبة بعناية."
     },
     {
       "id": 30,
       "sortOrder": 30,
-      "topic": "ai",
-      "level": "Mid",
-      "question": "إزاي تدمج AI API في تطبيق بأمان وتحكم في التكلفة؟",
-      "answer": "المفتاح في الباك إند فقط والفرونت ينادي Endpoint عندي، مع Authentication وRate Limit لكل مستخدم وسقف إنفاق ومراقبة Tokens وTimeout وFallback. Streaming للردود الطويلة، وتحقق من شكل المخرجات لأن النموذج ممكن يهلوس.",
-      "tip": "اذكر إن حدود الاستخدام جزء من التصميم لا إضافة لاحقة."
+      "topic": "management",
+      "level": "Tech Lead",
+      "question": "حصل عطل كبير في الإنتاج، إزاي تدير الحادثة وتتعلم منها؟",
+      "answer": "أولوية الحادثة هي تقليل الأثر على المستخدمين واستعادة الخدمة، لا البحث عن مذنب. بنعين قائد حادثة، ونحدد النطاق والأعراض، ونستخدم خطة رجوع أو تعطيل ميزة أو حلًا مؤقتًا، مع تحديثات منتظمة لأصحاب المصلحة. بعد الاستقرار نعمل Postmortem بلا لوم يحدد السبب الجذري وإجراءات وقاية بمالك وموعد، ونتابع تنفيذها.",
+      "detail": "إدارة الحادثة تحتاج أدوارًا واضحة: قائد ينسق القرارات، ومهندسون يحققون ويصلحون، وشخص يتواصل مع الدعم والإدارة والعملاء. نبدأ بقياس الأثر: كم مستخدمًا تأثر، وهل توجد بيانات مهددة، ومتى بدأت المشكلة، وما آخر تغيير. سجلات المراقبة والتنبيهات والتتبع تساعد على تضييق السبب، لكن استعادة الخدمة قد تسبق فهم كل التفاصيل. الفرق بين الحل المؤقت والإصلاح الجذري أن الأول يوقف الضرر بسرعة، والثاني يمنع التكرار ويحتاج اختبارًا ومراجعة. يجب تجنب تغييرات عشوائية متزامنة لأنها تصعب معرفة ما نجح. التواصل الصادق يذكر ما نعرفه وما لا نعرفه وموعد التحديث التالي. بعد الحادثة يراجع Postmortem التسلسل الزمني والعوامل المساهمة، مثل غياب تنبيه أو اختبار أو مراجعة، لا خطأ فرد واحد فقط. من الأخطاء الشائعة إخفاء الحادثة، أو إصلاحها دون توثيق، أو كتابة إجراءات عامة لا يتابعها أحد. التعلم الحقيقي يظهر في تحسين المراقبة والاختبارات وخطط الرجوع والتدريب.",
+      "example": "بعد نشر تحديث توقفت طلبات الشراء بسبب استعلام بطيء قفل جدول الطلبات. عطّل قائد الحادثة ميزة التقارير الجديدة بعلم تحكم، فعادت الطلبات للعمل، ثم أضاف الفريق فهرسًا واختبار أداء وتنبيهًا لزمن الاستعلام. وثقوا الحادثة وشاركوا الدرس مع باقي الفرق.",
+      "followUps": [
+        "إيه الفرق بين Incident وProblem في إدارة الخدمات؟",
+        "إزاي تكتب تحديثًا للعملاء أثناء عطل؟"
+      ],
+      "tip": "استعد الخدمة أولًا، وتواصل بوضوح، وبعدها تعلم من الحادثة من غير لوم."
     },
     {
       "id": 31,
       "sortOrder": 31,
-      "topic": "ai",
-      "level": "Mid",
-      "question": "يعني إيه RAG وإمتى تحتاجه؟",
-      "answer": "استرجاع أجزاء ذات صلة من بياناتك عبر Embeddings وبحث دلالي ثم إجابة النموذج منها مع مصادر. تحتاجه لما الإجابة لازم تبقى من مستنداتك المحدثة، مع تقييد الاسترجاع بصلاحيات المستخدم. بديله Fine-Tuning أغلى وأبطأ تحديثًا وغالبًا غير لازم للإجابة من بيانات.",
-      "tip": "فرّق بين معرفة النموذج وبياناتك الخاصة."
+      "topic": "dotnet",
+      "level": "Fresh",
+      "question": "يعني إيه متغير ونوع بيانات (Variable وData Type) في C#؟",
+      "answer": "المتغير مكان في الذاكرة له اسم بنخزن فيه قيمة ونقدر نغيرها، ونوع البيانات بيحدد شكل القيمة دي والعمليات المسموحة عليها، زي int للأعداد الصحيحة وstring للنصوص وbool لصح أو غلط. C# لغة Strongly Typed، يعني المترجم بيرفض يحط نص في متغير int وبيكتشف الغلطة قبل التشغيل. واختيار النوع الصح بيحمي من أخطاء زي حساب الفلوس بـ double بدل decimal.",
+      "detail": "الفرق الجوهري بين المتغير والقيمة إن المتغير هو الحاوية ذات الاسم، والقيمة هي المحتوى الحالي اللي ممكن يتغير أثناء التشغيل، أما النوع فهو العقد اللي بيحكم الحاوية دي طول عمرها. لما تكتب int age = 25 فأنت بتطلب مساحة بحجم ثابت معروف وبتقول للمترجم إن أي عملية على age لازم تبقى عددية، فلو حاولت تجمعه مع نص بطريقة غلط أو تسند له كسر عشري من غير تحويل صريح هيوقفك فورًا. الأنواع الأساسية بتنقسم لقيمية زي int وdouble وbool وDateTime، ومرجعية زي string وclass، وده بيأثر على النسخ والمقارنة والقيمة الافتراضية. كلمة var مش نوع جديد، هي اختصار بيخلي المترجم يستنتج النوع من القيمة الأولية ويثبته، فـ var x = 5 معناها int نهائيًا ومش هتقدر تسند له نص بعدها. اختيار النوع الصح من الأول بيمنع أخطاء صامتة، زي استخدام double للفلوس بدل decimal، أو string لتاريخ بدل DateTime فتخسر المقارنة والترتيب والحساب. القاعدة العملية: اختر أضيق نوع يمثل المعنى الحقيقي للبيانات، وسمِّ المتغير باسم يوضح معناه مش نوعه.",
+      "example": "int lessonsCount = 35;\nstring trackName = \"dotnet\";\nbool isPublished = true;\ndecimal price = 199.99m; // decimal للفلوس مش double\nvar createdAt = DateTime.UtcNow; // المترجم يستنتج DateTime",
+      "followUps": [
+        "إيه الفرق بين var وdynamic؟",
+        "ليه decimal أنسب من double لحساب الأسعار؟"
+      ],
+      "tip": "اذكر مثال لكل نوع واربط النوع بالمعنى، مش بس بالحجم في الذاكرة."
     },
     {
       "id": 32,
       "sortOrder": 32,
-      "topic": "ai",
-      "level": "Senior",
-      "question": "إزاي تقيم جودة ميزة AI قبل إطلاقها؟",
-      "answer": "مجموعة أسئلة اختبار ممثلة بإجابات مرجعية، قياس دقة واتساق وزمن وتكلفة، اختبار حالات حافة ومدخلات خبيثة Prompt Injection، ومراقبة بعد الإطلاق وملاحظات مستخدمين. وحدود واضحة: لا قرارات مالية أو أمنية بمخرجات غير متحقق منها.",
-      "tip": "اذكر Prompt Injection كخطر أمني حقيقي."
+      "topic": "dotnet",
+      "level": "Fresh",
+      "question": "إيه الفرق بين = و== في C#؟",
+      "answer": "علامة = واحدة للإسناد، يعني حط القيمة اللي على اليمين في المتغير اللي على الشمال. وعلامتين == للمقارنة، يعني اسأل هل الطرفين متساويين وارجع بـ true أو false. الخلط بينهم من أشهر أخطاء المبتدئين، والمترجم في C# غالبًا بيمسكه لأن شرط if لازم يرجع bool.",
+      "detail": "الفرق مش شكلي بس، ده فرق بين فعل وسؤال: الإسناد بيغير حالة البرنامج وله أثر جانبي، والمقارنة بتقرأ الحالة من غير ما تغيرها وبترجع قيمة منطقية تستخدمها في شرط أو تخزنها في متغير bool. في لغات تانية زي C ممكن تكتب if (x = 5) وتعدي لأن الناتج رقم يعتبر صحيحًا، لكن C# بترفض لأن الشرط لازم يكون bool صريح، ودي حماية مقصودة من اللغة. المقارنة نفسها بتختلف حسب النوع: مع الأنواع القيمية زي int بتقارن القيمة، ومع string علامة == بتقارن محتوى النص فعلًا رغم إنه نوع مرجعي لأن المشغل معرّف خصيصًا له، أما مع الكائنات العادية فالأصل مقارنة المرجع، يعني هل دول نفس الكائن في الذاكرة ولا كائنين شبه بعض. عشان كده مقارنة كائنين من Class بـ == ممكن ترجع false رغم تساوي بياناتهم ما لم تعرّف Equals بنفسك أو تستخدم record اللي بيقارن بالقيمة تلقائيًا. وانتبه إن مقارنة أعداد double بـ == خطرة بسبب أخطاء التقريب العشري، والأصح تقارن الفرق بهامش صغير. القاعدة: = بتكتب، و== بتسأل، ونوع الطرفين بيحدد معنى التساوي.",
+      "example": "int score = 90;          // إسناد: خزّن 90\nbool passed = score == 90; // مقارنة: true\nif (score >= 50) { Console.WriteLine(\"ناجح\"); }",
+      "followUps": [
+        "إمتى == مع الكائنات بتقارن المرجع مش القيمة؟",
+        "ليه مقارنة double بـ == ممكن تخدعك؟"
+      ],
+      "tip": "قولها بجملة واحدة: واحدة بتخزن واتنين بيسألوا، وبعدين اذكر حالة string."
     },
     {
       "id": 33,
       "sortOrder": 33,
-      "topic": "ai",
-      "level": "Senior",
-      "question": "مخاطر Agents اللي بتنفذ أفعال وإزاي تحدها؟",
-      "answer": "ممكن تنفذ فعل غلط بثقة أو تتعرض لحقن تعليمات من محتوى خارجي. الحدود: أدوات أقل صلاحيات، موافقة بشرية قبل أفعال لا رجعة فيها، سجل خطوات كامل، حد أقصى للخطوات والتكلفة، وبيئة اختبار قبل الإنتاج.",
-      "tip": "ابدأ بأفعال قابلة للتراجع فقط."
+      "topic": "dotnet",
+      "level": "Fresh",
+      "question": "يعني إيه Condition وLoop وإمتى تستخدم كل واحد؟",
+      "answer": "الـ Condition قرار: نفّذ كود معين لو الشرط اتحقق، زي if وelse وswitch. والـ Loop تكرار: نفّذ نفس الكود مرات كتير لحد ما شرط يقف، زي for وforeach وwhile. الشرط بيختار طريق، والحلقة بتعيد خطوة، وأغلب البرامج مزيج من الاتنين.",
+      "detail": "الفرق الأساسي إن الشرط بيتحكم في اتجاه التنفيذ مرة واحدة عند نقطة معينة، بينما الحلقة بترجع التنفيذ لنقطة سابقة وتعيدها، وكل تكرار اسمه Iteration. اختيار نوع الحلقة بيتبع معرفتك بعدد المرات: for لما العدد أو المؤشر معروف ومحتاجه في الحساب، وforeach لما بتلف على عناصر مجموعة من غير ما يهمك المؤشر وهي الأنضف والأأمن لأنها بتمنع تجاوز حدود المصفوفة، وwhile لما التكرار مربوط بشرط مش بعدد، زي إعادة المحاولة لحد نجاح الاتصال. الخطر الأشهر هو الحلقة اللانهائية لما الشرط عمره ما يبقى false، فالبرنامج يعلق ويستهلك المعالج، وعلاجها التأكد إن كل تكرار بيقربك من شرط الوقوف. كمان break بتخرج من الحلقة فورًا وcontinue بتتخطى التكرار الحالي بس، والخلط بينهم بيغير النتيجة. من ناحية الأداء، الحلقات المتداخلة على قوائم كبيرة بتضرب التكلفة تربيعيًا، فقبل ما تكتب Loop جوه Loop اسأل عن حجم البيانات. أما switch فأنسب من سلسلة if طويلة لما بتقارن قيمة واحدة باحتمالات ثابتة، وC# الحديثة فيها Pattern Matching بيخلي الشروط المعقدة مقروءة أكتر. القاعدة: قرار واحد يبقى شرط، وشغل متكرر على عناصر يبقى حلقة.",
+      "example": "foreach (var lesson in lessons)\n{\n    if (lesson.IsPublished)\n        Console.WriteLine(lesson.Title);\n}",
+      "followUps": [
+        "إيه الفرق بين break وcontinue؟",
+        "إمتى تفضل while على for؟"
+      ],
+      "tip": "اربط كل نوع حلقة بسؤال: العدد معروف ولا الشرط هو اللي بيوقف؟"
     },
     {
       "id": 34,
       "sortOrder": 34,
-      "topic": "security",
-      "level": "Junior",
-      "question": "الفرق بين Authentication وAuthorization؟",
-      "answer": "الأولى تثبت مين انت بتسجيل الدخول، والتانية تحدد مسموح لك بإيه حسب دورك وملكيتك للسجل. مستخدم مسجل مش معناه يقدر يعمل كل حاجة، وكل Endpoint حساس لازم يفحص الاتنين في الباك.",
-      "tip": "مثال Admin مقابل Student."
+      "topic": "dotnet",
+      "level": "Fresh",
+      "question": "إيه الفرق بين Console App وWeb API في .NET؟",
+      "answer": "الـ Console App برنامج بيشتغل ويخلص، بيتعامل مع المستخدم من سطر الأوامر وبيطبع نص. الـ Web API خدمة شغالة على طول بتستقبل طلبات HTTP من تطبيقات تانية وترجع بيانات JSON غالبًا، من غير واجهة. الاتنين C# ونفس اللغة، الفرق في طريقة التشغيل ومين بيكلم البرنامج.",
+      "detail": "الفرق الجوهري في نموذج الحياة: تطبيق الكونسول له بداية ونهاية واضحة، بيتنفذ من أول سطر لآخر سطر ويموت، والمستخدم قاعد قدامه بيكتب وبيقرأ. أما الـ Web API فعملية طويلة العمر بتسمع على Port وتنتظر طلبات، وكل طلب HTTP له دورة حياة مستقلة من الاستقبال للرد، وممكن طلبات كتير تتنفذ بالتوازي على Threads مختلفة، فالتفكير في التزامن وحالة الطلب أساسي. كمان المدخل والمخرج مختلفين: الكونسول بيقرأ من لوحة المفاتيح وبيطبع نصًا للإنسان، والـ API بيستقبل JSON وهيدرز ويرجع Status Code وJSON لتطبيق آخر، فالعقد هنا صارم وأي تغيير فيه ممكن يكسر العملاء. عشان كده الـ API محتاج طبقات إضافية مش موجودة في الكونسول: Routing لتوجيه المسارات، وMiddleware للتعامل مع كل طلب، وAuthentication، ومعالجة أخطاء موحدة. في المقابل الكونسول ممتاز للتعلم والأدوات والأتمتة والمهام المجدولة واختبار منطق بسرعة. ونقطة مهمة للمبتدئ: منطق البيزنس نفسه ممكن يعيش في مكتبة مشتركة ويشتغل ورا الاتنين، فالواجهة سواء كونسول أو API مجرد باب دخول. اختيارك بينهم بيحدده مين المستهلك: إنسان على نفس الجهاز ولا تطبيقات عبر الشبكة.",
+      "example": "سيناريو: أداة Console تستورد دروس من ملف CSV مرة واحدة وتقفل، بينما Web API بيخدم تطبيق Angular وIonic بطلبات GET /api/lessons طول اليوم.",
+      "followUps": [
+        "يعني إيه Endpoint وStatus Code؟",
+        "ليه الـ API لازم يبقى Stateless غالبًا؟"
+      ],
+      "tip": "قارن بثلاثة محاور: العمر، مين بيكلمه، وشكل المدخل والمخرج."
     },
     {
       "id": 35,
       "sortOrder": 35,
-      "topic": "security",
+      "topic": "dotnet",
       "level": "Junior",
-      "question": "إزاي تخزن كلمات السر؟",
-      "answer": "بـ Hash بطيء مخصص زي BCrypt أو Argon2 مع ملح تلقائي لكل كلمة سر، أبدًا نص صريح أو MD5 وSHA256 لوحدهم لأنهم سريعين وقابلين للتخمين الجماعي. وعند تسريب الداتابيز كلمات السر متبقاش جاهزة للاستخدام.",
-      "tip": "اذكر إن التشفير القابل للفك غلط هنا."
+      "question": "إيه الفرق بين Class وInterface وإمتى تستخدم كل واحد؟",
+      "answer": "الـ Class تنفيذ فعلي فيه حالة وسلوك، والـ Interface عقد بيحدد إيه اللي التنفيذ يقدمه من غير ما يقول إزاي. تستخدم Interface لما عايز تبدل التنفيذ أو تختبره بـ Mock أو تفصل طبقات، وClass لما عندك تنفيذ واحد واضح. في Clean Architecture الـ Application تعرّف Interfaces والـ Infrastructure تنفذها.",
+      "detail": "الفرق العميق إن الـ Class بيجاوب على سؤال إزاي الشغل بيتنفذ، بينما الـ Interface بيجاوب على سؤال إيه اللي الطرف التاني يقدر يعتمد عليه، وده أساس فكرة البرمجة ضد التجريد لا ضد التنفيذ. لما خدمة تعتمد على Interface فهي مش مربوطة بتفاصيل EF Core أو مكتبة خارجية، فتقدر تبدل التنفيذ أو تحط نسخة وهمية في الاختبارات من غير ما تلمس كود الخدمة، وده بيخلي التغيير محصورًا ومخاطره أقل. في المقابل إنشاء Interface لكل Class تلقائيًا من غير سبب بيضيف ملفات وقفزات ذهنية بلا عائد، خصوصًا لو التنفيذ واحد ومستقر ومش هيتختبر بعزل. كمان C# بتسمح بوراثة Class واحد بس لكن تنفيذ Interfaces كتير، فالـ Interface أداة تركيب قدرات صغيرة مركزة، وده مرتبط بمبدأ فصل الواجهات في SOLID. أما الـ Abstract Class فحل وسط: عقد مع كود مشترك وحالة، وتستخدمه لما العائلة واحدة والسلوك الأساسي ثابت فعلًا. القاعدة العملية: اعمل Interface عند حدود الطبقات والاعتماديات الخارجية وقابلية الاختبار، وخليك في Class مباشر للمنطق الداخلي البسيط. ولو لقيت Interface فيه عشرين دالة، غالبًا هو بيجمع مسؤوليات مش بتاعته ولازم يتقسم.",
+      "example": "public interface ILessonRepository\n{\n    Task<List<Lesson>> GetByTrackAsync(int trackId);\n}\n// التنفيذ بـ EF Core في Infrastructure، وMock في الاختبارات",
+      "followUps": [
+        "إيه الفرق بين Interface وAbstract Class؟",
+        "إمتى عمل Interface لكل Class يبقى Over-Engineering؟"
+      ],
+      "tip": "اذكر مثال من مشروعك: ILessonRepository وتنفيذه بـ EF Core."
     },
     {
       "id": 36,
       "sortOrder": 36,
-      "topic": "security",
-      "level": "Mid",
-      "question": "صمم جلسة آمنة بـ JWT وRefresh Token.",
-      "answer": "Access قصير 15 دقيقة في ذاكرة الفرونت، Refresh طويل دوّار في HttpOnly Secure Cookie ويتخزن Hashه في الداتابيز، كل تجديد يلغي القديم وإعادة استخدام ملغي تلغي كل الجلسات. تسجيل الخروج وتغيير كلمة السر يبطلان الـ Refresh، وRate Limit على الدخول.",
-      "tip": "اذكر كشف سرقة التوكن بالـ Rotation."
+      "topic": "dotnet",
+      "level": "Junior",
+      "question": "يعني إيه async/await وليه مهم في Web API؟",
+      "answer": "الـ async بيحرر الـ Thread أثناء انتظار عمليات I/O زي الداتابيز والشبكة، فالسيرفر يخدم طلبات أكتر بنفس الموارد. هو مش بيخلي العملية نفسها أسرع. لازم السلسلة كلها تبقى async مع CancellationToken، وتجنب .Result و.Wait() لأنهم ممكن يجمدوا الـ Thread ويعملوا Deadlock.",
+      "detail": "النقطة اللي بتفرق في المقابلة إن async مش تعدد خيوط ومش سحر سرعة: العملية الواحدة بتاخد نفس زمن الداتابيز تقريبًا، لكن أثناء الانتظار الـ Thread بيرجع للـ Thread Pool ويخدم طلبًا تاني بدل ما يقف محجوزًا، فالمكسب في الـ Throughput وقابلية التوسع تحت الضغط لا في زمن الطلب المفرد. ده مهم في Web API لأن أغلب الوقت انتظار I/O: استعلامات وقراءة ملفات ونداءات HTTP، فمن غير async هتستهلك Threads بسرعة والطلبات تقف في طابور رغم إن المعالج فاضي. في المقابل الشغل الحسابي الثقيل على المعالج نفسه مش بيستفيد من async، ومكانه Task.Run بحذر أو خدمة خلفية. القواعد العملية: خلي السلسلة async من الـ Controller لحد الداتابيز، ومرر CancellationToken عشان لو العميل قفل الاتصال الشغل يقف ويوفر الموارد، وتجنب async void إلا في معالجات الأحداث لأن الاستثناءات فيها بتضيع. وكمان await على عمليات مستقلة بالتتابع بيضيع وقت، والأصح تشغلها وتجمعها بـ Task.WhenAll مع الانتباه إن DbContext الواحد مش Thread-Safe فمتشاركوش بين مهام متوازية. وغلطة .Result بتقفل الـ Thread وقد تسبب Deadlock في سياقات معينة وتخنق الـ Pool تحت الحمل.",
+      "example": "public async Task<IActionResult> Get(int id, CancellationToken ct)\n{\n    var lesson = await _repo.GetByIdAsync(id, ct);\n    return lesson is null ? NotFound() : Ok(lesson);\n}",
+      "followUps": [
+        "إيه الفرق بين async وParallel وTask.Run؟",
+        "ليه async void خطيرة بره الـ Event Handlers؟"
+      ],
+      "tip": "فرّق بين سرعة العملية الواحدة وعدد الطلبات المتزامنة."
     },
     {
       "id": 37,
       "sortOrder": 37,
-      "topic": "security",
-      "level": "Mid",
-      "question": "يعني إيه IDOR وإزاي تمنعه؟",
-      "answer": "إن مستخدم يوصل لسجل غيره بتغيير Id في الطلب لأن الباك مفحصش الملكية. المنع: UserId من التوكن لا من الطلب، وفحص صلاحية وملكية كل سجل في الباك، واختبار بطلب سجل مستخدم آخر وتوقع رفض.",
-      "tip": "دي من أشهر بنود تقارير اختبار الاختراق."
+      "topic": "dotnet",
+      "level": "Junior",
+      "question": "إيه الفرق بين Value Type وReference Type في C#؟",
+      "answer": "الـ Value Type زي int وstruct بيخزن القيمة نفسها وبيتنسخ عند الإسناد، والـ Reference Type زي class وstring بيخزن مرجع للكائن في الـ Heap فالإسناد بينسخ المرجع وبيشارك نفس الكائن. string حالة خاصة: Reference لكنه Immutable فأي تعديل بيخلق نسخة جديدة. فهم الفرق ده بيمنع مفاجآت تعديل كائن مشترك من مكانين.",
+      "detail": "الفرق العملي بيظهر في ثلاث لحظات: الإسناد والمقارنة والتمرير للدوال. مع النوع القيمي الإسناد بينسخ البيانات نفسها فتعديل النسخة لا يمس الأصل، ومع النوع المرجعي الإسناد بينسخ المرجع بس فالمتغيرين بيشاوروا على كائن واحد وأي تعديل من واحد يبان عند التاني، ودي مصدر أخطاء خفية لما تعدل كائن جاي من مكان تاني وتفاجأ إن الأصل اتغير. كمان القيمة الافتراضية مختلفة: الرقم صفر والـ bool بـ false، بينما المرجع null وده سبب NullReferenceException الأشهر. وتصحيح مهم للمفهوم الشائع: مش دقيق إن القيمي دايمًا على الـ Stack والمرجعي على الـ Heap، لأن مكان التخزين بيتبع السياق، فحقل int جوه Class عايش على الـ Heap مع كائنه. الأنواع القيمية مناسبة لبيانات صغيرة ثابتة المعنى زي إحداثيات أو مبلغ بعملة، لكن struct كبير بيتنسخ كتير ممكن يكلف أكتر من Class، وعشان كده readonly record struct خيار حديث للقيم الصغيرة. أما Boxing فهو تحويل قيمة لنوع مرجعي وبيكلف تخصيص ذاكرة، وبيحصل ضمنيًا مع object والمجموعات غير المعممة القديمة. وstring رغم إنه مرجعي بيتصرف كقيمة في المقارنة والتعديل بسبب عدم قابليته للتغيير، فجمع النصوص في حلقة بيخلق نسخ كتير ومكانها StringBuilder.",
+      "example": "var a = new Lesson { Title = \"DI\" };\nvar b = a;          // نفس الكائن\nb.Title = \"EF Core\";\nConsole.WriteLine(a.Title); // EF Core",
+      "followUps": [
+        "يعني إيه Boxing وإمتى بيكلفك أداء؟",
+        "إمتى تختار struct بدل class؟"
+      ],
+      "tip": "مثال عملي على تعديل كائن من مرجعين يوضح الفكرة."
     },
     {
       "id": 38,
       "sortOrder": 38,
-      "topic": "security",
-      "level": "Senior",
-      "question": "راجع أمان تطبيق قبل إطلاقه، هتبدأ بإيه؟",
-      "answer": "بخريطة سطح الهجوم: Endpoints وصلاحياتها وملكية السجلات، الأسرار وتدويرها، المدخلات والحقن، الجلسات والتوكنات، Rate Limiting، الهيدرز وCORS، صلاحيات الداتابيز والنسخ الاحتياطي، وتحديث المكتبات. أرتب بالإخطر والأسهل استغلالًا وأصلح وأعيد الاختبار.",
-      "tip": "اذكر OWASP كإطار لا كقائمة حفظ."
+      "topic": "dotnet",
+      "level": "Junior",
+      "question": "إيه الفرق بين List وArray في C# وإمتى تستخدم كل واحد؟",
+      "answer": "الـ Array حجمها ثابت من لحظة إنشائها والوصول لعناصرها بالمؤشر سريع جدًا. الـ List بتكبر وتصغر ديناميكيًا وبتديك دوال جاهزة زي Add وRemove وContains، وهي مبنية داخليًا على Array بيتوسع عند الحاجة. في شغل التطبيقات اليومي List هي الافتراضية، وArray لما الحجم ثابت ومعروف أو الأداء حساس.",
+      "detail": "الفرق الجوهري إن Array بنية منخفضة المستوى بحجم محدد سلفًا، فإضافة عنصر جديد معناها إنشاء مصفوفة جديدة ونسخ العناصر بنفسك، بينما List بتغلف المصفوفة الداخلية دي وبتدير التوسع تلقائيًا بمضاعفة السعة غالبًا، فتكلفة الإضافة المتوسطة ثابتة تقريبًا رغم إن بعض الإضافات بتنسخ كل العناصر. من هنا تيجي فروق عملية: List أنسب لنتائج الاستعلامات والتجميع التدريجي لأنك مش عارف العدد مقدمًا، وArray أنسب لبيانات ثابتة الشكل زي أيام الأسبوع أو Buffer بحجم معروف أو واجهات بتطلب مصفوفة أصلًا. كمان نوع الإرجاع في الدوال قرار تصميمي: إرجاع List بيكشف للمنادي إمكانية التعديل، بينما IReadOnlyList أو IEnumerable بيعلن نية القراءة بس وبيحمي داخلياتك، وإرجاع Array داخلية مباشرة خطر لأن المنادي يقدر يعدل عناصرها. من ناحية الأداء الفرق في القراءة بالمؤشر شبه معدوم، والخسارة الحقيقية بتيجي من تحويلات متكررة زي ToList وToArray في حلقات أو من LINQ متسلسل على بيانات ضخمة من غير انتباه. وانتبه إن الحذف من وسط List بيحرك العناصر اللي بعده، فلو الحذف والإضافة من النص كتير فكر في بنية تانية زي Dictionary أو HashSet حسب نمط الوصول. القاعدة: ابدأ بـ List، وارجع لـ Array لما الحجم الثابت جزء من المعنى أو القياس أثبت حاجة.",
+      "example": "var titles = new List<string>();\ntitles.Add(\"DI\"); titles.Add(\"EF Core\"); // بتكبر لوحدها\nstring[] days = { \"Sat\", \"Sun\", \"Mon\" }; // حجم ثابت معروف",
+      "followUps": [
+        "ليه إرجاع IReadOnlyList أحسن من List أحيانًا؟",
+        "إمتى Dictionary أو HashSet يتفوقوا على List في البحث؟"
+      ],
+      "tip": "اذكر إن List مبنية على Array داخليًا، دي نقطة بتفرق مستوى الإجابة."
     },
     {
       "id": 39,
       "sortOrder": 39,
+      "topic": "dotnet",
+      "level": "Mid",
+      "question": "اشرح Lifetimes الـ Dependency Injection وغلطة Captive Dependency.",
+      "answer": "Singleton نسخة واحدة طول عمر التطبيق، Scoped نسخة لكل Request، Transient نسخة جديدة كل طلب. الـ DbContext لازم Scoped. Captive Dependency لما Singleton يمسك Scoped فيعيش بعده ويشارك حالة بين مستخدمين أو يضرب ObjectDisposed. القاعدة: الخدمة عمرها قد أقصر اعتمادياتها.",
+      "detail": "اختيار العمر قرار عن الحالة والمشاركة قبل ما يكون إعداد تسجيل: Singleton مناسب لخدمات عديمة الحالة أو حالة مشتركة آمنة للتزامن زي الكاش والإعدادات، وScoped مناسب لما الحالة مرتبطة بطلب واحد زي DbContext ووحدة العمل وبيانات المستخدم الحالي، وTransient لخدمات خفيفة عديمة حالة عايز نسخة نظيفة كل مرة. الخطر الأكبر هو Captive Dependency لما خدمة طويلة العمر تحتفظ بخدمة أقصر عمرًا، فالـ Scoped يعيش بعد طلبه ويشارك DbContext واحد بين طلبات ومستخدمين، وده يسبب تسريب بيانات وأخطاء تزامن لأن DbContext مش Thread-Safe، أو ObjectDisposed بعد ما الـ Scope يقفل. ASP.NET Core بيكتشف ده في بيئة التطوير ويرمي استثناء عند التحقق من الـ Scopes، ودي شبكة أمان لازم تفضل شغالة. الحل لما Singleton يحتاج خدمة Scoped فعلًا هو إنشاء Scope صريح عبر IServiceScopeFactory لكل عملية، زي ما بيحصل في الخدمات الخلفية. كمان Transient اللي بيحقق IDisposable وبيتحل من الـ Root ممكن يتراكم لحد نهاية التطبيق، فانتبه لمكان التحليل. والقاعدة الذهبية: عمر الخدمة لا يتجاوز عمر أقصر اعتمادياتها، ولو شكيت اسأل عن الحالة: مين بيملكها ومين يشاركها ومتى تموت.",
+      "example": "builder.Services.AddScoped<AppDbContext>();\nbuilder.Services.AddSingleton<IMemoryCache, MemoryCache>();\nbuilder.Services.AddTransient<IEmailSender, SmtpEmailSender>();",
+      "followUps": [
+        "إزاي خدمة خلفية Singleton تستخدم DbContext بأمان؟",
+        "ليه DbContext مش Singleton رغم إنه أسرع ظاهريًا؟"
+      ],
+      "tip": "اذكر إن الـ Cache Singleton آمن لأنه Thread-Safe وعديم حالة مستخدم."
+    },
+    {
+      "id": 40,
+      "sortOrder": 40,
+      "topic": "dotnet",
+      "level": "Mid",
+      "question": "إزاي تتعامل مع N+1 Problem في EF Core؟",
+      "answer": "بتظهر لما تجيب قائمة وبعدين لكل عنصر Query منفصلة لعلاقة. الحل Include للعلاقات المطلوبة أو الأفضل Select Projection بيجيب الأعمدة اللازمة في Query واحدة، مع AsNoTracking للقراءة. باكتشفها من EF Logging وعدّ الـ Queries لصفحة واحدة.",
+      "detail": "المشكلة اسمها جاي من حسابها: استعلام واحد للقائمة زائد استعلام لكل عنصر فيها، فصفحة فيها خمسين مسارًا بتبقى واحدًا وخمسين رحلة للداتابيز، وكل رحلة لها زمن شبكة وانتظار حتى لو الاستعلام نفسه سريع. بتحصل غالبًا مع Lazy Loading لما تلمس خاصية علاقة جوه حلقة، أو لما تجيب كيانات وبعدين تلف عليها تجيب تفاصيلها واحدة واحدة. الحل الأقوى عادة هو Projection بـ Select لشكل DTO فيه الأعمدة والعلاقات المطلوبة بس، لأن EF بيترجمها لاستعلام واحد بـ Join وبيجيب بيانات أقل، وده أسرع من Include اللي بيجيب الكيانات كاملة بكل أعمدتها. لكن Include له مكانه لما محتاج الكيان نفسه للتعديل والتتبع، مع الحذر من Cartesian Explosion لما تجمع أكثر من علاقة Collection في استعلام واحد فالصفوف تتضاعف، وساعتها AsSplitQuery بيقسمها لاستعلامات منفصلة محسوبة. للقراءة فقط ضيف AsNoTracking لتوفير تكلفة التتبع والذاكرة. والاكتشاف بيكون بالقياس: فعّل EF Logging في التطوير وعدّ الاستعلامات لطلب واحد، أو راقب بأدوات APM في الإنتاج، لأن المشكلة بتتخفى مع بيانات تجريبية صغيرة وتتفجر مع نمو حقيقي. القاعدة: صمم شكل البيانات اللي الشاشة محتاجاه أولًا، وبعدين اكتب استعلامًا واحدًا يجيبه.",
+      "example": "var tracks = await _db.Tracks\n    .AsNoTracking()\n    .Select(t => new TrackDto(t.Id, t.Name, t.Lessons.Count))\n    .ToListAsync(); // Query واحدة بدل 1 + N",
+      "followUps": [
+        "إيه الفرق بين Include وSelect Projection وAsSplitQuery؟",
+        "ليه Lazy Loading خطر في Web API؟"
+      ],
+      "tip": "اذكر إنك بتتحقق باللوجات مش بالتخمين."
+    },
+    {
+      "id": 41,
+      "sortOrder": 41,
+      "topic": "dotnet",
+      "level": "Mid",
+      "question": "إيه هي الـ Middleware في ASP.NET Core وليه ترتيبها مهم؟",
+      "answer": "الـ Middleware مكونات بتعدي عليها كل طلبات HTTP في خط أنابيب بالترتيب، وكل واحدة تقدر تعالج الطلب أو تمرره للي بعدها أو توقفه، زي معالجة الأخطاء والمصادقة والتوجيه. الترتيب مهم لأن كل واحدة بتشوف الطلب والرد في لحظة معينة، فغلطة ترتيب ممكن تلغي الحماية أو تخفي الأخطاء. أمثلة الترتيب الحرج: Authentication قبل Authorization ومعالج الأخطاء في الأول.",
+      "detail": "فكرة خط الأنابيب إن الطلب بيمشي في سلسلة مكونات بالترتيب اللي سجلتها، وكل مكون يقدر ينفذ كود قبل تمرير الطلب للي بعده وكود تاني بعد رجوع الرد، فالتنفيذ شبه طبقات البصلة دخولًا وخروجًا. من هنا الترتيب مش تجميلي: معالج الاستثناءات لازم يكون بدري جدًا عشان يلتقط أخطاء كل اللي بعده، ولو حطيته متأخر أخطاء المكونات السابقة هتفلت منه. وبالمثل Authentication لازم تسبق Authorization لأن الأولى بتحدد مين المستخدم والتانية بتقرر مسموح له بإيه، وعكسهم معناه قرار صلاحية من غير هوية. وCORS لازم قبل المصادقة والـ Endpoints عشان طلبات Preflight من المتصفح تعدي، وRate Limiting بدري عشان ترفض الحمل الزائد قبل شغل غالي. كمان مكون ممكن يعمل Short-Circuit ويرجع رد فورًا من غير ما يكمل، زي رفض طلب غير مصرح أو خدمة ملف ثابت، وده مفيد لكنه خطر لو حصل قبل تسجيل أو حماية مطلوبة. الفرق بين Middleware وFilter إن الأولى على مستوى HTTP العام قبل ما يعرف الإطار أي Controller، والتانية داخل MVC حوالين أكشن معين وبتعرف سياقه. القاعدة عند إضافة مكون جديد: اسأل مين لازم يشوف الطلب قبلي ومين بعدي، واختبر سلوك الرفض والخطأ مش النجاح بس.",
+      "example": "app.UseExceptionHandler(\"/error\"); // بدري ليلتقط الكل\napp.UseCors(\"Angular\");\napp.UseAuthentication(); // مين انت؟\napp.UseAuthorization();  // مسموح بإيه؟\napp.MapControllers();",
+      "followUps": [
+        "إيه الفرق بين Middleware وAction Filter؟",
+        "إيه اللي يحصل لو Authorization قبل Authentication؟"
+      ],
+      "tip": "اشرح الترتيب بسؤالين: مين يلتقط الخطأ ومين يعرف الهوية الأول."
+    },
+    {
+      "id": 42,
+      "sortOrder": 42,
+      "topic": "dotnet",
+      "level": "Mid",
+      "question": "إيه الفرق بين DTO وEntity وليه منرجعش الـ Entity من الـ API مباشرة؟",
+      "answer": "الـ Entity كائن الدومين المرتبط بالداتابيز وفيه علاقات وسلوك وقواعد بيزنس، والـ DTO شكل بيانات مصمم لغرض معين زي طلب إنشاء أو رد للواجهة. إرجاع Entity مباشرة بيكشف أعمدة حساسة ويربط عقد الـ API بجداولك وبيسبب مشاكل تسلسل مع العلاقات الدائرية. عشان كده حدود الـ API بتتعامل بـ DTOs مصممة للطلب والرد.",
+      "detail": "الفرق الجوهري إن Entity بيخدم نموذج البيانات والبيزنس الداخلي، بينما DTO بيخدم عقد التواصل مع طرف خارجي، وخلطهم بيخلي أي تغيير في الجدول تغييرًا كاسرًا للعملاء وبيفتح باب تسريب حقول زي PasswordHash أو ملاحظات داخلية لمجرد إنها موجودة على الكيان. كمان استقبال Entity من العميل أخطر، لأنه ممكن يبعت حقول ما كانش مفروض يتحكم فيها زي IsAdmin أو رصيد أو مالك السجل، وده هجوم Over-Posting المعروف، بينما DTO الإدخال بيحدد بالضبط المسموح ويخضع للتحقق. من ناحية الأداء DTO مع Projection بيخلي EF يجيب الأعمدة المطلوبة بس بدل كيان كامل بعلاقاته، وبيتجنب حلقات التسلسل بين كيانات مترابطة رايح جاي. التكلفة إنك بتكتب أشكالًا وتحويلات إضافية، وعلاجها تحويل يدوي واضح أو مكتبة Mapping بحذر، لأن التحويل السحري الخفي ممكن يخفي أخطاء وحقول منسية. مش كل حاجة تستاهل DTO منفصل لكل عملية، لكن حدود الـ API بالذات لازم تبقى صريحة: DTO للطلب وDTO للرد، وأسماؤهم تعبر عن الغرض زي CreateLessonRequest وLessonSummaryDto. القاعدة: اللي يعبر حدود النظام شكله مصمم للعبور، والداخلي يفضل حر يتغير من غير ما يكسر حد.",
+      "example": "public record CreateLessonRequest(string Title, int TrackId);\npublic record LessonDto(int Id, string Title, string TrackName);\n// Entity Lesson فيه PasswordHash؟ لا، بس فيه حقول داخلية لا تخرج",
+      "followUps": [
+        "يعني إيه Over-Posting وإزاي DTO بيمنعه؟",
+        "إمتى Mapping اليدوي أفضل من AutoMapper؟"
+      ],
+      "tip": "اذكر خطرين بالاسم: تسريب حقول وOver-Posting، مش بس نظافة كود."
+    },
+    {
+      "id": 43,
+      "sortOrder": 43,
+      "topic": "dotnet",
+      "level": "Senior",
+      "question": "إمتى تطبق Clean Architecture وإمتى تبقى Over-Engineering؟",
+      "answer": "تطبقها لما المشروع هيعيش ويكبر وفريق هيشتغل عليه ومنطق البيزنس معقد أو قابل للتغيير، لأنها بتعزل البيزنس عن الداتابيز والويب وتسهل التيست وتبديل البنية التحتية. لمشروع صغير أو نموذج أولي سريع، طبقات كتير بتبطئ وتزود ملفات بلا عائد، وساعتها هيكل أبسط أنضف. القرار حسب عمر المشروع وتعقيده مش حسب الموضة.",
+      "detail": "قيمة Clean Architecture الحقيقية إن اتجاه الاعتماديات للداخل: الدومين لا يعرف الداتابيز ولا الويب، والتطبيق يعرّف العقود، والبنية التحتية تنفذها، فتغيير مزود أو اختبار منطق البيزنس من غير قاعدة بيانات يبقى ممكنًا ورخيصًا نسبيًا. العائد ده بيظهر مع عمر طويل وفريق متعدد وقواعد بيزنس غنية بتتغير، لأن تكلفة الطبقات والملفات والتحويلات بتتوزع على تغييرات كتير مستقبلية. أما في تطبيق CRUD صغير أو نموذج أولي لاختبار فكرة، فالطبقات دي بتحول كل تعديل بسيط لرحلة عبر خمسة ملفات وواجهات لا تحمي شيئًا، وده Over-Engineering بيتقاس ببطء التسليم لا بعدد المجلدات. الخطأ الشائع تطبيق الشكل من غير الروح: طبقات منفصلة شكليًا لكن الدومين مليان سمات EF والخدمات بتسرب DbContext، فتدفع التكلفة وتخسر العائد. البديل الناضج تدرج: ابدأ بهيكل بسيط منظم حسب الميزات مع حدود واضحة، واعزل ما يثبت تغيره أو تعقيده، وخلّي إعادة الهيكلة ممكنة باختبارات تحمي السلوك. وحتى داخل Clean Architecture مش كل عملية تستاهل Handler وDTOs منفصلة؛ القراءات البسيطة ممكن تبقى مباشرة. المعيار اللي يقنع المقابل: اذكر عمر المشروع وحجم الفريق وتعقيد القواعد وتكلفة التغيير المتوقعة، وقارنها بتكلفة التجريد اليوم.",
+      "example": "سيناريو: منصة تعليمية بمسارات ودروس وتقدم وصلاحيات هتعيش سنين، الطبقات مبررة. صفحة هبوط بجمع إيميلات، مشروع واحد بسيط يكفي وزيادة.",
+      "followUps": [
+        "إيه الفرق بين Clean Architecture وVertical Slice؟",
+        "إزاي تمنع تسرب EF Core لطبقة الدومين عمليًا؟"
+      ],
+      "tip": "المقابل بيقيس حكمك الهندسي، اذكر تكلفة وعائد كل اختيار."
+    },
+    {
+      "id": 44,
+      "sortOrder": 44,
+      "topic": "dotnet",
+      "level": "Senior",
+      "question": "API بطيئة تحت الضغط، هتشخص وتصلح إزاي بالترتيب؟",
+      "answer": "أبدأ بقياس: Logs وMetrics وTracing أعرف أبطأ Endpoints والزمن رايح فين، داتابيز ولا كود ولا شبكة. أراجع الـ Queries والخطط والفهارس، ثم الكاش للمحتوى المتكرر، ثم تقليل البيانات المرجعة وPagination، ثم فحص Blocking calls وThread Pool، وأخيرًا التوسع الأفقي وRedis لو أكتر من سيرفر. كل خطوة بقياس قبل وبعد.",
+      "detail": "المنهج أهم من قائمة الحلول: أولًا حدد نطاق المشكلة بأرقام، أي Endpoint وبأي Percentile زي p95 وتحت أي حمل ومن إمتى بدأت، لأن المتوسط بيخفي الذيل البطيء وربط البداية بنشر أو نمو بيانات بيختصر التشخيص. بعدين قسم الزمن بTracing وLogs منظمة بين الداتابيز والكود ونداءات خارجية، فلو أغلب الزمن استعلامات يبقى الحل في خطط التنفيذ والفهارس وN+1 وحجم البيانات، ولو المعالج مشبع يبقى في حساب أو تسلسل غالي، ولو الموارد فاضية والطلبات واقفة يبقى في حجز Threads بـ Blocking calls أو حدود اتصالات. ترتيب الإصلاح من الأرخص والأعلى أثرًا: استعلام وفهرس، ثم تقليل بيانات وPagination وضغط، ثم كاش بمفتاح ومدة صلاحية وإبطال مدروس، ثم إصلاح التزامن، وأخيرًا توسع أفقي لأنه بيضاعف التكلفة وبيخفي مشكلة كود لو اتعمل بدري، ومعاه لازم حالة مشتركة بره العملية زي Redis. كل تغيير يتعمل لوحده ويتقاس قبل وبعد بحمل مشابه، وإلا مش هتعرف إيه اللي نفع وإيه اللي ضر. وانتبه إن الكاش من غير إبطال صح بيحول مشكلة أداء لمشكلة بيانات قديمة أصعب. الختام في المقابلة: أهداف رقمية ومراقبة وتنبيه بعد الإصلاح عشان التراجع يتلقط بدري.",
+      "example": "سيناريو: p95 لصفحة الدروس 3 ثواني، الـ Tracing أظهر 40 Query بسبب N+1، Projection واحدة نزلتها لـ 180ms من غير أي سيرفر إضافي.",
+      "followUps": [
+        "ليه p95 أهم من المتوسط في قياس الأداء؟",
+        "إمتى الكاش بيبقى حل وإمتى بيبقى إخفاء للمشكلة؟"
+      ],
+      "tip": "رتب من الأرخص للأغلى واذكر أدوات قياس حقيقية."
+    },
+    {
+      "id": 45,
+      "sortOrder": 45,
+      "topic": "dotnet",
+      "level": "Senior",
+      "question": "إزاي تطبق مبادئ SOLID عمليًا في مشروع .NET من غير ما تتحول لشعارات؟",
+      "answer": "كل مبدأ بيترجم لقرار: مسؤولية واحدة لكل كلاس، إضافة سلوك جديد من غير تعديل القديم، استبدال التنفيذات من غير كسر، واجهات صغيرة مركزة، واعتماد على تجريدات لا تنفيذات. التطبيق العملي بيبان في حدود واضحة واختبارات سهلة، والمبالغة في التجريد نفسه مخالفة لروح المبادئ. المعيار الحقيقي إن التغيير الشائع يلمس ملفات قليلة والاختبار يبقى سهلًا.",
+      "detail": "أقوى إجابة بتربط كل مبدأ بمشكلة حقيقية لا بتعريف محفوظ: المسؤولية الواحدة تعني إن Controller لا يحسب أسعارًا ولا يبعت إيميلات، بل ينسق طلبًا وخدمة التطبيق تنفذ حالة الاستخدام. مبدأ الفتح والإغلاق يظهر لما تضيف وسيلة دفع جديدة بتنفيذ واجهة بدل تعديل سلسلة شروط في قلب الكود واختبار كل الفروع من جديد. الاستبدال يعني أي تنفيذ للواجهة يحترم عقدها فعلًا، فلا يرمي استثناءات غير متوقعة ولا يغير معنى النتائج، وإلا التبديل النظري يكسر عمليًا. فصل الواجهات يمنع واجهة ضخمة تجبر كل تنفيذ على دوال لا تخصه، وقلب الاعتماديات يجعل منطق البيزنس يعتمد على عقود يملكها هو لا على مكتبات خارجية، وده اللي بيخلي الاختبار والتبديل ممكنين. لكن SOLID مش هدفًا في ذاته: تجريد لكل كلاس وواجهة لكل دالة بيصنع تعقيدًا عرضيًا ويبطئ الفهم، والمعيار هو وجود محور تغيير حقيقي أو حد طبقة أو حاجة اختبار. علامة التطبيق الناضج إن التغيير الشائع يلمس ملفات قليلة وإن الاختبارات تكتب من غير حيل، وعلامة الإفراط إنك تقفز بين عشر ملفات لتتبع عملية بسيطة. اذكر مثالًا قبل وبعد من مشروعك وده أقنع من سرد الحروف الخمسة.",
+      "example": "قبل: LessonService بيحفظ ويرفع ملفات ويبعت إيميل. بعد: خدمة تنسق، وILessonRepository للحفظ، وIFileStorage للرفع، وIEmailSender للإشعار، وكل واحد يختبر لوحده.",
+      "followUps": [
+        "أي مبدأ من SOLID بيتنتهك أكتر في المشاريع الحقيقية وليه؟",
+        "إمتى التجريد نفسه يبقى مخالفة لروح SOLID؟"
+      ],
+      "tip": "مثال قبل وبعد واحد أقوى من تعريف الخمسة مبادئ."
+    },
+    {
+      "id": 46,
+      "sortOrder": 46,
+      "topic": "dotnet",
+      "level": "Senior",
+      "question": "إمتى تنقل شغل لـ Background Jobs وإيه الفرق بين Hosted Service وHangfire؟",
+      "answer": "بنقل الشغل البطيء أو القابل للتأجيل بره طلب المستخدم، زي إرسال الإيميلات وتوليد التقارير ومعالجة الملفات، عشان الرد يبقى سريع والفشل يتعاد من غير ما يضيع. Hosted Service بسيط ومدمج لمهام دورية داخل العملية، وHangfire بيضيف تخزين دائم وجدولة وإعادة محاولة ولوحة متابعة للمهام اللي لا تحتمل الضياع. وفي الحالتين المهمة لازم تبقى Idempotent لأن إعادة التنفيذ واردة.",
+      "detail": "قرار النقل للخلفية بيتبني على ثلاثة أسئلة: هل المستخدم محتاج النتيجة فورًا، وهل الشغل ممكن يفشل ويحتاج إعادة، وهل ضياعه عند إعادة تشغيل السيرفر مقبول. لو الرد لا يعتمد على النتيجة والشغل بطيء أو خارجي، إخراجه من الطلب بيحسن زمن الاستجابة وبيعزل أعطال الطرف التالت عن تجربة المستخدم. الفرق العملي إن BackgroundService المدمج يعيش داخل عملية التطبيق وذاكرتها، فهو ممتاز لمهام دورية بسيطة زي تنظيف أو مزامنة، لكنه بلا تخزين دائم ولا جدولة غنية ولا رؤية تشغيلية، ولو العملية وقعت الشغل الجاري بيضيع ولازم تصمم الاستئناف بنفسك. أما Hangfire فيخزن المهام في قاعدة بيانات ويدير إعادة المحاولة والتأجيل والجدولة المتكررة ولوحة مراقبة، فهو أنسب لإيميلات وتقارير وفواتير لا تحتمل الضياع، مقابل تكلفة تشغيل وجداول إضافية. في الحالتين لازم المهمة تبقى Idempotent لأن الإعادة واردة، فإرسال الإيميل مرتين أو خصم مرتين خطأ تصميم لا خطأ مكتبة، ولازم تسجل حالة وسبب فشل وتمرر معرفات لا كائنات ضخمة. وكمان انتبه لعمر الخدمات: المهمة الخلفية Singleton فتنشئ Scope لكل تنفيذ عشان DbContext، وحدد درجة التوازي عشان ما تخنقش الداتابيز. القاعدة: بسيط ودوري ومقبول الضياع يبقى Hosted Service، ودائم ومجدول ومحاسب عليه يبقى Hangfire أو ما يعادله.",
+      "example": "عند تسجيل طالب: الطلب يحفظ الحساب ويرجع فورًا، ومهمة خلفية تبعت إيميل الترحيب مع إعادة محاولة لو خادم البريد وقع، بدل ما التسجيل يفشل كله.",
+      "followUps": [
+        "يعني إيه Idempotency وليه أساسية في المهام الخلفية؟",
+        "إزاي تمنع تنفيذ نفس المهمة مرتين على سيرفرين؟"
+      ],
+      "tip": "فرّق بسؤال الضياع: لو السيرفر وقع، الشغل ده يضيع ولا لازم يرجع؟"
+    },
+    {
+      "id": 47,
+      "sortOrder": 47,
+      "topic": "dotnet",
+      "level": "Tech Lead",
+      "question": "إزاي تقرر بين Monolith وMicroservices لمشروع .NET جديد؟",
+      "answer": "أبدأ بـ Modular Monolith غالبًا: حدود وحدات واضحة داخل عملية نشر واحدة، بساطة تشغيل واتساق بيانات، وقدرة على الاستخراج لاحقًا لو ظهرت حاجة حقيقية. Microservices لما فرق مستقلة كتير أو أحمال مختلفة جذريًا أو متطلبات توسع ونشر منفصلة تبرر تكلفة الشبكة والتشغيل والبيانات الموزعة. القرار بيتحسب بتكلفة التشغيل ونضج الفريق، لا بحماس المعمارية.",
+      "detail": "القرار مش تقني بس، هو قرار تنظيمي وتشغيلي: الخدمات المصغرة بتشتري استقلالية فرق ونشر وتوسع منفصل لكل جزء، وبندفع تمنها تعقيد شبكة واتساق بيانات موزع ومراقبة وتتبع عبر خدمات ونشرات متناسقة ومعاملات لا تعود بسيطة. لو فريق واحد ومنتج لسه بيكتشف حدوده، تقسيمه بدري بيجمد حدود غلط غالبًا وبيحول نداء دالة رخيص لنداء شبكة فاشل أحيانًا، وده أسوأ عالمين. البديل الناضج Modular Monolith بوحدات لها حدود واجهات واضحة وبيانات مملوكة لكل وحدة قدر الإمكان، فتكسب سرعة تطوير واتساق معاملة واحدة وتخلي الاستخراج المستقبلي ممكنًا من غير إعادة كتابة. علامات الانتقال الحقيقية: فريقان أو أكتر بيتصادموا على النشر، أو جزء حمله مختلف بعشرات المرات ويحتاج توسعًا مستقلًا، أو متطلب عزل أمني أو تقني مختلف جذريًا. وحتى ساعتها الاستخراج تدريجي لوحدة واحدة مؤلمة بقياس، لا تفجير شامل. كقائد تقني لازم تحسب تكلفة التشغيل على الفريق: مين هيراقب ويصلح ويحمل المناوبة، وهل عندك نضج CI/CD وObservability يكفي. القاعدة اللي تقنع: ابدأ بأبسط معمارية تحقق حدودًا نظيفة، وخلي الألم المقاس هو اللي يطلب التعقيد لا الحماس.",
+      "example": "سيناريو: منصة تعليمية بفريق 4 أفراد بدأت Modular Monolith بوحدات حسابات ومحتوى وتقدم. لما معالجة الفيديو بقت تخنق النشر، استخرجت وحدة المعالجة وحدها خدمة منفصلة.",
+      "followUps": [
+        "إيه علامات إن حدود الوحدات في الـ Monolith جاهزة للاستخراج؟",
+        "إزاي تتعامل مع اتساق البيانات بين الخدمات من غير معاملات موزعة؟"
+      ],
+      "tip": "اذكر تكلفة التشغيل والفريق، مش بس مزايا التوسع النظرية."
+    },
+    {
+      "id": 48,
+      "sortOrder": 48,
+      "topic": "dotnet",
+      "level": "Tech Lead",
+      "question": "إزاي تدير Code Review في فريق .NET بحيث ترفع الجودة من غير ما تعطّل التسليم؟",
+      "answer": "مراجعة صغيرة وسريعة بمعايير معلنة: صحّة المنطق والأمان والأداء وقابلية الاختبار أولًا، والأسلوب الآلي تتركه لأدوات التنسيق والتحليل. تعليقات على الكود لا الشخص، مع تمييز المانع من الاقتراح، وهدف زمني للرد حتى لا تتحول المراجعة لعنق زجاجة. والهدف إن المراجعة تبقى سريعة وصغيرة حتى لا تعطل الدمج.",
+      "detail": "المراجعة الناجحة نظام لا بطولة فردية: طلبات تغيير صغيرة مركزة تسهل الفهم وتقلل العيوب وتسرع الدمج، بينما طلب ضخم بآلاف الأسطر يتحول لختم مطاطي مهما كان المراجع قويًا. المعايير لازم تبقى مكتوبة ومعروفة قبل الخلاف: ما الذي يمنع الدمج فعلًا زي ثغرة أمنية أو فقدان بيانات أو غياب اختبار لمنطق حرج، وما الذي هو تفضيل قابل للنقاش، وتمييز الاثنين في التعليق بيمنع إحباط الفريق. كل ما يمكن أتمتته يخرج من المراجعة البشرية: تنسيق وتحليل ثابت واختبارات وبناء في خط CI، فيتفرغ الإنسان للحكم على التصميم والحالات الحدية ومخاطر الإنتاج. كمان المراجع مسؤول عن سرعة الرد، لأن تأخير يومين بيكلف سياقًا وإعادة عمل وصراعات دمج، فاتفاق فريق على زمن استجابة وتوزيع مراجعين وتناوبهم بيمنع عنق زجاجة عند شخص واحد. ثقافيًا التعليق يشرح السبب والخطر ويقترح بديلًا عند الإمكان، ويسأل بدل ما يتهم، والكاتب لا يدافع عن هويته بل عن قراره بالأدلة. وقياس الجودة يكون بعيوب هربت للإنتاج وزمن الدمج وحجم الطلبات، لا بعدد التعليقات. دور القائد هنا بناء المعيار والأدوات والثقة، لا أن يكون المراجع الوحيد لكل سطر.",
+      "example": "سيناريو: تعليق مانع: الاستعلام ده N+1 وهيضرب مع 500 درس، استخدم Projection. وتعليق اقتراحي غير مانع: تسمية أوضح هنا لو حابب. الأول يوقف الدمج والتاني لا.",
+      "followUps": [
+        "إزاي تتعامل مع مطور بيرفض ملاحظات المراجعة دايمًا؟",
+        "إيه اللي تأتمته في CI وإيه اللي يفضل حكمًا بشريًا؟"
+      ],
+      "tip": "فرّق بين تعليق مانع واقتراح، واذكر حجم طلب التغيير كعامل جودة."
+    },
+    {
+      "id": 49,
+      "sortOrder": 49,
+      "topic": "dotnet",
+      "level": "Tech Lead",
+      "question": "إزاي تدير الديون التقنية (Technical Debt) وتقنع الإدارة بوقت للإصلاح؟",
+      "answer": "أجرد الديون وأصنفها بأثرها على سرعة التسليم والمخاطر، لا بجمال الكود، وأربط كل بند بتكلفة عمل واضحة زي بطء ميزات أو أعطال متكررة. أخصص نسبة ثابتة من طاقة الفريق وأعالج ما يعيق العمل الحالي أولًا، مع قياس قبل وبعد حتى يبقى الإصلاح استثمارًا مرئيًا لا رفاهية. وبكده الإصلاح بيتحول من رفاهية هندسية لاستثمار له عائد مقاس.",
+      "detail": "الديون التقنية مش كل كود مش عاجبنا، هي قرارات سابقة بتفرض فائدة حالية في صورة بطء تغيير أو عيوب أو خوف من لمس منطقة، وإدارتها تبدأ بجرد مكتوب يربط كل بند بأثر قابل للملاحظة: ميزة بتاخد ضعف وقتها، أو نشر بيحتاج حذرًا يدويًا، أو منطقة بتولد أعطالًا متكررة. التصنيف بالأثر والمخاطرة والجهد بيمنع إنفاق الوقت على تجميل آمن وترك قنبلة أمنية أو أدائية. الإقناع الإداري يكون بلغة العمل: تكلفة التأجيل وموعد انفجارها واحتماله، وخيارات بدرجات مختلفة لا طلب مفتوح بإعادة كتابة شاملة، لأن إعادة الكتابة الكبرى غالبًا أخطر من الدين نفسه. آلية مستدامة أفضل من حملة سنوية: نسبة متفق عليها من طاقة كل دورة، وقاعدة تحسين المنطقة التي تلمسها أصلًا أثناء ميزة، واختبارات تحمي قبل إعادة هيكلة. وكمان وقف نزيف جديد بمعايير مراجعة وتعريف إنجاز يشمل الاختبار والتوثيق. القياس يغلق الحلقة: زمن تسليم تغييرات مشابهة ومعدل العيوب قبل الإصلاح وبعده، فيتحول النقاش من ذوق مهندسين لعائد استثمار. دور القائد حماية التوازن: لا تأجيل أبدي بحجة الميزات ولا كمال هندسي يعطل المنتج.",
+      "example": "سيناريو: وحدة تقارير قديمة كل تعديل فيها بيكسر حاجة وبياخد أسبوع. وثقنا 3 أعطال في شهرين، خصصنا 20% من دورتين لاختبارات وفصل الاستعلامات، فبقى التعديل يومين.",
+      "followUps": [
+        "إمتى إعادة الكتابة الكاملة تبقى مبررة رغم مخاطرها؟",
+        "إزاي تمنع تراكم ديون جديدة من غير ما تبطئ الفريق؟"
+      ],
+      "tip": "اتكلم بلغة تكلفة ومخاطرة، مش بلغة نظافة كود."
+    },
+    {
+      "id": 50,
+      "sortOrder": 50,
+      "topic": "dotnet",
+      "level": "Tech Lead",
+      "question": "إزاي تخطط لترقية مشروع من .NET قديم لنسخة أحدث وتحديث المكتبات بأمان؟",
+      "answer": "أبدأ بجرد النسخ والمكتبات والتوافق، واختبارات آلية تحمي السلوك قبل أي تغيير، ثم ترقية تدريجية على فرع مستقل بخطوات صغيرة قابلة للرجوع. أنشر لبيئة تجريبية وأراقب الأداء والأخطاء، وأتعامل مع التغييرات الكاسرة بندًا بندًا بدل قفزة عمياء للإنتاج. وبعد النجاح التحديثات الصغيرة الدورية بتمنع تراكم قفزة خطرة.",
+      "detail": "الترقية الآمنة مشروع تغيير له خطة لا ضغطة زر: أولًا جرد كامل لإصدار الإطار والمكتبات ونهايات الدعم والثغرات المعروفة، لأن البقاء على نسخة خارج الدعم مخاطرة أمنية وتشغيلية حتى لو الكود شغال. ثانيًا شبكة أمان قبل اللمس: اختبارات وحدات وتكامل تغطي المسارات الحرجة وقياسات أداء مرجعية، فمن غيرها لا تعرف هل كسرت شيئًا أم كان مكسورًا. التنفيذ تدريجي: تحديث أدوات البناء وSDK، ثم الإطار، ثم المكتبات في دفعات صغيرة منطقية، وكل دفعة بناء واختبار ومراجعة تغييرات كاسرة من ملاحظات الإصدار، بدل تحديث كل شيء دفعة واحدة فيستحيل عزل سبب الفشل. انتبه خصوصًا لتغيرات سلوكية صامتة في التسلسل والتوقيت والتشفير وEF Core وتوليد SQL، فهي أخطر من أخطاء الترجمة الظاهرة. النشر بمراحل: بيئة مطابقة للإنتاج، ثم نشر محدود أو تدريجي مع مراقبة أخطاء وزمن استجابة واستهلاك ذاكرة وخطة رجوع مجربة، وتوقيت بعيد عن ذروة العمل. وبعد النجاح حوّل الترقية لعادة: تحديثات صغيرة دورية وفحص ثغرات آلي وميزانية صيانة، حتى لا تتراكم قفزة مرعبة كل ثلاث سنوات. إقناع الإدارة يكون بمخاطرة الدعم والأمن وتكلفة التأجيل المتزايدة، لا بحماس أحدث نسخة.",
+      "example": "سيناريو: ترقية API من .NET 6 إلى 8 على فرع مستقل: تحديث SDK والحزم دفعة دفعة، تشغيل اختبارات التكامل، مقارنة خطط SQL لاستعلامات EF، نشر تجريبي أسبوعًا بمراقبة، ثم إنتاج بخطة رجوع جاهزة.",
+      "followUps": [
+        "إيه أخطر التغييرات الكاسرة الصامتة في ترقيات EF Core؟",
+        "إزاي تقنع الإدارة بوقت ترقية لا تضيف ميزة ظاهرة؟"
+      ],
+      "tip": "اذكر الاختبارات قبل الترقية وخطة الرجوع، دي علامة قيادة لا تنفيذ بس."
+    },
+    {
+      "id": 51,
+      "sortOrder": 51,
+      "topic": "angular",
+      "level": "Fresh",
+      "question": "إيه الفرق بين == و=== في JavaScript وTypeScript؟",
+      "answer": "الـ === بيقارن القيمة والنوع من غير تحويل، فـ 1 === '1' نتيجتها false. الـ == بيحوّل الأنواع قبل المقارنة، فـ 1 == '1' نتيجتها true وده بيفتح باب مفاجآت. القاعدة العملية: استخدم === و!== دايمًا، والاستثناء المشهور الوحيد x == null لو عايز تختبر null وundefined مع بعض بقصد واضح.",
+      "detail": "الفرق الجوهري مش في الشكل لكن في التحويل الضمني Type Coercion. لما تستخدم == المتصفح بيطبق قواعد تحويل معقدة: النص يتحول لرقم، وBoolean يتحول لرقم، وكائنات تتحول لقيم بدائية، فتظهر نتائج غريبة زي '' == 0 و'0' == false و[] == false كلها true. أما === فبيسأل سؤالًا واحدًا واضحًا: هل النوع والقيمة متطابقين؟ لو النوع مختلف النتيجة false فورًا من غير تخمين. في TypeScript الموضوع أهم لأن الأنواع بتختفي وقت التشغيل Runtime، فالمقارنة الصارمة هي خط دفاعك الفعلي ضد بيانات جاية من API بشكل مختلف عن المتوقع، زي Id جاي كنص بدل رقم. كمان المقارنة الصارمة أسرع في القراءة لأن اللي يراجع الكود مش محتاج يحفظ قواعد التحويل. الاستثناء الوحيد المقبول عند فرق كتير هو x == null لأنها بتغطي null وundefined في فحص واحد مقصود، لكن حتى دي لازم تبقى اتفاق فريق موثق في قواعد Lint، وإلا الأوضح تكتب الفحصين صراحة. وانتبه إن NaN لا يساوي نفسه حتى بـ ===، وفحصه الصح Number.isNaN. ولو بتقارن كائنات أو Arrays فالمقارنة بتكون بالمرجع Reference مش بالمحتوى، فكائنان بنفس البيانات مش متساويين. خلاصة الانترفيو: اذكر التحويل، واذكر مثال مفاجئ، واذكر قاعدتك العملية والاستثناء الواعي، ده بيبين فهم مش حفظ.",
+      "example": "const idFromApi = '5';\nconsole.log(idFromApi == 5);  // true  (تحويل ضمني)\nconsole.log(idFromApi === 5); // false (النوع مختلف)\nconst user = null;\nconsole.log(user == null);    // true وتغطي undefined كمان",
+      "followUps": [
+        "ليه NaN === NaN نتيجتها false وإزاي تفحصه صح؟",
+        "إزاي تقارن كائنين أو مصفوفتين بالمحتوى مش بالمرجع؟"
+      ],
+      "tip": "قول القاعدة والاستثناء الوحيد x == null، ده بيبين إنك فاهم مش حافظ ممنوعات."
+    },
+    {
+      "id": 52,
+      "sortOrder": 52,
+      "topic": "angular",
+      "level": "Fresh",
+      "question": "إيه الفرق بين let وconst وvar في تعريف المتغيرات؟",
+      "answer": "الـ const لمرجع ثابت لا يعاد إسناده، والـ let لقيمة هتتغير، والاتنين نطاقهم Block Scope داخل القوسين. الـ var قديم ونطاقه Function Scope وبيتسرب بره البلوك وبيتعرض للـ Hoisting بسلوك مربك. القاعدة: const افتراضيًا، وlet عند الحاجة للتغيير، وvar ما تستخدمهاش في كود جديد.",
+      "detail": "الفرق الأول هو النطاق Scope: let وconst يعيشان داخل البلوك {} اللي اتعرفا فيه، زي جسم if أو حلقة for، فلا يتسربان لباقي الدالة. أما var فنطاقه الدالة كلها، فمتغير معرف داخل if يفضل ظاهرًا بعدها، وده مصدر أخطاء صامتة خصوصًا في الحلقات مع الدوال المؤجلة. الفرق الثاني هو إعادة الإسناد: const يمنع إعادة ربط الاسم بقيمة جديدة، لكنه لا يجمد محتوى الكائن أو المصفوفة، فتقدر تعدل خصائص كائن const أو تضيف عناصر لمصفوفة const، ولو عايز تجميدًا فعليًا تستخدم Object.freeze أو أنواع Readonly في TypeScript. الفرق الثالث هو الرفع Hoisting والمنطقة الميتة Temporal Dead Zone: تعريفات var ترتفع وتأخذ undefined قبل سطرها، بينما let وconst لا يمكن الوصول لهما قبل التعريف ويرميان خطأ واضحًا، وهو سلوك أسلم لأنه يكشف الخطأ بدري. عمليًا في Angular وTypeScript أغلب المتغيرات const لأن إعادة الإسناد نادرة، وده بيخلي تدفق البيانات أوضح ويساعد المراجع يثق إن المرجع ثابت. استخدم let لعدادات الحلقات والقيم المتراكمة وحالات بتتبدل فعلًا. ولو شفت var في كود قديم افهمه لكن لا تنسخه، وقواعد Lint الحديثة بتمنعه أصلًا.",
+      "example": "const lessons = ['Angular'];\nlessons.push('SQL');        // مسموح: تعديل محتوى\n// lessons = [];            // خطأ: إعادة إسناد const\nlet total = 0;\ntotal += 10;                // let لأنه هيتغير\nif (true) { var leaked = 1; }\nconsole.log(leaked);        // 1: var تسرب بره البلوك",
+      "followUps": [
+        "هل const بيخلي الكائن Immutable فعلًا؟ وإزاي تجمده؟",
+        "يعني إيه Temporal Dead Zone وليه مفيدة؟"
+      ],
+      "tip": "ابدأ بقاعدتك العملية: const أولًا، وlet عند الحاجة، وvar ممنوعة في الكود الجديد."
+    },
+    {
+      "id": 53,
+      "sortOrder": 53,
+      "topic": "angular",
+      "level": "Fresh",
+      "question": "إيه الفرق بين HTML وCSS وJavaScript في صفحة الويب؟",
+      "answer": "الـ HTML بيبني هيكل الصفحة ومحتواها ومعناها، والـ CSS بيتحكم في الشكل والتخطيط والألوان والاستجابة للشاشات، والـ JavaScript بيضيف السلوك والتفاعل وجلب البيانات وتحديث الواجهة. في Angular التلاتة بيجتمعوا داخل Component: قالب HTML وملف أنماط وكود TypeScript يتحول لـ JavaScript.",
+      "detail": "تشبيه البيت مفيد لو فهمته بعمق: HTML هو الهيكل والجدران وتقسيم الغرف، وCSS هو الدهان والأثاث والإضاءة، وJavaScript هو الكهرباء والأجهزة اللي بتتحرك وتستجيب. لكن الفرق الأهم مهنيًا هو فصل المسؤوليات: HTML الجيد يستخدم عناصر دلالية Semantic زي header وnav وmain وbutton لأنها بتفيد قارئات الشاشة ومحركات البحث وسهولة الصيانة، مش مجرد div في كل حتة. CSS مسؤول عن التخطيط بـ Flexbox وGrid، والمسافات، والألوان، وحالات hover وfocus، والتجاوب مع مقاسات الشاشات بـ Media Queries، ولو خلطته بمنطق التطبيق بيصعب تتبع الشكل. JavaScript مسؤول عن الحالة والمنطق: الاستماع للأحداث، والتحقق من المدخلات، ونداء API، وتحديث DOM. في Angular الصورة بتتطور: بدل ما تعدل DOM يدويًا، بتوصف القالب وتربطه بالبيانات وAngular يحدث العرض، وTypeScript بيضيف أنواعًا فوق JavaScript ثم يتحول له وقت البناء. الفصل ده بيخلي الخطأ أسهل في التحديد: محتوى ناقص يبقى HTML أو بيانات، شكل مكسور يبقى CSS، سلوك غلط يبقى JavaScript. وكمبتدئ أهم مهارة إنك تعرف أي طبقة تصلح فيها المشكلة بدل تجربة عشوائية في التلاتة.",
+      "example": "<!-- HTML: هيكل ومعنى -->\n<button class=\"save-btn\" (click)=\"save()\">حفظ</button>\n/* CSS: شكل */\n.save-btn { background: #2563eb; color: #fff; }\n// TypeScript: سلوك\nsave() { this.api.save(this.form.value).subscribe(); }",
+      "followUps": [
+        "ليه نستخدم button بدل div قابلة للنقر؟",
+        "إزاي Angular بيغير طريقة شغل JavaScript مع الـ DOM؟"
+      ],
+      "tip": "استخدم تشبيه البيت بسرعة وبعدين اذكر فصل المسؤوليات ومثال Component في Angular."
+    },
+    {
+      "id": 54,
+      "sortOrder": 54,
+      "topic": "angular",
+      "level": "Fresh",
+      "question": "إيه الفرق بين Array وObject وإمتى تستخدم كل واحد؟",
+      "answer": "الـ Array قائمة مرتبة بعناصر توصلها برقم Index، مناسبة لمجموعة عناصر من نفس النوع زي قائمة دروس. الـ Object مجموعة خصائص بأسماء Keys، مناسب لوصف كيان واحد زي مستخدم له اسم وبريد. لو بتسأل بترتيب وعدد يبقى Array، ولو بتسأل باسم خاصية يبقى Object.",
+      "detail": "الفرق الأساسي في طريقة الوصول والنية: Array مصمم للتكرار والترتيب، فعنده length وطرق زي map وfilter وfind وreduce، والعنصر معروف بمكانه. Object مصمم للوصف، فكل قيمة مربوطة باسم مفهوم زي user.email، والترتيب مش هو المعنى. في بيانات API الحقيقية الاتنين بيتداخلوا: مصفوفة كائنات، كل كائن درس وله خصائص، وده شكل أغلب قوائم Angular. أخطاء شائعة: استخدام Object لتخزين قائمة مرتبة فتضيع أدوات المصفوفات ويصعب الفرز والفلترة، أو استخدام Array بخصائص مسماة فيبقى الكود غامضًا. وانتبه إن الاتنين Reference Types، فإسنادهما ينسخ المرجع لا المحتوى، وتعديل نسخة بيأثر في الأصل، وعشان كده في Angular بنفضل إنشاء مصفوفة أو كائن جديد عند التحديث خصوصًا مع OnPush وSignals عشان التغيير يتلاحظ. للنسخ السطحي تستخدم Spread مثل [...list] و{...user}، لكن النسخ العميق للمتداخل يحتاج حذرًا. في TypeScript بنعرف شكل الكائن بـ Interface أو Type، والمصفوفة بنوع عناصرها Lesson[]، فالمترجم يمنع خلط الأشكال. ولو محتاج بحثًا سريعًا بمفتاح فريد داخل قائمة كبيرة، ممكن تحول المصفوفة لـ Map أو Record، وده قرار أداء ووضوح مش مجرد شكل بيانات.",
+      "example": "interface Lesson { id: number; title: string; }\nconst lessons: Lesson[] = [{ id: 1, title: 'Signals' }]; // Array: قائمة\nconst user = { name: 'Ahmed', email: 'a@mail.com' };    // Object: كيان\nconst titles = lessons.map(l => l.title);\nconsole.log(user.email);",
+      "followUps": [
+        "إزاي تنسخ Array أو Object من غير ما تعدل الأصل؟",
+        "إمتى تستخدم Map بدل Array للبحث بمفتاح؟"
+      ],
+      "tip": "اختصرها بسؤال: وصول بالترتيب ولا باسم خاصية؟ وبعدين اذكر مصفوفة الكائنات كمثال API."
+    },
+    {
+      "id": 55,
+      "sortOrder": 55,
+      "topic": "angular",
+      "level": "Junior",
+      "question": "إيه الفرق بين Component وService في Angular؟",
+      "answer": "الـ Component مسؤول عن العرض والتفاعل في جزء من الواجهة، والـ Service مسؤول عن منطق وبيانات مشتركة زي نداء API أو حالة عامة. فصلهم بيخلي الـ Component خفيف وقابل لإعادة الاستخدام والـ Service قابل للاختبار والمشاركة بين صفحات. الـ Component يسأل والـ Service ينفذ، والعرض لا يعرف تفاصيل الشبكة.",
+      "detail": "الـ Component وحدة واجهة: له قالب و أنماط وحالة عرض محلية زي تبويب مفتوح أو نص بحث، وبيستقبل مدخلات ويطلق أحداثًا. الـ Service كلاس عادي غالبًا مزود بـ Injectable، مسؤول عن شغل لا يخص شكل الشاشة: نداءات HTTP، تحويل البيانات، تخزين مؤقت، حالة مشتركة، أو قواعد عمل يعاد استخدامها. الفصل ده مش شكلي؛ لو الـ Component بينادي HttpClient مباشرة ويعالج الأخطاء ويحسب ويعرض، أي تغيير في API بيكسر الواجهة واختباره بيبقى صعبًا لأنه مربوط بالعرض. أما لو المنطق في Service، تقدر تختبره لوحده بـ Mock للـ HTTP، وتعيد استخدامه في صفحة تانية أو تطبيق Ionic بنفس المنطق. نطاق الـ Service بيتحدد بمكان توفيره: providedIn root يعني نسخة واحدة للتطبيق كله Singleton مناسبة لحالة الجلسة، وتوفيره في Component أو Route يعني نسخة محلية تنتهي معاه ومناسبة لحالة Feature. الغلطة المقابلة هي Service ضخم بيعمل كل حاجة، أو Component فاضي تمامًا بينقل كل سطر لخدمة حتى منطق العرض البسيط. التوازن: العرض والتفاعل اللحظي في Component، والبيانات والقواعد المشتركة في Service، والتواصل بين المكونات الأب والابن بـ Input وOutput لا بخدمة عالمية لكل حاجة.",
+      "example": "@Injectable({ providedIn: 'root' })\nexport class LessonService {\n  private http = inject(HttpClient);\n  getLessons() { return this.http.get<Lesson[]>('/api/lessons'); }\n}\n// Component: يعرض بس\nlessons = toSignal(this.lessonService.getLessons(), { initialValue: [] });",
+      "followUps": [
+        "إمتى توفر Service في root وإمتى في Component أو Route؟",
+        "إزاي تختبر Service بينادي API من غير شبكة حقيقية؟"
+      ],
+      "tip": "مثال: LessonService بيجلب البيانات وLessonsPage بيعرضها."
+    },
+    {
+      "id": 56,
+      "sortOrder": 56,
+      "topic": "angular",
+      "level": "Junior",
+      "question": "يعني إيه Data Binding وأنواعه؟",
+      "answer": "ربط بيانات الـ Component بالواجهة: Interpolation لعرض قيمة، Property Binding لتمرير قيمة لخاصية عنصر، Event Binding لسماع حدث زي click، وTwo-Way Binding للربط في الاتجاهين وغالبًا مع الفورمات. فهم الاتجاه بيمنع أخطاء كتير في تحديث الواجهة، وفي Angular الحديث Signals بتخلي التحديث أدق وأوضح.",
+      "detail": "الـ Data Binding هو العقد بين حالة الـ Component والقالب، واتجاه التدفق هو مفتاح الفهم. Interpolation بصيغة الأقواس المزدوجة يعرض قيمة كنص، وهو مناسب للعناوين لكنه يحول كل حاجة لنص. Property Binding بالأقواس المربعة يمرر قيمة حقيقية لخاصية عنصر أو مدخل Component، زي تعطيل زر أو تمرير كائن درس، وهو اتجاه واحد من الكود للواجهة. Event Binding بالأقواس العادية يسمع حدثًا من الواجهة للكود زي click أو input، ومعه بيانات الحدث. Two-Way Binding بصيغة banana in a box يجمع الاتجاهين ويناسب حقول إدخال بسيطة مع ngModel، لكنه في النماذج المعقدة يخفي من غيّر القيمة وإمتى، وعشان كده Reactive Forms أوضح. فرق مهم يتلخبط فيه ناس: ربط خاصية DOM غير ربط Attribute في HTML؛ الخاصية هي الحالة الحية للعنصر، والسمة هي القيمة المكتوبة في الترميز، وAngular افتراضيًا يربط الخاصية. كمان ربط Class وStyle له صيغ مخصصة أوضح من بناء نصوص. مع Signals بقى قراءة القيمة في القالب بتسجل اعتمادًا، فعند تغيرها يتحدث الجزء المتأثر بدقة، لكن المبدأ نفسه: مصدر واحد للحقيقة واتجاه واضح. لو الواجهة لا تتحدث، اسأل: هل القيمة تغيرت فعلًا؟ هل المرجع نفسه؟ وهل الربط في الاتجاه الصح؟",
+      "example": "<h2>{{ lesson.title }}</h2>              <!-- Interpolation -->\n<button [disabled]=\"saving()\">حفظ</button> <!-- Property -->\n<button (click)=\"save()\">حفظ</button>      <!-- Event -->\n<input [(ngModel)]=\"name\" />              <!-- Two-Way -->",
+      "followUps": [
+        "إيه الفرق بين Property Binding وAttribute Binding؟",
+        "إمتى Two-Way Binding يبقى اختيار غلط؟"
+      ],
+      "tip": "اذكر مثال لكل نوع بسرعة."
+    },
+    {
+      "id": 57,
+      "sortOrder": 57,
+      "topic": "angular",
+      "level": "Junior",
+      "question": "إيه فايدة track في @for؟",
+      "answer": "بتدي كل عنصر هوية ثابتة بمفتاح زي Id، فـ Angular يعيد استخدام عناصر DOM اللي متغيرتش بدل ما يدمر ويبني القائمة كلها عند أي تحديث. من غيرها الأداء بيقع والقوائم الكبيرة ممكن تجمد الصفحة خصوصًا مع إعادة بناء Arrays كل دورة. المفتاح لازم يبقى فريدًا وثابتًا لكل عنصر.",
+      "detail": "لما القائمة تتغير، Angular محتاج يعرف أي عنصر DOM يقابل أي بيانات عشان يقرر يعيد استخدامه ولا يحذفه ولا ينشئ جديدًا. من غير هوية ثابتة، أي مصفوفة جديدة حتى بنفس العناصر ممكن تخليه يعاملها كعناصر مختلفة فيعيد بناء العرض، فتضيع حالة داخلية زي تركيز حقل إدخال أو موضع تمرير أو حالة Component ابن، ويزيد شغل المتصفح في الرسم والتخطيط. track بيحل ده بمفتاح ثابت وفريد، غالبًا Id جاي من الداتابيز، فلو ترتيب العناصر اتغير بينقل العناصر الموجودة بدل إعادة خلقها، ولو عنصر واحد اتعدل يحدثه وحده. في صيغة @for الحديثة track إلزامي أصلًا، وده قرار مقصود من Angular عشان الأداء ما يبقاش اختياريًا منسيًا، بينما في *ngFor القديمة كانت trackBy اختيارية وكتير بينسوها. اختيار المفتاح مهم: Index اختيار ضعيف لو العناصر بتتحذف أو تترتب لأنه بيربط الهوية بالمكان لا بالعنصر، فتظهر بيانات في مكان غلط أو حالة ملخبطة. ولو مفيش Id طبيعي، اصنع مفتاحًا ثابتًا عند إنشاء العنصر ولا تولده عشوائيًا كل عرض. ولاحظ إن track لا يصلح مشكلة إعادة بناء المصفوفة في Getter كل دورة فحص؛ لازم كمان تخزن القائمة أو تستخدم computed، لأن الهوية الصح مع مصدر بيانات مهتز لسه هتكلفك. الأداء الجيد = مصدر مستقر زائد هوية ثابتة زائد OnPush أو Signals.",
+      "example": "@for (lesson of lessons(); track lesson.id) {\n  <app-lesson-card [lesson]=\"lesson\" />\n} @empty {\n  <p>لا توجد دروس بعد</p>\n}",
+      "followUps": [
+        "ليه track بالـ index اختيار ضعيف مع الحذف وإعادة الترتيب؟",
+        "إيه الفرق بين track في @for وtrackBy في *ngFor؟"
+      ],
+      "tip": "اربطها بتجربة قائمة كبيرة بطيئة وحلها."
+    },
+    {
+      "id": 58,
+      "sortOrder": 58,
+      "topic": "angular",
+      "level": "Junior",
+      "question": "إيه الفرق بين @if و[hidden] وإمتى تستخدم كل واحد؟",
+      "answer": "الـ @if بيضيف العنصر للـ DOM أو يشيله تمامًا حسب الشرط، فالـ Component اللي جواه بيتنشأ ويتدمر مع كل تبديل. الـ [hidden] بيخلي العنصر موجودًا دايمًا وبيخفيه بصريًا بس، فحالته بتفضل عايشة. استخدم @if لما المحتوى مش مفروض يوجد أو مكلف، وhidden لما التبديل سريع والحالة لازم تفضل.",
+      "detail": "الفرق مش شكلي، الفرق في دورة الحياة والتكلفة والأمان. مع @if، وهي الصيغة الحديثة البديلة عن *ngIf، الشرط الغلط معناه العنصر ومكوناته الفرعية مش موجودين في DOM، فاشتراكاتهم وتنظيفهم بيحصل، وبيانات حساسة مش معروضة ولا موجودة في الصفحة، لكن كل ظهور جديد بيعيد الإنشاء والتهيئة ونداءات محتملة. مع [hidden] العنصر بيتبني مرة واحدة ويعيش، والإخفاء مجرد خاصية تنسيق، فالتبديل فوري وحالة فورم أو تمرير أو فيديو بتفضل، لكنك دافع تكلفة إنشاء وعرض عناصر يمكن المستخدم لا يراها أبدًا، ومحتوى مخفي لسه موجود في DOM ممكن يظهر في فحص الصفحة، فلا تستخدمه لإخفاء صلاحيات أو بيانات سرية؛ الحماية الحقيقية في الباك وعدم إرسال البيانات أصلًا. كمان انتبه لتعارض CSS: لو عنصر له display مضبوطة بقاعدة أقوى، ممكن [hidden] لا يخفيه فعليًا، وساعتها تحتاج قاعدة صريحة. أمثلة عملية: تبويبات بتتنقل بينها بسرعة وحالتها مهمة تناسب hidden أو إبقاء المكونات، بينما قسم أدمن أو رسالة خطأ أو محتوى ثقيل نادر الظهور يناسبه @if. وفيه بديل ثالث للتبديلات المتكررة المعقدة وهو إبقاء Component وإيقاف نشاطه منطقيًا. اسأل نفسك: هل العنصر مفروض يوجد؟ هل إعادة إنشائه مكلفة؟ هل حالته لازم تعيش؟ إجاباتك تختار الأداة.",
+      "example": "@if (isAdmin()) {\n  <app-admin-panel />   <!-- مش موجود أصلًا لغير الأدمن -->\n}\n<section [hidden]=\"tab() !== 'lessons'\">\n  <app-lessons />       <!-- عايش وحالته محفوظة -->\n</section>",
+      "followUps": [
+        "ليه [hidden] مش وسيلة حماية لبيانات الأدمن؟",
+        "إيه الفرق بين @if و*ngIf القديمة من ناحية الكتابة والأداء؟"
+      ],
+      "tip": "لخصها بجملة: @if وجود وعدم، وhidden ظهور واختفاء مع بقاء الحالة."
+    },
+    {
+      "id": 59,
+      "sortOrder": 59,
+      "topic": "angular",
+      "level": "Mid",
+      "question": "Signals مقابل RxJS: تستخدم كل واحد إمتى؟",
+      "answer": "Signals للحالة المحلية والقيم المشتقة بـ computed، بسيطة ومتزامنة وAngular بيحدث المتأثر بس. RxJS للتدفقات الزمنية: HTTP وأحداث وبحث بـ debounce وswitchMap وWebSocket. الخلط الصح: HTTP بـ Observable والنتيجة تخزن في Signal للعرض، أو تحويل بينهما بـ toSignal وtoObservable عند الحاجة.",
+      "detail": "المقارنة الصح مش مين يكسب، لكن طبيعة البيانات إيه. Signal قيمة حالية لها قراءة متزامنة: تقرأها الآن فتحصل على آخر قيمة، وcomputed يشتق منها قيمًا تتحدث تلقائيًا، وeffect ينفذ أثرًا جانبيًا عند التغير بحذر. ده مثالي لحالة واجهة: تبويب مختار، قائمة مفلترة، مجموع محسوب، حالة تحميل. RxJS Observable تدفق أحداث عبر الزمن: قيم متتابعة، أخطاء، اكتمال، وإلغاء، مع مشغلات قوية زي debounceTime لتأخير البحث، وdistinctUntilChanged لمنع التكرار، وswitchMap لإلغاء طلب بحث قديم عند وصول جديد، وretry وcatchError لمعالجة الشبكة. دي حاجات Signal وحده لا يعبر عنها ببساطة. في Angular الحديث الجسر جاهز: toSignal يحول Observable لحالة عرض، وtoObservable يحول Signal لتدفق لو محتاج مشغلات زمنية. أخطاء شائعة: تحويل كل حاجة لـ Signals وفقدان إلغاء الطلبات فتظهر نتائج بحث قديمة، أو استخدام BehaviorSubject لحالة محلية بسيطة فتزيد إدارة الاشتراكات وخطر تسرب الذاكرة. وكمان effect مش مكان لاشتقاق حالة؛ الاشتقاق مكانه computed، وeffect للأثار الخارجية زي التسجيل أو التخزين. القاعدة: حالة تُقرأ يبقى Signal، وأحداث تُدار عبر الزمن يبقى RxJS، والحدود بينهما صريحة بالتحويلات.",
+      "example": "query = signal('');\nresults = toSignal(\n  toObservable(this.query).pipe(\n    debounceTime(300), distinctUntilChanged(),\n    switchMap(q => this.api.search(q)) // يلغي الطلب القديم\n  ), { initialValue: [] });",
+      "followUps": [
+        "ليه switchMap مهم في البحث وإيه بدائله mergeMap وconcatMap؟",
+        "إمتى effect يبقى غلطة وإيه البديل بـ computed؟"
+      ],
+      "tip": "اذكر switchMap في البحث كمثال RxJS لا يعوضه Signal."
+    },
+    {
+      "id": 60,
+      "sortOrder": 60,
+      "topic": "angular",
+      "level": "Mid",
+      "question": "إزاي تدير التوكن وتجديد الجلسة في Angular بأمان؟",
+      "answer": "Access Token قصير في الذاكرة، Refresh في HttpOnly Cookie، وInterceptor يضيف الهيدر ويتعامل مع 401 بتجديد مرة واحدة وإعادة الطلب الأصلي، والطلبات المتوازية تستنى نفس التجديد. مفيش توكن طويل في localStorage، والـ Guard للتجربة والحماية الحقيقية في الباك. وعند فشل التجديد تسجيل خروج وتنظيف حالة.",
+      "detail": "نقطة البداية إن أي حاجة في JavaScript قابلة للقراءة لو حصل XSS، فتخزين Refresh Token طويل العمر في localStorage بيحوله لهدف سرقة يعيش أسابيع. التصميم الأسلم: Access Token قصير العمر في ذاكرة التطبيق فقط يختفي مع تحديث الصفحة، وRefresh Token دوّار في Cookie بخصائص HttpOnly فلا يقرأه JavaScript، وSecure فلا يسافر إلا HTTPS، وSameSite مناسبة لتقليل CSRF مع إعدادات CORS صحيحة. الـ Interceptor هو المكان المركزي: يضيف Authorization لطلبات API المعروفة فقط لا لكل طلب خارجي، وعند 401 يحاول التجديد مرة واحدة ثم يعيد الطلب الأصلي. التحدي الحقيقي هو التزامن: خمسة طلبات تفشل معًا فلا يجب أن تطلق خمسة تجديدات تتصارع وتلغي بعضها بسبب Rotation، فتشارك كلها نفس عملية التجديد الجارية وتستنى نتيجتها. ولازم تمنع حلقة لا نهائية: طلب التجديد نفسه لو فشل لا يعاد تجديده، بل تسجيل خروج وتوجيه للدخول مع حفظ وجهة الرجوع. الـ Route Guard بيحسن التجربة ويمنع عرض صفحة محمية، لكنه مش حماية لأن الكود عند المستخدم؛ الحماية الحقيقية فحص التوكن والصلاحيات وملكية السجل في الباك لكل طلب. واذكر تسجيل الخروج: إبطال Refresh في السيرفر ومسح الحالة المحلية، لا مجرد حذف توكن من الواجهة.",
+      "example": "export const authInterceptor: HttpInterceptorFn = (req, next) => {\n  const token = auth.accessToken();\n  const authed = token ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req;\n  return next(authed).pipe(catchError(err =>\n    err.status === 401 ? auth.refreshOnce().pipe(switchMap(() => next(authed))) : throwError(() => err)));\n};",
+      "followUps": [
+        "إزاي تمنع خمسة طلبات متوازية من إطلاق خمسة تجديدات؟",
+        "ليه HttpOnly Cookie محتاجة تفكير في CSRF وSameSite؟"
+      ],
+      "tip": "اذكر سباق التجديدات المتوازية وحله."
+    },
+    {
+      "id": 61,
+      "sortOrder": 61,
+      "topic": "angular",
+      "level": "Mid",
+      "question": "إيه الفرق بين Reactive Forms وTemplate-driven Forms وإمتى تستخدم كل واحد؟",
+      "answer": "الـ Reactive Forms بتعرف نموذج الفورم والتحقق في كود TypeScript بـ FormGroup وFormControl، فهي صريحة وقابلة للاختبار ومناسبة للفورمات المعقدة والديناميكية. الـ Template-driven بتعرف أغلبها في القالب بـ ngModel، أسرع لفورم بسيط صغير. لو فيه تحقق متقاطع أو حقول ديناميكية أو اختبارات مهمة، Reactive هو الاختيار.",
+      "detail": "الفرق الجوهري مكان مصدر الحقيقة: في Reactive النموذج كائن صريح في الكود له قيمة وحالة صلاحية ولمس وتعديل، وتقدر تبنيه وتغيره وتختبره من غير ما ترندر الواجهة، وتضيف حقولًا ديناميكية بـ FormArray، وتكتب Validators مخصصة ومتقاطعة زي تطابق كلمتي السر أو تاريخ نهاية بعد بداية، وتتابع التغيرات بـ valueChanges مع debounce لبحث أو حفظ تلقائي. في Template-driven النموذج بيتبني ضمنيًا من القالب وتوجيهات ngModel، فالكود أقل لفورم دخول بسيط، لكن المنطق بيتوزع في HTML ويصعب اختباره وتتبع حالته وإعادة استخدامه، والتحقق المعقد بيبقى ملتويًا. المقابل إن Reactive أطول كتابة في البداية، وتحتاج انضباطًا في ربط رسائل الأخطاء وحالات touched وdirty عشان ما تظهرش أخطاء قبل ما المستخدم يلمس الحقل. كمان النوع مهم: Typed Forms في Angular الحديث بتدي أنواعًا للحقول فتقل أخطاء أسماء الخصائص. قرار عملي: فورم بحث أو دخول بسيط جدًا ممكن Template-driven، وأي فورم عمل حقيقي فيه قواعد وخطوات وحقول مشروطة يبقى Reactive. واذكر إن التحقق في الواجهة لتجربة المستخدم فقط، والباك لازم يعيد التحقق دايمًا لأن الطلب ممكن يتبعت من غير واجهتك أصلًا.",
+      "example": "form = new FormGroup({\n  email: new FormControl('', { validators: [Validators.required, Validators.email], nonNullable: true }),\n  password: new FormControl('', { validators: [Validators.required, Validators.minLength(8)], nonNullable: true })\n});\n// في القالب: [formGroup]=\"form\" وformControlName=\"email\"",
+      "followUps": [
+        "إزاي تكتب Validator متقاطع لتطابق كلمتي السر؟",
+        "إمتى تظهر رسالة الخطأ: touched ولا dirty ولا بعد الإرسال؟"
+      ],
+      "tip": "اربط اختيارك بتعقيد الفورم وقابلية الاختبار، مش بالعادة."
+    },
+    {
+      "id": 62,
+      "sortOrder": 62,
+      "topic": "angular",
+      "level": "Mid",
+      "question": "إيه الفرق بين Route Guard وHTTP Interceptor وResolver؟",
+      "answer": "الـ Guard بيقرر هل المستخدم يدخل مسارًا أصلًا قبل فتحه، والـ Interceptor بيعدل كل طلبات واستجابات HTTP مركزيًا زي إضافة التوكن ومعالجة 401، والـ Resolver بيجلب بيانات المسار قبل عرضه. التلاتة بيشتغلوا في لحظات مختلفة: تنقل، شبكة، تجهيز بيانات، ولا واحد فيهم بديل عن حماية الباك.",
+      "detail": "الخلط بين التلاتة شائع لأنهم كلهم كود وسيط، لكن سؤال كل واحد مختلف. Guard يسأل: هل التنقل ده مسموح؟ أنواعه CanActivate لحماية مسار، وCanDeactivate لتحذير المستخدم قبل ترك فورم غير محفوظ، وCanMatch لمنع مطابقة مسار أصلًا حتى لا يحمل كوده. نتيجته سماح أو منع أو إعادة توجيه، وهو تجربة استخدام وتنظيم، لا أمان حقيقي لأن كود الفرونت عند المستخدم والبيانات لازم يحميها الباك. Interceptor يسأل: إزاي كل طلب شبكة يطلع ويرجع؟ يضيف Authorization وheaders، يقيس الزمن، يعالج 401 بالتجديد، ويوحد رسائل الأخطاء، لكنه لا يقرر دخول صفحة ولا يجب أن يبتلع أخطاء بصمت. Resolver يسأل: إيه البيانات اللازمة قبل ما الصفحة تظهر؟ يجلب درسًا بالـ Id قبل التفعيل فيصل الـ Component ببيانات جاهزة، لكن عيبه إن التنقل ينتظر الشبكة فيبدو التطبيق متجمدًا لو بطيئة، وعشان كده فرق كتير تفضل الدخول فورًا مع هيكل تحميل Skeleton وجلب داخل الصفحة بـ Signals. اختر حسب المشكلة: منع دخول يبقى Guard، سياسة شبكة موحدة يبقى Interceptor، بيانات شرطية قبل العرض يبقى Resolver بحذر. واذكر الصيغ الحديثة الدالية Functional Guards وInterceptors في Angular 17+ بدل كلاسات قديمة.",
+      "example": "export const authGuard: CanActivateFn = () =>\n  inject(AuthService).isLoggedIn() || inject(Router).createUrlTree(['/login']);\n// المسارات:\n{ path: 'admin', canActivate: [authGuard], loadComponent: () => import('./admin.page').then(m => m.AdminPage) }",
+      "followUps": [
+        "ليه Guard مش حماية أمنية كافية لوحده؟",
+        "إمتى Resolver يضر تجربة المستخدم وإيه بديله؟"
+      ],
+      "tip": "لخص كل واحد بسؤاله: دخول؟ شبكة؟ بيانات قبل العرض؟"
+    },
+    {
+      "id": 63,
+      "sortOrder": 63,
+      "topic": "angular",
+      "level": "Senior",
+      "question": "تطبيق Angular بقى بطيء، خطتك للتحسين؟",
+      "answer": "أقيس الأول: حجم الـ Bundle وLazy Loading للمسارات، ثم Change Detection وOnPush وSignals وتقليل إعادة البناء، track للقوائم، صور مضغوطة وVirtual Scroll للقوائم الطويلة، وتقليل طلبات الشبكة بالكاش والـ Pagination. كل تحسين بقياس قبل وبعد بأدوات المتصفح وLighthouse، وأبدأ بالأثر الأكبر على المستخدم لا بالأسهل تقنيًا.",
+      "detail": "البطء عرض مش تشخيص، فأول خطوة تحديد نوعه: بطء فتح أولي، ولا تجمد أثناء التفاعل، ولا بطء بيانات. للفتح الأولي أقيس Bundle بـ أدوات تحليل الحزم وLighthouse، وأراجع Lazy Loading للمسارات الثقيلة، وتأجيل كود غير لازم، وضغط الصور وأحجامها، وخطوط الويب، وPreloading مدروس للمسارات المتوقعة لا تحميل كل حاجة. لبطء التفاعل أستخدم Performance Profiler وAngular DevTools أشوف دورات Change Detection: مكونات OnPush أو Signals، قوائم بـ track، تجنب Getters وFunctions في القالب تبني Arrays أو تحسب كل دورة، وVirtual Scroll لقوائم آلاف العناصر، وتقليل DOM المعروض. لبطء البيانات أراجع عدد الطلبات وتكرارها وحجم الاستجابة، وPagination بدل جلب الكل، وكاش HTTP أو حالة، وdebounce للبحث، وإلغاء طلبات قديمة بـ switchMap. ترتيب الأولوية بالأثر: إصلاح قائمة تجمد الصفحة أهم من توفير كيلوبايتات شكلية. وكل تغيير له قياس قبل وبعد على جهاز وشبكة واقعيين لا جهاز تطوير قوي فقط، ومتابعة بعد النشر بمقاييس مستخدمين حقيقيين. الغلطة الشائعة هي تحسينات عشوائية من قائمة محفوظة من غير ما تعرف عنق الزجاجة، فتضيع وقتًا وتضيف تعقيدًا. اختم بخطة مرتبة وقياس ونتيجة متوقعة لكل خطوة.",
+      "example": "// قبل: Getter يبني مصفوفة كل دورة فحص\n// get shown() { return this.items.filter(...) }\n// بعد: قيمة مشتقة مخزنة\nshown = computed(() => this.items().filter(i => i.visible));\n// وفي القالب: @for (item of shown(); track item.id) { ... }",
+      "followUps": [
+        "إزاي تفرق بين بطء Bundle وبطء Change Detection وبطء شبكة؟",
+        "إمتى Virtual Scroll يبقى حلًا وإمتى Pagination أفضل؟"
+      ],
+      "tip": "رتب حسب الأثر واذكر قياسات حقيقية."
+    },
+    {
+      "id": 64,
+      "sortOrder": 64,
+      "topic": "angular",
+      "level": "Senior",
+      "question": "إزاي تنظم مشروع Angular كبير لفريق؟",
+      "answer": "تقسيم حسب Features لا حسب أنواع ملفات، كل Feature بمساراتها وخدماتها كسولة التحميل، Shared للمكونات المشتركة فعلًا، Core للخدمات العالمية والInterceptors، قواعد تسمية وLint ومراجعة كود، وحدود واضحة تمنع اعتماد دائري بين الأقسام. التنظيم الناجح يخلي التغيير الشائع يلمس مكانًا واحدًا.",
+      "detail": "التنظيم حسب نوع الملف، مجلد components ومجلد services عملاقين، بيبان مرتبًا في مشروع صغير وينهار لما الفريق يكبر لأن تعديل Feature واحدة يشتت المطور بين خمسة مجلدات ويخلق تعارضات دمج. التنظيم حسب Feature يجمع الصفحة ومكوناتها وخدماتها ومساراتها واختباراتها في حدود واحدة، فملكية الفريق أوضح والحذف أو النقل أسهل والتحميل الكسول طبيعي على مستوى المسار. Shared للمشترك الحقيقي فقط: أزرار وجداول وعناصر واجهة مستخدمة في أكثر من Feature بلا منطق عمل خاص، ولو دخلها كل شيء بقت مكبًا يعتمد عليه الكل. Core أو ما يعادله للعالمي فعلًا: Interceptors وخدمة جلسة وإعدادات، ويجب أن يكون صغيرًا ومستقرًا. مع Standalone Components في Angular الحديث الحدود بقت أوضح لأن كل Component يعلن اعتمادياته صراحة، والمسارات تحمل بـ loadComponent وloadChildren من غير NgModules ضخمة. لكن المجلدات وحدها لا تكفي: تحتاج قواعد اعتماد، Feature لا تستورد دواخل Feature أخرى بل واجهات عامة، وتسمية ثابتة، وLint وPrettier، ومراجعة كود، واختبارات عند الحدود. وفي المشاريع الضخمة جدًا ممكن Monorepo بمكتبات داخلية وحدود مفروضة بأدوات. المعيار العملي: مطور جديد يلاقي مكان تغيير مطلوب بسرعة، وتغيير شائع لا يكسر أقسامًا بعيدة.",
+      "example": "src/app/\n  core/        (auth, interceptors)\n  shared/      (ui: button, table, pipes)\n  features/\n    lessons/   (pages, components, services, routes)\n    admin/     (pages, components, services, routes)\n  app.routes.ts // loadChildren لكل feature",
+      "followUps": [
+        "إزاي تمنع اعتمادًا دائريًا بين Features؟",
+        "إمتى Monorepo يستاهل تعقيده وإمتى يبقى زيادة؟"
+      ],
+      "tip": "اذكر إن التنظيم بيخدم التغيير الآمن لا الشكل."
+    },
+    {
+      "id": 65,
+      "sortOrder": 65,
+      "topic": "angular",
+      "level": "Senior",
+      "question": "اشرح Change Detection وOnPush بعمق: إمتى الواجهة تتحدث وإمتى لا؟",
+      "answer": "افتراضيًا Angular بيفحص شجرة المكونات عند أحداث وطلبات ومؤقتات عبر Zone.js، ولو البيانات تغيرت يحدث DOM. مع OnPush المكون بيتفحص بس لما مدخلاته تتغير بمرجع جديد أو حدث داخله أو Signal يقرأه يتغير أو Observable مربوط بـ AsyncPipe يبعت قيمة. عشان كده تعديل كائن في مكانه مع OnPush ممكن لا يظهر.",
+      "detail": "في الوضع الافتراضي Default، أي حدث أو طلب HTTP أو مؤقت ممكن يطلق فحصًا من جذر التطبيق نزولًا في الشجرة، وAngular يقارن قيم القالب السابقة بالحالية ويحدث ما تغير في DOM. ده مريح لكنه مكلف في شجرة كبيرة لأن مكونات لا علاقة لها بالتغيير تتفحص. OnPush بيقلب الافتراض: المكون الفرعي يتخطى الفحص إلا لو تغير مرجع أحد مدخلاته، أو وقع حدث من داخله أو أبنائه، أو تغير Signal مقروء في قالبه، أو وصلت قيمة جديدة عبر AsyncPipe، أو طلبت الفحص صراحة بـ markForCheck. النتيجة أداء أفضل وسببية أوضح، لكنها تفرض انضباط عدم التعديل في المكان: لو عدلت خاصية داخل نفس الكائن وبعته بنفس المرجع، OnPush هيشوف المرجع ثابتًا ويتخطى، فتظهر الواجهة قديمة. الحل إنشاء كائن أو مصفوفة جديدة عند التغيير، وهو نمط يتماشى مع Signals لأن set وupdate بقيمة جديدة تشعر القراء. ومع Zoneless وSignals في Angular الحديث الاتجاه إن التحديث يبقى مدفوعًا بإشعارات دقيقة بدل فحص شامل بعد كل حدث. أخطاء تشخيصية: Getter في القالب يحسب كل فحص، وFunction تنادى في الربط، وقائمة بلا track. لو واجهة لا تتحدث اسأل بالترتيب: هل القيمة تغيرت؟ هل المرجع جديد؟ هل المكون OnPush؟ وهل مصدر التغيير خارج ما يعرفه Angular؟",
+      "example": "@Component({ selector: 'app-lesson', changeDetection: ChangeDetectionStrategy.OnPush, standalone: true })\nexport class LessonCard { lesson = input.required<Lesson>(); }\n// تحديث صح: مرجع جديد\nthis.lessons.update(list => list.map(l => l.id === id ? { ...l, done: true } : l));",
+      "followUps": [
+        "إيه الفرق بين markForCheck وdetectChanges وإمتى تستخدم كل واحد؟",
+        "إزاي Signals وZoneless بيغيروا قصة Change Detection؟"
+      ],
+      "tip": "اربط OnPush بقاعدة المرجع الجديد، دي النقطة اللي بتفرق الفاهم من الحافظ."
+    },
+    {
+      "id": 66,
+      "sortOrder": 66,
+      "topic": "angular",
+      "level": "Senior",
+      "question": "إدارة حالة التطبيق: Service مع Signals ولا NgRx وإمتى كل واحد؟",
+      "answer": "ابدأ بـ Service فيه Signals خاصة وقراءات عامة وطرق تعديل واضحة، ده يكفي أغلب التطبيقات بلا تعقيد. NgRx يستاهل لما الحالة معقدة ومشتركة بين أقسام كثيرة وتحتاج تتبع أحداث وEffects وDevTools وسجل تغييرات صارم. القرار حسب تعقيد الحالة وعدد من يعدلها، لا حسب حجم المشروع وحده.",
+      "detail": "أغلب حالة Angular ليست عالمية أصلًا: حالة صفحة تعيش في Component، وحالة Feature في Service محلي، وحالة جلسة ومستخدم في Service جذري، وبيانات سيرفر ممكن تدار كطلبات وكاش لا كحالة عميل منسوخة. نمط Signal Store الخفيف، سواء يدوي أو بمكتبة، يخفي Signal القابل للكتابة خلف قراءة عامة وطرق أفعال مسماة زي load وtoggle وreset، فالتعديل له أبواب معروفة والاختبار سهل والكود قليل. NgRx الكلاسيكي بـ Actions وReducers وEffects وSelectors يفرض تدفقًا أحادي الاتجاه صارمًا: كل تغيير حدث موثق، والآثار الجانبية معزولة، وDevTools تعيد تشغيل التاريخ، وده قيم في تطبيقات ضخمة فرق متعددة وحالة متشابكة وتدقيق صارم. تكلفته ملفات وطقوس كثيرة لكل تغيير بسيط ومنحنى تعلم، ولو استخدمته لحالة فورم محلية فهو تعقيد بلا عائد. وفيه حلول وسط حديثة زي NgRx SignalStore بتجمع انضباط المتجر مع بساطة Signals. أسئلة القرار: كم قسمًا يقرأ ويعدل الحالة؟ هل تحتاج تتبع من غيّر وإمتى؟ هل الآثار الجانبية متشابكة ومتسلسلة؟ هل الفريق يعرف الأداة؟ ابدأ بالأبسط اللي يحقق الانضباط، ورقِّ لما الألم يظهر في صورة أخطاء تزامن حقيقية لا توقعات. واذكر فصل حالة السيرفر عن حالة الواجهة، خلطهما مصدر تعقيد كبير.",
+      "example": "@Injectable({ providedIn: 'root' })\nexport class CartStore {\n  private itemsState = signal<CartItem[]>([]);\n  items = this.itemsState.asReadonly();\n  total = computed(() => this.items().reduce((s, i) => s + i.price, 0));\n  add(item: CartItem) { this.itemsState.update(list => [...list, item]); }\n}",
+      "followUps": [
+        "إيه الفرق بين حالة السيرفر وحالة الواجهة وليه فصلهم مهم؟",
+        "إمتى Effects في NgRx تحل مشكلة حقيقية لا تحلها Service؟"
+      ],
+      "tip": "قول إنك تبدأ بالأبسط وترقي عند ظهور ألم حقيقي، دي إجابة Senior ناضجة."
+    },
+    {
+      "id": 67,
+      "sortOrder": 67,
+      "topic": "angular",
+      "level": "Tech Lead",
+      "question": "إزاي تخطط ترقية Angular من إصدار قديم لحديث في مشروع إنتاجي من غير ما توقف الشغل؟",
+      "answer": "أبدأ بجرد الوضع: الإصدار الحالي والمكتبات والاختبارات والتغطية، وأرقّي إصدارًا رئيسيًا واحدًا في كل مرة بأداة ng update الرسمية على فرع مستقل. كل خطوة بناء واختبارات ومراجعة تغييرات كاسرة وتجربة على بيئة اختبار، ونشر تدريجي مع خطة رجوع. المكتبات المتأخرة هي الخطر الحقيقي غالبًا لا Angular نفسه.",
+      "detail": "الترقية مشروع هندسي لا أمر واحد، لأن قفز إصدارات كثيرة مرة واحدة يخلط تغييرات كاسرة ومكتبات وTypeScript وNode في مشكلة واحدة يستحيل عزلها. الخطة: تثبيت خط أساس باختبارات ناجحة وبناء معروف، ومراجعة دليل الترقية الرسمي لكل إصدار، ثم ng update إصدارًا رئيسيًا واحدًا في كل مرة لأن أدوات الترحيل التلقائي مصممة لهذا التسلسل وتعدل الكود والإعدادات. بالتوازي أجرد المكتبات الخارجية: أي مكتبة واجهة أو رسوم متوقفة عن دعم الإصدار الجديد ممكن توقف الخطة كلها، فأقرر بدري تحديثها أو استبدالها أو عزلها خلف واجهة داخلية. أشتغل على فرع قصير العمر يعاد دمجه باستمرار عشان لا يبتعد عن التطوير اليومي، وأقسم العمل: ترقية أساسية أولًا بلا تغييرات سلوكية، ثم تبني مزايا جديدة زي Standalone وSignals تدريجيًا في كود جديد أو عند لمس ملفات، لا إعادة كتابة شاملة محفوفة. التحقق يشمل اختبارات وحدة وتكامل ومسارات حرجة يدويًا أو آليًا وأداء Bundle، ونشرًا لبيئة اختبار ثم نسبة مستخدمين مع مراقبة أخطاء وخطة رجوع واضحة. وأوثق القرارات والديون المتبقية، وأضع سياسة ترقية دورية صغيرة كل إصدار أو إصدارين حتى لا تتكرر القفزة المؤلمة. التواصل مع الإدارة بلغة مخاطر وتكلفة تأجيل، لا حماس تقني فقط.",
+      "example": "سيناريو: مشروع Angular 14 بمكتبة جداول قديمة.\n1) تثبيت اختبارات وبناء حالي\n2) ng update خطوة خطوة: 15 ثم 16 ثم 17\n3) استبدال مكتبة الجداول قبل خطوة تحظرها\n4) نشر اختباري ومراقبة أخطاء وخطة رجوع",
+      "followUps": [
+        "إزاي تتعامل مع مكتبة خارجية وقفت دعمها وبتعطل الترقية؟",
+        "إزاي تقنع الإدارة بوقت ترقية لا يضيف ميزة ظاهرة؟"
+      ],
+      "tip": "اذكر إصدارًا واحدًا في كل مرة والمكتبات كخطر رئيسي وخطة الرجوع."
+    },
+    {
+      "id": 68,
+      "sortOrder": 68,
+      "topic": "angular",
+      "level": "Tech Lead",
+      "question": "إزاي تختار مكتبة UI لمشروع Angular وإيه معايير الرفض؟",
+      "answer": "أقارن بمعايير: توافق إصدار Angular واستمرارية الصيانة، إمكانية الوصول، دعم RTL والثيمات، حجم الـ Bundle وقابلية Tree Shaking، جودة التوثيق والمجتمع، والترخيص والتكلفة. وأعمل نموذجًا تجريبيًا بشاشة حقيقية معقدة قبل الالتزام. أرفض مكتبة مهجورة أو ثقيلة أو تفرض تصميمها وتكسر هويتنا أو RTL.",
+      "detail": "اختيار مكتبة UI قرار يصعب عكسه لأن مكوناتها تتسرب لكل شاشة، فالمعايير لازم تتجاوز الشكل الجميل في العرض التجريبي. أولًا الصحة: آخر إصدار وتوافقه مع Angular الحالي وخطة دعم الإصدارات القادمة ونشاط إصلاح الثغرات، لأن مكتبة مهجورة تصبح دينًا يعطل كل ترقية. ثانيًا الملاءمة: دعم RTL فعلي لو منتجك عربي، ثيمات وتخصيص من غير محاربة CSS داخلي، إمكانية وصول بكيبورد وقارئ شاشة وتركيز واضح، ومكونات معقدة تحتاجها فعلًا زي جدول بفرز وفلترة وتاريخ ورفع ملفات. ثالثًا التكلفة التقنية: حجم ما يدخل Bundle فعليًا بعد Tree Shaking، أداء قوائم كبيرة، واعتماديات متداخلة. رابعًا التكلفة البشرية والتجارية: منحنى تعلم الفريق، توثيق وأمثلة، مجتمع ودعم، ترخيص ونسخة مدفوعة وحدودها. الطريقة العملية نموذج تجريبي محدود بوقت: شاشتان حقيقيتان، واحدة بسيطة وواحدة أصعب ما عندك، بثيمك وRTL وبيانات واقعية، وقياس حجم وأداء وتجربة تطوير، ثم قرار موثق ببدائل مدروسة ومنها بناء مكونات داخلية فوق أساس خفيف. ولو اخترت، اعزلها خلف مكوناتك المشتركة في الأماكن الحرجة عشان الاستبدال مستقبلًا لا يعني لمس كل شاشة. الرفض السريع لأي مكتبة بلا صيانة أو بلا RTL أو تفرض إعادة تصميم المنتج حولها.",
+      "example": "نموذج تجريبي أسبوع: شاشة قائمة دروس بجدول وفلترة RTL\n+ فورم معقد، بثيم المنتج.\nالقياس: حجم Bundle، زمن بناء الشاشة، أخطاء وصول،\nوسهولة تخصيص الألوان والخطوط.",
+      "followUps": [
+        "إمتى تبني مكونات UI داخلية بدل مكتبة جاهزة؟",
+        "إزاي تعزل مكتبة UI عشان استبدالها بعدين يبقى ممكنًا؟"
+      ],
+      "tip": "اذكر النموذج التجريبي بشاشة حقيقية وRTL والصيانة، مش مجرد مقارنة أسماء مكتبات."
+    },
+    {
+      "id": 69,
+      "sortOrder": 69,
+      "topic": "angular",
+      "level": "Tech Lead",
+      "question": "إزاي تعمل Code Review لفرونت إند Angular وترفع جودة الفريق من غير ما تبطئ التسليم؟",
+      "answer": "أراجع حسب المخاطر: صحة المنطق وحالات الحافة، أمان وعرض بيانات، أداء قوائم وChange Detection، إمكانية وصول، واختبارات للسلوك المهم، ثم وضوح التسمية والتنظيم. أخلي الآلي للآلة بـ Lint وتنسيق واختبارات في CI، ومراجعتي البشرية للقرارات. تعليقات محددة بمثال وسبب، واتفاقات فريق موثقة تقلل النقاش المتكرر.",
+      "detail": "مراجعة الكود الجيدة نظام لا ذوق شخصي. أول طبقة آلية قبل ما توصلني: تنسيق وLint وفحص أنواع وبناء واختبارات وحدة وحدود حجم Bundle في CI، فلا أضيع وقت بشر في مسافات وفواصل. مراجعتي تركز على ما لا تراه الآلة: هل المنطق صحيح في حالات فارغة وخطأ شبكة وصلاحيات؟ هل بيانات حساسة معروضة أو مخزنة غلط؟ هل قائمة كبيرة بلا track أو Getter في قالب أو اشتراك بلا تنظيف؟ هل عنصر قابل للوصول بكيبورد وله تسمية؟ هل الاختبار يثبت سلوكًا مهمًا ولا يصور تنفيذًا هشًا؟ وحجم طلب الدمج نفسه: تغييرات صغيرة مركزة تراجع بعمق، وطلب ضخم يخلط إعادة هيكلة بميزة يرفض تقسيمه غالبًا. أسلوب التعليق يصنع الثقافة: أفرق بين مانع دمج واقتراح اختياري، وأشرح السبب وأعطي مثالًا أو بديلًا، وأسأل بدل ما أفرض لو السياق ناقص، وأثني على قرار جيد عشان المعايير تنتشر. وكل ملاحظة تتكرر ثلاث مرات تتحول لقاعدة Lint أو قالب أو توثيق فريق بدل إعادة قولها. أقيس نجاح المراجعة بزمن الدمج وعيوب ما بعد النشر ورضا الفريق، لا بعدد التعليقات. الهدف فريق يتعلم ويتحرك بسرعة آمنة، لا بوابة شخصية عند Tech Lead.",
+      "example": "تعليق مراجعة: القائمة دي ممكن توصل 500 عنصر،\nضيف track lesson.id وOnPush للمكون،\nوإلا كل تحديث بحث هيعيد بناء DOM.\nمثال في صفحة الدروس الحالية، وده مانع دمج للأداء.",
+      "followUps": [
+        "إزاي تتعامل مع طلب دمج ضخم بيخلط ميزة وإعادة هيكلة؟",
+        "إمتى تعليق المراجعة يتحول لقاعدة Lint أو توثيق؟"
+      ],
+      "tip": "فرق بين ما تؤتمته الآلة وما يراجعه الإنسان، واذكر مانع دمج مقابل اقتراح."
+    },
+    {
+      "id": 70,
+      "sortOrder": 70,
+      "topic": "angular",
+      "level": "Tech Lead",
+      "question": "إزاي تدير الديون التقنية وBundle Budget في مشروع Angular بيكبر؟",
+      "answer": "أقيس الدين بأثره: بطء فتح، أخطاء متكررة، زمن تغيير، ومخاطر ترقية، وأرتب سداده داخل خطط الميزات لا مشروعًا منفصلًا مؤجلًا دايمًا. وأضع Bundle Budget في إعدادات البناء يحذر ويمنع تجاوز حدود متفق عليها، مع Lazy Loading ومراجعة اعتماديات. كل دين له مالك وسبب وخطة وتاريخ مراجعة.",
+      "detail": "الدين التقني مش أي كود لا يعجبك، هو قرار سابق يفرض فائدة حالية: تغيير بسيط ياخد أيام، أخطاء تتكرر في منطقة، مكتبة تمنع ترقية، أو Bundle يكبر فيبطئ كل مستخدم. إدارته تبدأ بجرد مرئي مرتب بالأثر واحتمال اللمس: دين في مسار دفع أو صفحة رئيسية يسبق دينًا في أداة داخلية نادرة. ثم تخصيص نسبة ثابتة من سعة كل دورة للسداد، وربط إعادة الهيكلة بميزات تلمس نفس المنطقة عشان التكلفة تتوزع والمخاطر تختبر بسياق حقيقي، بدل مشروع تنظيف ضخم بلا عائد ظاهر يصعب تمويله. Bundle Budget هو حارس آلي: حدود حجم للملفات الأولية وكل جزء كسول في إعدادات Angular، تحذير عند الاقتراب وخطأ عند التجاوز، فأي مكتبة ثقيلة أو استيراد شامل يظهر في طلب الدمج لا بعد شكاوى المستخدمين. لكن الرقم وحده لا يكفي، لازم تحليل مكونات الحزمة دوريًا، وLazy Loading للمسارات، وTree Shaking باستيرادات محددة، وتأجيل كود لا يحتاجه الفتح الأول، ومراجعة صور وخطوط. كل بند دين يوثق بسياقه: ليه اتاخد، فائدته الحالية، خطة سداده، ومالكه، وتاريخ إعادة تقييمه، عشان لا يتحول لقائمة أمنيات. وأبلغ الإدارة بلغة أثر: زمن فتح وتحويل مستخدمين وزمن تسليم ومخاطر أمان، لا بلغة نظافة كود مجردة.",
+      "example": "// angular.json: حدود تمنع تضخم الحزمة بصمت\n\"budgets\": [\n  { \"type\": \"initial\", \"maximumWarning\": \"500kb\", \"maximumError\": \"1mb\" },\n  { \"type\": \"anyComponentStyle\", \"maximumWarning\": \"4kb\", \"maximumError\": \"8kb\" }\n]",
+      "followUps": [
+        "إزاي تقنع الإدارة بتخصيص سعة ثابتة لسداد دين تقني؟",
+        "Bundle تجاوز الحد قبل إطلاق مهم، إيه خياراتك مرتبة؟"
+      ],
+      "tip": "اربط الدين بأثر قابل للقياس واذكر Budget كحارس آلي في طلب الدمج."
+    },
+    {
+      "id": 71,
+      "sortOrder": 71,
+      "topic": "ionic",
+      "level": "Fresh",
+      "question": "يعني إيه تطبيق موبايل Hybrid وإيه الفرق بينه وبين Native وWeb App؟",
+      "answer": "الـ Hybrid تطبيق بيتكتب بتقنيات الويب HTML وCSS وJavaScript أو TypeScript، وبعدين بيتغلف جوه تطبيق أصلي يقدر ينزل على المتجر ويوصل لخصائص الجهاز. الـ Native بيتكتب بلغة المنصة نفسها زي Kotlin لـ Android وSwift لـ iOS. الـ Web App بيشتغل من المتصفح ومش مثبّت كتطبيق حقيقي، ووصوله لخصائص الجهاز أضيق. Ionic مع Capacitor مثال واضح على الـ Hybrid.",
+      "detail": "الفرق الجوهري مش في الشكل، الفرق في مكان التشغيل وطريقة الوصول للجهاز. الـ Native بيكلم نظام التشغيل مباشرة، فأداؤه وإحساسه غالبًا الأقوى، لكنك بتكتب وتصون قاعدة كود لكل منصة أو تستخدم حلول وسيطة. الـ Hybrid بيشارك أغلب الكود بين Android وiOS، والواجهة بتشتغل داخل WebView، بينما Capacitor بيفتح جسرًا منظمًا لخصائص زي الكاميرا والإشعارات والتخزين الآمن. الـ Web App أسرع في النشر لأنه تحديث سيرفر، لكنه مش موجود في المتجر بنفس الشكل، وصلاحياته وتجربة التثبيت والعمل دون اتصال محدودة أكثر. الـ PWA حل وسط يقرب من التطبيق المثبّت، لكن دعم خصائصه بيختلف حسب المنصة والمتصفح. اختيار Hybrid مناسب جدًا لتطبيقات الأعمال والمحتوى والشات والنماذج، خصوصًا لو الفريق عنده خبرة Angular. بيبقى أقل مناسبة للألعاب الثقيلة أو معالجة فيديو مكثفة أو رسوميات تحتاج أقصى أداء. المهم في الانترفيو إنك ما تقولش Hybrid أبطأ وخلاص، لكن تربط القرار بنوع التطبيق والفريق وتكلفة الصيانة والوقت المتاح للإطلاق.",
+      "example": "تطبيق حجوزات أو متابعة طلبات: شاشات وقوائم ونماذج ودفع وإشعارات. Ionic يشارك الكود بين المنصتين، وCapacitor يوصل للإشعارات والكاميرا لرفع صورة، من غير بناء تطبيقين منفصلين من الصفر.",
+      "followUps": [
+        "إيه دور الـ WebView جوه التطبيق الـ Hybrid؟",
+        "إمتى الـ PWA يبقى كفاية ومش محتاج تطبيق متجر؟"
+      ],
+      "tip": "قارن Native وHybrid وWeb App في ثلاث نقاط: الكود، الوصول للجهاز، وطريقة النشر."
+    },
+    {
+      "id": 72,
+      "sortOrder": 72,
+      "topic": "ionic",
+      "level": "Fresh",
+      "question": "إيه الفرق بين Android وiOS كمنصات نشر وتشغيل لتطبيق Ionic؟",
+      "answer": "كود Ionic وAngular مشترك في الغالب، لكن كل منصة ليها مشروع أصلي وإعدادات وبناء وتوقيع ومراجعة منفصلة. Android بيتبني بـ Gradle وينشر AAB على Google Play، وiOS بيتبني بـ Xcode وينشر عبر App Store Connect وبيحتاج جهاز Mac أو خدمة بناء سحابية. كمان الصلاحيات والأيقونات وشاشة البداية وسلوك زر الرجوع وسياسات المراجعة بتختلف. عشان كده الاختبار لازم يتم على المنصتين مش واحدة بس.",
+      "detail": "ناس كتير بتفتكر إن مشاركة الكود معناها إن المنصتين نسخة واحدة، وده مش صحيح عمليًا. Capacitor بيولد مجلد android ومجلد ios، وكل واحد فيهم مشروع أصلي فيه إعدادات التطبيق والصلاحيات والـ Plugins الأصلية وملفات التوقيع. في Android التعامل مع Gradle ونسخ SDK وملف AndroidManifest وصلاحيات وقت التشغيل، والنشر النهائي غالبًا AAB موقّع بمفتاح رفع. في iOS التعامل مع Xcode وProvisioning Profiles وشهادات التوقيع وملف Info.plist وأوصاف استخدام الكاميرا والموقع، والمراجعة البشرية وسياسات الخصوصية أدق غالبًا. تجربة الاستخدام نفسها فيها فروق: Android عنده زر رجوع نظامي وإيماءات رجوع، وiOS بيعتمد على زر الرجوع داخل الواجهة وإيماءة السحب، وشكل المكونات والتنقل ممكن يتبع نمط كل منصة في Ionic. كمان حجم الشاشات ونسخ النظام وWebView بتختلف، فخطأ ممكن يظهر على منصة واحدة بس. الخلاصة إن الكود المشترك بيقلل الشغل جدًا، لكنه ما بيلغيش اختبار وإعداد ونشر كل منصة على حدة.",
+      "example": "نفس صفحة رفع صورة: على Android تضيف صلاحية كاميرا وتختبر زر الرجوع، وعلى iOS تضيف وصف استخدام الكاميرا في Info.plist وتختبر إيماءة الرجوع، وبعدين تبني AAB لـ Google Play وArchive من Xcode لـ App Store.",
+      "followUps": [
+        "ليه بناء iOS بيحتاج Mac أو خدمة سحابية؟",
+        "إيه الحاجات اللي لازم تختبرها على كل منصة لوحدها؟"
+      ],
+      "tip": "قول بوضوح: الكود مشترك، لكن البناء والتوقيع والمراجعة والاختبار منفصلين لكل منصة."
+    },
+    {
+      "id": 73,
+      "sortOrder": 73,
+      "topic": "ionic",
+      "level": "Fresh",
+      "question": "يعني إيه Plugin في Capacitor وإمتى تحتاجه؟",
+      "answer": "الـ Plugin جسر جاهز بين كود الويب في تطبيقك وقدرة أصلية في الجهاز، زي الكاميرا أو الموقع أو الإشعارات أو التخزين. بتستدعيه من TypeScript بواجهة بسيطة، وهو بينفذ الشغل الأصلي على Android وiOS. تحتاجه لما المتصفح أو الـ WebView ما يقدرش يوصل للقدرة دي بأمان أو بشكل كامل. ولو مفيش Plugin مناسب، ممكن تكتب واحد مخصص أو تستخدم حلًا ويب بديل.",
+      "detail": "Capacitor نفسه بيديك الأساس: تغليف تطبيق الويب وتشغيله كتطبيق أصلي وإدارة المشاريع الأصلية. لكن قدرات الجهاز بتتقدم غالبًا عبر Plugins منفصلة، رسمية زي Camera وGeolocation وPush Notifications وPreferences، أو من المجتمع. الفرق بين Plugin رسمي وPlugin مجتمع مهم: الرسمي صيانته وتوافقه مع نسخ Capacitor أوضح، بينما المجتمعي لازم تراجع آخر تحديث وعدد المشاكل المفتوحة ودعمه للمنصتين قبل الاعتماد عليه. كمان تركيب Plugin مش مجرد npm install، لأنك بعدها بتعمل npx cap sync عشان الكود الأصلي والاعتماديات توصل لمشاريع Android وiOS، وساعات تضيف صلاحيات أو إعدادات أصلية يدويًا. وكل Plugin جديد بيزود سطح المخاطر والصيانة: صلاحيات زيادة، حجم أكبر، واحتمال تعارض عند ترقية Capacitor. عشان كده القاعدة إنك تضيف Plugin لاحتياج حقيقي، وتجرب بديل الويب الأول لو بيكفي، زي اختيار ملف عادي بدل كاميرا كاملة. وفي الانترفيو اذكر دايمًا خطوة الـ sync والصلاحيات، لأنها اللي بتفرق بين الحفظ والتجربة العملية.",
+      "example": "لالتقاط صورة بروفايل: تثبّت @capacitor/camera، تعمل npx cap sync، تضيف صلاحيات الكاميرا ووصف الاستخدام، وبعدين تستدعي Camera.getPhoto من خدمة Angular وتتعامل مع رفض المستخدم للصلاحية.",
+      "followUps": [
+        "إيه الفرق بين Plugin رسمي وPlugin من المجتمع؟",
+        "ليه تعديل الويب ممكن ما يظهرش لو نسيت cap sync؟"
+      ],
+      "tip": "اشرح الـ Plugin كمثال واحد كامل: تثبيت، sync، صلاحية، واستدعاء من الكود."
+    },
+    {
+      "id": 74,
+      "sortOrder": 74,
+      "topic": "ionic",
+      "level": "Fresh",
+      "question": "إيه الفرق بين صفحة ويب وتطبيق مثبّت على الموبايل؟",
+      "answer": "صفحة الويب بتشتغل داخل متصفح وبتتحدث من السيرفر فورًا، والتطبيق المثبّت بينزل من المتجر وبيقعد على الجهاز بأيقونة وبيانات وإعدادات خاصة بيه. التطبيق المثبّت يقدر يوصل لخصائص جهاز أوسع، ويشتغل جزئيًا دون اتصال، ويستقبل إشعارات بشكل موثوق أكثر. في المقابل تحديثه بيمر ببناء ومراجعة متجر، ونسخ قديمة بتفضل عند مستخدمين. Ionic بيخليك تبني واجهة ويب، وCapacitor بيحولها لتطبيق مثبّت.",
+      "detail": "الفرق العملي بيظهر في ثلاث حاجات: التوزيع، والقدرات، وإدارة الإصدارات. الويب توزيعه رابط، والتحديث بيصل لكل الناس مرة واحدة، لكن الاكتشاف والثقة والتثبيت أضعف، والوصول للكاميرا والخلفية والإشعارات مقيد بالمتصفح والمنصة. التطبيق المثبّت توزيعه متجر، وبياخد مساحة تخزين وصلاحيات معلنة، ويقدر يحتفظ ببيانات محلية ويشتغل Offline في حدود ما صممته، وإشعاراته جزء أصلي من النظام. لكن ثمن ده إن أي إصلاح بيحتاج إصدارًا جديدًا ومراجعة، ومستخدمين كتير هيفضلوا على نسخ قديمة، فالباك إند لازم يفضل متوافقًا مع نسخ سابقة. الـ PWA بيحاول يجمع الميزتين: تثبيت من الويب وتحديث سريع وقدرات أوسع من صفحة عادية، لكن دعمه على iOS وAndroid مش متطابق في كل الخصائص. عشان كده قرار التطبيق المثبّت مش قرار شكل، هو قرار منتج: هل محتاج متجر وإشعارات وقدرات جهاز وتجربة ثابتة، ولا سرعة نشر الويب أهم؟ إجابة متوازنة كده بتفرق جدًا في مستوى Fresh.",
+      "example": "موقع مقالات يكفيه ويب أو PWA، لكن تطبيق توصيل محتاج إشعارات طلبات وموقع وكاميرا وتتبع، فالتطبيق المثبّت من المتجر أنسب رغم تكلفة المراجعة والإصدارات.",
+      "followUps": [
+        "إيه الفرق بين Web App وPWA وتطبيق Hybrid؟",
+        "ليه الباك إند لازم يدعم نسخ قديمة من التطبيق؟"
+      ],
+      "tip": "لخّص الفرق في التوزيع والقدرات والتحديث، وما تخليش الإجابة شكل أيقونة بس."
+    },
+    {
+      "id": 75,
+      "sortOrder": 75,
+      "topic": "ionic",
+      "level": "Junior",
+      "question": "إيه الفرق بين Ionic وCapacitor؟",
+      "answer": "Ionic مكتبة واجهات ومكونات موبايل بتقنيات الويب، وCapacitor هو الجسر الأصلي اللي بيغلف تطبيق الويب في تطبيق موبايل ويدي وصول لخصائص الجهاز عبر Plugins زي الكاميرا والتخزين والإشعارات. تقدر تستخدم Ionic من غير Capacitor لو بتعمل موقع أو PWA. وتقدر تستخدم Capacitor مع أي إطار ويب تاني من غير مكونات Ionic. في مشروعنا Ionic للواجهة وتجربة الموبايل، وCapacitor للنشر الأصلي وقدرات الجهاز.",
+      "detail": "الخلط بينهم شائع لأنهم بييجوا مع بعض في أغلب المشاريع، لكن دور كل واحد مختلف تمامًا. Ionic بيقدم مكونات واجهة جاهزة زي ion-header وion-list وion-modal وion-tabs، مع أنماط تنقل وحركة وإحساس قريب من تطبيقات الموبايل، وبيتكامل مع Angular أو React أو Vue. Capacitor طبقة تشغيل أصلية: بياخد ملفات الويب المبنية ويحطها داخل مشروعي Android وiOS، ويدير الـ WebView والجسر اللي بيكلم الكود الأصلي عبر Plugins. من غير Capacitor تطبيق Ionic يفضل ويب أو PWA شغال في متصفح. ومن غير Ionic تقدر تغلف تطبيق Angular عادي بـ Capacitor، لكنك هتبني مكونات الموبايل وتجربة التنقل بنفسك. الفرق بيبان وقت المشاكل: خطأ شكل أو تنقل غالبًا Ionic أو Angular، وخطأ صلاحية أو كاميرا أو بناء أصلي غالبًا Capacitor أو المشروع الأصلي. كمان ترقية كل واحد ليها حساباتها، لأن نسخة Ionic ونسخة Capacitor والـ Plugins لازم يتوافقوا مع بعض ومع نسخ Angular وGradle وXcode. ذكر الاستقلال بينهم في الانترفيو علامة فهم حقيقي مش حفظ أسماء.",
+      "example": "زر وشاشة قائمة من Ionic، لكن فتح الكاميرا بـ @capacitor/camera وبناء AAB من مجلد android مسؤولية Capacitor والمشروع الأصلي. لو الكاميرا رفضت الصلاحية، بتراجع إعدادات Capacitor والصلاحيات مش مكون الزر.",
+      "followUps": [
+        "هل ينفع تستخدم Capacitor من غير Ionic؟ وإمتى؟",
+        "مشكلة في الإشعارات: تبدأ تدور في Ionic ولا Capacitor؟ وليه؟"
+      ],
+      "tip": "مثال Plugin واحد بيوضح دور Capacitor، ومثال مكون واجهة واحد بيوضح دور Ionic."
+    },
+    {
+      "id": 76,
+      "sortOrder": 76,
+      "topic": "ionic",
+      "level": "Junior",
+      "question": "خطوات بناء APK من مشروع Ionic؟",
+      "answer": "تثبيت الحزم، ng build لبناء الويب، npx cap sync android لنقل الويب والمزامنة، ثم البناء من Android Studio أو Gradle. للتجربة APK وللنشر على Google Play بنبني AAB موقّع. نسيان cap sync أشهر سبب لعدم ظهور التعديلات.",
+      "detail": "الترتيب مهم لأن كل خطوة بتغذي اللي بعدها. الأول npm install عشان اعتماديات الويب والـ Plugins تبقى موجودة، وبعدين ng build بينتج ملفات ويب ثابتة في مجلد الخرج المحدد في إعدادات Capacitor. بعدها npx cap sync android بينسخ ملفات الويب للمشروع الأصلي ويحدث اعتماديات الـ Plugins الأصلية، ودي الخطوة اللي نسيانها بيخلي التطبيق يفتح بنسخة قديمة رغم إن الكود اتعدل. الفرق بين cap copy وcap sync إن الأولى بتنسخ الويب بس، والتانية بتنسخ وتحدث الاعتماديات الأصلية كمان، فتستخدم sync بعد إضافة Plugin أو ترقيته. بعدين تفتح مجلد android في Android Studio أو تبني بـ Gradle من سطر الأوامر. للتجربة على جهازك APK debug كفاية وبيتثبت مباشرة، لكن النشر على Google Play بيحتاج AAB موقّع بمفتاح رفع ونسخة versionCode أعلى. ولازم تفرق بين خطأ ويب بيظهر في ng build وخطأ أصلي بيظهر في Gradle زي نسخة SDK أو تعارض مكتبات. وأخيرًا اختبر الملف النهائي نفسه على جهاز، مش نسخة المتصفح بس، قبل ما تعتبر البناء ناجحًا.",
+      "example": "npm install ثم ng build ثم npx cap sync android ثم فتح Android Studio وبناء APK للتجربة، أو Generate Signed Bundle لبناء AAB للنشر. لو التعديل ما ظهرش، أول فحص هو: عملت build وsync بعد آخر تعديل؟",
+      "followUps": [
+        "إيه الفرق بين cap copy وcap sync؟",
+        "إيه الفرق بين APK وAAB وإمتى تستخدم كل واحد؟"
+      ],
+      "tip": "اذكر الفرق بين APK وAAB، وإن اختبار الملف النهائي على جهاز جزء من الخطوات."
+    },
+    {
+      "id": 77,
+      "sortOrder": 77,
+      "topic": "ionic",
+      "level": "Junior",
+      "question": "إزاي بيشتغل التنقل والـ Router في Ionic وزر الرجوع في Android؟",
+      "answer": "Ionic بيستخدم Angular Router نفسه، لكنه بيضيف مكدس تنقل بيحتفظ بالصفحات السابقة عشان حركة الرجوع تبقى طبيعية. التنقل العادي بـ routerLink أو NavController، والرجوع بيرجع للصفحة اللي في المكدس بدل إعادة بنائها من الصفر. زر رجوع Android لازم يتعامل مع حالات زي Modal مفتوح أو تبويبات أو صفحة جذر، وغالبًا Ionic بيدير الأساسي منه. الخروج من التطبيق بيكون من الصفحة الجذر بس وبشكل متوقع للمستخدم.",
+      "detail": "الفرق بين تنقل الويب وتنقل Ionic إن الويب غالبًا بيستبدل الصفحة، بينما Ionic بيحتفظ بمكدس صفحات عشان الرجوع يبقى سريع وبحركة طبيعية وحالة الصفحة السابقة موجودة. ده مفيد للتجربة، لكنه بيغير دورة الحياة: ngOnInit ممكن ما يتكررش عند الرجوع، فتحديث البيانات مكانه ionViewWillEnter. الـ Tabs حالة خاصة، لأن كل تبويب ليه مكدس تنقل مستقل، والتنقل الغلط بين التبويبات ممكن يلخبط الرجوع أو يكرر الصفحات. زر رجوع Android أو إيماءة الرجوع لازم يراعوا الأولوية: لو فيه Modal أو قائمة مفتوحة يقفلها، ولو فيه صفحة سابقة يرجع لها، ولو المستخدم في الجذر يخرج أو يطلب تأكيد حسب طبيعة التطبيق. تخصيص الزر بيتعمل بحذر عبر أحداث Capacitor أو Ionic، لأن كسر سلوك النظام بيضايق المستخدم وبيبان في مراجعة المتجر. كمان تمرير البيانات بين الصفحات الأفضل يكون بـ Id في المسار وجلب البيانات من خدمة، مش كائنات في الذاكرة تضيع مع إعادة التشغيل أو Deep Link. وGuard المسارات بيحمي الصفحات اللي محتاجة تسجيل دخول، لكن الحماية الحقيقية للبيانات في الباك إند دايمًا.",
+      "example": "من قائمة منتجات لصفحة تفاصيل بـ /products/42، والرجوع يرجع للقائمة بنفس موضع التمرير. لو Modal فلاتر مفتوح وضغطت رجوع Android، المتوقع يقفل الـ Modal الأول مش يخرج من الصفحة.",
+      "followUps": [
+        "ليه كل Tab في Ionic ليه مكدس تنقل مستقل؟",
+        "إمتى تمنع زر الرجوع أو تطلب تأكيد خروج؟"
+      ],
+      "tip": "اربط الـ Router بمكدس الصفحات ودورة الحياة وزر الرجوع في إجابة واحدة مترابطة."
+    },
+    {
+      "id": 78,
+      "sortOrder": 78,
+      "topic": "ionic",
+      "level": "Junior",
+      "question": "إيه الفرق بين ion-button وbutton عادي، وإمتى تستخدم كل واحد؟",
+      "answer": "الـ ion-button مكون Ionic جاهز بشكل وحركة وحالات لمس مناسبة للموبايل وبيتبع نمط المنصة، وbutton العادي عنصر HTML خام شكله وسلوكه على مسؤوليتك بالكامل. في شاشات Ionic استخدم ion-button للأفعال الأساسية عشان الاتساق وإمكانية الوصول وحجم منطقة اللمس. الـ button العادي ممكن يناسب عنصر مخصص جدًا أو داخل مكون مش Ionic، بشرط تضبط الشكل والتركيز وحالة التعطيل بنفسك. الخلط العشوائي بينهم بيبان في اختلاف الشكل والإحساس.",
+      "detail": "الفرق مش مجرد شكل أزرق وحواف دائرية. ion-button بييجي بخصائص جاهزة زي expand وfill وcolor وsize وحالة disabled ومؤشر تحميل بصري عبر أيقونات ومحتوى داخلي، وبيتعامل مع حالات الضغط والتموج Ripple ومنطقة لمس مناسبة للإصبع. كمان بيتبع متغيرات ألوان Ionic فتغيير الثيم العام ينعكس عليه من غير ما تلف على كل زر. الـ button العادي أخف وأبسط ويناسب حالات مخصصة زي زر أيقونة داخل بطاقة مصممة بالكامل أو عنصر تفاعلي مش شبه أزرار التطبيق، لكنك مسؤول عن padding وfocus وحالة hover وdisabled وتباين الألوان ومساحة اللمس. نقطة مهمة: عناصر كتير في Ionic بتستخدم Shadow DOM، فتخصيص الشكل بيتم بمتغيرات CSS وأجزاء معلنة، مش باختراق محددات داخلية عشوائيًا. وفي النماذج لازم تراعي نوع الزر وسلوك الإرسال، لأن زر إرسال وزر إلغاء وزر تنقل مش زي بعض. القاعدة العملية: ابدأ بمكون Ionic داخل تطبيق Ionic، واخرج للعنصر العادي لسبب تصميمي واضح، وحافظ على اتساق التجربة وإمكانية الوصول في الحالتين.",
+      "example": "زر تسجيل الدخول الأساسي ion-button بـ expand=\"block\"، وزر إغلاق صغير مخصص فوق صورة ممكن يبقى button عادي بأيقونة، بشرط منطقة لمس لا تقل عن حوالي 44 بكسل ووصف واضح لقارئ الشاشة.",
+      "followUps": [
+        "إزاي تخصص شكل ion-button بمتغيرات CSS؟",
+        "إيه علاقة حجم منطقة اللمس بتجربة الموبايل وإمكانية الوصول؟"
+      ],
+      "tip": "قارن الاتساق والثيم وإمكانية الوصول، مش الشكل بس، واذكر حالة يناسبها كل اختيار."
+    },
+    {
+      "id": 79,
+      "sortOrder": 79,
+      "topic": "ionic",
+      "level": "Mid",
+      "question": "ليه بيانات الصفحة مش بتتحدث لما ترجع لها في Ionic؟",
+      "answer": "لأن Ionic بيحتفظ بالصفحات في Stack فـ ngOnInit بيشتغل مرة واحدة. تحديث البيانات مكانه ionViewWillEnter اللي بيشتغل كل ظهور. وتمرر Id في المسار وتجلب البيانات في الصفحة بدل تمرير كائنات في الذاكرة.",
+      "detail": "دي من أشهر مفاجآت Ionic لمن جاي من Angular ويب. في الويب التنقل غالبًا بيدمر المكون ويبنيه من جديد، فـ ngOnInit بيشتغل كل مرة. في Ionic الصفحة السابقة بتفضل حية في مكدس التنقل عشان الرجوع يبقى فوري وبحركة طبيعية، فعند الرجوع ليها ngOnInit ما بيتكررش، لكن ionViewWillEnter بيشتغل قبل كل ظهور وionViewDidEnter بعده. الحل مش إنك تجبر إعادة بناء الصفحة، الحل إنك تحط منطق التحديث في المكان الصح: جلب أو إعادة تحقق خفيف في ionViewWillEnter، مع تجنب طلبات شبكة مكررة لو البيانات لسه حديثة. كمان لازم تفرق بين تحديث لازم كل مرة، زي رصيد أو حالة طلب، وبيانات ثابتة نسبيًا ممكن تتخزن مؤقتًا. تمرير Id في المسار وجلب البيانات من خدمة بيخلي الصفحة قابلة لإعادة التشغيل وDeep Link والرجوع، بينما تمرير كائن كامل في الذاكرة بيضيع مع قتل التطبيق أو تحديث الصفحة. ولو البيانات بتتغير من صفحة تانية، ممكن خدمة مشتركة بـ Signal أو Observable تعلن التغيير، لكن ده ما يلغيش فحص الحداثة عند الظهور. ذكر التوازن بين الحداثة وعدد الطلبات بيبين مستوى Mid حقيقي.",
+      "example": "قائمة طلبات، تدخل تفاصيل طلب وتلغيه، وترجع للقائمة فتلاقيه لسه ظاهر لأن ngOnInit ما اشتغلش تاني. الحل إعادة جلب خفيفة أو تحديث الحالة في ionViewWillEnter، أو إشعار من خدمة مشتركة عند الإلغاء.",
+      "followUps": [
+        "إيه الفرق بين ionViewWillEnter وionViewDidEnter وngOnInit؟",
+        "إزاي تتجنب طلب شبكة كل مرة ترجع لصفحة بياناتها ثابتة؟"
+      ],
+      "tip": "دي غلطة واقعية، احكيها كتجربة واذكر توازن الحداثة مع تقليل الطلبات."
+    },
+    {
+      "id": 80,
+      "sortOrder": 80,
+      "topic": "ionic",
+      "level": "Mid",
+      "question": "إزاي تخزن توكن الجلسة بأمان على الموبايل؟",
+      "answer": "في Secure Storage المدعوم بـ Android Keystore وiOS Keychain، مش localStorage. والأسرار الحقيقية في الباك إند أصلًا لأن أي حاجة في التطبيق قابلة للاستخراج. مع HTTPS فقط وإعدادات Capacitor بلا cleartext.",
+      "detail": "الفرق بين التخزين العادي والتخزين الآمن إن الأول ملف أو قاعدة بيانات ممكن تتقرأ لو الجهاز اتعرض لاختراق أو نسخة احتياطية اتسربت، بينما Secure Storage بيستعين بـ Android Keystore وiOS Keychain لحماية المفاتيح والبيانات الحساسة. عشان كده التوكنات وبيانات الجلسة مكانها هناك، والتفضيلات العادية زي اللغة أو الثيم مكانها Preferences أو تخزين بسيط. لكن حتى التخزين الآمن مش سحر: لو الجهاز مروّت أو التطبيق نفسه مخترق، الحماية بتضعف، فالتوكن لازم يكون قصير العمر وقابل للإبطال من السيرفر، والأسرار الدائمة زي مفاتيح API الخاصة ما تتحطش في التطبيق أصلًا. كمان لازم HTTPS فقط، ومنع cleartext في إعدادات Android وCapacitor، وعدم طباعة التوكن في اللوجات أو تقارير الأخطاء. تسجيل الخروج لازم يمسح التوكن محليًا ويبطله في الباك إند لو فيه Refresh Token دوّار. والفرق بين Access Token وRefresh Token مهم: الأول قصير وبيستخدم في الطلبات، والتاني أطول وأخطر ولازم حماية وتدوير وإبطال عند إعادة الاستخدام. إجابة Mid القوية بتربط التخزين بعمر التوكن وإبطاله، مش اسم المكتبة بس.",
+      "example": "بعد تسجيل الدخول تحفظ Refresh Token في Secure Storage، وتبعت Access Token قصير العمر في هيدر الطلبات، وعند تسجيل الخروج تمسح المحلي وتنادي Endpoint إبطال في الباك إند، وكل الاتصال HTTPS.",
+      "followUps": [
+        "إيه الفرق بين Preferences وSecure Storage؟",
+        "ليه مفتاح API سري ما ينفعش يتحط جوه التطبيق حتى لو مخفي؟"
+      ],
+      "tip": "اربطها بتقارير اختبار اختراق حقيقية وبعمر التوكن وإبطاله من السيرفر."
+    },
+    {
+      "id": 81,
+      "sortOrder": 81,
+      "topic": "ionic",
+      "level": "Mid",
+      "question": "إزاي بتنفذ إشعارات Push في تطبيق Ionic من طلب الصلاحية لفتح الشاشة الصح؟",
+      "answer": "بستخدم Plugin إشعارات Capacitor، وأطلب الصلاحية في لحظة مفهومة للمستخدم، وبعد القبول أستلم Device Token وأبعته للباك إند مرتبطًا بالمستخدم والجهاز. الباك إند يبعت عبر FCM لـ Android وAPNs لـ iOS، وغالبًا FCM بيكون واجهة موحدة. عند الضغط على الإشعار أقرأ بيانات التوجيه وأفتح الشاشة المناسبة بعد التحقق من تسجيل الدخول. ولازم أتعامل مع الرفض وتغير التوكن وحالة التطبيق مقفول أو مفتوح.",
+      "detail": "إشعارات Push مش مجرد استدعاء Plugin، دي سلسلة كاملة من الجهاز للباك إند لخدمة الإرسال ورجوعًا للتطبيق. الأول تطلب الصلاحية بتوقيت ذكي: مش أول ثانية من غير سياق، لكن بعد فعل يوضح القيمة زي تفعيل تنبيهات الطلبات، لأن الرفض المبكر صعب تصلحه بعدين. بعد القبول تستلم Device Token وتبعته للباك إند مع معرف المستخدم ونوع المنصة ونسخة التطبيق، وتحدثه لما يتغير أو عند تسجيل الدخول والخروج. الباك إند هو اللي يقرر مين يستلم وإمتى، ويرسل عبر FCM وAPNs بمفاتيح محفوظة عنده مش في التطبيق. الإشعار نفسه فيه عنوان ونص وبيانات توجيه صغيرة زي نوع الحدث ومعرف الطلب، من غير بيانات حساسة تظهر على شاشة القفل. عند الضغط لازم تتعامل مع ثلاث حالات: التطبيق مفتوح، في الخلفية، أو مقفول تمامًا، وتفتح الشاشة بعد ما التنقل وتسجيل الدخول يبقوا جاهزين. كمان إشعارات Android 13 وما بعدها محتاجة صلاحية صريحة، وiOS ليه إعدادات APNs وشهادات أو مفاتيح. واختبار الإشعار على جهاز حقيقي أساسي، لأن المحاكي والبيئة التجريبية ممكن يخفوا مشاكل الصلاحيات والتوكن.",
+      "example": "إشعار تغير حالة طلب: الباك يبعت data فيها type=order وorderId=42، وعند الضغط التطبيق يتحقق من الجلسة ثم يتنقل لـ /orders/42، ولو المستخدم خرج يروح لشاشة الدخول الأول ويحتفظ بالوجهة.",
+      "followUps": [
+        "إيه الفرق بين إشعار فيه نص ظاهر وإشعار بيانات صامت؟",
+        "إمتى تحدث Device Token في الباك إند وإمتى تحذفه؟"
+      ],
+      "tip": "امشِ بالسلسلة كاملة: صلاحية، توكن، باك إند، FCM وAPNs، ثم توجيه عند الضغط."
+    },
+    {
+      "id": 82,
+      "sortOrder": 82,
+      "topic": "ionic",
+      "level": "Mid",
+      "question": "إزاي تتعامل مع Offline والمزامنة في تطبيق Ionic بدون ما تضيع بيانات المستخدم؟",
+      "answer": "أصمم التطبيق على إن الاتصال ممكن يقطع في أي لحظة: أعرض آخر بيانات محفوظة مع وقت تحديثها، وأحفظ العمليات المعلقة في طابور محلي بمعرف فريد، وأزامن عند عودة الاتصال مع إعادة محاولة آمنة. الخادم لازم يكون مرجع الحقيقة ويتعامل مع تكرار الطلب من غير ما يكرر الأثر. وأوضح للمستخدم حالة المزامنة والتعارضات بدل ما أخفيها. مش كل ميزة لازم تشتغل Offline، الأولوية للقراءة والعمليات الآمنة القابلة للتأجيل.",
+      "detail": "أول فرق مهم بين كاش للقراءة ومزامنة كاملة للكتابة. كاش القراءة بسيط نسبيًا: تحفظ آخر استجابة وتعرضها مع تنبيه إنها قديمة، وده مناسب للقوائم والمحتوى. كتابة Offline أصعب، لأنك بتحفظ نية المستخدم في طابور محلي وتبعتها لاحقًا، ولازم تتعامل مع فشل جزئي وتكرار وتعتيق البيانات. كل عملية معلقة محتاجة معرف عميل فريد Idempotency Key عشان إعادة الإرسال ما تنشئش طلبين، وحالة واضحة: معلقة، بتتزامن، نجحت، أو فشلت وتحتاج تدخل. التعارض بيحصل لو نفس السجل اتعدل من جهازين أو من الويب، وساعتها قاعدة الحسم لازم تبقى من البيزنس: آخر كتابة تكسب في حالات بسيطة، أو دمج حقول، أو عرض التعارض للمستخدم في الحالات الحساسة. التخزين المحلي ممكن يكون SQLite لبيانات منظمة كبيرة، أو Preferences لحاجات صغيرة، ومراعاة تشفير البيانات الحساسة ومسحها عند تسجيل الخروج. كمان مراقبة حالة الشبكة بـ Network Plugin بتساعد، لكن وجود شبكة مش معناه إن السيرفر متاح، فإعادة المحاولة بتراجع تدريجي وTimeout ضرورية. وأخيرًا اختبر سيناريوهات قتل التطبيق أثناء المزامنة وانقطاع الاتصال في نص العملية، لأن دي الحالات اللي بتضيع فيها البيانات فعلًا.",
+      "example": "تطبيق متابعة ميدانية: الموظف يسجل زيارة دون اتصال، فتتحفظ محليًا بحالة معلقة ومعرف فريد، وعند عودة الشبكة تتزامن مرة واحدة حتى لو الطلب اتبعت مرتين، ويظهر للمستخدم إنها اتزامنت.",
+      "followUps": [
+        "إيه الفرق بين كاش قراءة ومزامنة كتابة Offline؟",
+        "إزاي تمنع تكرار نفس العملية عند إعادة الإرسال؟"
+      ],
+      "tip": "اذكر الطابور المحلي ومعرف منع التكرار وحسم التعارض، مش مجرد حفظ البيانات."
+    },
+    {
+      "id": 83,
+      "sortOrder": 83,
+      "topic": "ionic",
+      "level": "Senior",
+      "question": "تطبيق Ionic بيفتح على شاشة سودا، هتشخص إزاي؟",
+      "answer": "أعيد الإنتاج في المتصفح وأقرأ أخطاء الكونسول أولًا بدل التخمين. أشهر الأسباب: Getter في Template بيبني Arrays كل دورة فيجمد الصفحة، وأيقونات غير مسجلة بـ addIcons ترجع 404. الحل computed أو Property مخزنة مع track وتسجيل الأيقونات، ورسالة خطأ ظاهرة في index.html، واختبار البناء النهائي قبل التسليم.",
+      "detail": "الشاشة السودا عرض مش تشخيص، وأول خطوة إعادة إنتاجها بأقرب بيئة ممكنة وقراءة أول خطأ حقيقي في الكونسول، لأن أخطاء لاحقة كتير بتكون نتيجة مش سبب. بشغل نسخة الويب المبنية نفسها في متصفح، ولو ظهرت المشكلة أفحص أخطاء JavaScript وطلبات الشبكة الفاشلة وملفات لم تحمل. سبب واقعي خطير هو Getter مربوط في Template بيبني Array أو Object جديد كل دورة كشف تغيير، فـ Angular يفضل يعيد العرض والقائمة تتجمد أو الصفحة ما ترسمش. الحل حساب القيمة مرة وتخزينها في Property أو computed مع Signal، واستخدام track بهوية ثابتة في القوائم. سبب تاني أيقونات ion-icon غير مسجلة بـ addIcons فتطلب ملفات غير موجودة وتظهر فراغات أو أخطاء، والحل تسجيل الأيقونات المستخدمة فعلًا والتحقق منها في البناء. كمان أراجع base href ومسارات الملفات وإعدادات Capacitor ومجلد الخرج، لأن بناء ويب ناجح ممكن يتنسخ من مكان غلط. شبكة أمان عملية هي شاشة تحميل ورسالة خطأ ظاهرة في index.html لو التطبيق ما بدأش، بدل صمت أسود يخلي المستخدم والمطور عميان. وأخيرًا أختبر أصول الويب المستخرجة من APK النهائي وعلى جهاز حقيقي، لأن نجاح ng build لوحده مش دليل إن التطبيق بيفتح.",
+      "example": "تطبيق نتائج فتح أسود في APK والمتصفح معًا، والكونسول أظهر تجمد عرض القوائم. السبب Getter بيبني مجموعات جديدة كل دورة وأيقونات غير مسجلة، فاتصلح بـ Property مخزنة وtrack وaddIcons واتختبر البناء النهائي قبل التسليم.",
+      "followUps": [
+        "إزاي تفرق بين خطأ JavaScript وخطأ مسارات ملفات في الشاشة السودا؟",
+        "ليه نجاح ng build مش كفاية لإثبات إن التطبيق شغال؟"
+      ],
+      "tip": "أظهر منهج تشخيص لا قائمة تخمينات، واختم باختبار البناء النهائي على جهاز."
+    },
+    {
+      "id": 84,
+      "sortOrder": 84,
+      "topic": "ionic",
+      "level": "Senior",
+      "question": "إمتى تختار Ionic وإمتى Native أو Flutter؟",
+      "answer": "Ionic ممتاز لما الفريق يعرف Angular والتطبيق أعمال أو محتوى أو شات وسرعة التطوير مهمة. Native أو Flutter أفضل لرسوميات ثقيلة وأداء قصوى وخصائص جهاز عميقة. القرار حسب الفريق وطبيعة التطبيق وميزانية الصيانة، لا حسب الحماس.",
+      "detail": "القرار الصح بيبدأ من طبيعة المنتج والفريق مش من مقارنة شعارات. Ionic قوته إنه بيستثمر خبرة ويب وAngular موجودة، وبيشارك كودًا كبيرًا بين المنصتين والويب أحيانًا، وسرعة بناء الشاشات والنماذج والقوائم عالية، وصيانته مفهومة لفريق فرونت إند. حدوده بتظهر في الرسوميات الثقيلة والألعاب ومعالجة الوسائط المكثفة والتفاعلات اللي محتاجة أداء إطارات مثالي طول الوقت، لأن الواجهة شغالة داخل WebView. Flutter بيرسم واجهته بمحركه الخاص ويدي اتساقًا وأداء قويًا عبر المنصات، لكنه بيطلب تعلم Dart ونظام بيئي مختلف، ومشاركة كود الويب الحالي أقل. Native بيدي أقصى وصول وأداء وتجربة منصة، لكنه الأعلى تكلفة في البناء والصيانة لأنه غالبًا قاعدتا كود وخبرتان. كمان لازم تحسب توفر Plugins للخصائص المطلوبة، وخبرة الفريق الحالية، وسرعة التوظيف، وعمر المنتج، وخطط الويب المصاحبة. تطبيق أعمال داخلي لفريق Angular غالبًا Ionic اختيار عقلاني، وتطبيق تحرير فيديو أو لعبة غالبًا مش مكانه. Senior بيذكر التكلفة الكلية على سنين، مش سرعة أول نسخة بس، وبيقترح نموذجًا أوليًا لقياس أصعب شاشة قبل الحسم لو القرار كبير.",
+      "example": "منصة تعليمية أو تطبيق طلبات لفريق Angular: Ionic يطلق أسرع ويشارك منطق الويب. تطبيق مونتاج فيديو أو لعبة ثلاثية الأبعاد: Native أو Flutter أنسب رغم تكلفة تعلم وصيانة أعلى.",
+      "followUps": [
+        "إيه أصعب شاشة تختبرها بنموذج أولي قبل اختيار التقنية؟",
+        "إزاي خبرة الفريق الحالية بتغير قرار Ionic مقابل Flutter؟"
+      ],
+      "tip": "اذكر تكلفة الصيانة طويلة المدى واربط القرار بنوع التطبيق وخبرة الفريق."
+    },
+    {
+      "id": 85,
+      "sortOrder": 85,
+      "topic": "ionic",
+      "level": "Senior",
+      "question": "إزاي تحسن أداء قائمة طويلة في Ionic وإمتى تستخدم Virtual Scroll؟",
+      "answer": "أبدأ بالقياس وأقلل شغل كل عنصر: track بهوية ثابتة، بيانات مخزنة لا Getter بيبني Arrays، صور مصغرة كسولة، وPagination أو تحميل تدريجي من السيرفر. Virtual Scroll مناسب لما العناصر كتير جدًا وارتفاعها معروف أو قابل للحساب، لأنه بيرسم الظاهر بس. لكنه بيعقد التمرير والقياس والعناصر متغيرة الارتفاع، فمش أول حل. الهدف إطارات سلسة وذاكرة مستقرة على جهاز ضعيف، مش رقم عناصر في العرض.",
+      "detail": "بطء القوائم غالبًا مش من عدد العناصر بس، لكن من شغل بيتكرر مع كل عنصر وكل دورة كشف تغيير. أول فحص: هل فيه Getter في Template بيبني قائمة جديدة باستمرار؟ هل track موجود بمفتاح ثابت فـ Angular يعيد استخدام عناصر DOM؟ هل كل بطاقة فيها صور كبيرة وحسابات وPipes ثقيلة ومكونات معقدة؟ بعد إصلاح الأساسيات، Pagination من السيرفر بيقلل البيانات والذاكرة ووقت أول عرض، والتحميل التدريجي مع Infinite Scroll مناسب لتجربة تصفح مستمرة، بينما صفحات مرقمة أوضح لبحث ونتائج دقيقة. Virtual Scroll بيحل مشكلة رسم آلاف العناصر لأنه يحتفظ بعدد صغير في DOM ويعيد تدويره أثناء التمرير، لكنه بيصعب العناصر متغيرة الارتفاع والتمرير لعنصر بعيد وقياس المحتوى الديناميكي وإمكانية الوصول أحيانًا. مكتبات Angular CDK Virtual Scroll ممكن تستخدم مع Ionic بحذر واختبار على جهاز حقيقي، لأن تمرير ion-content ليه حاوية خاصة. كمان الصور لازم تتصغر وتتأجل، والبيانات تتجهز مرة في الخدمة بدل حسابها في العرض. القياس يكون على جهاز Android ضعيف فعلي وببيانات حقيقية الحجم، مع مراقبة زمن أول عرض وسلاسة التمرير والذاكرة. Senior ما يقفزش لأداة، لكنه يرتب الحلول من الأرخص للأعقد ويقيس أثر كل خطوة.",
+      "example": "قائمة 5000 منتج: الأول track وProperty مخزنة وصور مصغرة وPagination من السيرفر 30 عنصرًا في المرة. لو لسه التمرير تقيل والارتفاع ثابت، جرّب Virtual Scroll وقارن السلاسة والذاكرة على جهاز ضعيف قبل الاعتماد.",
+      "followUps": [
+        "إيه الفرق بين Pagination وInfinite Scroll وVirtual Scroll؟",
+        "ليه العناصر متغيرة الارتفاع بتتعب Virtual Scroll؟"
+      ],
+      "tip": "رتب الحلول من track والصور وPagination قبل Virtual Scroll، واذكر قياس جهاز ضعيف."
+    },
+    {
+      "id": 86,
+      "sortOrder": 86,
+      "topic": "ionic",
+      "level": "Senior",
+      "question": "إزاي تجهز توقيع ونشر التطبيق على المتاجر وتتعامل مع رفض المراجعة؟",
+      "answer": "أجهز هوية التطبيق ونسخه وصلاحياته وسياسة الخصوصية وحسابات مراجعة وبيانات وصفية وصور شاشة لكل متجر. Android بينشر AAB موقّع بمفتاح رفع محفوظ بأمان، وiOS بيتبني ويتوقع عبر Xcode وApp Store Connect. عند الرفض أقرأ السبب بدقة وأصلح الجذر وأرد بتوضيح وخطوات إعادة إنتاج، مش أعيد الرفع عشوائيًا. وأختبر نسخة الإصدار نفسها على أجهزة حقيقية قبل الرفع.",
+      "detail": "النشر مش خطوة أخيرة صغيرة، ده منتج موازي له متطلبات أمنية وقانونية وتجربة مراجعة. في Android مفتاح التوقيع أو مفتاح الرفع أصل خطير: ضياعه أو تسريبه مشكلة كبيرة، فلازم حفظ آمن ونسخ احتياطي وصلاحيات محدودة، وكل إصدار versionCode أعلى وversionName مفهوم للمستخدم. في iOS الشهادات وProvisioning Profiles وحساب المطور وإعدادات App Store Connect لازم تتظبط، والبناء بيتم على Mac أو خدمة سحابية موثوقة. المتجران بيطلبوا إفصاح خصوصية دقيق: إيه البيانات اللي بتتجمع وليه وبتتشارك مع مين، وصلاحيات التطبيق لازم تطابق استخدامًا فعليًا واضحًا، لأن صلاحية زائدة أو وصف غامض سبب رفض شائع. حساب مراجعة شغال وخطوات وصول للميزات المقيدة بيوفروا دورات رفض كاملة. أسباب رفض متكررة: تعطل عند الفتح، روابط ميتة، تسجيل دخول إجباري من غير مبرر، دفع خارجي مخالف للسياسة، أو محتوى ناقص. التعامل الصح قراءة بند الرفض، إعادة إنتاج المشكلة على نسخة الإصدار، إصلاح السبب، والرد المختصر بأدلة وخطوات تحقق، مع إصدار جديد لو الكود اتغير. وDeep Links وروابط إعادة تعيين كلمة السر وسياسة الخصوصية لازم تشتغل من خارج التطبيق فعلًا. أخيرًا الإطلاق التدريجي ومراقبة التعطلات بيقللوا أثر أي خطأ بعد القبول.",
+      "example": "رفض بسبب صلاحية موقع غير مبررة: تراجع هل الميزة محتاجاها فعلًا، ولو لا تشيل الصلاحية والـ Plugin، ولو أيوه توضح الاستخدام في الواجهة ووصف المتجر، ثم تبني نسخة برقم أعلى وترد بخطوات إعادة الإنتاج.",
+      "followUps": [
+        "إيه الفرق بين مفتاح الرفع ومفتاح توقيع التطبيق في Google Play؟",
+        "إيه بيانات الخصوصية اللي لازم تطابق صلاحيات التطبيق؟"
+      ],
+      "tip": "اذكر حفظ مفاتيح التوقيع وإفصاح الخصوصية وحساب المراجعة قبل ما تتكلم عن الرفع."
+    },
+    {
+      "id": 87,
+      "sortOrder": 87,
+      "topic": "ionic",
+      "level": "Tech Lead",
+      "question": "إزاي تقرر بين Ionic وFlutter لفريق عنده خبرة Angular ومنتج هيعيش سنين؟",
+      "answer": "أقارن التكلفة الكلية مش سرعة أول نسخة: خبرة الفريق الحالية، مشاركة كود الويب، أصعب شاشات الأداء، توفر Plugins، التوظيف، والصيانة على سنين. لو المنتج أعمال ومحتوى والفريق Angular قوي، Ionic غالبًا أقل مخاطرة. لو التجربة بصرية ثقيلة والاتساق والأداء أولوية والفريق مستعد يتعلم Dart، Flutter يستحق نموذجًا أوليًا مقارنًا. القرار يتوثق بمعايير وقياسات، مش بانطباع أو حماس فردي.",
+      "detail": "دور Tech Lead هنا تحويل الجدل التقني لقرار قابل للدفاع. أبدأ بمتطلبات غير قابلة للتفاوض: منصات مستهدفة، خصائص جهاز، أداء شاشات حرجة، عمل دون اتصال، وموعد إطلاق. بعدين أقيم رأس مال الفريق: خبرة Angular وTypeScript الحالية بتخلي Ionic أسرع إنتاجية وأسهل مراجعة وتوظيفًا، بينما Flutter بيطلب بناء خبرة Dart وإدارة حالة ونظام مكونات جديد، وده استثمار ممكن يبقى صح لو المنتج طويل العمر والتجربة هي الميزة التنافسية. النموذج الأولي المقارن لازم يبني أصعب شاشة حقيقية في التقنيتين: قائمة ثقيلة، حركة، كاميرا أو خريطة، وقياس زمن البناء والتشغيل والذاكرة على جهاز ضعيف. كمان أراجع نضج Plugins المطلوبة وصيانتها، وحجم التطبيق، وسهولة اختبار الواجهة، وتكامل CI، وخطط مشاركة منطق مع الويب. مخاطر Ionic في حدود WebView واعتماد Plugins، ومخاطر Flutter في إعادة بناء خبرة وفصل كود الويب واعتماد محرك رسم. القرار النهائي يتوثق في سجل قرار معماري فيه البدائل والمعايير والأوزان وموعد إعادة تقييم. وكده الفريق يفهم ليه اخترنا، والإدارة تشوف التكلفة والمخاطرة بلغة منتج مش أسماء تقنيات.",
+      "example": "فريق Angular بيبني منصة تعليمية بشاشات محتوى وشات واختبارات: نموذج Ionic ينجح بسرعة ويشارك خدمات الويب. لو المنتج محرر تصميم بحركات معقدة، نموذج Flutter المقارن على أصعب شاشة ممكن يقلب القرار بأرقام واضحة.",
+      "followUps": [
+        "إيه المعايير اللي تحطها في سجل قرار معماري لاختيار التقنية؟",
+        "إمتى إعادة بناء خبرة الفريق تستاهل تكلفة Flutter؟"
+      ],
+      "tip": "اتكلم بلغة تكلفة كلية ومخاطرة وقياس أصعب شاشة، مش تفضيل شخصي لتقنية."
+    },
+    {
+      "id": 88,
+      "sortOrder": 88,
+      "topic": "ionic",
+      "level": "Tech Lead",
+      "question": "إزاي تدير إصدارات التطبيق وForce Update وتحديثات OTA بأمان؟",
+      "answer": "أفرق بين تحديث متجر كامل وتحديث OTA لمحتوى الويب داخل حدود سياسات المتاجر، وما أستخدمش OTA لتغيير سلوك جوهري مخالف للمراجعة. كل نسخة ليها رقم واضح وباك إند متوافق مع نسخ سابقة، وForce Update للحالات الحرجة بس زي ثغرة أو كسر API. الإطلاق تدريجي مع مراقبة تعطلات وإمكانية إيقاف، ورسالة تحديث مفهومة للمستخدم. وأختبر الترقية من نسخ قديمة فعلية، مش التثبيت النظيف بس.",
+      "detail": "إدارة الإصدارات في الموبايل أصعب من الويب لأنك ما بتتحكمش في لحظة تحديث كل مستخدم. عشان كده الباك إند لازم يعرف نسخة التطبيق والمنصة، ويفضل متوافقًا مع نطاق نسخ معلن، والتغييرات الكاسرة تتم بمراحل: نشر API جديد، ثم تطبيق يستخدمه، ثم إيقاف القديم بعد هجرة أغلب المستخدمين. Force Update أداة خطيرة: مفيدة لو فيه ثغرة أمنية أو API هيتقفل، لكنها بتعطل مستخدمين على أجهزة أو متاجر بطيئة، فلازم حد أدنى مدروس ورسالة واضحة ومهلة كلما أمكن. تحديثات OTA لأصول الويب ممكن تصلح أخطاء واجهة بسرعة من غير دورة متجر، لكنها لازم تحترم سياسات Apple وGoogle: لا تغيير جوهري في الغرض أو تجاوز مراجعة، ولا كود أصلي جديد، ومع توقيع حزم وتحقق سلامة وتراجع آمن لو التحديث فشل. الإطلاق التدريجي بنسب صغيرة مع مراقبة Crash-Free Sessions وأخطاء API حسب النسخة بيكشف المشاكل قبل انتشارها. كمان قاعدة البيانات المحلية وبيانات الجلسة لازم تهاجر بأمان بين النسخ، واختبار الترقية من أقدم نسخة مدعومة جزء من الإصدار. Tech Lead بيحط سياسة نسخ مدعومة ومواعيد إيقاف معلنة للفريق والمنتج، بدل قرارات طارئة كل مرة.",
+      "example": "ثغرة في نسخة قديمة: الباك يرفض النسخ أقل من 2.4 برسالة تحديث إجباري، بينما إصلاح نص واجهة بسيط يروح OTA موقّع لنسبة صغيرة الأول. تغيير API كاسر يستنى هجرة المستخدمين وما يقفلش القديم فجأة.",
+      "followUps": [
+        "إيه حدود تحديثات OTA في سياسات المتاجر؟",
+        "إزاي تختبر ترقية قاعدة البيانات المحلية من نسخة قديمة؟"
+      ],
+      "tip": "فرّق بين تحديث متجر وOTA وForce Update، واربط كل واحد بمخاطرة وسياسة واضحة."
+    },
+    {
+      "id": 89,
+      "sortOrder": 89,
+      "topic": "ionic",
+      "level": "Tech Lead",
+      "question": "إزاي تتعامل مع الديون التقنية وترقية Capacitor وIonic بدون كسر الإنتاج؟",
+      "answer": "أخلي الترقيات صغيرة ومتكررة بدل قفزة ضخمة كل سنتين، وأراجع ملاحظات الإصدار وتوافق Angular والـ Plugins وGradle وXcode قبل البدء. الترقية تتم في فرع منفصل مع اختبارات آلية ويدوية على أجهزة حقيقية وخطة تراجع. وأرتب الديون حسب مخاطرة أمنية وتكلفة تغيير، مش حسب قدم الكود بس. وقت صيانة منتظم في خطة الفريق بيمنع التراكم الخطر.",
+      "detail": "ديون الموبايل بتتراكم في طبقات متشابكة: Ionic وAngular وCapacitor وPlugins ونسخ Android SDK وGradle وXcode وسياسات متاجر بتتغير. تأجيل الترقية بيحولها من مهمة صغيرة لمشروع هجرة مخيف، خصوصًا لو Plugin مجتمعي توقف أو نسخة SDK بقت غير مقبولة في المتجر. منهجي: جرد الاعتماديات وتصنيفها رسمي ومجتمعي ومهجور، وقراءة أدلة الترقية وملاحظات كسر التوافق، وترقية طبقة واحدة في كل مرة قدر الإمكان مع تثبيت نسخ دقيقة وملف قفل محدث. الفرع المنفصل بيتبني في CI للمنصتين، وتشتغل اختبارات وحدة وتكامل، وبعدين قائمة تحقق يدوية لأخطر الرحلات: دخول، دفع، إشعارات، كاميرا، Deep Links، وعمل دون اتصال، على جهاز Android ضعيف وجهاز iOS فعلي. أي Plugin مهجور ليه بديل أو خطة استبدال قبل ما يبقى عائق نشر. الإطلاق التدريجي ومراقبة التعطلات حسب النسخة بيخلوا التراجع ممكنًا، مع الانتباه إن تراجع متجر مش فوري زي الويب. وعلى مستوى الفريق، أخصص نسبة ثابتة من السعة للصيانة وأوثق قرارات الترقية والمخاطر المؤجلة بلغة أثر منتج. كده الدين بيتدفع بانتظام بدل ما يفاجئ الإطلاق.",
+      "example": "ترقية Capacitor من 5 إلى 6: فرع منفصل، تحديث Plugins الرسمية أولًا، فحص Plugin مجتمعي مهجور واستبداله، بناء CI للمنصتين، اختبار دخول وإشعارات وكاميرا على أجهزة حقيقية، ثم إطلاق تدريجي ومراقبة تعطلات.",
+      "followUps": [
+        "إزاي ترتب ديون تقنية متنافسة حسب المخاطرة؟",
+        "إيه خطة التعامل مع Plugin مجتمعي توقفت صيانته؟"
+      ],
+      "tip": "اذكر ترقيات صغيرة متكررة واختبار أجهزة حقيقية وخطة تراجع، مش قفزة واحدة كبيرة."
+    },
+    {
+      "id": 90,
+      "sortOrder": 90,
+      "topic": "ionic",
+      "level": "Tech Lead",
+      "question": "إزاي تراجع كود موبايل وتختبر على أجهزة حقيقية قبل الإصدار؟",
+      "answer": "مراجعة الكود بتركز على دورة حياة الصفحات والأداء والصلاحيات والأمان وحالات الشبكة والخطأ، مش الشكل بس. الاختبار طبقات: وحدة ومنطق، تكامل مع API، وواجهة آلية للرحلات الحرجة، ثم قائمة يدوية على أجهزة حقيقية متنوعة. المحاكي مفيد للسرعة لكنه ما بيغنيش عن جهاز ضعيف وشبكة حقيقية وصلاحيات فعلية. ومعايير قبول الإصدار ومراقبة التعطلات بعد النشر جزء من العملية.",
+      "detail": "مراجعة كود الموبايل ليها عدسات خاصة غير مراجعة الويب. أفحص دورة حياة Ionic: هل التحديث في ionViewWillEnter ولا معتمد على ngOnInit؟ هل فيه Getter ثقيل في Template أو قائمة من غير track؟ هل الصلاحيات بتتطلب بسياق وبتتعامل مع الرفض؟ هل التوكنات في تخزين آمن ومفيش أسرار أو لوجات حساسة؟ هل حالات Offline والTimeout والخطأ معروضة للمستخدم بشكل مفهوم؟ وهل التنقل وزر الرجوع وDeep Links متسقة؟ الاختبار الآلي بيغطي المنطق والخدمات والرحلات الحرجة، لكنه ما بيكشفش كل مشاكل WebView ونسخ النظام وذاكرة جهاز ضعيف وإيماءات اللمس. عشان كده مصفوفة أجهزة عملية: Android ضعيف قديم نسبيًا، وAndroid حديث، وiPhone بشاشة صغيرة وآخر أكبر، مع نسخ نظام مدعومة فعلًا. قائمة تحقق إصدار تشمل تثبيتًا نظيفًا وترقية من نسخة سابقة، دخولًا وخروجًا، إشعارات، كاميرا، شبكة ضعيفة، ووضع طيران. البناء المرشح للإصدار هو اللي يتختبر، مش نسخة تطوير مختلفة. وبعد النشر مراقبة التعطلات والأداء حسب النسخة والجهاز بتقفل الحلقة وبتغذي قائمة الديون. دور Tech Lead إنه يخلي الجودة نظامًا خفيفًا متكررًا، مش بطولة ليلة الإصدار.",
+      "example": "قبل إصدار: مراجعة تركز على صلاحية الكاميرا ورفضها وحالة Offline، واختبار البناء المرشح على Redmi ضعيف وiPhone صغير، مع ترقية من النسخة السابقة وتجربة إشعار وDeep Link وزر رجوع Android.",
+      "followUps": [
+        "إيه اللي المحاكي ما يقدرش يكشفه مقارنة بجهاز حقيقي؟",
+        "إزاي تبني مصفوفة أجهزة اختبار من غير ما تبقى مكلفة؟"
+      ],
+      "tip": "اربط مراجعة الكود بعدسات موبايل خاصة، واختم باختبار بناء الإصدار على أجهزة متنوعة."
+    },
+    {
+      "id": 91,
+      "sortOrder": 91,
+      "topic": "sql",
+      "level": "Fresh",
+      "question": "يعني إيه جدول وصف وعمود في قاعدة البيانات؟",
+      "answer": "الجدول Table بيجمع نوع واحد من البيانات، زي جدول Students للطلاب. العمود Column هو خاصية واحدة بنوع محدد، زي Name نص وAge رقم، والصف Row هو سجل واحد كامل لطالب معين. كل صف لازم يتميز بمفتاح فريد غالبًا Id عشان نوصله ونعدله بأمان.",
+      "detail": "فكر في الجدول كقالب ثابت الشكل: الأعمدة بتتحدد مرة واحدة في التصميم، وكل صف جديد لازم يلتزم بنفس الأعمدة والأنواع والقيود. ده الفرق الجوهري عن ملف حر، لأن قاعدة البيانات بترفض بيانات مخالفة بدل ما تخزنها وتكتشف المشكلة بعدين. العمود مش مجرد عنوان، له Data Type وطول أقصى وقابلية NULL وقيود زي UNIQUE أو CHECK. الصف الواحد بيمثل كيانًا أو حدثًا واحدًا، زي طالب أو طلب شراء، ولازم يكون له هوية مستقرة لا تتغير بتغير الاسم أو الرقم. عمليًا، لو لقيت نفسك بتكرر أعمدة زي Phone1 وPhone2 وPhone3، فغالبًا دي بيانات تستحق جدولًا منفصلًا بصف لكل رقم. ولو عمود بيحتوي قائمة مفصولة بفواصل، فالبحث والتعديل والتحقق هيبقوا صعبين. التصميم الجيد يبدأ بتسمية الكيانات، ثم خصائص كل كيان، ثم العلاقات بينها، قبل كتابة أي استعلام. كمان ترتيب الصفوف داخل الجدول غير مضمون، فلا تعتمد عليه، واستخدم ORDER BY عند العرض. وأسماء واضحة مفردة أو جمع ثابتة في المشروع كله بتسهل القراءة والصيانة على الفريق.",
+      "example": "CREATE TABLE Students (Id INT IDENTITY PRIMARY KEY, FullName NVARCHAR(100) NOT NULL, Email NVARCHAR(200) NOT NULL UNIQUE, CreatedAt DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME());\n-- كل صف بعد كده طالب واحد، وكل عمود خاصية له بنوع وقيد.",
+      "followUps": [
+        "إمتى تعمل جدول منفصل بدل ما تزود عمود؟",
+        "ليه Id الرقمي أفضل من الاسم كمفتاح؟"
+      ],
+      "tip": "ارسم مثال طلاب ودروس على ورقة وسمّي الجدول والصف والعمود بصوت عالٍ."
+    },
+    {
+      "id": 92,
+      "sortOrder": 92,
+      "topic": "sql",
+      "level": "Fresh",
+      "question": "إيه الفرق بين SELECT وINSERT وUPDATE وDELETE؟",
+      "answer": "SELECT بتقرأ البيانات من غير ما تغيرها، وINSERT بتضيف صفوف جديدة، وUPDATE بتعدل صفوف موجودة، وDELETE بتحذف صفوف. الخطر الأكبر في UPDATE وDELETE من غير WHERE، لأن العملية هتتنفذ على الجدول كله. قبل أي تعديل أو حذف، جرّب نفس الشرط بـ SELECT الأول.",
+      "detail": "الأربعة دول اسمهم عمليات CRUD الأساسية، لكن تأثيرهم ومخاطرهم مختلفة تمامًا. SELECT آمنة من ناحية البيانات، لكنها ممكن تبقى بطيئة أو ترجع ملايين الصفوف لو بلا فلترة وبلا حد أقصى. INSERT ممكن تفشل بسبب مفتاح مكرر أو قيمة مخالفة لقيد، وده سلوك حماية مقصود مش عطل. UPDATE لا تنشئ صفًا جديدًا، بل تغير قيمًا في صفوف مطابقة للشرط، ولو الشرط غلط ممكن تعدل بيانات ناس تانية بصمت. DELETE تحذف الصفوف المطابقة لكنها تسيب بنية الجدول، وده فرقها عن TRUNCATE اللي تفرغ الجدول كله بسرعة وعن DROP اللي تحذف الجدول نفسه. في الشغل الحقيقي، الحذف الفعلي أحيانًا يستبدل بـ Soft Delete مثل IsDeleted للحفاظ على سجل وتدقيق، مقابل تعقيد في كل استعلام. القاعدة العملية: اكتب WHERE أولًا، اعرض الصفوف المتأثرة، نفذ داخل Transaction عند الحاجة، وراجع عدد الصفوف المتأثرة قبل التأكيد. وفي EF Core، Add وRemove وSaveChanges بيترجموا في النهاية لنفس العمليات دي.",
+      "example": "SELECT Id, FullName FROM Students WHERE Id = 5;\nUPDATE Students SET FullName = N'Ahmed Hassan' WHERE Id = 5;\nDELETE FROM Students WHERE Id = 5;\n-- من غير WHERE، آخر جملتين هيأثروا في كل الطلاب.",
+      "followUps": [
+        "إيه الفرق بين DELETE وTRUNCATE وDROP؟",
+        "إمتى تستخدم Soft Delete بدل الحذف الفعلي؟"
+      ],
+      "tip": "قول قاعدة الأمان: SELECT بنفس WHERE قبل أي UPDATE أو DELETE."
+    },
+    {
+      "id": 93,
+      "sortOrder": 93,
+      "topic": "sql",
+      "level": "Fresh",
+      "question": "يعني إيه NULL وليه مقارنة = NULL غلط؟",
+      "answer": "NULL معناها قيمة غير معروفة أو غير موجودة، مش صفر ولا نص فاضي. المقارنة بـ = NULL نتيجتها UNKNOWN مش TRUE، فالصف مش بيظهر. الصح تستخدم IS NULL أو IS NOT NULL، وCOALESCE لو عايز قيمة بديلة عند العرض أو الحساب.",
+      "detail": "أهم نقطة إن NULL حالة غياب، وليست قيمة عادية تقدر تقارنها بالمساواة. لو رقم هاتف طالب غير معروف، فسؤال هل هو يساوي غير المعروف لا يعطي نعم ولا لا، بل نتيجة غير معروفة، وWHERE لا يمرر إلا TRUE. عشان كده IS NULL هي الأداة الصحيحة، بينما = NULL خطأ منطقي شائع حتى لو الاستعلام اشتغل بلا رسالة خطأ. كمان NULL بتأثر في العمليات: أي حساب مع NULL ينتج NULL غالبًا، وCOUNT(*) يعد الصفوف كلها بينما COUNT(Phone) يتجاهل القيم الفارغة، وAVG يتجاهلها أيضًا. في القيود، UNIQUE في SQL Server يسمح عادة بقيمة NULL واحدة فقط في الفهرس الفريد، وده سلوك لازم تعرفه قبل التصميم. وNOT NULL قرار تصميمي يعني الخاصية إلزامية دائمًا، بينما السماح بـ NULL يعني الغياب حالة مشروعة في البيزنس. لا تستخدم صفرًا أو نصًا فارغًا كبديل عشوائي، لأن الصفر قد يكون قيمة حقيقية. وفي C#، غياب القيمة يمثل بـ Nullable مثل int?، ولازم تتعامل معه قبل التحويل أو الحساب.",
+      "example": "SELECT Id, FullName, Phone FROM Students WHERE Phone IS NULL;\nSELECT Id, COALESCE(Phone, N'غير مسجل') AS Phone FROM Students;\n-- WHERE Phone = NULL لن يرجع الصفوف المطلوبة.",
+      "followUps": [
+        "إيه الفرق بين NULL وصفر ونص فاضي؟",
+        "COUNT(*) مقابل COUNT(Phone) بيفرقوا إزاي مع NULL؟"
+      ],
+      "tip": "احفظها بجملة واحدة: NULL غياب قيمة، والمقارنة معها بـ IS مش بـ =."
+    },
+    {
+      "id": 94,
+      "sortOrder": 94,
+      "topic": "sql",
+      "level": "Fresh",
+      "question": "إيه الفرق بين قاعدة بيانات وملف Excel؟",
+      "answer": "Excel ممتاز للتحليل الفردي والعرض السريع، لكن قاعدة البيانات مصممة لبيانات كتير ومستخدمين متزامنين وعلاقات وقيود وصلاحيات ونسخ احتياطي. الداتابيز بتمنع التكرار والعلاقات اليتيمة وبتدير التعارض، بينما ملف Excel سهل يتكسر أو تتضارب نسخه. الاختيار حسب حجم الاستخدام ومخاطر البيانات.",
+      "detail": "الفرق مش في شكل الجدول، لكن في الضمانات اللي حوالين البيانات. في Excel، أي حد يقدر يكتب نصًا في عمود أرقام، ويكرر طالبًا بتهجئات مختلفة، ويحذف صفًا مرتبطًا بطلبات من غير ما النظام يعترض. قاعدة البيانات العلائقية بتفرض أنواعًا وقيودًا ومفاتيح وعلاقات، فالبيانات الغلط تترفض وقت الإدخال. كمان هي مصممة لقراءة وكتابة متزامنة من تطبيق ومستخدمين كتير، مع Transactions تمنع نصف عملية تتحفظ ونصفها لا. الفهارس بتخلي البحث في ملايين الصفوف سريعًا، والصلاحيات بتحدد مين يقرأ أو يعدل، والسجلات والنسخ الاحتياطي بيحموا من الأخطاء والأعطال. في المقابل، Excel أسرع لجدول صغير أو تحليل مؤقت أو تقرير لمرة واحدة، ولا يحتاج خادمًا أو تصميمًا. الخطر يبدأ لما ملف Excel يتحول لنظام تشغيل فعلي: نسخ متعددة، تعديلات متزامنة، وأسرار بلا حماية. ساعتها الحل نقل البيانات لجداول مصممة، مع استيراد منظم وتحقق من التكرار قبل الإطلاق.",
+      "example": "سيناريو: ملف حضور فيه اسم الطالب مكرر بثلاث تهجئات ومبلغ مكتوب كنص. بعد النقل: Students وAttendance وPayments بعلاقات ومفاتيح، وExcel يبقى للتقارير فقط عبر تصدير من النظام.",
+      "followUps": [
+        "إمتى Excel يبقى اختيارًا صحيحًا فعلًا؟",
+        "إيه أول علامات إن الملف كبر عن حجمه؟"
+      ],
+      "tip": "متقللش من Excel؛ وضّح إن الفرق في الضمانات والتزامن مش الشكل."
+    },
+    {
+      "id": 95,
+      "sortOrder": 95,
+      "topic": "sql",
+      "level": "Junior",
+      "question": "الفرق بين INNER JOIN وLEFT JOIN؟",
+      "answer": "INNER بيجيب المتطابق في الجدولين بس، LEFT بيجيب كل صفوف الجدول الشمال حتى بلا مقابل ويملى أعمدة اليمين NULL. مثال: كل المسارات بعدد دروسها حتى لو مسار فاضي يبقى LEFT JOIN مع COUNT لعمود الدرس.",
+      "detail": "الاختيار بينهم سؤال بيزنس قبل ما يكون صياغة: هل الصفوف بلا مقابل مطلوبة في النتيجة ولا لا؟ INNER JOIN مناسب لما العلاقة إلزامية، زي دروس لها مسار فعلي، فأي درس بلا مسار إما غير موجود بفضل Foreign Key أو لا يهمنا. LEFT JOIN مناسب للتقارير الشاملة، زي كل المسارات حتى الفاضية، أو كل العملاء حتى اللي لم يطلبوا بعد. أخطر غلطة إنك تعمل LEFT JOIN ثم تحط شرطًا على جدول اليمين في WHERE، لأن الصفوف ذات NULL ستستبعد غالبًا وتتحول النتيجة عمليًا إلى INNER. لو الشرط جزء من الربط نفسه، حطه في ON، ولو قصدك فلترة النتيجة النهائية، خليه في WHERE بوعي. غلطة تانية هي عدّ الصفوف بـ COUNT(*) مع LEFT JOIN، لأن المسار الفاضي له صف واحد بأعمدة NULL فيتحسب واحدًا بدل صفر؛ الصح COUNT(Lessons.Id). كمان JOIN قد يضاعف الصفوف لو العلاقة واحد لكثير، فالمجاميع المالية ممكن تتضخم لو جمعت بعد الربط بلا انتباه. قبل اعتماد الاستعلام، اختبر حالة بلا مقابل وحالة بمقابلات متعددة، وقارن عدد الصفوف قبل الربط وبعده.",
+      "example": "SELECT t.Title, COUNT(l.Id) AS LessonsCount\nFROM Tracks t\nLEFT JOIN Lessons l ON l.TrackId = t.Id\nGROUP BY t.Id, t.Title;\n-- المسار الفاضي يظهر بعدد صفر، وCOUNT(*) كانت ستعطي واحدًا.",
+      "followUps": [
+        "شرط في ON مقابل WHERE مع LEFT JOIN بيفرق إزاي؟",
+        "إزاي JOIN ممكن يضاعف مجموع مبلغ في تقرير؟"
+      ],
+      "tip": "مثال عملي واحد يكفي."
+    },
+    {
+      "id": 96,
+      "sortOrder": 96,
+      "topic": "sql",
+      "level": "Junior",
+      "question": "الفرق بين WHERE وHAVING؟",
+      "answer": "WHERE بيفلتر الصفوف قبل التجميع ويستخدم الفهارس، HAVING بيفلتر المجموعات بعد GROUP BY على نتائج تجميع زي COUNT أكبر من قيمة. فلترة عمود عادي مكانها WHERE دايمًا لأداء أفضل.",
+      "detail": "ترتيب التنفيذ المنطقي يشرح الفرق: FROM وJOIN أولًا، ثم WHERE، ثم GROUP BY، ثم HAVING، ثم SELECT، وأخيرًا ORDER BY. عشان كده WHERE لا تستطيع استخدام دالة تجميع مثل COUNT، لأن التجميع لم يحدث بعد، بينما HAVING مصممة لشرط على نتيجة المجموعة. لو عايز دروس سنة معينة ثم مسارات فيها أكثر من عشرة دروس، شرط السنة في WHERE وشرط العدد في HAVING. وضع شرط عمود عادي في HAVING قد يعطي نفس النتيجة أحيانًا، لكنه يمنع تقليل الصفوف مبكرًا ويصعب استخدام الفهرس، فيدفع الاستعلام تكلفة تجميع بيانات سيستبعدها لاحقًا. العكس أيضًا مهم: لا تحاول نقل شرط تجميعي إلى WHERE بحيل معقدة إلا لو أعدت كتابة الاستعلام بوعي. ومع LEFT JOIN، انتبه لأن شرط WHERE على جدول اليمين قد يلغي صفوف الشمال بلا مقابل. في EF Core، Where قبل GroupBy تترجم غالبًا إلى WHERE، والشرط بعد التجميع يترجم إلى HAVING، فترتيب كتابة LINQ له أثر فعلي. اختبر الاستعلام ببيانات حدودية: مجموعة تساوي الحد بالضبط، ومجموعة فارغة، وصفوف مستبعدة قبل التجميع.",
+      "example": "SELECT TrackId, COUNT(*) AS LessonsCount\nFROM Lessons\nWHERE IsPublished = 1\nGROUP BY TrackId\nHAVING COUNT(*) > 10;\n-- المنشور فقط قبل التجميع، ثم المسارات الكبيرة فقط.",
+      "followUps": [
+        "إيه ترتيب التنفيذ المنطقي لأجزاء SELECT؟",
+        "إمتى HAVING من غير GROUP BY تبقى مفيدة؟"
+      ],
+      "tip": "اذكر ترتيب التنفيذ المنطقي للاستعلام."
+    },
+    {
+      "id": 97,
+      "sortOrder": 97,
+      "topic": "sql",
+      "level": "Junior",
+      "question": "يعني إيه Primary Key وForeign Key؟",
+      "answer": "الـ Primary Key معرف فريد لكل صف ومبيتكررش ومش NULL، والـ Foreign Key بيربط صف بصف في جدول تاني وبيمنع علاقات يتيمة زي درس بمسار غير موجود. القيود في الداتابيز خط دفاع أخير عن سلامة البيانات.",
+      "detail": "المفتاح الأساسي هو هوية الصف داخل جدوله، ولازم يكون فريدًا وثابتًا وغير قابل لـ NULL. غالبًا نستخدم Id رقميًا مولدًا بـ IDENTITY أو GUID عند الحاجة لتوليد موزع، ونتجنب بيانات بيزنس قابلة للتغيير مثل البريد أو رقم الهاتف كهوية أساسية. في SQL Server، إنشاء Primary Key ينشئ فهرسًا فريدًا، وغالبًا يكون Clustered فيحدد ترتيب تخزين الصفوف فعليًا، فاختياره له أثر أداء. المفتاح الخارجي عمود في جدول الابن يشير لمفتاح الأب، ويمنع إدخال درس لمسار غير موجود أو حذف مسار له دروس إلا بسلوك معرف مثل CASCADE أو SET NULL. CASCADE مريح لكنه خطير لو حذف أب واحد يمسح تاريخًا مهمًا بصمت، فغالبًا نمنع الحذف أو نستخدم Soft Delete للكيانات الحساسة. وجود Foreign Key لا ينشئ تلقائيًا فهرسًا على عمود الابن في SQL Server، فغالبًا تحتاج Index على TrackId لتسريع الربط والحذف والفحص. القيود في قاعدة البيانات لا تلغي التحقق في التطبيق، لكنها خط الدفاع الأخير لو دخلت بيانات من سكربت أو خدمة أخرى. صمم العلاقة واسأل دائمًا: هل الابن يقدر يعيش بلا أب؟ وماذا يحدث عند حذف الأب؟",
+      "example": "CREATE TABLE Lessons (\n Id INT IDENTITY PRIMARY KEY,\n TrackId INT NOT NULL REFERENCES Tracks(Id),\n Title NVARCHAR(200) NOT NULL);\nCREATE INDEX IX_Lessons_TrackId ON Lessons(TrackId);",
+      "followUps": [
+        "إمتى CASCADE DELETE تبقى خطيرة؟",
+        "IDENTITY مقابل GUID كمفتاح أساسي، تختار إمتى؟"
+      ],
+      "tip": "اربطها بعلاقة Tracks وLessons."
+    },
+    {
+      "id": 98,
+      "sortOrder": 98,
+      "topic": "sql",
+      "level": "Junior",
+      "question": "إزاي تعمل Pagination صح بـ ORDER BY وOFFSET/FETCH أو TOP؟",
+      "answer": "Pagination يعني ترجع صفحة صغيرة بدل كل النتائج، ولازم ORDER BY ثابت وحاسم قبل OFFSET/FETCH في SQL Server. TOP مناسبة لأول عدد فقط، بينما OFFSET/FETCH للصفحات المرقمة. من غير ترتيب فريد، الصفوف ممكن تتكرر أو تختفي بين الصفحات.",
+      "detail": "أول قاعدة إن الجدول بلا ترتيب مضمون، فأي تقسيم صفحات بلا ORDER BY نتيجة عشوائية عمليًا. وحتى مع ORDER BY CreatedAt، لو صفوف كثيرة لها نفس الوقت، لازم تضيف Id كمفتاح كسر تعادل حتى يكون الترتيب حاسمًا ومستقرًا. TOP 20 ممتازة لأحدث عشرين أو أعلى نتائج، لكنها لا تعرف الصفحة الثالثة وحدها. OFFSET تخطي عددًا ثم FETCH تأخذ حجم الصفحة، وهي واضحة للواجهات المرقمة، لكن الصفحات العميقة جدًا تصبح أبطأ لأن الخادم يقرأ ويتخطى صفوفًا كثيرة. للتدفقات اللانهائية والبيانات الكبيرة، Keyset Pagination بآخر Id أو وقت ظهر أفضل أداءً واستقرارًا، لكنها لا تقفز لصفحة رقم مئة مباشرة. كمان إدخال صف جديد أثناء التصفح قد يزحزح العناصر بين الصفحات في OFFSET، وده مقبول أحيانًا ومزعج في قوائم مالية أو تدقيق. عمليًا حدد حجم صفحة أقصى في الباك إند، ولا تثق برقم يرسله العميل، وارجع العدد الكلي فقط لو الواجهة تحتاجه لأن COUNT قد يكون مكلفًا. وفي EF Core استخدم OrderBy ثم ThenBy ثم Skip وTake، وراجع SQL المولدة.",
+      "example": "SELECT Id, Title, CreatedAt FROM Lessons\nORDER BY CreatedAt DESC, Id DESC\nOFFSET @Skip ROWS FETCH NEXT @Take ROWS ONLY;\n-- @Take محدود في الباك إند، مثلًا 50 كحد أقصى.",
+      "followUps": [
+        "ليه الصفحات العميقة بـ OFFSET بتبطأ؟",
+        "Keyset Pagination أفضل إمتى من OFFSET؟"
+      ],
+      "tip": "اذكر ORDER BY حاسمًا بـ Id، فدي علامة خبرة عملية."
+    },
+    {
+      "id": 99,
+      "sortOrder": 99,
+      "topic": "sql",
+      "level": "Mid",
+      "question": "إمتى تضيف Index وإيه تكلفته؟",
+      "answer": "لأعمدة بتتفلتر وترتب وتربط كتير في استعلامات متكررة بطيئة، بعد تأكيد من Execution Plan وLogical Reads. التكلفة مساحة وبطء كتابة لأن كل إدخال وتحديث بيحدث الفهارس. فهرس مركب بترتيب أعمدة مدروس وINCLUDE لأعمدة القراءة ممكن يخدم استعلام كامل.",
+      "detail": "الفهرس هيكل بحث، غالبًا B-Tree، يخلي SQL Server يوصل للصفوف المطلوبة بقراءات أقل بدل مسح الجدول كله. لكنه ليس مجانيًا: كل INSERT وUPDATE وDELETE لازم يحدث الفهارس المتأثرة، والمساحة تكبر، والفهارس المتداخلة تهدر صيانة بلا فائدة. القرار يبدأ من استعلام حقيقي بطيء ومتكرر، لا من إحساس إن عمودًا مهم. راجع Actual Execution Plan وLogical Reads وعدد الصفوف المرجعة، ثم اسأل هل المشكلة فلترة أم ربط أم ترتيب أم إرجاع أعمدة كثيرة. ترتيب أعمدة الفهرس المركب مهم: أعمدة المساواة أولًا غالبًا، ثم نطاق أو ترتيب، لأن الفهرس يستخدم من اليسار. INCLUDE يضيف أعمدة للقراءة فقط حتى يغطي الاستعلام ويتجنب الرجوع للجدول، مقابل حجم أكبر. الفهرس على عمود قليل التنوع مثل IsActive وحده قد لا يستخدم، لكنه قد يفيد داخل فهرس مركب أو Filtered Index. بعد الإضافة قارن القياس نفسه، وراقب أثر الكتابة، واحذف الفهارس غير المستخدمة دوريًا بعد فترة مراقبة كافية. وفي EF Core، HasIndex يوثق القرار في النموذج والهجرات، لكنه لا يغني عن قياس الاستعلام الفعلي.",
+      "example": "CREATE INDEX IX_Lessons_Track_Published\nON Lessons(TrackId, IsPublished, CreatedAt DESC)\nINCLUDE (Title);\n-- يخدم دروس مسار منشورة مرتبة بالأحدث مع العنوان.",
+      "followUps": [
+        "إزاي تقرأ Execution Plan وتقرر إن الفهرس ناقص؟",
+        "إمتى الفهرس يضر الأداء بدل ما ينفع؟"
+      ],
+      "tip": "اذكر قياس قبل وبعد لا إضافة عمياء."
+    },
+    {
+      "id": 100,
+      "sortOrder": 100,
+      "topic": "sql",
+      "level": "Mid",
+      "question": "إزاي تمنع SQL Injection؟",
+      "answer": "بـ Parameters دايمًا: القيمة منفصلة عن جملة SQL فمتتفسرش ككود. EF Core LINQ بيعمل ده تلقائيًا، والخطر في بناء SQL بلصق نصوص أو FromSqlRaw غير مُعامَل. مع حساب داتابيز أقل صلاحيات كطبقة إضافية.",
+      "detail": "جوهر الثغرة إن مدخل المستخدم يختلط بنص الأمر، فيقدر يغير منطق الاستعلام بدل ما يبقى مجرد قيمة بحث. الحل الجذري فصل الكود عن البيانات بالمعاملات، لأن محرك قاعدة البيانات يعرف مسبقًا بنية الجملة ويعامل القيمة كنص أو رقم فقط. EF Core مع LINQ يولد معاملات تلقائيًا، لكن الخطر يرجع عند استخدام FromSqlRaw مع دمج نصوص، أو بناء أسماء أعمدة واتجاه ترتيب من العميل مباشرة. أسماء الجداول والأعمدة لا تمر كمعاملات، فلازم تختارها من قائمة بيضاء ثابتة في الكود. التنقية اليدوية بحذف علامات أو كلمات مفتاحية هشة وتكسر بيانات مشروعة، فلا تعتمد عليها. طبقات إضافية تشمل حساب قاعدة بيانات بأقل صلاحيات، وفصل حساب القراءة عن الكتابة عند الحاجة، وعدم إظهار رسائل خطأ SQL للمستخدم. كمان راجع Stored Procedures، لأن إجراءً مخزنًا يبني SQL ديناميكيًا بلصق نصوص ما زال قابلًا للحقن. اختبر بمدخلات مثل علامة اقتباس مفردة ونص محاولة تجاوز، وتأكد إن النتيجة بحث حرفي لا تسريب ولا خطأ. وسجل محاولات مشبوهة دون تسجيل أسرار أو بيانات حساسة.",
+      "example": "// آمن: القيمة معامل منفصل\nvar user = await db.Users.FirstOrDefaultAsync(u => u.Email == email);\n// خطر: دمج مدخل المستخدم في نص SQL\nvar sql = $\"SELECT * FROM Users WHERE Email = '{email}'\";",
+      "followUps": [
+        "ليه Stored Procedure مش حماية تلقائية من الحقن؟",
+        "إزاي تأمّن ORDER BY جاي من المستخدم؟"
+      ],
+      "tip": "اذكر إن التنقية اليدوية مش حل."
+    },
+    {
+      "id": 101,
+      "sortOrder": 101,
+      "topic": "sql",
+      "level": "Mid",
+      "question": "يعني إيه Normalization وإيه درجاتها وإمتى تكسرها؟",
+      "answer": "Normalization تنظيم الجداول لتقليل تكرار البيانات ومنع تناقضها: 1NF قيم ذرية بلا قوائم داخل عمود، و2NF كل عمود يعتمد على المفتاح كله، و3NF لا اعتماد على أعمدة غير مفتاحية. تكسرها عمدًا Denormalization لقراءة سريعة مقاسة، مع قبول تكلفة مزامنة النسخ.",
+      "detail": "الهدف العملي ليس حفظ أسماء الدرجات، بل منع تحديث معلومة في مكان ونسيانها في مكان آخر. في 1NF، كل خلية قيمة واحدة، فلا تخزن أرقام الهواتف مفصولة بفواصل ولا تكرر أعمدة لمواد متعددة. في 2NF، لو المفتاح مركب، كل عمود لازم يعتمد على المفتاح كله، فاسم المنتج لا يعيش داخل جدول بنود الطلب إذا كان يعتمد على ProductId وحده. في 3NF، لا تخزن اسم القسم داخل جدول الموظفين مع DepartmentId، لأن اسم القسم يعتمد على القسم لا الموظف، وتغييره سيتطلب تحديث صفوف كثيرة. غالبًا 3NF نقطة توازن ممتازة لأنظمة التشغيل. لكن التقارير الثقيلة قد تستفيد من Denormalization مثل حفظ اسم المنتج وقت الشراء، وده أحيانًا ليس تكرارًا بل لقطة تاريخية مطلوبة قانونيًا. أو تخزين عداد دروس في المسار لتسريع القراءة، مقابل خطر انحراف العداد لو نسيت تحديثه. القرار يقاس: حجم القراءة، كلفة الربط، وخطورة التناقض، ووجود آلية مزامنة واختبار. لا تبالغ في تفكيك كل خاصية لجدول، فالتعقيد نفسه تكلفة صيانة وأخطاء.",
+      "example": "غلط: Orders(Id, CustomerName, CustomerPhone, ProductNames)\nصح: Customers(Id, Name, Phone)، Orders(Id, CustomerId)، OrderItems(OrderId, ProductId, Qty, UnitPrice)\n-- UnitPrice لقطة وقت الشراء حتى لو تغير سعر المنتج لاحقًا.",
+      "followUps": [
+        "إمتى حفظ اسم المنتج في الفاتورة صح رغم التكرار؟",
+        "إيه مخاطر عداد مخزن Denormalized وإزاي تتحقق منه؟"
+      ],
+      "tip": "اشرح كل درجة بمثال غلطة، مش بتعريف محفوظ."
+    },
+    {
+      "id": 102,
+      "sortOrder": 102,
+      "topic": "sql",
+      "level": "Mid",
+      "question": "يعني إيه Transaction وخصائص ACID؟",
+      "answer": "Transaction مجموعة عمليات تنجح كلها أو تفشل كلها، زي خصم مبلغ وإضافته لحساب آخر. ACID تعني الذرية والاتساق والعزل والدوام: لا حالة نصف مكتملة، وقيود سليمة، وتزامن مضبوط، وبيانات محفوظة بعد التأكيد حتى مع عطل. خليها قصيرة وبلا انتظار خارجي داخلها.",
+      "detail": "Atomicity تعني الكل أو لا شيء، فلو فشل إنشاء بنود الطلب بعد إنشاء الطلب، التراجع يلغي الطلب نفسه. Consistency تعني الانتقال من حالة صحيحة لأخرى صحيحة مع احترام القيود وقواعد البيزنس، لكن قاعدة البيانات لا تعرف قواعدك الضمنية إلا لو عبرت عنها بقيود أو كود. Isolation تتحكم في ما تراه العمليات المتزامنة من بعضها، ومستوياتها مقايضة بين صحة الرؤية والأداء والأقفال. Durability تعني بعد COMMIT، البيانات تبقى حتى لو انقطعت الكهرباء، بفضل سجل المعاملات وآليات الاسترداد. في EF Core، SaveChanges الواحدة غالبًا معاملة ضمنية لتغييراتها، لكن لو عندك عدة SaveChanges أو عمليات خارجية، تحتاج معاملة صريحة وتصميمًا حذرًا. أخطر خطأ إبقاء المعاملة مفتوحة أثناء نداء API خارجي أو انتظار مستخدم، لأن الأقفال تتراكم وتسبب بطئًا وDeadlocks. كمان إرسال بريد أو خصم بوابة دفع لا يتراجع تلقائيًا مع Rollback، فتحتاج نمط Outbox أو تعويضًا مصممًا. اختبر الفشل في منتصف العملية، لا النجاح فقط، وتأكد إن الحالة النهائية مفهومة وقابلة لإعادة المحاولة بأمان.",
+      "example": "BEGIN TRANSACTION;\nUPDATE Accounts SET Balance = Balance - 100 WHERE Id = 1 AND Balance >= 100;\nUPDATE Accounts SET Balance = Balance + 100 WHERE Id = 2;\nCOMMIT;\n-- أي خطأ قبل COMMIT يستوجب ROLLBACK كاملًا.",
+      "followUps": [
+        "SaveChanges في EF Core بتغني عن Transaction صريحة إمتى؟",
+        "ليه نداء API خارجي داخل Transaction فكرة سيئة؟"
+      ],
+      "tip": "مثال تحويل مبلغ واحد يشرح ACID أسرع من التعريفات."
+    },
+    {
+      "id": 103,
+      "sortOrder": 103,
+      "topic": "sql",
+      "level": "Senior",
+      "question": "Query كانت سريعة وبقت بطيئة مع نمو البيانات، خطتك؟",
+      "answer": "أراجع الخطة الفعلية والـ Logical Reads، أدور على Scans على جداول كبيرة وفرق تقدير الصفوف، أراجع الفهارس والإحصائيات، وأقلل الأعمدة والصفوف المرجعة وPagination، وأفكر في كاش أو إعادة تصميم لو النمط تغير. كل تغيير بقياس ومتابعة بعد النشر.",
+      "detail": "أبدأ بتثبيت المشكلة برقم: زمن التنفيذ، عدد مرات النداء، وحجم البيانات والمدخلات التي تسبب البطء، لأن استعلامًا بطيئًا مرة أسبوعيًا غير استعلام يضرب كل طلب. ثم أقرأ Actual Execution Plan لا التقديرية فقط، وأقارن الصفوف المقدرة بالفعلية، وأبحث عن Table Scan أو Index Scan واسع، وSort أو Hash مكلف، وKey Lookup متكرر. أسباب شائعة مع النمو: فهرس لم يعد انتقائيًا، إحصائيات قديمة، تحويل ضمني في نوع عمود يمنع استخدام الفهرس، أو دالة على العمود في WHERE. Parameter Sniffing قد يجعل خطة مناسبة لقيمة نادرة سيئة لقيمة شائعة، وحلوله تعاد دراستها بحذر لا بإضافة تلميحات عشوائية. أراجع أيضًا ما يطلبه التطبيق: أعمدة زائدة، غياب Pagination، وN+1 من EF Core قد يبدو كمشكلة SQL واحدة. الحل قد يكون فهرسًا مركبًا، إعادة كتابة شرط، تجميعًا مسبقًا، كاشًا، أو أرشفة بيانات قديمة. كل تغيير يقاس قبل وبعد على بيانات بحجم واقعي، ويراقب بعد النشر لأن خطط التنفيذ قد تتغير. ولا أنسخ حلول إنترنت بلا فهم، فالفهرس الخاطئ يبطئ الكتابة ويخفي السبب مؤقتًا.",
+      "example": "سيناريو: تقرير طلبات عميل كان يرجع 50 صفًا وبقى 200 ألف. الفحص أظهر Scan بسبب غياب فهرس على (CustomerId, CreatedAt) وSELECT * بلا Pagination. بعد فهرس مركب وحد أقصى للصفحة، قارن Logical Reads والزمن قبل وبعد.",
+      "followUps": [
+        "إيه Parameter Sniffing وإزاي تشخصه؟",
+        "إمتى المشكلة تبقى تصميم بيانات مش فهرس ناقص؟"
+      ],
+      "tip": "اذكر Parameter Sniffing كاحتمال متقدم."
+    },
+    {
+      "id": 104,
+      "sortOrder": 104,
+      "topic": "sql",
+      "level": "Senior",
+      "question": "إزاي تتعامل مع تحديثات متزامنة وDeadlocks؟",
+      "answer": "Transactions قصيرة وترتيب وصول ثابت للموارد يقلل Deadlocks، وإعادة محاولة عند حدوثه. لمنع Lost Update أستخدم Optimistic Concurrency بـ RowVersion وأرجع 409 عند التعارض. وأختار مستوى عزل يناسب الحالة بدل الأقوى دايمًا لأنه بيكلف أداء.",
+      "detail": "لازم تفرق بين مشكلتين: Lost Update لما مستخدمين يعدلوا نفس السجل وآخر حفظ يمسح الأول بصمت، وDeadlock لما معاملتين كل واحدة ماسكة قفل ومستنية التانية. الأولى حلها غالبًا Optimistic Concurrency بـ RowVersion في EF Core، فيفشل الحفظ الثاني ويرجع التطبيق 409 Conflict مع فرصة مراجعة، وهو مناسب لما التعارض نادر. Pessimistic Locking يحجز السجل مبكرًا ويناسب عمليات قصيرة شديدة التنافس، لكنه يقلل التزامن وقد يجمد مستخدمين. Deadlock يقل بمعاملات قصيرة، والوصول للجداول والصفوف بنفس الترتيب دائمًا، وفهارس جيدة تقلل نطاق الأقفال، وتجنب انتظار خارجي داخل المعاملة. مع ذلك لا يمكن منعه مئة بالمئة، فإعادة محاولة محدودة بتراجع زمني عند خطأ 1205 جزء من التصميم، بشرط العملية قابلة لإعادة بأمان. مستويات العزل مقايضة: Read Committed افتراضي متوازن، وSnapshot يقلل الحجب مقابل إصدارات صفوف، وSerializable أقوى لكنه أغلى وقد يزيد التعارض. اختبر بمستخدمين متزامنين فعليًا، وراقب Deadlock Graph وسجلات الانتظار، ولا ترفع العزل كحل أول لكل مشكلة.",
+      "example": "في EF Core: خاصية byte[] RowVersion مع [Timestamp]، وعند DbUpdateConcurrencyException ارجع 409 بدل الكتابة فوق تعديل زميلك. وللـ Deadlock أعد المحاولة مرتين أو ثلاثًا بفاصل قصير متزايد.",
+      "followUps": [
+        "Optimistic مقابل Pessimistic Locking، تختار إمتى؟",
+        "ليه إعادة المحاولة بعد Deadlock لازم تبقى آمنة التكرار؟"
+      ],
+      "tip": "فرّق بين منع التعارض وكشفه."
+    },
+    {
+      "id": 105,
+      "sortOrder": 105,
+      "topic": "sql",
+      "level": "Senior",
+      "question": "إزاي تصمم Schema لنظام حقيقي زي منصة تعليمية أو حجوزات؟",
+      "answer": "أبدأ من حالات الاستخدام والأسئلة اللي النظام لازم يجاوبها، أحدد الكيانات وعلاقاتها وقيود البيزنس، ثم الأنواع والمفاتيح والفهارس حسب أنماط القراءة والكتابة. أصمم للحالات الحدية والتاريخ والتدقيق من الأول، وأراجع التصميم ببيانات وحجم واقعي قبل التنفيذ.",
+      "detail": "التصميم الجيد يبدأ من العمليات لا من الشاشات: مين يكتب إيه، وكم مرة، وما الاستعلامات الحرجة، وما الذي لا يجب أن يحدث أبدًا. في منصة تعليمية، كيانات مثل Users وTracks وLessons وEnrollments وProgress، وعلاقة كثير لكثير بين الطالب والمسار تتحول لجدول وسيط له حالة وتاريخ. قيود مثل عدم تكرار تسجيل نفس الطالب في نفس المسار تعبر عنها بـ UNIQUE مركب، لا بفحص تطبيقي فقط. اختر أنواعًا دقيقة: DECIMAL للمال لا FLOAT، وDATETIME2 بتوقيت UTC للأحداث، ونصوص بطول معقول، وحالات بقيم مضبوطة أو جدول مرجعي حسب الحاجة. فكر في الحذف والتدقيق: هل تحتاج CreatedAt وUpdatedAt ومن عدل، وهل الحذف ناعم، وكيف تحفظ لقطات تاريخية للأسعار. الفهارس تصمم من الاستعلامات المتوقعة، لا لكل عمود. ثم اختبر التصميم بسيناريوهات مزعجة: تسجيل مكرر متزامن، درس يحذف وله تقدم، مسار يتغير سعره، وتقرير أكبر مسارات. راجع النمو: أرشفة، تقسيم، ونسخ احتياطي. وأخيرًا وثق القرارات والبدائل، لأن Schema قرار طويل العمر وتغييره بعد بيانات حقيقية أغلى بكثير من مراجعته على الورق.",
+      "example": "Enrollments(StudentId, TrackId, EnrolledAt, Status, PRIMARY KEY(StudentId, TrackId)) مع Foreign Keys للطالب والمسار. المفتاح المركب يمنع التسجيل المكرر حتى لو طلبان وصلا في نفس اللحظة.",
+      "followUps": [
+        "إمتى جدول وسيط يحتاج أعمدة إضافية غير المفتاحين؟",
+        "إزاي تحفظ سعر مسار وقت الشراء لو السعر اتغير؟"
+      ],
+      "tip": "ابدأ بحالات الاستخدام والقيود، مش بأسماء الجداول."
+    },
+    {
+      "id": 106,
+      "sortOrder": 106,
+      "topic": "sql",
+      "level": "Senior",
+      "question": "إيه الفرق بين Partitioning وArchiving وإمتى تستخدم كل واحد؟",
+      "answer": "Partitioning تقسيم جدول كبير لأجزاء فيزيائية غالبًا حسب التاريخ مع بقائه جدولًا واحدًا منطقيًا، فيسرع استعلامات النطاق والصيانة. Archiving نقل بيانات قديمة قليلة الاستخدام لجدول أو تخزين أرخص مع إبقائها قابلة للاسترجاع عند الحاجة. الأول أداء وإدارة، والتاني دورة حياة بيانات.",
+      "detail": "الخلط بينهما شائع لأن الاثنين يتعاملان مع جداول ضخمة، لكن الهدف مختلف. Partitioning في SQL Server يقسم الجدول حسب عمود مثل تاريخ الإنشاء، فيقدر المحرك يتخطى أجزاء خارج نطاق الاستعلام، وتقدر تعيد بناء فهرس أو تضغط جزءًا قديمًا أو تبدله بسرعة. لكنه لا يصلح استعلامًا لا يفلتر بعمود التقسيم، ويضيف تعقيدًا في الفهارس والمفاتيح والصيانة، فلا يستخدم لمجرد إن الجدول كبر قليلًا. Archiving قرار بيزنس وقانوني: طلبات أقدم من سنوات نادرًا ما تقرأ، فتنقل لجدول أرشيف أو قاعدة منفصلة أو تخزين بارد، فيصغر الجدول الساخن وتسرع النسخ والفهارس. لازم تحدد سياسة احتفاظ، وطريقة استرجاع، وهل التقارير تحتاج دمج الساخن والأرشيف، ومتى الحذف النهائي مسموح. الحذف المباشر لملايين الصفوف دفعة واحدة قد يقفل الجدول ويضخم سجل المعاملات، فالأرشفة تتم دفعات صغيرة مجدولة ومراقبة. ابدأ دائمًا بقياس: حجم النمو، أنماط الاستعلام، وكلفة النسخ الاحتياطي، قبل اختيار أداة معقدة. وأحيانًا فهرس جيد وPagination يكفيان سنوات قبل الحاجة لأي منهما.",
+      "example": "Orders مقسم شهريًا بـ CreatedAt، والاستعلام عن آخر شهر يتخطى باقي الأجزاء. طلبات أقدم من 5 سنوات تنقل دفعات من 10 آلاف صف لجدول OrdersArchive مع سياسة استرجاع موثقة.",
+      "followUps": [
+        "ليه Partitioning ممكن ميحسنش استعلامك أصلًا؟",
+        "إزاي تحذف أو تأرشف ملايين الصفوف من غير قفل طويل؟"
+      ],
+      "tip": "لخصها: Partitioning تنظيم فيزيائي، وArchiving دورة حياة."
+    },
+    {
+      "id": 107,
+      "sortOrder": 107,
+      "topic": "sql",
+      "level": "Tech Lead",
+      "question": "SQL مقابل NoSQL: تقرر إزاي لفريقك؟",
+      "answer": "أختار SQL لما العلاقات والقيود وTransactions والتقارير مهمة، وهي الافتراضي لمعظم أنظمة الأعمال. NoSQL لما شكل البيانات أو نمط الوصول أو حجم التوسع يناسب نموذجًا معينًا مثل مستندات مرنة أو كتابة ضخمة موزعة. القرار حسب أنماط الوصول وضمانات الاتساق وتكلفة تشغيل الفريق، مش الموضة.",
+      "detail": "السؤال الصحيح ليس أيهما أحدث، بل ما شكل البيانات وكيف ستقرأ وتكتب وتتغير. الأنظمة العلائقية قوية في العلاقات المعقدة والقيود والربط والتقارير غير المتوقعة، وTransactions متعددة الجداول، وهي خبرة متوفرة عند أغلب الفرق. قواعد المستندات تناسب كيانًا يقرأ كوحدة واحدة وشكله متغير، لكن تكرار البيانات داخل مستندات كثيرة يجعل تحديث معلومة مشتركة أصعب. قواعد Key-Value ممتازة للكاش والجلسات، وأعمدة واسعة أو بحث نصي لها حالاتها، فـ NoSQL ليست منتجًا واحدًا بل عائلات مختلفة. كثير من الأنظمة الناضجة تستخدم الاثنين: SQL مصدر الحقيقة للطلبات والمدفوعات، وRedis للكاش، ومحرك بحث للفهرسة، مع تعقيد مزامنة لازم يبرر. اسأل عن الاتساق المطلوب: هل قراءة قديمة لثوان مقبولة؟ وعن الاستعلامات المستقبلية، والنسخ الاحتياطي، والمراقبة، ومهارة الفريق في التشغيل وقت الحوادث. اعمل نموذجًا أوليًا ببيانات وحمل واقعي لأصعب ثلاثة استعلامات، وقارن تكلفة التطوير والتشغيل سنة كاملة. ووثق القرار وشروط إعادة النظر، لأن تغيير قاعدة البيانات بعد الإطلاق مشروع هجرة لا تعديل إعداد.",
+      "example": "منصة تعليمية: SQL Server للمستخدمين والتسجيل والمدفوعات، Redis لكاش قوائم المسارات، وبحث نصي لاحقًا لو البحث بقى ميزة أساسية. كل مخزن له وظيفة واضحة ومصدر حقيقة واحد.",
+      "followUps": [
+        "إمتى استخدام مخزنين معًا يستحق تعقيد المزامنة؟",
+        "إيه أسئلة أنماط الوصول اللي تسألها قبل الاختيار؟"
+      ],
+      "tip": "ابدأ بأنماط الوصول والاتساق، واختم بتكلفة تشغيل الفريق."
+    },
+    {
+      "id": 108,
+      "sortOrder": 108,
+      "topic": "sql",
+      "level": "Tech Lead",
+      "question": "إزاي تغيّر Schema في الإنتاج من غير Downtime؟",
+      "answer": "بنمط Expand and Contract: أضف الجديد متوافقًا مع القديم، انشر كودًا يقرأ ويكتب بالشكلين أو يعبئ البيانات تدريجيًا، تحقق، ثم احذف القديم في إصدار لاحق. كل خطوة قابلة للتراجع ومراقبة، وEF Core Migrations تراجع كـ SQL قبل التنفيذ لا تشغل عمياء.",
+      "detail": "أخطر تغييرات الإنتاج هي إعادة تسمية عمود أو حذفه أو جعله إلزاميًا دفعة واحدة، لأن كودًا قديمًا ما زال يعمل أثناء النشر المتدحرج. النمط الآمن Expand and Contract يقسم التغيير لمراحل صغيرة متوافقة: أضف عمودًا جديدًا قابلًا لـ NULL، انشر كودًا يكتب في القديم والجديد أو يقرأ الجديد مع رجوع للقديم، ثم املأ البيانات التاريخية دفعات صغيرة. بعد التحقق من اكتمال التعبئة ومراقبة الأخطاء، اجعل العمود إلزاميًا أو أضف قيودًا وفهارس بحذر، وأخيرًا احذف القديم في إصدار منفصل بعد زوال كل قارئ له. إنشاء فهرس على جدول ضخم قد يقفل أو يستهلك موارد، فاستخدم خيارات Online إن توفرت في إصدارك وجدول وقتًا مناسبًا. مع EF Core، راجع SQL المولد من Migration، وافصل تغييرات البيانات الضخمة عن تغيير البنية، ولا تعتمد على تطبيق الهجرات تلقائيًا عند بدء التطبيق في بيئة متعددة النسخ بلا تنسيق. جهز خطة تراجع لكل مرحلة، ونسخة احتياطية مختبرة، ومقاييس نجاح. القاعدة الذهبية: لا مرحلة واحدة تجمع تغيير بنية وكود وبيانات ضخمة وحذفًا نهائيًا.",
+      "example": "تغيير FullName إلى FirstName وLastName: أضف العمودين، عبئهما دفعات، انشر كودًا يكتب الثلاثة ويقرأ الجديد، راقب أسبوعًا، ثم احذف FullName في Migration لاحقة منفصلة.",
+      "followUps": [
+        "ليه إعادة تسمية عمود خطيرة أثناء نشر متدحرج؟",
+        "إزاي تراجع SQL اللي EF Core Migration هتنفذه؟"
+      ],
+      "tip": "اذكر Expand and Contract ومرحلة حذف منفصلة، فده جوهر الإجابة."
+    },
+    {
+      "id": 109,
+      "sortOrder": 109,
+      "topic": "sql",
+      "level": "Tech Lead",
+      "question": "إزاي تتعامل مع الديون التقنية في قاعدة البيانات؟",
+      "answer": "أجردها وأرتبها بالأثر والمخاطر: قيود ناقصة، فهارس ميتة، أنواع خاطئة، استعلامات بطيئة، وبيانات يتيمة. أصلح تدريجيًا مع كل ميزة تمس المنطقة، بقياسات واختبارات ومراجعة Queries، بدل إعادة كتابة ضخمة. وكل دين له مالك وخطة وموعد مراجعة.",
+      "detail": "ديون قاعدة البيانات أخطر من ديون الكود لأن البيانات تعيش أطول من التطبيق وتغييرها يمس تقارير وتكاملات ونسخًا احتياطية. أمثلة شائعة: مال مخزن FLOAT، تواريخ كنص، غياب Foreign Keys، أعمدة حالة بقيم حرة، فهارس مكررة، وجداول بلا مالك واضح. البداية جرد مبني على أدلة: أبطأ الاستعلامات، أخطاء سلامة البيانات، حجم الجداول، والفهارس غير المستخدمة، لا قائمة أمنيات. رتب حسب احتمال الضرر وحجمه: قيد ناقص يسمح بمدفوعات مكررة أهم من تسمية غير أنيقة. الإصلاح تدريجي ومرتبط بالعمل الجاري، فكل ميزة تمس جدولًا تترك قيده وفهرسه وتوثيقه أفضل، مع وقت محمي دوريًا للأعمال الكبيرة. استخدم مراجعة استعلامات في Pull Requests: خطة تنفيذ للاستعلامات الثقيلة، Pagination إلزامية، ومنع SELECT بلا حد في مسارات المستخدم. أي تنظيف بيانات يحتاج استعلام تحقق قبل وبعد، ودفعات صغيرة، وقدرة تراجع. وتابع مؤشرات: زمن أهم الاستعلامات، عدد القيود الناقصة، وحجم الفهارس الميتة. الهدف ليس كمالًا نظريًا، بل تقليل مخاطر وتكلفة تغيير مستقبلي باستمرار.",
+      "example": "خطة ربع سنوية: إضافة UNIQUE لمنع مدفوعات مكررة، تحويل Amount من FLOAT إلى DECIMAL بمراحل متوافقة، حذف 12 فهرسًا ميتًا بعد مراقبة، وقاعدة مراجعة تمنع استعلامًا بلا Pagination.",
+      "followUps": [
+        "ترتب ديون الداتابيز بالأثر إزاي عمليًا؟",
+        "إيه قواعد مراجعة Queries تفرضها على الفريق؟"
+      ],
+      "tip": "اربط كل دين بأثر بيزنس ومخاطرة، مش بذوق هندسي."
+    },
+    {
+      "id": 110,
+      "sortOrder": 110,
+      "topic": "sql",
+      "level": "Tech Lead",
+      "question": "إزاي تختار استضافة قاعدة البيانات وخطة Backup وRestore؟",
+      "answer": "أبدأ بمتطلبات RPO وRTO: كم بيانات ممكن نخسر، وكم وقت توقف مقبول، ثم أختار استضافة مدارة أو ذاتية حسب خبرة الفريق والتكلفة والامتثال. النسخ الاحتياطي بلا اختبار Restore فعلي وهم أمان، ولازم نسخ خارج موقع الإنتاج ومراقبة نجاحها.",
+      "detail": "القرار يبدأ من أثر التوقف لا من سعر الخادم: نظام مدفوعات يختلف عن موقع محتوى، وRPO يحدد أقصى فقد بيانات مقبول بينما RTO يحدد زمن العودة للخدمة. الاستضافة المدارة مثل Azure SQL تقلل عبء التحديثات والنسخ والتوافر، مقابل تكلفة وقيود مزود، بينما الإدارة الذاتية تعطي تحكمًا لكنها تلزم الفريق بمهارة تشغيل ومراقبة وترقيات أمنية. قارن الأداء بعبء واقعي، وحدود الاتصالات والتخزين، وزمن الشبكة بين التطبيق والقاعدة، ومتطلبات إقامة البيانات والتشفير والصلاحيات. خطة النسخ تشمل نسخًا كاملة وتفاضلية وسجل معاملات حسب RPO، واحتفاظًا متدرجًا، ونسخة في حساب أو منطقة منفصلة تحمي من حذف أو برمجية فدية. الأهم اختبار الاستعادة دوريًا على بيئة معزولة وقياس زمنها والتحقق من سلامة البيانات، لأن نسخة تالفة تكتشف وقت الكارثة فقط. وثق خطوات الحادث ومسؤولياته، وراقب فشل النسخ بتنبيهات، وراجع صلاحيات من يقدر يحذف النسخ. وخطط للنمو والترقية دون توقف طويل، مع ميزانية واضحة للأداء والتوافر العالي.",
+      "example": "هدف: RPO خمس دقائق وRTO ساعة. الحل: قاعدة مدارة بنسخ سجل معاملات متكررة، نسخة أسبوعية لمنطقة ثانية، وتجربة Restore شهرية موثقة بزمن فعلي وفحص عدد صفوف ومدفوعات.",
+      "followUps": [
+        "الفرق بين RPO وRTO وإزاي يحددوا التكلفة؟",
+        "ليه اختبار Restore أهم من وجود ملفات Backup؟"
+      ],
+      "tip": "ابدأ بـ RPO وRTO، واختم باختبار استعادة فعلي مجدول."
+    },
+    {
+      "id": 111,
+      "sortOrder": 111,
+      "topic": "ai",
+      "level": "Fresh",
+      "question": "يعني إيه LLM أو نموذج لغوي، وبيشتغل إزاي ببساطة؟",
+      "answer": "الـ LLM اختصار Large Language Model، وهو نموذج ذكاء اصطناعي اتدرب على كميات ضخمة من النصوص والكود عشان يتعلم أنماط اللغة والعلاقات بين الكلمات والمفاهيم. وقت الاستخدام هو بيتنبأ بالجزء التالي الأقرب احتمالًا في النص، وبيكرر العملية دي لحد ما يكمل الإجابة. هو مش قاعدة بيانات بيسترجع منها إجابات جاهزة، ولا برنامج بقواعد مكتوبة يدويًا لكل سؤال. عشان كده يقدر يلخص ويترجم ويكتب كود ويشرح، لكنه ممكن يغلط بثقة لو المعلومة مش عنده أو السؤال غامض.",
+      "detail": "النقطة الجوهرية اللي المقابل بيدور عليها هي إن النموذج إحصائي تنبؤي، مش محرك بحث ولا موسوعة. أثناء التدريب بيعدل مليارات الـ Parameters عشان يقلل خطأ التنبؤ بالكلمة التالية على نصوص كتيرة، فبيتعلم ضمنيًا قواعد لغة وحقائق وأنماط برمجة وأساليب كتابة. معمارية Transformer وآلية Attention بتخليه يربط الكلمات البعيدة ببعض ويفهم السياق، زي مرجع ضمير أو تعريف متغير ظهر قبل سطور كتيرة. بعد التدريب الأساسي غالبًا بيحصل Fine-Tuning وتدريب على اتباع التعليمات وردود آمنة، فبيتحول من مكمل نصوص لمساعد بيجاوب على طلبات. الفارق العملي مهم: نفس السؤال ممكن يطلع صياغات مختلفة، والإجابة السليمة الشكل مش ضمان إنها صحيحة المحتوى. كمان معرفته ليها حد زمني من بيانات التدريب، فالأخبار والأسعار والتوثيق الجديد محتاجة مصدر خارجي أو بحث. لما تفهم الآلية دي هتعرف ليه الـ Prompt الواضح والسياق الكافي بيفرقوا، وليه التحقق من المخرجات جزء أصيل من الشغل مش خطوة اختيارية.",
+      "example": "لو كتبت: «أكمل: عاصمة مصر هي» النموذج بيحسب احتمالات للكلمة التالية ويرجح «القاهرة». ولو طلبت دالة C# لجمع قائمة، هو بيولد كودًا شبه أنماط شافها في التدريب، مش بيبحث عن دالة جاهزة باسمها في مكتبة.",
+      "followUps": [
+        "ليه النموذج ممكن يجاوب غلط وهو واثق جدًا؟",
+        "إيه الفرق بين التدريب Training والاستخدام Inference؟"
+      ],
+      "tip": "اشرح بفكرة التنبؤ بالجزء التالي، ومتقولش إنه بيفكر أو بيفهم زي الإنسان بالحرف."
+    },
+    {
+      "id": 112,
+      "sortOrder": 112,
+      "topic": "ai",
+      "level": "Fresh",
+      "question": "إيه الفرق بين ChatGPT كمنتج والنموذج اللي وراه؟",
+      "answer": "الـ ChatGPT منتج وواجهة استخدام حوالين نموذج لغوي، فيه حسابات ومحادثات وأدوات إضافية زي البحث ورفع ملفات وتنفيذ كود حسب الخطة. النموذج نفسه هو المحرك اللي بيستقبل النص ويولد الرد، وممكن نفس فكرة النموذج تتوفر عبر API عشان المطور يدمجها في تطبيقه. المنتج بيضيف تجربة استخدام وذاكرة وإعدادات وسياسات، بينما الـ API بيديك تحكمًا أكبر في المدخلات والمخرجات والتكلفة. الخلط بينهم بيخلي ناس تفتكر إن أي تطبيق AI هو مجرد واجهة محادثة، مع إن القيمة غالبًا في البيانات والأدوات وطريقة الدمج.",
+      "detail": "الفرق ده أساسي لأي مطور: النموذج Model هو مكوّن واحد، والمنتج Product منظومة كاملة حوالينه. واجهة المحادثة بتضيف إدارة جلسات، ورفع ملفات، وبحثًا على الويب، وأدوات تنفيذ، وحدود استخدام، وواجهة مريحة للمستخدم العادي. أما لما تبني تطبيقك فأنت غالبًا بتستخدم النموذج عبر API وتبني بنفسك الواجهة، وتسجيل الدخول، والصلاحيات، واسترجاع بياناتك، ومعالجة الأخطاء، ومراقبة التكلفة. كمان المنتج الواحد ممكن يبدل النموذج اللي وراه أو يوجه طلبات مختلفة لنماذج مختلفة حسب السرعة والتكلفة من غير ما المستخدم يلاحظ. والعكس صحيح: نفس النموذج ممكن يشتغل في محادثة، أو مساعد كود، أو تصنيف تذاكر دعم، والفرق في الـ Prompt والأدوات والبيانات المحيطة. عشان كده تقييم أي حل AI لازم يفرق بين جودة النموذج الخام وجودة المنتج أو الدمج اللي حوالينه. وده بيفسر ليه نسخ تجربة محادثة جاهزة في تطبيقك مش كفاية لو بياناتك وصلاحياتك وعملياتك مختلفة.",
+      "example": "مستخدم بيفتح تطبيق محادثة ويسأل عن درس: دي تجربة منتج جاهزة. أما DevAcademy لو ضافت مساعدًا يجاوب من دروسها، فهي هتستخدم نموذجًا عبر API وتربطه بمحتوى المنصة وحساب الطالب وحدود الاستخدام.",
+      "followUps": [
+        "إمتى تستخدم منتج محادثة جاهز وإمتى تدمج API في تطبيقك؟",
+        "إيه المكونات اللي حوالين النموذج في تطبيق AI حقيقي؟"
+      ],
+      "tip": "قولها بجملة واحدة: النموذج محرك، والمنتج العربية كلها بالواجهة والأدوات والسياسات."
+    },
+    {
+      "id": 113,
+      "sortOrder": 113,
+      "topic": "ai",
+      "level": "Fresh",
+      "question": "يعني إيه Token وContext Window؟",
+      "answer": "الـ Token وحدة النص اللي النموذج بيقراها ويولدها، وممكن تكون كلمة كاملة أو جزء من كلمة أو علامة ترقيم، وبتختلف حسب اللغة وطريقة التقطيع. الـ Context Window هي أقصى كمية Tokens يقدر النموذج يشوفها في طلب واحد، وتشمل تعليماتك وسجل المحادثة والملفات المرفقة والإجابة نفسها. كل ما السياق يكبر التكلفة والزمن بيزيدوا غالبًا، والنموذج ممكن ينسى أو يهمل أجزاء في النص الطويل. عشان كده بنلخص ونختار الأجزاء المهمة بدل ما نرمي كل حاجة في الطلب.",
+      "detail": "أهم غلطة عند المبتدئين اعتبار Token مرادفًا لكلمة؛ في الإنجليزية الكلمة الشائعة ممكن تكون Token واحدًا، أما العربية والكود والأسماء النادرة فبتتقطع لأجزاء أكتر، فتستهلك مساحة وتكلفة أعلى لنفس المعنى. التسعير وحدود الـ API غالبًا بالـ Tokens المدخلة والمخرجة، ففهمها شرط لتقدير تكلفة أي ميزة قبل بنائها. الـ Context Window مش ذاكرة دائمة: النموذج لا يتذكر محادثات سابقة إلا لو التطبيق بعتها تاني أو خزن ملخصًا ومرره في طلب جديد. وحتى داخل النافذة، الانتباه مش متساوي دائمًا؛ التعليمات في الأول والآخر ممكن تأثر أكتر من معلومة مدفونة في المنتصف، وده معروف بمشكلة الضياع في المنتصف. الحل العملي تقليل الضوضاء، وتلخيص السجل الطويل، واسترجاع الأجزاء ذات الصلة فقط عبر RAG بدل إرسال مستندات كاملة. كمان لازم تسيب مساحة للمخرجات، لأن امتلاء النافذة بالمدخلات ممكن يقطع الإجابة أو يرفض الطلب أصلًا.",
+      "example": "لو بعت ملف كود 3000 سطر وطلبت مراجعة، ممكن تستهلك عشرات آلاف الـ Tokens وتدفع أكتر وتاخد ردًا أبطأ. الأفضل تبعت الدالة محل المشكلة واعتمادياتها ورسالة الخطأ فقط.",
+      "followUps": [
+        "ليه النص العربي ممكن يستهلك Tokens أكتر من الإنجليزي؟",
+        "إزاي تتعامل مع محادثة أطول من الـ Context Window؟"
+      ],
+      "tip": "اربط الـ Token بالتكلفة والـ Context Window بالذاكرة المؤقتة للطلب الواحد."
+    },
+    {
+      "id": 114,
+      "sortOrder": 114,
+      "topic": "ai",
+      "level": "Fresh",
+      "question": "إيه الفرق بين بحث Google وإجابة AI؟",
+      "answer": "بحث Google التقليدي بيرجع روابط وصفحات من مصادر حقيقية وانت اللي تقرأ وتقارن وتستنتج. إجابة AI بتولد نصًا ملخصًا ومركبًا من أنماط تعلمها النموذج، وأحيانًا من بحث وملفات مرفقة لو الأداة بتدعم ده. الـ AI أسرع في الشرح والتلخيص وصياغة حلول، لكنه ممكن يخلط معلومات أو يخترع مصدرًا لو مفيش استرجاع موثق. البحث أفضل للتحقق والأخبار والأسعار والتوثيق الرسمي، والـ AI أفضل للفهم والبدء بسرعة ثم التحقق من النقاط الحساسة.",
+      "detail": "الفرق الجوهري في طبيعة المخرجات والمصدر: محرك البحث بيفهرس صفحات موجودة ويرتبها، فالنتيجة قابلة للتتبع لصفحة وتاريخ وناشر. النموذج اللغوي بيولد إجابة جديدة قد تكون صحيحة ومرتبة لكنها ليست نقلًا حرفيًا من مصدر واحد، ولو لم يكن متصلًا ببحث أو مستندات فلا توجد صفحة ترجع لها. بعض منتجات AI الحديثة بتجمع الاتنين: تبحث أولًا ثم تلخص مع روابط، وده بيقلل الهلوسة لكنه لا يلغيها لأن التلخيص نفسه ممكن يشوه المصدر. في الشغل الهندسي القاعدة العملية: استخدم AI لفهم فكرة، واقتراح خطة، وشرح خطأ، ثم ارجع للتوثيق الرسمي قبل اعتماد API أو إعداد أمني أو نسخة مكتبة. ولو السؤال عن معلومة متغيرة أو قانونية أو مالية، المصدر الأصلي أولًا. أما الأسئلة التركيبية زي مقارنة حلين في سياق مشروعك، فالـ AI أقوى لأنه بيجمع ويصيغ. معرفة إمتى تستخدم كل أداة مهارة بحد ذاتها وبتوفر وقتًا وتمنع أخطاء واثقة الشكل.",
+      "example": "تسأل AI: «اشرح لي الفرق بين Scoped وSingleton بمثال» فيديك شرحًا فوريًا. لكن قبل استخدام إعداد جديد في EF Core، تراجع التوثيق الرسمي للتأكد من اسم الطريقة وسلوكها في نسختك.",
+      "followUps": [
+        "إمتى لازم ترجع لمصدر رسمي بدل ما تكتفي بإجابة AI؟",
+        "إزاي تتحقق من رابط أو مرجع ذكره النموذج؟"
+      ],
+      "tip": "لخصها: البحث بيديك مصادر، والـ AI بيديك تركيبًا وشرحًا محتاج تحقق."
+    },
+    {
+      "id": 115,
+      "sortOrder": 115,
+      "topic": "ai",
+      "level": "Junior",
+      "question": "إزاي تستخدم AI في شغلك اليومي كمطور؟",
+      "answer": "للشرح والتخطيط قبل التنفيذ، توليد كود نمطي وTests، مراجعة كود واكتشاف ثغرات، وتلخيص توثيق. بشرط فهم واختبار أي مخرجات، وعدم وضع أسرار أو بيانات عملاء في أدوات خارجية. أبدأ بالمهمة الصغيرة الواضحة وأقسم الشغل الكبير لخطوات، وأراجع الـ Diff كله قبل الدمج بدل قبول الاقتراحات عمياني. كمان بستخدمه لاقتراح حالات حافة وأسئلة مراجعة، لكن القرار النهائي والمسؤولية عن الكود بتوعي أنا.",
+      "detail": "الإجابة القوية بتربط الاستخدام بمراحل الشغل مش بقائمة أدوات. قبل الكود: فهم متطلب، مقارنة بدائل، وتفكيك مهمة كبيرة لخطوات قابلة للاختبار. أثناء الكود: توليد Boilerplate وتحويلات متكررة وTests أولية وشرح كود قديم أو رسالة خطأ غامضة. بعد الكود: مراجعة ذاتية، البحث عن حالات حافة وثغرات أمنية، واقتراح تحسين تسمية أو تبسيط. الفرق بين مطور بيستفيد ومطور بيتراكم عليه دين تقني هو التحقق: تشغيل Build وTests، قراءة كل سطر، والتأكد إن الحل ماشي مع نمط المشروع ومكتباته الحالية لا مع مثال عام من الإنترنت. كمان حدود البيانات مهمة من أول يوم: لا مفاتيح ولا كلمات سر ولا بيانات عملاء ولا كود حساس في أداة غير معتمدة من الشركة. ولو النموذج اقترح مكتبة أو API مش متأكد منها، أتحقق من التوثيق بدل ما أجرب عشوائيًا. الهدف تسريع التعلم والتنفيذ مع بقاء الفهم، لأن المقابل هيتابع بسؤال عن أي كود تقول إنك كتبته بمساعدة AI.",
+      "example": "قبل تنفيذ ميزة تقدم الطالب: أطلب خطة وجداول وحالات حافة، ثم أولد DTOs وTests، وبعد التنفيذ أطلب مراجعة أمنية تركز على فحص ملكية سجل التقدم، وأشغل الاختبارات بنفسي.",
+      "followUps": [
+        "احكي مهمة وفر فيها AI وقتًا، وإزاي تحققت من النتيجة؟",
+        "إيه أنواع المهام اللي متسلمهاش لـ AI؟"
+      ],
+      "tip": "اذكر مثال مهمة وفرت وقتًا فعلًا."
+    },
+    {
+      "id": 116,
+      "sortOrder": 116,
+      "topic": "ai",
+      "level": "Junior",
+      "question": "إيه مكونات Prompt قوي لطلب كود؟",
+      "answer": "سياق المشروع ونسخه، المطلوب بدقة، قيود زي بلا مكتبات إضافية ومعالجة أخطاء، شكل المخرجات، ومثال على نمط المشروع. وطلب خطة قبل الكود في المهام الكبيرة وانتقاد الحل وحالات الحافة. كمان بحدد ما لا يجب تغييره، ومدخلات ومخرجات متوقعة، ومعايير قبول أقدر أختبرها. كل ما الـ Prompt كان محددًا قلت الافتراضات الخاطئة وقل وقت التعديل بعده.",
+      "detail": "الـ Prompt القوي بيعوض غياب سياق المشروع عند النموذج، لأنه لا يعرف نسخ مكتباتك ولا اتفاقيات فريقك ولا حدود المهمة. ابدأ بالدور والهدف في سطر، ثم السياق: التقنيات والنسخ والملفات ذات الصلة ونمط معماري موجود. بعدها المطلوب كسلوك قابل للملاحظة لا كعنوان عام، مع قيود صريحة مثل عدم إضافة حزم، والحفاظ على توقيع الدالة، ومعالجة الأخطاء والتحقق من المدخلات. شكل المخرجات بيفرق جدًا: كود فقط، أو خطة ثم كود، أو Diff، أو JSON بصيغة محددة لو المخرجات هتتعالج برمجيًا. مثال صغير على نمط المشروع أفضل من وصف طويل لأنه بيوري التسمية ومعالجة الأخطاء المتوقعة. في المهام الكبيرة اطلب خطة وافتراضات وأسئلة قبل التنفيذ، ثم نفذ خطوة خطوة وراجع كل مرحلة. وفي النهاية اطلب نقدًا ذاتيًا: حالات حافة، مخاطر أمنية، وTests مقترحة. لكن الـ Prompt الطويل مش هدف بذاته؛ لو المهمة صغيرة، سياق زائد بيشتت وبيكلف Tokens. المهارة هي إعطاء الحد الكافي من السياق لا كل المشروع.",
+      "example": "«في مشروع .NET 8 Clean Architecture، اكتب Handler لحساب تقدم طالب من جدول LessonProgress. بلا مكتبات جديدة، تحقق من ملكية المستخدم، ارجع نسبة وعدد دروس مكتملة، واكتب Tests لحالة صفر دروس. اعرض الخطة أولًا.»",
+      "followUps": [
+        "إزاي تحسن Prompt طلع نتيجة ضعيفة؟",
+        "إمتى تطلب خطة قبل الكود وإمتى تطلب الكود مباشرة؟"
+      ],
+      "tip": "اعرض قالبًا مختصرًا من ذاكرتك."
+    },
+    {
+      "id": 117,
+      "sortOrder": 117,
+      "topic": "ai",
+      "level": "Junior",
+      "question": "إيه الفرق بين مساعد كود مدمج في الـ IDE وأداة محادثة عامة، وإمتى تستخدم كل واحد؟",
+      "answer": "مساعد الكود المدمج في الـ IDE بيشتغل جوه المحرر وبيشوف الملف الحالي وسياق المشروع القريب، فهو ممتاز للإكمال الفوري وتعديلات صغيرة وإعادة صياغة في مكانها. أداة المحادثة العامة أفضل للتفكير الأوسع: شرح مفاهيم، مقارنة بدائل، تخطيط ميزة، وتحليل خطأ بسياق تبعته بنفسك. الأول أسرع في التدفق اليومي لكن اقتراحاته ممكن تتقبل بلا تفكير، والتاني أعمق في النقاش لكنه منفصل عن الكود وبيحتاج نقل سياق يدوي. المطور الشاطر بيبدل بينهم حسب حجم المهمة لا حسب العادة.",
+      "detail": "الفرق العملي في السياق ونقطة التدخل. مساعد الـ IDE عنده وصول لملفات مفتوحة وبنية مشروع وربما فهرس للكود، فاقتراحاته أقرب لأسماء دوالك وأنماطك، وبيقلل كتابة الكود النمطي والاختبارات المتكررة. لكنه بيشتغل على مقاطع صغيرة وسرعته ممكن تشجع قبول اقتراحات من غير قراءة، فيدخل كود شغال شكليًا لكنه مخالف لاتفاقيات الفريق أو فيه ثغرة. المحادثة العامة على العكس ممتازة لما المشكلة نفسها مش واضحة: تفكيك متطلب، مناقشة تصميم، شرح رسالة خطأ، أو مراجعة خطة قبل لمس الكود، لأنك تقدر تديها سياقًا منتقى وتناقش بدائل. عيبها إنها لا ترى مشروعك كله، فممكن تقترح API غير موجود أو نمطًا لا يناسب نسختك. القاعدة: تعديل محلي واضح داخل ملف معروف مكانه الـ IDE، وسؤال تصميمي أو تعليمي أو متعدد الملفات مكانه المحادثة ثم التنفيذ بمراجعة. وفي الحالتين الـ Diff والاختبارات هما الحكم، لا سلاسة الاقتراح.",
+      "example": "إكمال دالة تحويل DTO واختباراتها داخل المشروع: مساعد IDE. أما سؤال «هل أخزن تقدم الطالب كجدول منفصل ولا أحسبه من الإنجازات؟» فمحادثة لمناقشة البدائل قبل الكود.",
+      "followUps": [
+        "إزاي تمنع قبول اقتراحات الـ IDE من غير فهم؟",
+        "إيه السياق اللي تبعته لمحادثة عامة عشان إجابتها تناسب مشروعك؟"
+      ],
+      "tip": "اربط الاختيار بحجم المهمة وكم السياق المطلوب، مش باسم أداة معينة."
+    },
+    {
+      "id": 118,
+      "sortOrder": 118,
+      "topic": "ai",
+      "level": "Junior",
+      "question": "إزاي تتحقق من كود مولّد بـ AI وتختبره قبل ما تعتمده؟",
+      "answer": "أقرأ الكود سطرًا سطرًا وأتأكد إني فاهم كل قرار فيه، ثم أشغل Build وLint والاختبارات الموجودة وأضيف Tests للحالات الجديدة والحافة. أتحقق من أي مكتبة أو API مقترحة في التوثيق الرسمي، وأراجع الأمن: تحقق من مدخلات وصلاحيات وعدم تسريب أسرار. لو الكود لمس منطقًا حساسًا أو دفعًا أو صلاحيات، بزود مراجعة بشرية واختبارات سلبية تتوقع الرفض. القاعدة إن الكود المولد مسودة سريعة، واعتماده مسؤوليتي كأني كتبته بنفسي.",
+      "detail": "الكود المولد بيغلط بأنماط مميزة: API وهمية أو قديمة، افتراضات عن شكل البيانات، معالجة أخطاء ناقصة، وثغرات أمنية مهذبة الشكل زي غياب فحص الملكية. عشان كده التحقق طبقات. أولًا قراءة وفهم: لو مش قادر تشرح سطرًا، لا تدمجه. ثانيًا تشغيل آلي: Build وTests وLint وأدوات تحليل ثابت لو متاحة. ثالثًا اختبارات موجهة للمخاطر: مدخلات فارغة وحدود قصوى ومستخدم بلا صلاحية وتزامن وبيانات مكررة، مش الحالة السعيدة فقط. رابعًا مراجعة اعتماديات: أي حزمة جديدة لازم تبرير وفحص صيانة وترخيص، لأن النموذج ممكن يقترح حزمة غير موجودة أصلًا وده خطر أمني معروف. خامسًا مقارنة بالنمط القائم: تسمية، معالجة أخطاء، Logging، وعدم كسر عقود API. وحجم الـ Diff مهم؛ توليد ملفات كتيرة مرة واحدة بيصعب المراجعة، فالأفضل دفعات صغيرة كل واحدة مختبرة. في المقابلة، ذكر مثال كود مولد اكتشفت فيه غلطة أقوى بكتير من قول «براجع الكود» بشكل عام.",
+      "example": "النموذج ولد Endpoint يجيب تقدم طالب بـ StudentId من الطلب. الاختبار السلبي بمستخدم آخر كشف IDOR، فعدلت الكود ليأخذ الهوية من التوكن ويفحص الملكية، وأضفت Test يتوقع 403.",
+      "followUps": [
+        "احكي غلطة حقيقية اكتشفتها في كود مولد؟",
+        "إيه الفرق بين اختبار الحالة السعيدة واختبار الحالات السلبية؟"
+      ],
+      "tip": "اذكر مثال غلطة اكتشفتها، فده بيثبت إنك مش بتقبل المخرجات عمياني."
+    },
+    {
+      "id": 119,
+      "sortOrder": 119,
+      "topic": "ai",
+      "level": "Mid",
+      "question": "إزاي تدمج AI API في تطبيق بأمان وتحكم في التكلفة؟",
+      "answer": "المفتاح في الباك إند فقط والفرونت ينادي Endpoint عندي، مع Authentication وRate Limit لكل مستخدم وسقف إنفاق ومراقبة Tokens وTimeout وFallback. Streaming للردود الطويلة، وتحقق من شكل المخرجات لأن النموذج ممكن يهلوس. أضيف كاش للطلبات المتكررة واختيار نموذج أصغر للمهام البسيطة، وLogging من غير تخزين بيانات حساسة. ولو الخدمة وقعت أو بطأت، التطبيق يعرض بديلًا محترمًا بدل ما ينهار.",
+      "detail": "دمج AI API مش مجرد نداء HTTP؛ أنت بتضيف اعتمادًا خارجيًا مدفوعًا بالاستخدام وبطيئًا نسبيًا ومخرجاته غير حتمية. الأمان يبدأ بأن مفتاح المزود لا يصل للمتصفح أو التطبيق أبدًا، والباك إند هو اللي يتحقق من هوية المستخدم وصلاحيته وحصته قبل النداء. التحكم في التكلفة طبقات: Rate Limit لكل مستخدم ولكل IP، سقف Tokens للطلب والرد، اختيار نموذج حسب تعقيد المهمة، كاش لنتائج متكررة، وقطع مبكر لطلبات مسيئة أو طويلة بلا داع. المراقبة لازم تشمل عدد الطلبات والـ Tokens والتكلفة والزمن ونسبة الأخطاء لكل ميزة ومستخدم، مع تنبيهات قبل انفجار الفاتورة. تقنيًا تحتاج Timeout وRetry محدود مع Backoff للأخطاء العابرة فقط، وCircuit Breaker أو Fallback لرد ثابت أو نموذج بديل. المخرجات تعامل كمدخل غير موثوق: تحقق من الصيغة، وتعقيم قبل العرض، وعدم تنفيذ تعليمات جاية من النموذج من غير فحص. وأخيرًا الخصوصية: قلل البيانات المرسلة، وراجع سياسة احتفاظ المزود بالبيانات قبل إرسال أي محتوى حساس.",
+      "example": "في DevAcademy: الفرونت ينادي POST /api/ai/ask بالتوكن، والباك يفحص خطة الطالب وحصته اليومية، يسترجع دروسًا ذات صلة، ينادي النموذج بـ Streaming، ويسجل Tokens والتكلفة من غير حفظ سؤال حساس كاملًا.",
+      "followUps": [
+        "إزاي تمنع مستخدمًا واحدًا من استنزاف ميزانية الـ AI؟",
+        "إيه خطتك لو مزود النموذج وقع وقت الذروة؟"
+      ],
+      "tip": "اذكر إن حدود الاستخدام جزء من التصميم لا إضافة لاحقة."
+    },
+    {
+      "id": 120,
+      "sortOrder": 120,
+      "topic": "ai",
+      "level": "Mid",
+      "question": "يعني إيه RAG وإمتى تحتاجه؟",
+      "answer": "استرجاع أجزاء ذات صلة من بياناتك عبر Embeddings وبحث دلالي ثم إجابة النموذج منها مع مصادر. تحتاجه لما الإجابة لازم تبقى من مستنداتك المحدثة، مع تقييد الاسترجاع بصلاحيات المستخدم. بديله Fine-Tuning أغلى وأبطأ تحديثًا وغالبًا غير لازم للإجابة من بيانات. جودة RAG بتتوقف على تقسيم المستندات وجودة الاسترجاع بقدر توقفها على النموذج نفسه.",
+      "detail": "RAG اختصار Retrieval-Augmented Generation، وفكرته فصل المعرفة عن النموذج: بياناتك تعيش في قاعدة قابلة للتحديث، والنموذج يصيغ الإجابة من أجزاء مسترجعة وقت السؤال. الخطوات: تقسيم المستندات لقطع Chunks ذات معنى، تحويلها لـ Embeddings وتخزينها في فهرس متجهي مع بيانات وصفية وصلاحيات، ثم عند السؤال استرجاع أقرب القطع دلاليًا وتمريرها كسياق مع تعليمة بالإجابة منها وذكر المصادر. تحتاجه لما المحتوى خاص أو متغير أو لازم تتبع مصدره، زي دروس منصة أو سياسات شركة أو توثيق منتج. مشكلاته العملية أكثر من النظرية: تقطيع يقطع المعنى، استرجاع قطع شبيهة لفظيًا وغير مفيدة، سياق طويل مشتت، وتسريب مستندات لمستخدم لا يملك صلاحيتها لو الفلترة غلط. التحسينات تشمل بحثًا هجينًا يجمع كلمات ودلالة، إعادة ترتيب Re-ranking، وتقييم الاسترجاع منفصلًا عن تقييم الإجابة. ولو السؤال خارج المستندات، السلوك الصح الاعتذار أو التوضيح لا اختراع إجابة. RAG لا يلغي الهلوسة لكنه يجعلها قابلة للقياس والتتبع.",
+      "example": "طالب يسأل: «إيه الفرق بين Scoped وSingleton؟» النظام يسترجع فقرات الدرس ذات الصلة من محتوى DevAcademy، ويجاوب منها مع رابط الدرس، ولا يسترجع دروسًا مدفوعة لا يملكها الطالب.",
+      "followUps": [
+        "إزاي تقيم جودة الاسترجاع لوحده بعيدًا عن جودة الإجابة؟",
+        "إمتى يفشل RAG رغم إن النموذج قوي؟"
+      ],
+      "tip": "فرّق بين معرفة النموذج وبياناتك الخاصة."
+    },
+    {
+      "id": 121,
+      "sortOrder": 121,
+      "topic": "ai",
+      "level": "Mid",
+      "question": "يعني إيه Embeddings والبحث الدلالي، وإيه فرقه عن بحث الكلمات المفتاحية؟",
+      "answer": "الـ Embedding تمثيل رقمي لمعنى نص في صورة متجه أرقام، بحيث النصوص القريبة في المعنى تبقى قريبة في المسافة حتى لو كلماتها مختلفة. البحث الدلالي Semantic Search بيحول السؤال لمتجه ويجيب أقرب المحتويات معنى، بينما بحث الكلمات بيطابق ألفاظًا بعينها ويفشل مع المرادفات والصياغات المختلفة. البحث بالكلمات أقوى في الأسماء والأكواد والمصطلحات الدقيقة، والدلالي أقوى في الأسئلة الطبيعية والمفاهيم. عمليًا أفضل النتائج غالبًا من بحث هجين Hybrid يجمع الاتنين ويرتب النتائج.",
+      "detail": "نموذج الـ Embeddings بيتعلم يضع النصوص المتشابهة دلاليًا قريبة في فضاء متجهي، فعبارة «إزاي أمنع مستخدم يوصل لبيانات غيره» تقرب من درس عن IDOR وفحص الملكية رغم اختلاف الكلمات. ده بيفتح بحثًا بالمعنى وتجميعًا للمواضيع واكتشاف تكرار وتوصيات، وهو أساس استرجاع RAG. لكن القرب الدلالي مش فهمًا للصحة ولا للصلاحيات؛ قطعة قريبة ممكن تكون قديمة أو غير مصرح بها أو تجاوب سؤالًا مشابهًا لا سؤالك. كمان جودة التمثيل بتتأثر باللغة والمجال وطول القطعة: قطعة طويلة فيها مواضيع كتيرة تمثيلها بيتميع، وقطعة قصيرة جدًا تفقد السياق. بحث الكلمات على العكس دقيق وقابل للتفسير وممتاز للأكواد وأسماء الأخطاء وأرقام الإصدارات، لكنه أعمى عن المرادفات. عشان كده الأنظمة الناضجة تستخدم Hybrid Search: نتائج كلمات ونتائج دلالية تدمج وتعيد ترتيبها، مع فلاتر بيانات وصفية زي اللغة والتاريخ والصلاحية قبل أو أثناء الاسترجاع. وتقييم البحث لازم يكون بأسئلة حقيقية ونتائج متوقعة، لا بانطباع إن النتائج شكلها قريب.",
+      "example": "بحث كلمات عن «IDOR» يجيب الدرس اللي ذكر المصطلح حرفيًا. بحث دلالي عن «مستخدم يغير الرقم في الرابط ويشوف بيانات غيره» يجيب نفس الدرس حتى لو السؤال لم يذكر IDOR.",
+      "followUps": [
+        "ليه البحث الهجين أفضل غالبًا من الدلالي لوحده؟",
+        "إزاي يؤثر حجم الـ Chunk على جودة الـ Embeddings؟"
+      ],
+      "tip": "اضرب مثال مرادفات ينجح فيه الدلالي، ومثال كود خطأ ينجح فيه بحث الكلمات."
+    },
+    {
+      "id": 122,
+      "sortOrder": 122,
+      "topic": "ai",
+      "level": "Mid",
+      "question": "إيه الفرق بين Function/Tool Calling وStructured Output، وإمتى تستخدم كل واحد؟",
+      "answer": "الـ Structured Output بيجبر النموذج يرجع بيانات بصيغة محددة زي JSON Schema عشان تطبيقك يعالجها بأمان من غير تحليل نص حر. الـ Tool Calling بيخلي النموذج يطلب تنفيذ دالة عندك بمعاملات محددة، زي جلب تقدم طالب أو حجز موعد، وتطبيقك هو اللي ينفذ ويرجع النتيجة. الأول لتنظيم شكل الإجابة، والتاني لربط النموذج بأفعال وبيانات حية خارج معرفته. في الحالتين لازم تتحقق من المعاملات والصلاحيات في الكود، لأن طلب النموذج مش تفويض أمني.",
+      "detail": "الخلط بينهم شائع لأن الاتنين بيطلعوا JSON، لكن الغرض مختلف. Structured Output عقد على شكل المخرجات: حقول وأنواع وقيم مسموحة، مفيد في التصنيف واستخراج بيانات من نص وتوليد إعدادات، وبيقلل أخطاء التحليل لكنه لا يضمن صحة القيم دلاليًا؛ ممكن يرجع JSON سليم الشكل ومعلومة غلط. Tool Calling عقد على فعل: النموذج يختار أداة من قائمة معرفة ويقترح معاملات، وتطبيقك يتحقق وينفذ ويرجع نتيجة، ثم النموذج يكمل الإجابة. ده بيحل مشكلة البيانات الحية والعمليات، لكنه بيفتح مخاطر: معاملات مخترعة، استدعاء أداة غير مناسبة، وحلقات لا نهائية، وحقن تعليمات من محتوى خارجي يدفع لاستدعاء أداة حساسة. الضوابط: أدوات قليلة واضحة الوصف، تحقق صارم من الأنواع والصلاحيات وملكية السجل، موافقة بشرية للأفعال المؤثرة، وحد أقصى للخطوات. اختيار الأداة نفسه قرار نموذج احتمالي، فاختبره بسيناريوهات متوقعة وغير متوقعة. قاعدة سريعة: لو محتاج بيانات منظمة فقط استخدم Structured Output، ولو محتاج معلومة حية أو تنفيذ عملية استخدم Tool Calling.",
+      "example": "Structured Output: تصنيف تذكرة دعم إلى {\"category\":\"billing\",\"priority\":\"high\"}. Tool Calling: النموذج يطلب GetStudentProgress(studentId) والباك يتحقق إن الطالب هو صاحب الجلسة قبل التنفيذ.",
+      "followUps": [
+        "ليه JSON سليم الشكل مش معناه إجابة صحيحة؟",
+        "إزاي تمنع النموذج من استدعاء أداة حساسة بمعاملات غلط؟"
+      ],
+      "tip": "لخصها: Structured Output شكل إجابة، وTool Calling طلب تنفيذ عندك."
+    },
+    {
+      "id": 123,
+      "sortOrder": 123,
+      "topic": "ai",
+      "level": "Senior",
+      "question": "إزاي تقيم جودة ميزة AI قبل إطلاقها؟",
+      "answer": "مجموعة أسئلة اختبار ممثلة بإجابات مرجعية، قياس دقة واتساق وزمن وتكلفة، اختبار حالات حافة ومدخلات خبيثة Prompt Injection، ومراقبة بعد الإطلاق وملاحظات مستخدمين. وحدود واضحة: لا قرارات مالية أو أمنية بمخرجات غير متحقق منها. التقييم بيتم على نسخة ثابتة من النموذج والـ Prompt والبيانات عشان المقارنة تبقى عادلة عند أي تغيير. والإطلاق تدريجي لمجموعة صغيرة مع إمكانية إيقاف فورية لو الجودة أو التكلفة خرجت عن الحد.",
+      "detail": "تقييم AI أصعب من اختبار كود تقليدي لأن المخرجات احتمالية ولا توجد إجابة وحيدة صحيحة دائمًا، فمحتاج مجموعة تقييم Eval Set تمثل استخدامًا حقيقيًا: أسئلة شائعة، وحالات صعبة، وأسئلة خارج النطاق، ومدخلات خبيثة، بلغات المستخدمين الفعلية. لكل حالة معايير قبول: صحة، اكتمال، ذكر مصادر، رفض مناسب، وشكل مخرجات سليم، وبعضها يقاس آليًا وبعضها يحتاج حكمًا بشريًا أو نموذجًا مقيمًا بحذر. قارن خط أساس واضحًا قبل أي تغيير في نموذج أو Prompt أو استرجاع، لأن تحسين حالة ممكن يكسر عشرًا غيرها. ولا تقيم الدقة وحدها: زمن الاستجابة، تكلفة الطلب، نسبة الرفض الخاطئ، واتساق الإجابة عند تكرار السؤال كلها جزء من الجودة. اختبارات الأمان تشمل Prompt Injection وتسريب تعليمات النظام وبيانات مستخدم آخر عبر الاسترجاع أو الأدوات. بعد الإطلاق راقب عينات حقيقية وملاحظات مستخدمين وانحراف الجودة مع تغير البيانات أو النموذج عند المزود. وأخيرًا عرف عتبات إيقاف وتراجع قبل الإطلاق، لا بعد أول حادثة.",
+      "example": "قبل إطلاق مساعد DevAcademy: 200 سؤال من الدروس بإجابات مرجعية، 30 سؤالًا خارج المحتوى يجب رفضها أو توضيح حدودها، و20 محاولة حقن لاستخراج دروس مدفوعة، مع قياس دقة وزمن وتكلفة لكل طلب.",
+      "followUps": [
+        "إزاي تبني Eval Set ممثلة من غير بيانات مستخدمين حساسة؟",
+        "إيه عتبات الإيقاف أو التراجع بعد الإطلاق؟"
+      ],
+      "tip": "اذكر Prompt Injection كخطر أمني حقيقي."
+    },
+    {
+      "id": 124,
+      "sortOrder": 124,
+      "topic": "ai",
+      "level": "Senior",
+      "question": "مخاطر Agents اللي بتنفذ أفعال وإزاي تحدها؟",
+      "answer": "ممكن تنفذ فعل غلط بثقة أو تتعرض لحقن تعليمات من محتوى خارجي. الحدود: أدوات أقل صلاحيات، موافقة بشرية قبل أفعال لا رجعة فيها، سجل خطوات كامل، حد أقصى للخطوات والتكلفة، وبيئة اختبار قبل الإنتاج. أبدأ بأفعال قراءة فقط أو قابلة للتراجع، وأوسع الصلاحيات تدريجيًا بناء على سجل أداء موثوق. وكل أداة بتتحقق من الصلاحيات في الكود كأن الطلب جاي من مستخدم غير موثوق، لا كأنه قرار معتمد.",
+      "detail": "الـ Agent بيجمع خطرين: عدم حتمية النموذج، وقدرة حقيقية على تغيير العالم عبر أدوات. خطأ في إجابة نصية مزعج، أما خطأ في حذف سجل أو إرسال بريد أو تنفيذ دفع فهو حادثة. مصادر الخطر: فهم غلط للهدف، معاملات مخترعة، حلقة خطوات تستنزف التكلفة، ومحتوى خارجي خبيث في صفحة أو مستند يحقن تعليمات توجه الـ Agent لفعل لم يطلبه المستخدم، وهو Prompt Injection غير المباشر. التحديد يبدأ بتصميم الأدوات: صلاحيات ضيقة لكل أداة، معاملات مقيدة بأنواع ونطاقات، وفصل القراءة عن الكتابة. الأفعال غير القابلة للتراجع أو المؤثرة ماليًا تحتاج موافقة بشرية صريحة تعرض ملخص الفعل قبل تنفيذه. تقنيًا: حد أقصى للخطوات والزمن والتكلفة، مهلة لكل أداة، سجل تدقيق كامل بالمدخلات والقرارات والنتائج، وإمكانية إيقاف فوري. وبيئة Sandbox ببيانات وهمية قبل أي صلاحية إنتاج. كمان لا تعتمد على تعليمة في الـ Prompt كحاجز أمني؛ الحاجز الحقيقي فحص صلاحيات في كود الأداة نفسها. التوسع في الاستقلالية يكسب بالقياس والثقة المتراكمة، لا بالحماس.",
+      "example": "Agent دعم يقدر يقرأ حالة اشتراك طالب ويلخصها، لكن إلغاء الاشتراك أو رد مبلغ يحتاج تأكيد موظف، والأداة نفسها ترفض أي StudentId لا يطابق سياق التذكرة.",
+      "followUps": [
+        "إيه الأفعال اللي تمنع الـ Agent عنها نهائيًا؟",
+        "إزاي تكتشف Prompt Injection جاي من مستند خارجي؟"
+      ],
+      "tip": "ابدأ بأفعال قابلة للتراجع فقط."
+    },
+    {
+      "id": 125,
+      "sortOrder": 125,
+      "topic": "ai",
+      "level": "Senior",
+      "question": "يعني إيه Hallucination وإزاي تقللها وتكشفها في الإنتاج؟",
+      "answer": "الـ Hallucination إن النموذج يولد معلومة غلط بثقة وبشكل مقنع، زي مرجع وهمي أو API غير موجودة أو رقم مخترع. تقليلها يبدأ بتقييد الإجابة بمصادر مسترجعة RAG وتعليمة صريحة بالاعتراف بعدم المعرفة، وطلب ذكر مصادر قابلة للفحص، وخفض العشوائية في المهام الواقعية. كشفها في الإنتاج بفحوص آلية على الشكل والمصادر، وعينات مراجعة بشرية، وملاحظات مستخدمين، وقياس نسبة إجابات بلا مصدر. والأهم تصميم تجربة تسمح بالتصحيح والتراجع بدل تقديم الإجابة كحقيقة نهائية في قرارات حساسة.",
+      "detail": "الهلوسة ليست عطلًا عارضًا بل نتيجة طبيعية لنموذج تنبؤي يكافأ على إنتاج نص محتمل، لا على التحقق من الحقيقة؛ فحين تنقصه المعلومة يكمل النمط الأقرب بدل ما يسكت، إلا لو درب وصمم ليرفض. تزيد مع أسئلة خارج معرفته، وطلبات تفرض إجابة، وسياق طويل متناقض، وضغط لذكر مصادر فيخترعها. التقليل طبقات: استرجاع موثوق يزوده بالحقائق، تعليمة بتقييد الإجابة بالمصادر والاعتذار عند غيابها، أسئلة أضيق، ودرجة حرارة منخفضة للمهام الواقعية، وتحقق برمجي من أي قيمة قابلة للفحص زي وجود رابط أو مطابقة رقم في قاعدة البيانات. لاحظ إن طلب «فكر خطوة بخطوة» قد يحسن الاستدلال لكنه لا يضمن صحة الوقائع. الكشف في الإنتاج: تتبع نسبة الإجابات المدعومة بمصدر، فحص أن الاقتباسات موجودة فعلًا في القطع المسترجعة، مراجعة عينات دورية، وزر إبلاغ عن خطأ يغذي مجموعة التقييم. وفي المجالات عالية المخاطر، الحل ليس نموذجًا أكبر فقط بل إشراف بشري وحدود استخدام واضحة. من يقول «هنقضي على الهلوسة تمامًا» لا يفهم طبيعة التقنية.",
+      "example": "مساعد دروس يجاوب فقط من قطع مسترجعة ويذكر رابط الدرس، ولو الاسترجاع ضعيف يرد: «مش لاقي ده في محتوى المنصة» بدل اختراع شرح. فحص آلي يتأكد إن الرابط من الدروس المسترجعة فعلًا.",
+      "followUps": [
+        "ليه خفض Temperature لا يكفي وحده لمنع الهلوسة؟",
+        "إزاي تقيس نسبة الهلوسة في ميزة شغالة فعليًا؟"
+      ],
+      "tip": "قول إن الهلوسة تقل وتدار ولا تلغى تمامًا، وده موقف المهندس الواقعي."
+    },
+    {
+      "id": 126,
+      "sortOrder": 126,
+      "topic": "ai",
+      "level": "Senior",
+      "question": "Prompting مقابل RAG مقابل Fine-Tuning: تختار إمتى كل واحد؟",
+      "answer": "الـ Prompting أسرع وأرخص بداية: تعليمات وأمثلة وسياق داخل الطلب، وينفع لما المهمة واضحة والمعرفة عامة أو قصيرة. الـ RAG لما الإجابة لازم تعتمد على بياناتك الخاصة أو المتغيرة مع مصادر قابلة للتتبع. الـ Fine-Tuning لما تحتاج سلوكًا أو أسلوبًا أو صيغة ثابتة متكررة على نطاق واسع ولا يكفيها الـ Prompt، وهو الأغلى والأبطأ تحديثًا. الترتيب العملي غالبًا: ابدأ Prompting وقس، أضف RAG للمعرفة، ولا تذهب لـ Fine-Tuning إلا بدليل قياس إنه لازم.",
+      "detail": "الثلاثة بيحلوا مشكلات مختلفة والخلط بينهم مكلف. Prompting بيعدل سلوك النموذج وقت الطلب بلا تدريب: سريع التجربة، لكنه محدود بحجم السياق وبيتكرر دفع تكلفته كل طلب، وحساس لصياغة التعليمات. RAG بيضيف معرفة خارجية وقت الطلب: مناسب للمحتوى الخاص والمتغير وللاستشهاد بالمصادر، وتحديثه بتحديث الفهرس لا إعادة تدريب، لكنه يضيف منظومة استرجاع كاملة بجودتها ومخاطر صلاحياتها. Fine-Tuning بيعدل أوزان النموذج ببيانات تدريب: قوي في تثبيت أسلوب أو تصنيف متخصص أو صيغة مخرجات معقدة وتقليل طول الـ Prompt، لكنه يحتاج بيانات نظيفة كبيرة نسبيًا ووقتًا وتقييمًا، ومعرفته تتجمد عند التدريب فلا يناسب حقائق متغيرة. خطأ شائع استخدام Fine-Tuning لحفظ مستندات شركة ثم اكتشاف إن التحديث والاستشهاد والحذف شبه مستحيلة. القرار بأسئلة: هل المشكلة معرفة أم سلوك؟ كم تتغير البيانات؟ هل المصدر مطلوب؟ وما حجم الاستخدام الذي يبرر التكلفة؟ وغالبًا الحل الناضج تركيبة: Prompt جيد فوق RAG، وFine-Tuning لاحقًا لو ثبتت الحاجة بالقياس.",
+      "example": "مساعد DevAcademy: Prompt يحدد أسلوب الشرح وحدود الإجابة، وRAG يجيب من الدروس المحدثة. لا حاجة لـ Fine-Tuning إلا لو أردنا أسلوب تصحيح تمارين ثابتًا جدًا على حجم ضخم وفشل الـ Prompt في تثبيته.",
+      "followUps": [
+        "ليه Fine-Tuning اختيار غلط لحفظ مستندات متغيرة؟",
+        "إيه دليل القياس اللي يبرر الانتقال من Prompting لـ Fine-Tuning؟"
+      ],
+      "tip": "لخصها: Prompting سلوك سريع، RAG معرفة محدثة، Fine-Tuning تثبيت سلوك متخصص."
+    },
+    {
+      "id": 127,
+      "sortOrder": 127,
+      "topic": "ai",
+      "level": "Tech Lead",
+      "question": "إزاي تحط سياسة استخدام AI لفريق تطوير، خصوصًا مع بيانات حساسة وكود الشركة؟",
+      "answer": "أبدأ بتصنيف البيانات: ما يسمح به في أدوات عامة، وما لا يخرج إلا لأدوات معتمدة بعقود وضوابط، وما يمنع نهائيًا زي الأسرار وبيانات العملاء. أعتمد قائمة أدوات رسمية بإعدادات تمنع استخدام مدخلاتنا في التدريب حيثما أمكن، وأوفر بديلًا معتمدًا حتى لا يدفع المنع الفريق لاستخدام خفي. السياسة تشمل مراجعة الكود المولد ومسؤولية صاحبه، وحقوق الملكية والتراخيص، والإفصاح عند الحاجة للعميل. وأدرب الفريق بأمثلة عملية وأراجع السياسة دوريًا لأن الأدوات والمخاطر بتتغير بسرعة.",
+      "detail": "سياسة ناجحة توازن بين مكسب الإنتاجية ومخاطر التسريب والامتثال، والمنع المطلق غالبًا ينتج استخدامًا خفيًا بلا أي ضوابط. أول خطوة تصنيف عملي للبيانات والكود: عام، داخلي، سري، ومنظم قانونيًا، مع أمثلة من شغل الفريق نفسه لا تعريفات نظرية. لكل مستوى أدوات مسموحة وشروط: حسابات شركة لا شخصية، إيقاف الاحتفاظ أو التدريب على المدخلات إن توفر، وتسجيل استخدام على مستوى المنظمة لا مراقبة محتوى الأفراد. الأسرار والمفاتيح وبيانات العملاء الحقيقية خط أحمر في أي أداة غير معتمدة، مع وسائل تقنية مساندة زي فحص تسريب الأسرار في المستودعات. السياسة تغطي أيضًا جودة ومخاطر قانونية: الكود المولد يراجع ويختبر كأي كود، والانتباه لتراخيص مخرجات تشبه كودًا محميًا، وعدم إدخال كود عميل يمنع عقده ذلك. التطبيق يحتاج تدريبًا قصيرًا بأمثلة، وقناة أسئلة سريعة، ومسؤولًا واضحًا عن اعتماد أدوات جديدة بمهلة معقولة. وأخيرًا قياس الالتزام والحوادث ومراجعة ربع سنوية، لأن سياسة جامدة في مجال متحرك تتحول لوثيقة لا يقرأها أحد.",
+      "example": "مطور يريد شرح خطأ في كود دفع: يسمح له بلصق رسالة الخطأ ودالة منزوعة الأسرار في الأداة المعتمدة، ويمنع لصق مفاتيح بوابة الدفع أو بيانات بطاقات أو سجلات عملاء حقيقية.",
+      "followUps": [
+        "إزاي تتعامل مع اكتشاف استخدام خفي لأداة غير معتمدة؟",
+        "إيه الفرق بين سياسة مكتوبة وضوابط تقنية تفرضها؟"
+      ],
+      "tip": "أظهر توازنًا: تمكين آمن بدل منع يدفع للاستخدام الخفي."
+    },
+    {
+      "id": 128,
+      "sortOrder": 128,
+      "topic": "ai",
+      "level": "Tech Lead",
+      "question": "إمتى تبني ميزة AI بنفسك وإمتى تشتري أو تستخدم خدمة جاهزة؟",
+      "answer": "أشتري أو أستخدم خدمة جاهزة لما القدرة عامة ومش ميزة تنافسية، زي تلخيص أو ترجمة أو مساعد محادثة أساسي، عشان أوفر وقتًا وأستفيد من نضج المزود. أبني بنفسي لما القيمة في بياناتي الخاصة أو تكامل عميق مع منتجي أو ضوابط خصوصية وصلاحيات لا توفرها الخدمة. القرار يقارن التكلفة الكلية: تطوير وصيانة وتقييم ومراقبة وتكلفة استخدام، لا سعر الاشتراك وحده. وغالبًا الحل الهجين: نموذج وخدمات جاهزة من مزود، وطبقة منتج واسترجاع وتقييم خاصة بنا.",
+      "detail": "سؤال البناء مقابل الشراء في AI ملتبس لأن «البناء» درجات: تدريب نموذج من الصفر نادرًا ما يبرر لشركة منتج، بينما بناء طبقة التطبيق والاسترجاع والتقييم فوق نموذج جاهز هو المعتاد. ابدأ من القيمة: هل الميزة تميز منتجك ببيانات أو سير عمل خاص، أم قدرة يتوقعها المستخدم كأساس؟ القدرات العامة تشترى. ثم قيود لا تقبل المساومة: مكان البيانات وخصوصيتها، زمن الاستجابة، العمل دون اتصال، ومتطلبات امتثال قد تفرض استضافة ذاتية أو مزودًا بعقد خاص. التكلفة الكلية تشمل هندسة الدمج، وبناء Eval Sets، ومراقبة الجودة والانحراف، ومعالجة حوادث الهلوسة، وتكلفة Tokens مع النمو، وهي بنود ينساها من يقارن باشتراك شهري فقط. في المقابل الشراء يخلق اعتمادًا على مزود وأسعاره وخرائط طريقه وحدود تخصيصه. التخفيف بطبقة تجريد رفيعة فوق المزود، وتصدير بياناتك وسجلاتك، وشروط تعاقدية واضحة. قرار جيد يوثق الافتراضات ونقطة إعادة التقييم: عند حجم استخدام أو تكلفة معينة قد ينقلب القرار. وأسرع طريق للتعلم غالبًا نموذج أولي بخدمة جاهزة يقيس طلب المستخدمين قبل استثمار بناء كبير.",
+      "example": "منصة تعليمية تشتري نموذجًا عبر API وتبني بنفسها استرجاع دروسها وصلاحيات الطلاب وتقييم الإجابات، بدل تدريب نموذج خاص. أما ترجمة واجهة عامة فتستخدم خدمة جاهزة مباشرة.",
+      "followUps": [
+        "إيه التكاليف الخفية في بناء ميزة AI بنفسك؟",
+        "إمتى تبرر الاستضافة الذاتية لنموذج مفتوح؟"
+      ],
+      "tip": "فرق بين تدريب نموذج وبناء طبقة منتج فوق نموذج جاهز، فالخلط ده شائع."
+    },
+    {
+      "id": 129,
+      "sortOrder": 129,
+      "topic": "ai",
+      "level": "Tech Lead",
+      "question": "إزاي تقيس عائد أدوات AI على فريق التطوير فعليًا؟",
+      "answer": "أقيس نتائج لا انطباعات: زمن إنجاز مهام مماثلة، زمن المراجعة، عيوب ما بعد الإطلاق، وإعادة العمل، قبل الأداة وبعدها على فترة كافية. أجمع بين مقاييس كمية واستبيان منظم عن مهام محددة، وأفصل أثر الأداة عن تغير حجم الفريق أو طبيعة المشروع قدر الإمكان. تكلفة الأدوات والتدريب ووقت المراجعة الإضافي تدخل في الحساب، لا الاشتراك وحده. ولو المكسب في سرعة كتابة كود يقابله عيوب أكثر، فده مش عائد بل نقل تكلفة لمرحلة لاحقة.",
+      "detail": "قياس عائد AI صعب لأن الأثر موزع والانطباعات متحيزة: المطور يشعر بسرعة في توليد كود لكن وقت المراجعة والتصحيح قد يلتهم المكسب. ابدأ بخط أساس قبل التعميم: زمن دورة المهمة من البدء للدمج، حجم التغييرات، زمن مراجعة الكود، عيوب الإنتاج وإعادة الفتح، مقسمة حسب نوع مهمة لأن أثر الأداة في كود نمطي غيره في تصميم معقد. تجربة مرحلية على فرق أو مهام متقاربة تعطي مقارنة أصدق من تعميم فوري على الكل. مقاييس الاستخدام كعدد الاقتراحات المقبولة مؤشر نشاط لا قيمة؛ القيمة في مخرجات سليمة أسرع أو جودة أعلى بنفس الوقت. اسأل الفريق بأسئلة محددة عن مهام وفرت وقتًا ومهام أضاعت وقتًا، واجمع أمثلة نوعية تفسر الأرقام. احسب التكلفة الكلية: تراخيص، تدريب، وقت إعداد سياسات ومراجعة، ومخاطر أمنية متبقية. وراجع النتيجة دوريًا لأن النماذج ومهارة الفريق تتغير؛ أداة لم تنفع قبل سنة قد تنفع الآن والعكس. القرار النهائي قد يكون توسيعًا لاستخدامات معينة وتقييد أخرى، لا حكمًا واحدًا على AI كله.",
+      "example": "فريقان متقاربان يعملان شهرًا، واحد بأدوات معتمدة وتدريب وآخر بالطريقة المعتادة، ثم نقارن زمن الدمج وعيوب ما بعد الإطلاق لمهام متشابهة، مع استبيان عن أكثر المهام استفادة وإضاعة للوقت.",
+      "followUps": [
+        "ليه عدد اقتراحات الكود المقبولة مقياس مضلل؟",
+        "إزاي تفصل أثر الأداة عن أثر خبرة الفريق المتزايدة؟"
+      ],
+      "tip": "اذكر الجودة وإعادة العمل جنب السرعة، فالعائد مش سرعة كتابة بس."
+    },
+    {
+      "id": 130,
+      "sortOrder": 130,
+      "topic": "ai",
+      "level": "Tech Lead",
+      "question": "إزاي تدير حوكمة ومخاطر الاعتماد على مزود AI واحد؟",
+      "answer": "أعزل المزود خلف طبقة تجريد داخلية بواجهة ثابتة، وأحتفظ بمجموعات تقييم وسجلات تمكنني من اختبار بديل بسرعة عند تغير سعر أو جودة أو توقف خدمة. تعاقديًا أوضح ملكية البيانات وعدم التدريب عليها وحدود الاحتفاظ والإشعار قبل تغيير النماذج والأسعار. تشغيليًا عندي حدود تكلفة وتنبيهات وخطة Fallback لنموذج بديل أو تعطيل الميزة بأمان. الحوكمة تشمل مسؤولًا واضحًا ومراجعة دورية للمخاطر الأمنية والقانونية وجودة المخرجات، لا اعتمادًا أعمى على وعود المزود.",
+      "detail": "الاعتماد على مزود واحد ليس خطأ بذاته؛ الخطر أن تكتشف الاعتماد وقت أزمة. المخاطر: توقف أو تدهور جودة نموذج بعد تحديث صامت، رفع أسعار أو حدود استخدام، تغيير سياسات محتوى ترفض طلبات مشروعة، قيود منطقة وامتثال، وصعوبة نقل Prompts مضبوطة على سلوك نموذج بعينه. التخفيف هندسيًا بطبقة تجريد رفيعة لا تخفي فروق النماذج المهمة، وتوثيق الاعتماد على خصائص خاصة بالمزود، وحفظ Eval Sets وبيانات التقييم عندك لتجربة بديل بموضوعية في أيام لا شهور. تعاقديًا: بنود بيانات وخصوصية وحذف، اتفاقية مستوى خدمة، إشعار مسبق بإيقاف نموذج، وحقوق تصدير السجلات والإعدادات. تشغيليًا: مراقبة جودة وتكلفة وزمن باستمرار لأن الانحراف قد يكون تدريجيًا، وFeature Flag لإيقاف الميزة، ورسائل مستخدم صادقة عند التدهور. الحوكمة تعني سجل مخاطر ومالكًا لكل ميزة AI، وتصنيف حساسية استخدامها، ومراجعة قبل توسيعها لقرارات أعلى أثرًا. والتوازن مهم: تجريد مفرط فوق كل مزود يكلف ويمنع الاستفادة من قدرات مميزة، فادفع ثمن المرونة بقدر حساسية الميزة وحجم الاعتماد عليها.",
+      "example": "مساعد منصة يعمل عبر واجهة داخلية IAiAssistant، ومجموعة تقييم 200 سؤال جاهزة. لو رفع المزود السعر أو تدهورت الجودة، نختبر مزودًا بديلًا على نفس المجموعة ونبدل بإعدادات من غير تغيير واجهة الطالب.",
+      "followUps": [
+        "إيه الفرق بين طبقة تجريد مفيدة وتجريد مفرط مكلف؟",
+        "إزاي تكتشف تدهور جودة نموذج عند المزود قبل شكاوى المستخدمين؟"
+      ],
+      "tip": "اذكر خطة بديل مختبرة فعليًا، لا مجرد نية للتبديل عند الحاجة."
+    },
+    {
+      "id": 131,
+      "sortOrder": 131,
+      "topic": "security",
+      "level": "Fresh",
+      "question": "يعني إيه HTTPS وليه القفل اللي في المتصفح مهم؟",
+      "answer": "HTTPS هو HTTP شغال فوق TLS، وTLS بيشفر البيانات بين المتصفح والسيرفر وبيتأكد إن السيرفر صاحب الدومين فعلًا وبيمنع تعديل البيانات في الطريق. القفل معناه إن الاتصال مشفر والشهادة صالحة، مش إن الموقع نفسه أمين أو صادق. من غيره كلمة السر والتوكن ممكن يتقروا أو الصفحة تتعدل وهي في الطريق.",
+      "detail": "الفكرة الأساسية إن HTTPS بيحمي القناة بين المتصفح والسيرفر، وTLS بيقدم ثلاث خدمات مع بعض: سرية بالتشفير، وتأكد من هوية السيرفر بالشهادة، وسلامة تمنع التعديل الصامت في الطريق. القفل في المتصفح بيقول إن الشهادة صالحة للدومين اللي انت عليه والاتصال مشفر، لكنه مش بيحكم على نية صاحب الموقع ولا محتواه. عشان كده موقع Phishing ممكن يبقى عنده قفل سليم تمامًا لأنه أخد شهادة لدومينه هو، فالحكم على الموقع محتاج النظر للدومين نفسه مش للقفل بس. من غير HTTPS أي طرف في النص، زي شبكة واي فاي عامة أو وسيط مخترق، ممكن يقرأ بيانات الدخول أو يبدل محتوى الصفحة. الشهادة مربوطة باسم الدومين بالضبط، فلو الاسم مش مطابق المتصفح بيحذر حتى لو التشفير نفسه شغال تقنيًا. في الإنتاج بنفرض HTTPS مع تحويل من HTTP وهيدر HSTS عشان المتصفح ميرجعش للنسخة غير المشفرة أبدًا. وكوكيز الجلسة بتاخد صفة Secure عشان متتبعتش إلا عبر اتصال مشفر، وده بيكمل الحماية بدل الاعتماد على القفل لوحده.",
+      "example": "في منصة تعليمية، صفحة الدخول على HTTP معناها كلمة سر الطالب ماشية مكشوفة على الشبكة. الحل: شهادة Let's Encrypt، تحويل إجباري لـ HTTPS، هيدر HSTS، وكوكي Refresh بصفة Secure وHttpOnly، فحتى لو حد اعترض الترافيك مش هيقرأ حاجة مفيدة.",
+      "followUps": [
+        "هل موقع عنده قفل ممكن يبقى موقع تصيد؟ إزاي؟",
+        "إيه دور هيدر HSTS وبيفرق إيه عن التحويل من HTTP؟"
+      ],
+      "tip": "قولها صريحة: القفل بيحمي الاتصال، مش بيضمن أمانة الموقع."
+    },
+    {
+      "id": 132,
+      "sortOrder": 132,
+      "topic": "security",
+      "level": "Fresh",
+      "question": "إيه الفرق بين كلمة سر قوية وضعيفة، وإيه فايدة التحقق بخطوتين 2FA؟",
+      "answer": "كلمة السر الضعيفة قصيرة أو متوقعة أو معاد استخدامها في مواقع كتير، والقوية طويلة وفريدة لكل موقع ويفضل توليدها وحفظها في Password Manager. الـ 2FA بيضيف عامل تاني غير كلمة السر، زي كود من تطبيق مصادقة، فحتى لو كلمة السر اتسربت الحساب ميتفتحش بيها لوحدها. الطول والفرادة أهم من تعقيد رموز صعب تفتكرها.",
+      "detail": "قوة كلمة السر بتتقاس بصعوبة تخمينها وبفرادتها، مش بشكلها المعقد بس، فعبارة طويلة من كلمات عشوائية غالبًا أقوى وأسهل في الحفظ من رمز قصير مليان علامات. الخطر الأكبر عمليًا هو إعادة الاستخدام: تسريب موقع صغير بيخلي نفس كلمة السر تجرب على الإيميل والبنك ومنصات تانية، وده اسمه Credential Stuffing. عشان كده Password Manager بيحل المشكلتين مع بعض لأنه بيولد كلمة فريدة طويلة لكل موقع وانت تحفظ كلمة رئيسية واحدة قوية. الـ 2FA بيضيف عامل تحقق تاني من نوع مختلف: حاجة تعرفها وهي كلمة السر، وحاجة معاك وهي موبايلك أو مفتاح أمان. كود SMS أحسن من مفيش لكنه أضعف من تطبيق مصادقة TOTP، ومفاتيح Passkeys وFIDO2 أقوى لأنها مربوطة بالدومين ومقاومة للتصيد. 2FA مش بيحمي لو سلمت الكود بنفسك لموقع مزيف، فالحذر من الروابط لسه جزء من الحماية. في التطبيقات بنشجع 2FA خصوصًا لحسابات Admin ونوفر أكواد استرداد محفوظة بأمان.",
+      "example": "طالب بيستخدم نفس كلمة السر في منصة تعليمية وموقعه الشخصي، فتسريب واحد يفتح الاتنين. الحل العملي: Password Manager يولد كلمة فريدة لكل موقع، وتفعيل 2FA بتطبيق مصادقة لحساب الأدمن على الأقل، مع أكواد استرداد محفوظة بره الموبايل.",
+      "followUps": [
+        "ليه إعادة استخدام كلمة السر أخطر من ضعفها أحيانًا؟",
+        "إيه الفرق بين كود SMS وتطبيق مصادقة وPasskey؟"
+      ],
+      "tip": "رتبها: طول وفرادة الأول، وبعدين 2FA كطبقة تانية."
+    },
+    {
+      "id": 133,
+      "sortOrder": 133,
+      "topic": "security",
+      "level": "Fresh",
+      "question": "يعني إيه Phishing وإزاي تحمي نفسك والفريق منه؟",
+      "answer": "الـ Phishing رسالة أو صفحة مزيفة بتقلد جهة موثوقة عشان تخدعك تدخل كلمة سرك أو بياناتك أو تنزل ملف خبيث. الحماية بتبدأ بفحص الدومين الحقيقي وعدم الدخول من روابط الرسائل، والدخول من الموقع الرسمي مباشرة. تقنيًا SPF وDKIM وDMARC بيقللوا انتحال الإيميل، و2FA وPasskeys بيقللوا ضرر سرقة كلمة السر.",
+      "detail": "التصيد هجوم على الإنسان مش على الكود، وبيعتمد على الاستعجال والخوف أو الطمع: حسابك هيتقفل، ادفع دلوقتي، أو جالك جايزة، عشان متلحقش تفكر. العلامة الأهم هي الدومين الفعلي مش اسم المرسل ولا شكل الصفحة، لأن الشكل بيتقلد بسهولة والقفل ممكن يبقى موجود على دومين المزيف نفسه. القاعدة العملية إنك متدخلش بيانات من رابط وصل في رسالة، وافتح الموقع الرسمي بنفسك أو من تطبيق محفوظ. على مستوى الشركة، إعداد SPF وDKIM وDMARC بيصعب انتحال دومين الإيميل بتاعك، وفلترة البريد والتدريب القصير المتكرر بيقللوا الوقوع. 2FA بيقلل الضرر لو كلمة السر اتسرقت، وPasskeys أقوى لأنها مربوطة بالدومين الحقيقي ومش هتشتغل على موقع مزيف. لو حد وقع فعلًا، التصرف السريع هو تغيير كلمة السر من جهاز نظيف وإبطال الجلسات وإبلاغ الفريق بدل الإحراج والسكوت. الهدف مش لوم الموظف، لأن رسائل التصيد الحديثة متقنة جدًا وأي حد ممكن يقع.",
+      "example": "إيميل شكله من إدارة المنصة بيقول كلمة سرك هتنتهي وبيطلب الدخول من رابط دومينه شبيه بالأصلي بحرف زيادة. التصرف الصح: متضغطش، افتح المنصة من عنوانها المعروف، وبلغ الفريق عشان يحذروا الباقيين ويفحصوا إن محدش دخل بياناته.",
+      "followUps": [
+        "ليه وجود قفل HTTPS مش بينفي إن الصفحة تصيد؟",
+        "لو زميل دخل كلمة سره في صفحة مزيفة، أول ثلاث خطوات إيه؟"
+      ],
+      "tip": "اذكر فحص الدومين والتصرف بعد الوقوع، مش بس التعريف."
+    },
+    {
+      "id": 134,
+      "sortOrder": 134,
+      "topic": "security",
+      "level": "Fresh",
+      "question": "إيه الفرق بين فيروس أو Malware وبين ثغرة Vulnerability؟",
+      "answer": "الثغرة Vulnerability ضعف في كود أو إعداد أو تصميم ممكن يستغل، أما الـ Malware فهو برنامج خبيث نفسه زي فيروس أو Ransomware بيتنفذ على جهاز. الثغرة باب مفتوح، والـ Malware حد دخل وعمل ضرر، ومش كل ثغرة معناها اختراق حصل فعلًا. إصلاح الثغرات بالتحديثات بيقفل الأبواب قبل ما حد يستغلها.",
+      "detail": "الخلط بين المصطلحين شائع لأنهم بيظهروا مع بعض في الأخبار، لكنهم مرحلتين مختلفتين تمامًا في سلسلة الهجوم. الثغرة ضعف موجود قبل أي هجوم: مكتبة قديمة، صلاحية زيادة، إعداد مكشوف، أو كود مبيفحصش ملكية سجل. الـ Malware برنامج خبيث بيتنفذ وبيعمل فعل زي تشفير ملفات طلبًا لفدية أو سرقة بيانات أو التجسس. ممكن ثغرة تبقى موجودة شهور من غير ما حد يستغلها، وممكن Malware يوصل من غير ثغرة تقنية أصلًا لو المستخدم نزله بنفسه من رسالة تصيد. كلمة Exploit بتوصف طريقة استغلال ثغرة معينة، وهي حلقة الوصل بين الضعف والضرر الفعلي. دفاعيًا، تحديث الأنظمة والمكتبات بيقفل ثغرات معروفة، ومضاد الفيروسات وEDR بيراقبوا تنفيذ برامج خبيثة، والنسخ الاحتياطي بيقلل ضرر Ransomware. الأهم إن وجود ثغرة مش فضيحة لوحده، الفضيحة إنها تفضل معروفة ومهملة من غير إصلاح أو تخفيف.",
+      "example": "منصة شغالة بمكتبة قديمة فيها ثغرة معروفة دي Vulnerability حتى لو محصلش اختراق. لو موظف نزل مرفق مشبوه وشفر ملفات الشركة ده Malware من نوع Ransomware. الأول علاجه تحديث واختبار، والتاني علاجه عزل الجهاز واستعادة نسخ احتياطي وتحقيق.",
+      "followUps": [
+        "هل كل ثغرة معناها إن النظام اتخترق؟",
+        "إيه الفرق بين Vulnerability وExploit وMalware بترتيبهم؟"
+      ],
+      "tip": "شبهها بباب مفتوح مقابل حرامي دخل، وبعدين ادي مثال تقني."
+    },
+    {
+      "id": 135,
+      "sortOrder": 135,
+      "topic": "security",
+      "level": "Junior",
+      "question": "الفرق بين Authentication وAuthorization؟",
+      "answer": "الأولى تثبت مين انت بتسجيل الدخول، والتانية تحدد مسموح لك بإيه حسب دورك وملكيتك للسجل. مستخدم مسجل مش معناه يقدر يعمل كل حاجة، وكل Endpoint حساس لازم يفحص الاتنين في الباك. رد 401 معناه مش متعرف عليك، و403 معناه متعرف بس مش مسموح.",
+      "detail": "الترتيب الطبيعي إن Authentication بيحصل الأول: النظام يتأكد من هويتك بكلمة سر أو توكن صالح، وبعدين Authorization يقرر أفعالك المسموحة. الخلط بينهم بيولد ثغرات حقيقية، لأن مطور ممكن يكتفي بإن المستخدم مسجل دخول وينسى يفحص دوره أو ملكيته للسجل المطلوب. في .NET، صفة Authorize بتفرض الدخول، وRoles أو Policies بتقيد أفعال معينة زي إدارة المستخدمين على Admin بس. لكن الدور لوحده مش كفاية دايمًا، فطالب مسجل وله دور Student لازم يقدر يشوف تقدمه هو بس مش تقدم زميله، وده فحص ملكية على مستوى السجل. الفرق بيظهر في أكواد الرد كمان: 401 يعني الهوية مش مثبتة أو التوكن منتهي، و403 يعني الهوية معروفة والفعل ممنوع. إخفاء زرار في Angular تجربة استخدام بس، لأن أي حد يقدر ينادي API مباشرة، فالحماية الحقيقية لازم تبقى في الباك إند. اختبار عملي بسيط: ادخل كطالب وحاول تنادي Endpoint الأدمن وسجل طالب تاني، ولازم الاتنين يترفضوا.",
+      "example": "في DevAcademy، طالب مسجل دخول بيقدر يشوف دروسه وتقدمه، لكن نداء GET /api/admin/users لازم يرجع 403، وطلب تقدم طالب تاني بتغيير Id لازم يترفض رغم إنه مسجل دخول بنجاح.",
+      "followUps": [
+        "إمتى ترجع 401 وإمتى 403؟",
+        "ليه إخفاء زرار الأدمن في الفرونت مش حماية؟"
+      ],
+      "tip": "مثال Admin مقابل Student."
+    },
+    {
+      "id": 136,
+      "sortOrder": 136,
+      "topic": "security",
+      "level": "Junior",
+      "question": "إزاي تخزن كلمات السر؟",
+      "answer": "بـ Hash بطيء مخصص زي BCrypt أو Argon2 مع ملح تلقائي لكل كلمة سر، أبدًا نص صريح أو MD5 وSHA256 لوحدهم لأنهم سريعين وقابلين للتخمين الجماعي. وعند تسريب الداتابيز كلمات السر متبقاش جاهزة للاستخدام. التحقق بيتم بمقارنة الهاش عند الدخول من غير فك أي حاجة.",
+      "detail": "النقطة الجوهرية إننا مش محتاجين نعرف كلمة السر الأصلية أصلًا، محتاجين بس نتأكد عند الدخول إن اللي اتكتبت هي نفسها، فبنخزن ناتج Hash أحادي الاتجاه ونقارن. الخوارزميات السريعة زي MD5 وSHA256 مصممة للسرعة، وده ضدنا هنا لأن المهاجم يقدر يجرب مليارات التخمينات بسرعة لو الداتابيز اتسربت. BCrypt وArgon2 وPBKDF2 مصممة تبقى بطيئة ومكلفة حسابيًا بمعامل قابل للضبط، فكل تخمينة تبقى غالية على المهاجم بينما دخول المستخدم الشرعي يتأخر جزء من الثانية بس. الملح Salt قيمة عشوائية لكل مستخدم بتتخزن مع الهاش وبتخلي كلمتين متطابقتين يطلعوا هاشين مختلفين، فتضرب جداول Rainbow الجاهزة. التشفير القابل للفك غلط هنا لأن أي حد معاه المفتاح يقدر يرجع كل كلمات السر الأصلية مرة واحدة. في ASP.NET Core Identity جاهز بـ PBKDF2 مضبوط، ولو بنبني بنفسنا نستخدم مكتبة معروفة ومنخترعش خوارزمية. ولازم HTTPS وRate Limiting على الدخول يكملوا الصورة ضد التخمين المباشر.",
+      "example": "جدول Users فيه عمود PasswordHash قيمته تبدأ بـ $2a$12$ من BCrypt وجواها الملح ومعامل التكلفة. عند الدخول بنستخدم Verify لمقارنة المدخلة بالهاش، ومفيش أي مكان في النظام يقدر يعرض كلمة السر الأصلية للمستخدم أو الأدمن.",
+      "followUps": [
+        "ليه SHA256 لوحده مش كفاية رغم إنه Hash؟",
+        "إيه وظيفة الملح Salt بالضبط؟"
+      ],
+      "tip": "اذكر إن التشفير القابل للفك غلط هنا."
+    },
+    {
+      "id": 137,
+      "sortOrder": 137,
+      "topic": "security",
+      "level": "Junior",
+      "question": "إيه الفرق بين Hash وEncryption، وإمتى تستخدم كل واحد؟",
+      "answer": "الـ Hash دالة أحادية الاتجاه بتحول البيانات لبصمة ثابتة الطول ومينفعش ترجع الأصل منها، وبيستخدم للتحقق من السلامة وكلمات السر بخوارزميات بطيئة مخصصة. الـ Encryption تشفير بمفتاح قابل للفك، وبيستخدم لما لازم تقرأ البيانات الأصلية بعدين زي حمايتها أثناء النقل أو التخزين. السؤال الحاسم: محتاج ترجع الأصل ولا بس تتأكد منه؟",
+      "detail": "أسهل طريقة للتمييز هي سؤال الرجوع: لو لازم تسترجع البيانات الأصلية يبقى Encryption بمفتاح، ولو بس عايز تتأكد إن حاجة مطابقة أو متغيرتش يبقى Hash. كلمات السر حالة Hash لأننا منحتاجش الأصل، بينما بيانات حساسة لازم تتعرض للمستخدم تاني، زي رقم حساب، ممكن تتشفر بمفتاح محمي بره الداتابيز. Hash سريع زي SHA256 ممتاز لبصمة ملف أو كشف تعديل، لكنه غلط لكلمات السر لوحده لأنه سريع في التخمين، فبنستخدم BCrypt أو Argon2 البطيئة المملحة. التشفير نوعين: متماثل بمفتاح واحد سريع للبيانات، وغير متماثل بمفتاح عام وخاص بيستخدم في TLS وتبادل المفاتيح والتوقيع الرقمي. التوقيع الرقمي قريب في الفكرة لكنه هدفه إثبات المصدر والسلامة مش إخفاء المحتوى. غلطة شائعة تخزين كلمات السر مشفرة بمفتاح في نفس السيرفر، فتسريب واحد يرجع كل الأصول. وغلطة تانية اعتبار Base64 تشفيرًا، وهو مجرد ترميز أي حد يقدر يفكه من غير مفتاح.",
+      "example": "في منصة تعليمية: كلمة سر الطالب تتخزن BCrypt Hash، واتصال المتصفح بالسيرفر متشفر بـ TLS، ولو خزنا مفتاح API لخدمة خارجية في الداتابيز نشفره بمفتاح من Secret Manager عشان نقدر نفكه وقت الاستخدام.",
+      "followUps": [
+        "ليه Base64 مش تشفير؟",
+        "إمتى تستخدم Hash سريع وإمتى Hash بطيء؟"
+      ],
+      "tip": "ابدأ بسؤال: محتاج أرجع الأصل ولا أتحقق بس؟"
+    },
+    {
+      "id": 138,
+      "sortOrder": 138,
+      "topic": "security",
+      "level": "Junior",
+      "question": "يعني إيه CORS وليه هو مش حماية للـ API؟",
+      "answer": "CORS آلية في المتصفح بتسمح أو تمنع صفحة من دومين إنها تقرأ ردود API على دومين تاني، والسيرفر بيعلن الدومينات المسموحة بهيدرز. هو مش حماية لأن أدوات زي Postman وcurl متلتزمش بيه أصلًا، فأي حد يقدر ينادي API مباشرة. الحماية الحقيقية Authentication وAuthorization وفحص ملكية في الباك.",
+      "detail": "أصل المشكلة إن المتصفح بيطبق Same-Origin Policy افتراضيًا، فصفحة على دومين متقدرش تقرأ رد من دومين تاني إلا لو السيرفر سمح صراحة بهيدرز CORS. ده بيحمي مستخدم المتصفح من إن موقع خبيث يقرأ بياناته من موقع تاني هو مسجل فيه، لكنه مش جدار حوالين الـ API نفسه. المهاجم مش مضطر يستخدم متصفح أصلًا، يقدر ينادي من سكربت أو Postman ويتجاهل CORS تمامًا لأنه قاعدة متصفح بس. عشان كده فتح CORS على نجمة مع السماح بالكوكيز خطر، والأصح قائمة دومينات معروفة بتاعة الفرونت بتاعنا بس. في ASP.NET Core بنعرف Policy بأصول محددة وMethods وHeaders لازمة، ومنستخدمش AllowAnyOrigin مع AllowCredentials. طلبات Preflight بـ OPTIONS جزء طبيعي من الآلية ومش هجوم. وCORS ملوش علاقة بـ CSRF بشكل مباشر، لأن CSRF بيستغل إرسال الطلب بالكوكيز حتى لو الرد مقريش. الخلاصة إن CORS بيظبط مين من المتصفحات يقرأ، والحماية الفعلية توكن وصلاحيات وملكية سجلات.",
+      "example": "فرونت Angular على app.devacademy.example بينادي API على api.devacademy.example، فبنسمح بالأصل ده بس في CORS Policy. لو حد جرب ينادي نفس الـ Endpoint من Postman من غير توكن، الرد لازم يبقى 401 لأن الحماية في الباك مش في CORS.",
+      "followUps": [
+        "ليه AllowAnyOrigin مع AllowCredentials خطر؟",
+        "إيه الفرق بين CORS وCSRF؟"
+      ],
+      "tip": "قولها واضحة: CORS قاعدة متصفح، مش قفل على الـ API."
+    },
+    {
+      "id": 139,
+      "sortOrder": 139,
+      "topic": "security",
+      "level": "Mid",
+      "question": "صمم جلسة آمنة بـ JWT وRefresh Token.",
+      "answer": "Access قصير 15 دقيقة في ذاكرة الفرونت، Refresh طويل دوّار في HttpOnly Secure Cookie ويتخزن Hashه في الداتابيز، كل تجديد يلغي القديم وإعادة استخدام ملغي تلغي كل الجلسات. تسجيل الخروج وتغيير كلمة السر يبطلان الـ Refresh، وRate Limit على الدخول. كده سرقة Access ضررها محدود بوقته القصير.",
+      "detail": "الفكرة تقسيم الجلسة لتوكنين بأدوار مختلفة: Access Token قصير العمر بيتبعت مع كل طلب ويثبت الهوية والصلاحيات، وRefresh Token طويل نسبيًا وظيفته بس إصدار Access جديد. Access في ذاكرة Angular مش localStorage بيقلل تعرضه لسرقة XSS، وقصره بيحد ضرر تسريبه لدقائق. Refresh في كوكي HttpOnly وSecure وSameSite مناسبة بيخلي JavaScript متقدرش تقرأه، وتخزين Hashه في الداتابيز يعني تسريب الداتابيز ميديش جلسات جاهزة. الـ Rotation يعني كل تجديد يصدر Refresh جديد ويلغي القديم، فلو القديم اتستخدم تاني دي علامة سرقة ونلغي عيلة الجلسات كلها ونطلب دخول جديد. JWT نفسه موقع مش مشفر، فمينفعش نحط فيه أسرار، ولازم الباك يتحقق من التوقيع والانتهاء والجمهور والمصدر. إبطال Access قبل انتهائه صعب بطبيعته، عشان كده قصره مهم والأفعال الحساسة ممكن تطلب تأكيد إضافي. وInterceptor في الفرونت يجدد مرة واحدة عند 401 والطلبات المتوازية تستنى نفس التجديد بدل سباق تجديدات.",
+      "example": "طالب يدخل فياخد Access صالح 15 دقيقة في الذاكرة وRefresh في كوكي HttpOnly. بعد الانتهاء Interceptor ينادي /auth/refresh فيرجع Access جديد وRefresh جديد ويلغي القديم، ولو القديم اتعاد استخدامه تتلغي كل جلسات الطالب ويطلب دخول من جديد.",
+      "followUps": [
+        "ليه Refresh في HttpOnly Cookie وAccess في الذاكرة؟",
+        "إزاي تلغي جلسة مستخدم فورًا رغم إن JWT صالح لسه؟"
+      ],
+      "tip": "اذكر كشف سرقة التوكن بالـ Rotation."
+    },
+    {
+      "id": 140,
+      "sortOrder": 140,
+      "topic": "security",
+      "level": "Mid",
+      "question": "يعني إيه IDOR وإزاي تمنعه؟",
+      "answer": "إن مستخدم يوصل لسجل غيره بتغيير Id في الطلب لأن الباك مفحصش الملكية. المنع: UserId من التوكن لا من الطلب، وفحص صلاحية وملكية كل سجل في الباك، واختبار بطلب سجل مستخدم آخر وتوقع رفض. إخفاء الرابط في الفرونت أو استخدام GUID مش بديل عن فحص الملكية.",
+      "detail": "IDOR اختصار Insecure Direct Object Reference، وهو من عيلة Broken Access Control اللي على قمة OWASP، وبيحصل لما الـ Endpoint يثق في Id جاي من العميل من غير ما يسأل هل السجل ده بتاع المستخدم ده أصلًا. خطورته إنه بسيط ومش محتاج أدوات، تغيير رقم في رابط أو طلب كفاية، وبيتسرب بيه تقدم وبيانات وملفات مستخدمين تانيين. المنع الأساسي إن هوية المستخدم تتاخد من التوكن في الباك، والاستعلام نفسه يتقيد بالمالك، زي جلب الطلب بشرط Id وUserId مع بعض بدل جلبه وبعدين فحصه. الأدوار لوحدها مش كفاية، فكونك Student مسجل مش معناه توصل لسجلات أي Student. استخدام GUID بيصعب التخمين لكنه مش صلاحية، لأن الرابط ممكن يتسرب أو يتنشر. الرد عند عدم الملكية ممكن يبقى 403 أو 404 حسب حساسية كشف وجود السجل، والمهم إنه ميبقاش البيانات. واختبارات آلية بحسابين مختلفين لازم تغطي كل Endpoint فيه Id، لأن النسيان في واحد بس كفاية.",
+      "example": "GET /api/progress/42 بيرجع تقدم طالب، فطالب تاني يغير الرقم لـ 43 ويشوف تقدم زميله لو مفيش فحص. الإصلاح إن الاستعلام يبقى بشرط Progress Id وUserId المستخرج من التوكن، فيرجع 404 لغير المالك، ويتغطى باختبار بحسابين.",
+      "followUps": [
+        "هل استخدام GUID بدل رقم متسلسل بيحل IDOR؟",
+        "ترجع 403 ولا 404 لما السجل مش بتاع المستخدم؟ وليه؟"
+      ],
+      "tip": "دي من أشهر بنود تقارير اختبار الاختراق."
+    },
+    {
+      "id": 141,
+      "sortOrder": 141,
+      "topic": "security",
+      "level": "Mid",
+      "question": "إيه الفرق بين XSS وCSRF وإزاي تمنع كل واحد؟",
+      "answer": "الـ XSS حقن سكربت خبيث بيتنفذ في متصفح الضحية داخل موقعك بسبب عرض مدخلات من غير ترميز، ومنعه بالترميز عند العرض وعدم استخدام innerHTML مع بيانات مستخدم وContent Security Policy. الـ CSRF طلب مزور بيستغل إن المتصفح بيبعت كوكيز الجلسة تلقائيًا فينفذ فعل باسم الضحية، ومنعه بـ SameSite وAnti-Forgery Token وتأكيد الأفعال الحساسة. الأول مشكلة عرض بيانات، والتاني مشكلة ثقة في مصدر الطلب.",
+      "detail": "التمييز العملي إن XSS بيزرع كود في صفحتك فيشتغل بصلاحيات جلستك ويقرأ المحتوى وينفذ أفعال من داخل الموقع، بينما CSRF مش بيقرأ حاجة أصلًا وبيعتمد على إن المتصفح يرفق الكوكيز تلقائيًا مع طلب جاي من موقع تاني. Angular بيرمز القيم المعروضة افتراضيًا وبيعقم HTML، فالخطر بيظهر لما المطور يتجاوز الحماية بـ bypassSecurityTrustHtml أو innerHTML مع محتوى مستخدم من غير تعقيم موثوق. هيدر Content Security Policy طبقة إضافية بتقيد مصادر السكربتات وبتقلل أثر أي حقن يعدي. في CSRF، كوكي SameSite=Lax أو Strict بيمنع إرفاق الكوكي في أغلب الطلبات العابرة، وAnti-Forgery Token بيثبت إن الطلب جاي من فورم موقعك فعلًا. لو الجلسة بتوكن Bearer في هيدر مش كوكي، CSRF الكلاسيكي بيقل جدًا لأن الموقع التاني ميعرفش التوكن، لكن XSS ساعتها أخطر لأنه يقدر يقرأ التوكن لو في localStorage. عشان كده اختيار مكان التوكن وطريقة العرض قرارات مترابطة مش منفصلة. والأفعال الحساسة زي تغيير كلمة السر تستاهل إعادة تأكيد مهما كانت الحمايات.",
+      "example": "تعليق طالب فيه HTML خبيث يتعرض بـ innerHTML في صفحة الأدمن فيتنفذ في متصفحه، ده XSS وعلاجه عرض نصي مرمز وتعقيم. أما صفحة خارجية تبعت طلب تغيير إيميل مستغلة كوكي الجلسة فده CSRF وعلاجه SameSite وAnti-Forgery Token.",
+      "followUps": [
+        "ليه تخزين التوكن في localStorage بيزود خطورة XSS؟",
+        "هل SameSite لوحده كفاية ضد CSRF في كل الحالات؟"
+      ],
+      "tip": "لخصها: XSS كود بيتنفذ عندك، وCSRF طلب بيتنفذ باسمك."
+    },
+    {
+      "id": 142,
+      "sortOrder": 142,
+      "topic": "security",
+      "level": "Mid",
+      "question": "إزاي تدير الأسرار Secrets ومفاتيح API في مشروع .NET وAngular؟",
+      "answer": "الأسرار بره الكود وبره Git تمامًا: في التطوير User Secrets أو متغيرات بيئة، وفي الإنتاج Secret Manager أو متغيرات بيئة السيرفر، مع أقل صلاحيات وتدوير دوري. أي سر في Angular أو تطبيق موبايل مش سر أصلًا لأنه بيصل لجهاز المستخدم، فمفاتيح الخدمات المدفوعة مكانها الباك إند بس. ولو سر اتسرب في Git يعتبر محروق ولازم يتدور فورًا مش بس يتمسح.",
+      "detail": "القاعدة الأولى إن السر اللي وصل لجهاز المستخدم مش سر، فمفتاح API مدفوع أو مفتاح توقيع JWT في كود Angular أو ملف environment بتاع الفرونت معناه منشور للعالم. الفرونت ينادي الباك بتاعنا، والباك هو اللي يكلم الخدمة الخارجية بالمفتاح المحفوظ عنده. في .NET التطوير المحلي بيستخدم User Secrets بره مجلد المشروع، والإنتاج بيستخدم متغيرات بيئة أو Azure Key Vault أو ما يعادله مع هوية مدارة لو متاحة. ملف appsettings اللي في Git بيحمل أسماء الإعدادات وقيم غير حساسة بس، والقيم الحقيقية بتتحقن وقت التشغيل. تسريب سر في تاريخ Git مبيتصلحش بحذف السطر، لأن النسخ والفوركات موجودة، فالتصرف الصح تدوير السر وإبطال القديم ومراجعة سجلات استخدامه. أقل صلاحيات مهمة برضه: مفتاح قراءة بس غير مفتاح إدارة كاملة، وحساب داتابيز التطبيق غير حساب الأدمن. ومسح تلقائي في CI عن أسرار متسربة وملف gitignore مضبوط بيمنعوا تكرار الغلطة.",
+      "example": "مفتاح خدمة AI مدفوعة محطوط في environment.ts بتاع Angular يعني أي زائر يقدر يستخرجه ويستهلك رصيدك. الصح: Angular ينادي POST /api/ai/ask عندك، والباك يقرأ المفتاح من متغير بيئة أو Key Vault وينادي الخدمة مع Rate Limit لكل مستخدم.",
+      "followUps": [
+        "سر اترفع على Git واتمسح في كوميت بعده، كده اتحل؟",
+        "إيه الفرق بين User Secrets ومتغيرات البيئة وKey Vault؟"
+      ],
+      "tip": "اذكر التدوير عند التسريب، مش الحذف بس."
+    },
+    {
+      "id": 143,
+      "sortOrder": 143,
+      "topic": "security",
+      "level": "Senior",
+      "question": "راجع أمان تطبيق قبل إطلاقه، هتبدأ بإيه؟",
+      "answer": "بخريطة سطح الهجوم: Endpoints وصلاحياتها وملكية السجلات، الأسرار وتدويرها، المدخلات والحقن، الجلسات والتوكنات، Rate Limiting، الهيدرز وCORS، صلاحيات الداتابيز والنسخ الاحتياطي، وتحديث المكتبات. أرتب بالإخطر والأسهل استغلالًا وأصلح وأعيد الاختبار. وأتحقق باختبارات فعلية بحسابات مختلفة مش بقراءة الكود بس.",
+      "detail": "البداية الصح خريطة سطح هجوم مش قائمة حفظ: إيه الـ Endpoints المكشوفة، مين يقدر يوصل لإيه، وفين البيانات الحساسة وبتتحرك إزاي بين الفرونت والباك والداتابيز والخدمات الخارجية. أعلى أولوية عادة Broken Access Control وIDOR لأنهم الأكثر شيوعًا وضررهم مباشر على بيانات مستخدمين تانيين، وبعدهم الجلسات والتوكنات والأسرار المكشوفة. بعدين المدخلات والحقن بأنواعه، وRate Limiting على الدخول والأفعال المكلفة، وهيدرز أمان وCORS مقيد، وصلاحيات حسابات الداتابيز والخدمات بأقل قدر لازم. OWASP Top 10 إطار ترتيب وتغطية مفيد هنا، لكنه مش بديل عن فهم تطبيقك نفسه وبياناته. المراجعة لازم تشمل اختبارًا فعليًا بحسابات أدوار مختلفة ومحاولة الوصول لسجلات الغير، لأن الكود شكله صح أحيانًا والسلوك غلط. ونسخ احتياطي مجرب الاستعادة وسجلات مراقبة جزء من الأمان مش رفاهية، لأن الحادث من غير لوجات بيبقى تخمين. كل ملاحظة بتتصنف خطورة وجهد إصلاح، والأخطر والأسهل استغلالًا يتصلح ويتعاد اختباره قبل الإطلاق.",
+      "example": "قبل إطلاق منصة تعليمية: جرد Endpoints وفحص كل واحد بدور Student وAdmin وحساب طالب تاني، تدوير أي سر ظهر في Git، تفعيل Rate Limit على الدخول، مراجعة CORS والهيدرز، وتجربة استعادة نسخة احتياطية على بيئة منفصلة.",
+      "followUps": [
+        "إزاي ترتب ملاحظات المراجعة لو وقت الإطلاق ضيق؟",
+        "إيه اللي بتختبره فعليًا ومبتكتفيش بقراءة الكود فيه؟"
+      ],
+      "tip": "اذكر OWASP كإطار لا كقائمة حفظ."
+    },
+    {
+      "id": 144,
+      "sortOrder": 144,
       "topic": "security",
       "level": "Senior",
       "question": "حصل تسريب قاعدة بيانات، خطوات الاستجابة؟",
-      "answer": "احتواء فوري: إيقاف مصدر التسريب وإبطال الجلسات وتدوير كل الأسرار والمفاتيح، تقييم ما تسرب ونطاقه، إصلاح الثغرة الجذرية، إخطار المتأثرين والجهات حسب الالتزامات، ومراجعة لوجات وخطوات منع تكرار. كلمات السر بـ BCrypt والتوكنات Hash بتقلل الضرر من البداية.",
+      "answer": "احتواء فوري: إيقاف مصدر التسريب وإبطال الجلسات وتدوير كل الأسرار والمفاتيح، تقييم ما تسرب ونطاقه، إصلاح الثغرة الجذرية، إخطار المتأثرين والجهات حسب الالتزامات، ومراجعة لوجات وخطوات منع تكرار. كلمات السر بـ BCrypt والتوكنات Hash بتقلل الضرر من البداية. ومتحذفش أدلة قبل ما تفهم اللي حصل.",
+      "detail": "أول هدف الاحتواء من غير تدمير الأدلة: وقف مصدر التسريب، إبطال الجلسات والتوكنات، وتدوير الأسرار والمفاتيح اللي ممكن تكون اتعرضت، مع حفظ اللوجات والنسخ اللازمة للتحقيق. بالتوازي بنقيم النطاق بدقة: إيه الجداول والحقول اللي اتسربت، عدد المتأثرين، وهل كلمات السر Hash بطيء مملح ولا نصوص، وهل فيه بيانات دفع أو بيانات شخصية حساسة. إصلاح الثغرة الجذرية لازم يبقى فهم سبب حقيقي مش ترقيع عرض، وإلا التسريب هيتكرر من نفس الباب. الإخطار للمتأثرين والجهات التنظيمية بيتم حسب القانون والعقود المطبقة وبمعلومات صادقة عن اللي حصل واللي لازم يعملوه، زي تغيير كلمات سر معاد استخدامها. التواصل المتأخر أو المطمئن بزيادة بيضرب الثقة أكتر من الحادث نفسه غالبًا. بعد الاحتواء بنراجع اللوجات لمعرفة مدة التعرض وهل فيه وصولات تانية، وبنطلع بخطوات منع تكرار بمالكين ومواعيد. وفرق كبير بين تسريب Hashes BCrypt وتسريب نصوص صريحة، وهو سبب الاستثمار في التخزين الصح قبل الحادث.",
+      "example": "تسريب نسخة احتياطية فيها Users وProgress: نبطل Refresh Tokens كلها، ندور مفتاح JWT وأسرار الخدمات، نحدد إن كلمات السر BCrypt فالضرر أقل، نصلح صلاحية التخزين اللي سربت النسخة، ونخطر المستخدمين يغيروا كلمات سر معاد استخدامها.",
+      "followUps": [
+        "إيه أول حاجة تعملها: إصلاح الثغرة ولا حفظ الأدلة واللوجات؟",
+        "إزاي تخزين كلمات السر والتوكنات بيغير حجم الضرر؟"
+      ],
       "tip": "رتب: احتواء، تقييم، إصلاح، إخطار، تعلم."
+    },
+    {
+      "id": 145,
+      "sortOrder": 145,
+      "topic": "security",
+      "level": "Senior",
+      "question": "يعني إيه Threat Modeling وإزاي تطبقه عمليًا على ميزة جديدة؟",
+      "answer": "تحليل منظم قبل البناء أو أثناءه: إيه الأصول اللي بنحميها، مين ممكن يهاجم وإزاي، وفين حدود الثقة بين الفرونت والباك والخدمات الخارجية، وبعدين ضوابط لكل تهديد مهم. إطار STRIDE بيساعد تصنيف التهديدات: انتحال وعبث وإنكار وكشف معلومات وتعطيل ورفع صلاحيات. الناتج قرارات تصميم واختبارات، مش مستند شكلي.",
+      "detail": "قيمة Threat Modeling إنه بينقل الأمان من اكتشاف متأخر بعد البناء لقرارات تصميم رخيصة قبل ما الكود يثبت. بنبدأ برسم تدفق البيانات وحدود الثقة: متصفح المستخدم غير موثوق، الباك موثوق نسبيًا، وخدمة خارجية حدودها وصلاحياتها لازم تبقى واضحة. بعدين نسأل عن الأصول: حسابات وبيانات شخصية ودفع وسمعة وتوافر خدمة، وإيه أسوأ ضرر واقعي لكل واحد. إطار STRIDE بيدي عدسات تصنيف جاهزة بدل الاعتماد على الخيال، فنسأل عن الانتحال والعبث وكشف المعلومات ورفع الصلاحيات لكل تدفق مهم. كل تهديد يستاهل ضابطًا محددًا واختبارًا يثبته، زي فحص ملكية ضد IDOR أو Rate Limit ضد إساءة استخدام Endpoint مكلف. مش كل تهديد نظري يستاهل بناء، فبنرتب بالاحتمالية والضرر وتكلفة الضابط وبنوثق اللي قبلنا مخاطره بوعي. الميزة الصغيرة ممكن تخلص في جلسة قصيرة على سبورة، والأنظمة الحساسة تستاهل عمق أكبر ومراجعة دورية مع تغير التصميم.",
+      "example": "ميزة رفع ملفات واجبات: الأصول ملفات الطلاب والسيرفر، التهديدات رفع ملف خبيث أو ضخم أو الوصول لملف غيرك. الضوابط: فحص نوع وحجم، تخزين بره مجلد التنفيذ بأسماء عشوائية، فحص ملكية عند التنزيل، وحدود معدل رفع لكل مستخدم.",
+      "followUps": [
+        "إيه حدود الثقة Trust Boundaries في تطبيقك الحالي؟",
+        "إمتى تقبل مخاطرة تهديد بدل ما تبني ضابط له؟"
+      ],
+      "tip": "اربط كل تهديد بضابط واختبار، مش بقائمة مخاوف."
+    },
+    {
+      "id": 146,
+      "sortOrder": 146,
+      "topic": "security",
+      "level": "Senior",
+      "question": "إزاي تتعامل مع ثغرات المكتبات والاعتماديات Dependencies في مشروع شغال؟",
+      "answer": "جرد ومسح مستمر للاعتماديات بأدوات زي Dependabot أو فحص الحزم، وتحديث دوري مخطط مش بس عند الطوارئ، مع أولوية للثغرات القابلة للاستغلال فعليًا في سياقنا. التحديث بيعدي باختبارات آلية ومراجعة تغييرات كاسرة، ونسخ مثبتة وملف Lock في Git. وتقليل عدد المكتبات أصلًا بيقلل سطح الهجوم.",
+      "detail": "المكتبة اللي بتضيفها بتبقى جزء من كودك أمنيًا، وثغرة فيها ممكن تبقى ثغرة في منتجك حتى لو كودك انت نظيف، وده جوهر مخاطر سلسلة الإمداد. التعامل الناضج بيبدأ بجرد دقيق وملفات Lock مثبتة في Git عشان نعرف إيه شغال فعلًا في الإنتاج مش بس إيه مكتوب في ملف المشروع. مسح آلي في CI وDependabot أو ما يعادله بينبه لثغرات معروفة، لكن التنبيه لوحده مش قرار، لازم تقييم هل الكود المتأثر مستخدم عندنا وهل الثغرة قابلة للوصول من مدخلات حقيقية. التحديثات الصغيرة الدورية بتمنع تراكم قفزات كبيرة مخيفة، والتحديث الطارئ لثغرة خطيرة مستغلة بياخد مسارًا سريعًا مع اختبارات مركزة. اختبارات آلية كويسة هي اللي بتخلي التحديث شجاعًا وآمنًا، ومن غيرها كل تحديث مقامرة. تقليل الاعتماديات واختيار مكتبات نشطة الصيانة قرار أمني من يوم الإضافة. وسجل SBOM بقائمة المكونات بيسرع الاستجابة لما ثغرة مشهورة تظهر فجأة.",
+      "example": "تنبيه ثغرة خطيرة في مكتبة معالجة صور بنستخدمها لرفع الواجبات: نتحقق إن مسار الرفع بيستخدم الجزء المتأثر، نحدث في فرع منفصل، نشغل اختبارات الرفع والعرض، وننشر بسرعة مع مراقبة أخطاء، بدل انتظار دورة الإصدار العادية.",
+      "followUps": [
+        "تنبيه ثغرة في مكتبة مش مستخدمة فعليًا في مسار حساس، أولويته إيه؟",
+        "ليه ملف Lock مهم أمنيًا مش بس لبناء ثابت؟"
+      ],
+      "tip": "فرق بين وجود ثغرة وقابليتها للاستغلال عندك فعلًا."
+    },
+    {
+      "id": 147,
+      "sortOrder": 147,
+      "topic": "security",
+      "level": "Tech Lead",
+      "question": "إمتى تطلب Pentest قبل الإطلاق وإزاي تدير نتائجه؟",
+      "answer": "لما المنتج بيتعامل مع بيانات حساسة أو دفع أو صلاحيات معقدة أو إطلاق كبير، وبعد ما الفريق عمل أساسياته ومراجعته الداخلية، مش كبديل عنها. بنحدد نطاق وأهداف وحسابات اختبار وقواعد اشتباك واضحة، وبنستلم ملاحظات مصنفة خطورة. الإدارة الحقيقية بعد التقرير: إصلاح بمواعيد حسب الخطورة وإعادة اختبار وتتبع لحد الإغلاق.",
+      "detail": "اختبار الاختراق قيمته عين خارجية بتحاول فعليًا كسر النظام، لكنه لقطة في وقت ونطاق محددين، فنجاحه مش شهادة أمان دائمة وفشله مش معناه المنتج ضايع. التوقيت الصح بعد ما الأساسيات تبقى موجودة: صلاحيات وملكية سجلات وجلسات سليمة وأسرار بره الكود وتحديثات حديثة، لأن دفع تكلفة Pentest لاكتشاف بديهيات إهدار. النطاق لازم يتحدد كتابيًا: أنظمة ودومينات وحسابات اختبار وأوقات مسموحة وبيانات ممنوع لمسها وقناة تصعيد لو ظهر شيء خطير. بنطلب تقريرًا بأدلة إعادة إنتاج وتصنيف خطورة وتوصية إصلاح، وبنراجع كل ملاحظة بفهم سياقنا بدل قبول أو رفض أعمى. الإصلاح بيترتب بمواعيد ملزمة حسب الخطورة وقابلية الاستغلال، والملاحظات الحرجة بتوقف الإطلاق أو بتتخفف بضوابط مؤقتة موثقة. إعادة اختبار الملاحظات المصلحة جزء من العقد مش إضافة اختيارية. والأهم تحويل الأنماط المتكررة لقواعد فريق واختبارات آلية عشان نفس الثغرة مترجعش في ميزة جاية.",
+      "example": "قبل إطلاق منصة فيها دفع وبيانات طلاب: مراجعة داخلية الأول وإصلاح IDOR والأسرار، بعدين Pentest بنطاق API والفرونت وحسابات Student وAdmin، ملاحظات حرجة تتصلح وتتعاد قبل الإطلاق، والمتوسطة بخطة ومواعيد معلنة للإدارة.",
+      "followUps": [
+        "إيه الفرق بين Pentest ومسح ثغرات آلي Vulnerability Scan؟",
+        "ملاحظة خطيرة ظهرت قبل الإطلاق بيوم، قرارك وخطواتك إيه؟"
+      ],
+      "tip": "اتكلم عن إدارة ما بعد التقرير، مش عن شراء الاختبار بس."
+    },
+    {
+      "id": 148,
+      "sortOrder": 148,
+      "topic": "security",
+      "level": "Tech Lead",
+      "question": "إزاي تبني سياسة أمان وCode Review أمني لفريق تطوير؟",
+      "answer": "قواعد قليلة واضحة قابلة للتنفيذ: أسرار بره Git، فحص صلاحيات وملكية في كل Endpoint، مدخلات مترجمة لاستعلامات مُعاملة، وتحديث اعتماديات دوري، مدعومة بأدوات آلية في CI مش بذاكرة الأفراد. مراجعة الكود الأمنية بتركز على التغييرات الحساسة بقائمة فحص قصيرة وأمثلة من كودنا. والهدف ثقافة إبلاغ آمنة، مش مطاردة أخطاء.",
+      "detail": "السياسة اللي محدش بيقرأها أو يقدر ينفذها مش سياسة، فبنخليها قواعد قليلة بلغة عملية وأمثلة من مشروعنا نفسه وروابط لأدوات جاهزة. الأتمتة بتشيل العبء عن الذاكرة: مسح أسرار واعتماديات في CI، تحليل ثابت، واختبارات صلاحيات بحسابات مختلفة بتشتغل مع كل تغيير. مراجعة الكود العادية بتراجع المنطق، والمراجعة الأمنية بتزود عدسة محددة لما التغيير يلمس دخول أو صلاحيات أو بيانات حساسة أو رفع ملفات أو تكامل خارجي. قائمة فحص قصيرة بتسأل: مين يقدر ينادي ده، ملكية السجل متفحصة فين، المدخلات رايحة فين، وإيه اللي بيتلوج. تدريب قصير متكرر بأمثلة واقعية من تقاريرنا أنفع من محاضرة سنوية عامة. ومهم نفصل اللوم عن الإبلاغ، لأن مطور خايف هيخبي تسريب سر بدل ما يبلغ فيتدور بسرعة. بنقيس السياسة بمؤشرات بسيطة زي زمن إصلاح ثغرات وتكرار أنماط ملاحظات، وبنراجعها بعد كل حادث أو إطلاق كبير.",
+      "example": "قاعدة فريق: أي Endpoint جديد فيه Id لازم اختبار ملكية بحساب تاني، وCI بيرفض كوميت فيه سر مكشوف. مراجع الكود بيستخدم قائمة من خمسة أسئلة للتغييرات الحساسة، وملاحظات Pentest المتكررة بتتحول لقاعدة واختبار آلي.",
+      "followUps": [
+        "إزاي تخلي قواعد الأمان متبقاش عبئًا بيبطئ كل تسليم؟",
+        "مطور رفع سر بالغلط، رد فعل الفريق الصح إيه؟"
+      ],
+      "tip": "ركز على أتمتة وثقافة إبلاغ، مش على وثيقة طويلة."
+    },
+    {
+      "id": 149,
+      "sortOrder": 149,
+      "topic": "security",
+      "level": "Tech Lead",
+      "question": "إزاي توازن بين الأمان وتجربة المستخدم من غير ما تضعف الحماية؟",
+      "answer": "بحماية متناسبة مع المخاطرة: خطوات إضافية عند الأفعال الحساسة بس، وجلسات مريحة آمنة بـ Refresh دوّار، وPasskeys و2FA اختيارية مشجعة بدل إلزام مفاجئ للكل. بنقيس أثر كل إجراء على إكمال التسجيل والدخول ونختبر مع مستخدمين حقيقيين. أمان بيخلي الناس تلف حواليه بيضعف فعليًا مش بيقوى.",
+      "detail": "التوازن مش تنازل عن الحماية مقابل الراحة، هو توزيع الاحتكاك على لحظات الخطر الحقيقي بدل توزيعه بالتساوي على كل خطوة. تصفح الدروس مش زي تغيير كلمة السر أو الإيميل أو الدفع، فإعادة تأكيد الهوية عند الأفعال الحساسة حماية قوية بثمن صغير. جلسة Refresh دوّارة في كوكي آمنة بتخلي المستخدم مسجلًا بأمان من غير كتابة كلمة سر كل يوم، وهي أحسن أمنيًا من كلمة سر ضعيفة بيختارها عشان بيكتبها كتير. Passkeys بتقلل الاحتكاك والتصيد مع بعض، وتشجيع 2FA تدريجيًا مع شرح فايدتها أنفع من إلزام مفاجئ يقفل ناس بره حساباتهم. قواعد كلمات سر معقدة الشكل بتولد إعادة استخدام وملاحظات مكتوبة، فالطول وفحص كلمات مسربة معروفة أذكى. بنقيس معدلات إكمال التسجيل وفشل الدخول وطلبات الدعم قبل وبعد أي إجراء، لأن إجراء شكله آمن وبيطرد المستخدمين لحلول ملتوية خسارة مزدوجة. وقرارات المخاطرة المتبقية بتتوثق بوعي بدل ما تحصل بالصدفة.",
+      "example": "منصة تعليمية: دخول عادي بجلسة Refresh مريحة، لكن تغيير الإيميل أو كلمة السر يطلب كلمة السر الحالية، وحسابات Admin ملزمة 2FA، والطلاب مشجعون بـ Passkey اختياري. كده الاحتكاك عند الخطر بس.",
+      "followUps": [
+        "إمتى تلزم 2FA وإمتى تخليه اختياريًا مشجعًا؟",
+        "إزاي تقيس إن إجراء أمني ضر تجربة المستخدم فعلًا؟"
+      ],
+      "tip": "اذكر حماية متناسبة مع المخاطرة وقياس أثرها."
+    },
+    {
+      "id": 150,
+      "sortOrder": 150,
+      "topic": "security",
+      "level": "Tech Lead",
+      "question": "إزاي تدير ديون أمنية Security Debt وتجهز لحوادث من غير ما توقف تطوير الميزات؟",
+      "answer": "جرد مصنف بالخطورة وقابلية الاستغلال والجهد، وحصة ثابتة من سعة كل دورة للإصلاح بدل انتظار وقت فاضي مش هييجي، وملاحظات حرجة بتتقدم على الميزات. التجهيز للحوادث خطة مكتوبة مجربة: مين يقرر، إزاي نحتوي وندور أسرار ونبطل جلسات، وقنوات تواصل ولوجات ونسخ احتياطي مجرب. الهدف تقليل المخاطرة باستمرار، مش صفر ديون مستحيل.",
+      "detail": "الديون الأمنية زي ديون الكود: مكتبات قديمة وصلاحيات واسعة وأسرار صعبة التدوير ولوجات ناقصة، وكلها مخاطرة متراكمة بفوائد لو اتسابت. الإدارة بتبدأ بجرد واحد مرئي مصنف بخطورة وقابلية استغلال وجهد إصلاح، لأن قائمة مخاوف غير مرتبة بتتشل قدامها الإدارة والفريق. حصة ثابتة معلنة من سعة التطوير للإصلاحات الأمنية بتحميها من ابتلاع الميزات، والملاحظات الحرجة القابلة للاستغلال بتكسر الطابور بقرار واضح. بعض الديون بتتخفف مؤقتًا بضوابط تعويضية زي تقييد وصول أو مراقبة إضافية لحد الإصلاح الجذري، مع تاريخ انتهاء للتخفيف عشان ميبقاش دائمًا بالنسيان. تجهيز الحوادث منفصل ومكمل: خطة قصيرة بأدوار وقرارات احتواء وتدوير أسرار وإبطال جلسات وتواصل، وتمرين محاكاة دوري بيكشف ثغرات الخطة قبل الحادث الحقيقي. نسخ احتياطي مجرب الاستعادة ولوجات محفوظة بره السيرفر أساسيات لا تقبل التأجيل. وبنبلغ الإدارة بالمخاطرة بلغة أثر على العمل ومواعيد، مش بمصطلحات تقنية بس.",
+      "example": "سجل ديون فيه مكتبة قديمة وصلاحيات داتابيز واسعة وغياب Rate Limit، مرتبة بالخطورة، وحصة أسبوعية ثابتة للإصلاح. بالتوازي تمرين محاكاة تسريب: الفريق يجرب إبطال الجلسات وتدوير الأسرار واستعادة نسخة احتياطية ويوثق اللي وقع.",
+      "followUps": [
+        "إزاي تقنع إدارة تأجل ميزة عشان إصلاح أمني؟",
+        "إيه الفرق بين تخفيف مؤقت وإصلاح جذري لدين أمني؟"
+      ],
+      "tip": "اتكلم بلغة مخاطرة وسعة مخططة، مش بلغة خوف."
     }
   ],
   "aiTools": [

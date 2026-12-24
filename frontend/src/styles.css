@@ -161,3 +161,14 @@ table.admin td, table.admin th { padding: 10px; border-bottom: 1px solid var(--b
   .searchbar { flex-direction: column; }
   .nav { margin-inline-start: 0; }
 }
+
+.detail-section { background: var(--surface, rgba(255,255,255,.04)); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 22px; margin: 14px 0; }
+.detail-section h3 { margin-top: 0; }
+.example-box { background: #0a0e24; border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin: 12px 0; }
+.example-box pre { white-space: pre-wrap; direction: ltr; text-align: left; font-size: 14px; line-height: 1.6; margin: 8px 0 0; overflow-x: auto; }
+.mistake { color: var(--warn, #ffb454); }
+.table-wrap { overflow-x: auto; margin: 14px 0 22px; }
+table.compare { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.compare th, table.compare td { border: 1px solid var(--border); padding: 10px 12px; text-align: right; vertical-align: top; }
+table.compare th { background: rgba(124, 58, 237, .18); }
+table.compare tr:nth-child(even) td { background: rgba(255,255,255,.03); }

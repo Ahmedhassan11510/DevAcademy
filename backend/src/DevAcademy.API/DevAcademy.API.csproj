@@ -1,6 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
+    <!-- لا تطلب أحدث Patch يعرفه الـ SDK (مثل 8.0.34) حتى يعمل التطبيق على أي
+         Patch مثبّت من .NET 8 (مثل 8.0.24) بدل فشل الإقلاع -->
+    <TargetLatestRuntimePatch>false</TargetLatestRuntimePatch>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>

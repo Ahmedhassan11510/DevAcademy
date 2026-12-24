@@ -67,7 +67,7 @@ import { LessonCardComponent } from '../shared/lesson-card';
       <a class="card" routerLink="/interview" style="display:block">
         <div class="track-icon" style="background:#f59e0b">🎯</div>
         <h3>أسئلة الانترفيو حسب خبرتك</h3>
-        <p>Junior وMid وSenior في كل موضوع، بإجابات نموذجية ونصيحة لطريقة العرض.</p>
+        <p>من Fresh لمدير المشروع، بإجابات نموذجية وشرح مفصّل ومثال وأسئلة متابعة.</p>
         <span class="chip amber">استعد للمقابلة</span>
       </a>
       <a class="card" routerLink="/ai-tools" style="display:block">

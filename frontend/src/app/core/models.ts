@@ -8,12 +8,22 @@ export interface LessonListItem {
   minutes: number; summary: string; tags: string[]; sortOrder: number;
 }
 
+export interface LessonSection {
+  title: string; explanation: string; example: string; mistake: string;
+}
+
+export interface Comparison {
+  title: string; headers: string[]; rows: string[][];
+}
+
 export interface Lesson extends LessonListItem {
   body: string[]; keyPoints: string[]; codeTitle: string; code: string; exercise: string;
+  sections?: LessonSection[]; comparison?: Comparison | null;
 }
 
 export interface InterviewQuestion {
   id: number; topic: string; level: string; question: string; answer: string; tip: string;
+  detail?: string; example?: string; followUps?: string[];
   sortOrder?: number;
 }
 

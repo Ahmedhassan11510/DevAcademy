@@ -255,3 +255,64 @@ GO
 COMMIT;
 GO
 
+BEGIN TRANSACTION;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261224135020_DetailedContent'
+)
+BEGIN
+    ALTER TABLE [Lessons] ADD [ComparisonJson] nvarchar(max) NOT NULL DEFAULT N'';
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261224135020_DetailedContent'
+)
+BEGIN
+    ALTER TABLE [Lessons] ADD [SectionsJson] nvarchar(max) NOT NULL DEFAULT N'';
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261224135020_DetailedContent'
+)
+BEGIN
+    ALTER TABLE [InterviewQuestions] ADD [Detail] nvarchar(max) NOT NULL DEFAULT N'';
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261224135020_DetailedContent'
+)
+BEGIN
+    ALTER TABLE [InterviewQuestions] ADD [Example] nvarchar(max) NOT NULL DEFAULT N'';
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261224135020_DetailedContent'
+)
+BEGIN
+    ALTER TABLE [InterviewQuestions] ADD [FollowUpsJson] nvarchar(max) NOT NULL DEFAULT N'';
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261224135020_DetailedContent'
+)
+BEGIN
+    INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+    VALUES (N'20261224135020_DetailedContent', N'8.0.8');
+END;
+GO
+
+COMMIT;
+GO
+
