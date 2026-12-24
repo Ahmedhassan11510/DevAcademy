@@ -32,14 +32,60 @@ public static class DbInitializer
             logger.LogWarning("لا توجد Migrations، تم إنشاء الـ Schema بـ EnsureCreated. أنشئ Migration قبل Production");
         }
 
-        if (!await db.Tracks.AnyAsync(ct))
+        // مزامنة المحتوى: أول تشغيل يزرع الكل، وأي تحديث محتوى لاحق (دروس/أسئلة جديدة
+        // أو شرح مفصّل) يوصل للداتابيز الموجودة من غير حذف تقدم المستخدمين أو دروس الأدمن
+        var needsSync = await db.Tracks.CountAsync(ct) != ContentSeed.Tracks.Count
+            || await db.Lessons.CountAsync(ct) < ContentSeed.Lessons.Count
+            || await db.InterviewQuestions.CountAsync(ct) < ContentSeed.Questions.Count
+            || await db.Lessons.AnyAsync(l => l.SectionsJson == "[]", ct);
+        if (needsSync)
         {
-            db.Tracks.AddRange(ContentSeed.Tracks);
-            db.Lessons.AddRange(ContentSeed.Lessons);
-            db.InterviewQuestions.AddRange(ContentSeed.Questions);
-            db.AiTools.AddRange(ContentSeed.AiTools);
+            var tracks = await db.Tracks.ToDictionaryAsync(t => t.Slug, ct);
+            foreach (var seed in ContentSeed.Tracks)
+            {
+                if (tracks.TryGetValue(seed.Slug, out var track))
+                {
+                    track.Name = seed.Name; track.Icon = seed.Icon; track.Color = seed.Color;
+                    track.Tagline = seed.Tagline; track.Description = seed.Description;
+                    track.SortOrder = seed.SortOrder;
+                }
+                else db.Tracks.Add(seed);
+            }
+
+            var lessons = await db.Lessons.ToDictionaryAsync(l => l.Slug, ct);
+            foreach (var seed in ContentSeed.Lessons)
+            {
+                if (lessons.TryGetValue(seed.Slug, out var lesson))
+                {
+                    lesson.TrackSlug = seed.TrackSlug; lesson.Title = seed.Title;
+                    lesson.Level = seed.Level; lesson.Minutes = seed.Minutes;
+                    lesson.Summary = seed.Summary; lesson.Body = seed.Body;
+                    lesson.KeyPoints = seed.KeyPoints; lesson.CodeTitle = seed.CodeTitle;
+                    lesson.Code = seed.Code; lesson.Exercise = seed.Exercise;
+                    lesson.Tags = seed.Tags; lesson.SortOrder = seed.SortOrder;
+                    lesson.SectionsJson = seed.SectionsJson;
+                    lesson.ComparisonJson = seed.ComparisonJson;
+                }
+                else db.Lessons.Add(seed);
+            }
+
+            var questions = await db.InterviewQuestions
+                .ToDictionaryAsync(q => q.Topic + "|" + q.Question, ct);
+            foreach (var seed in ContentSeed.Questions)
+            {
+                if (questions.TryGetValue(seed.Topic + "|" + seed.Question, out var question))
+                {
+                    question.Level = seed.Level; question.Answer = seed.Answer;
+                    question.Detail = seed.Detail; question.Example = seed.Example;
+                    question.FollowUpsJson = seed.FollowUpsJson; question.Tip = seed.Tip;
+                    question.SortOrder = seed.SortOrder;
+                }
+                else db.InterviewQuestions.Add(seed);
+            }
+
+            if (!await db.AiTools.AnyAsync(ct)) db.AiTools.AddRange(ContentSeed.AiTools);
             await db.SaveChangesAsync(ct);
-            logger.LogInformation("تم زرع المحتوى: {Tracks} مسارات، {Lessons} درسًا، {Questions} سؤال انترفيو",
+            logger.LogInformation("تمت مزامنة المحتوى: {Tracks} مسارات، {Lessons} درسًا، {Questions} سؤال انترفيو",
                 ContentSeed.Tracks.Count, ContentSeed.Lessons.Count, ContentSeed.Questions.Count);
         }
 

@@ -1,9 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
-import { catchError, map, Observable, of, timeout } from 'rxjs';
+import { catchError, from, map, Observable, timeout } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { FALLBACK_CONTENT } from './content-fallback';
-import { AiTool, InterviewQuestion, Lesson, LessonListItem, Stats, Track } from './models';
+import { AiTool, ContentBundle, InterviewQuestion, Lesson, LessonListItem, Stats, Track } from './models';
 
 /**
  * يجلب المحتوى من الباك إند (.NET API).
@@ -17,43 +16,54 @@ export class ApiService {
   /** هل آخر طلب وصل للباك إند فعلًا؟ يظهر في الواجهة كمؤشر حالة. */
   apiOnline = signal<boolean | null>(null);
 
-  private get<T>(path: string, fallback: () => T): Observable<T> {
+  // المحتوى الاحتياطي كبير (مرجع كامل) فيتحمل كـ Chunk منفصل عند الحاجة فقط،
+  // بدل ما يضخم الـ Bundle الأولي اللي كل زائر بيحمله
+  private fallbackBundle?: Promise<ContentBundle>;
+  private loadFallback(): Promise<ContentBundle> {
+    this.fallbackBundle ??= import('./content-fallback').then(m => m.FALLBACK_CONTENT);
+    return this.fallbackBundle;
+  }
+
+  private get<T>(path: string, fallback: (content: ContentBundle) => T): Observable<T> {
     return this.http.get<T>(`${this.base}${path}`).pipe(
       timeout(4000),
       map(data => { this.apiOnline.set(true); return data; }),
-      catchError(() => { this.apiOnline.set(false); return of(fallback()); }),
+      catchError(() => {
+        this.apiOnline.set(false);
+        return from(this.loadFallback()).pipe(map(fallback));
+      }),
     );
   }
 
   getTracks(): Observable<Track[]> {
-    return this.get('/tracks', () =>
-      FALLBACK_CONTENT.tracks.map(t => ({
+    return this.get('/tracks', content =>
+      content.tracks.map(t => ({
         ...t,
-        lessonCount: FALLBACK_CONTENT.lessons.filter(l => l.trackSlug === t.slug).length,
+        lessonCount: content.lessons.filter(l => l.trackSlug === t.slug).length,
       })));
   }
 
   getLessons(track?: string): Observable<LessonListItem[]> {
     const query = track ? `?track=${encodeURIComponent(track)}` : '';
-    return this.get(`/lessons${query}`, () =>
-      FALLBACK_CONTENT.lessons
+    return this.get(`/lessons${query}`, content =>
+      content.lessons
         .filter(l => !track || l.trackSlug === track)
-        .map(({ body, keyPoints, codeTitle, code, exercise, ...item }) => item));
+        .map(({ body, keyPoints, codeTitle, code, exercise, sections, comparison, ...item }) => item));
   }
 
   getLesson(slug: string): Observable<Lesson | null> {
-    return this.get<Lesson | null>(`/lessons/${encodeURIComponent(slug)}`, () =>
-      FALLBACK_CONTENT.lessons.find(l => l.slug === slug) ?? null);
+    return this.get<Lesson | null>(`/lessons/${encodeURIComponent(slug)}`, content =>
+      content.lessons.find(l => l.slug === slug) ?? null);
   }
 
   searchLessons(term: string): Observable<LessonListItem[]> {
-    return this.get(`/lessons/search?q=${encodeURIComponent(term)}`, () => {
+    return this.get(`/lessons/search?q=${encodeURIComponent(term)}`, content => {
       const t = term.trim().toLowerCase();
-      return FALLBACK_CONTENT.lessons
+      return content.lessons
         .filter(l => l.title.toLowerCase().includes(t)
           || l.summary.toLowerCase().includes(t)
           || l.tags.some(tag => tag.toLowerCase().includes(t)))
-        .map(({ body, keyPoints, codeTitle, code, exercise, ...item }) => item);
+        .map(({ body, keyPoints, codeTitle, code, exercise, sections, comparison, ...item }) => item);
     });
   }
 
@@ -62,22 +72,22 @@ export class ApiService {
     if (topic) params.set('topic', topic);
     if (level) params.set('level', level);
     const query = params.toString() ? `?${params}` : '';
-    return this.get(`/interview${query}`, () =>
-      FALLBACK_CONTENT.questions.filter(q =>
+    return this.get(`/interview${query}`, content =>
+      content.questions.filter(q =>
         (!topic || q.topic === topic) && (!level || q.level === level)));
   }
 
   getAiTools(): Observable<AiTool[]> {
-    return this.get('/ai-tools', () => FALLBACK_CONTENT.aiTools);
+    return this.get('/ai-tools', content => content.aiTools);
   }
 
   getStats(): Observable<Stats> {
-    return this.get('/stats', () => ({
-      tracks: FALLBACK_CONTENT.tracks.length,
-      lessons: FALLBACK_CONTENT.lessons.length,
-      questions: FALLBACK_CONTENT.questions.length,
-      aiTools: FALLBACK_CONTENT.aiTools.length,
-      totalMinutes: FALLBACK_CONTENT.lessons.reduce((sum, l) => sum + l.minutes, 0),
+    return this.get('/stats', content => ({
+      tracks: content.tracks.length,
+      lessons: content.lessons.length,
+      questions: content.questions.length,
+      aiTools: content.aiTools.length,
+      totalMinutes: content.lessons.reduce((sum, l) => sum + l.minutes, 0),
     }));
   }
 }

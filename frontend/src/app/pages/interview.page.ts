@@ -8,7 +8,7 @@ import { InterviewQuestion, Track } from '../core/models';
   template: `
     <section style="padding:38px 0 6px">
       <h1>🎯 أسئلة الانترفيو حسب مستوى الخبرة</h1>
-      <p class="section-sub">اختار الموضوع ومستواك، وفكر في إجابتك قبل ما تفتح الإجابة النموذجية.</p>
+      <p class="section-sub">من Fresh لمدير المشروع: اختار الموضوع ومستواك، وفكر في إجابتك قبل ما تفتح الإجابة النموذجية والشرح المفصّل.</p>
     </section>
 
     <div class="filters">
@@ -16,6 +16,7 @@ import { InterviewQuestion, Track } from '../core/models';
       @for (t of tracks(); track t.slug) {
         <button class="filter-btn" [class.active]="topic() === t.slug" (click)="topic.set(t.slug)">{{ t.name }}</button>
       }
+      <button class="filter-btn" [class.active]="topic() === 'management'" (click)="topic.set('management')">القيادة وإدارة المشاريع</button>
     </div>
     <div class="filters" style="margin-top:0">
       @for (level of levels; track level.value) {
@@ -30,13 +31,23 @@ import { InterviewQuestion, Track } from '../core/models';
       <div class="card qa">
         <button class="q" (click)="toggle(q.id)">
           <span>{{ q.question }}</span>
-          <span class="chip" [class.green]="q.level === 'Junior'"
+          <span class="chip" [class.green]="q.level === 'Fresh' || q.level === 'Junior'"
                 [class.amber]="q.level === 'Mid'"
-                [class.red]="q.level === 'Senior'">{{ q.level }}</span>
+                [class.red]="q.level === 'Senior' || q.level === 'Tech Lead' || q.level === 'Project Manager'">{{ q.level }}</span>
         </button>
         @if (openId() === q.id) {
           <div class="answer">
-            <p style="margin-top:0">{{ q.answer }}</p>
+            <p style="margin-top:0"><strong>الإجابة النموذجية:</strong> {{ q.answer }}</p>
+            @if (q.detail) { <p><strong>الشرح المفصّل:</strong> {{ q.detail }}</p> }
+            @if (q.example) {
+              <div class="example-box"><strong>مثال عملي:</strong><pre>{{ q.example }}</pre></div>
+            }
+            @if (q.followUps?.length) {
+              <p style="margin-bottom:4px"><strong>أسئلة متابعة محتملة:</strong></p>
+              <ul style="margin-top:0">
+                @for (f of q.followUps; track $index) { <li>{{ f }}</li> }
+              </ul>
+            }
             <p class="tip">💡 نصيحة عرض: {{ q.tip }}</p>
           </div>
         }
@@ -53,9 +64,12 @@ export class InterviewPage implements OnInit {
   topic = signal('');
   levels = [
     { value: '', label: 'كل المستويات' },
+    { value: 'Fresh', label: 'Fresh (بداية الطريق)' },
     { value: 'Junior', label: 'Junior (0-2 سنة)' },
     { value: 'Mid', label: 'Mid (2-5 سنوات)' },
     { value: 'Senior', label: 'Senior (+5 سنوات)' },
+    { value: 'Tech Lead', label: 'Tech Lead' },
+    { value: 'Project Manager', label: 'Project Manager' },
   ];
   selectedLevel = signal('');
   openId = signal<number | null>(null);

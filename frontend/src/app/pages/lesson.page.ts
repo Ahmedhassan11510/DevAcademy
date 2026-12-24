@@ -33,6 +33,41 @@ import { ProgressService } from '../core/progress.service';
           </ul>
         </div>
 
+        @if (l.sections?.length) {
+          <h2 style="margin-top:36px">📖 شرح كل نقطة بالتفصيل</h2>
+          @for (section of l.sections; track $index) {
+            <div class="detail-section">
+              <h3>{{ $index + 1 }}. {{ section.title }}</h3>
+              <p>{{ section.explanation }}</p>
+              @if (section.example) {
+                <div class="example-box">
+                  <strong>مثال عملي:</strong>
+                  <pre>{{ section.example }}</pre>
+                </div>
+              }
+              @if (section.mistake) {
+                <p class="mistake">⚠️ غلطة شائعة: {{ section.mistake }}</p>
+              }
+            </div>
+          }
+        }
+
+        @if (l.comparison; as cmp) {
+          <h2 style="margin-top:36px">⚖️ {{ cmp.title }}</h2>
+          <div class="table-wrap">
+            <table class="compare">
+              <thead>
+                <tr>@for (h of cmp.headers; track $index) { <th>{{ h }}</th> }</tr>
+              </thead>
+              <tbody>
+                @for (row of cmp.rows; track $index) {
+                  <tr>@for (cell of row; track $index) { <td>{{ cell }}</td> }</tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+
         <div class="codeblock">
           <div class="codeblock-head">
             <span>💻 {{ l.codeTitle }}</span>

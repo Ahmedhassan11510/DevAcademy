@@ -10,10 +10,29 @@ from content_data import TRACKS, LESSONS, QUESTIONS, AI_TOOLS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def load_details():
+    """شرح مفصّل لكل نقطة + مقارنات + دروس وأسئلة إضافية من tools/details/*.json"""
+    details_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "details")
+    sections, extra_lessons, questions = {}, [], []
+    for name in sorted(os.listdir(details_dir)):
+        if not name.endswith(".json"):
+            continue
+        data = json.load(open(os.path.join(details_dir, name), encoding="utf-8"))
+        if name.startswith("new-lessons-"):
+            extra_lessons += data["lessons"]
+            sections.update(data["details"])
+        elif name.startswith("questions-"):
+            questions += data
+        else:
+            sections.update(data)
+    return sections, extra_lessons, questions
+
+
 def bundle():
+    sections, extra_lessons, questions = load_details()
     lessons = []
     counters = {}
-    for l in LESSONS:
+    for l in LESSONS + extra_lessons:
         counters[l["track"]] = counters.get(l["track"], 0) + 1
         lessons.append({
             "id": len(lessons) + 1,
@@ -22,14 +41,18 @@ def bundle():
             "body": l["body"], "keyPoints": l["points"],
             "codeTitle": l["code_title"], "code": l["code"],
             "exercise": l["exercise"], "tags": l["tags"],
+            "sections": sections.get(l["slug"], {}).get("sections", []),
+            "comparison": sections.get(l["slug"], {}).get("comparison"),
             "sortOrder": counters[l["track"]],
         })
     return {
         "tracks": [dict(t, sortOrder=i + 1) for i, t in enumerate(TRACKS)],
         "lessons": lessons,
         "questions": [dict(id=i + 1, sortOrder=i + 1, topic=q["topic"], level=q["level"],
-                           question=q["q"], answer=q["a"], tip=q["tip"])
-                      for i, q in enumerate(QUESTIONS)],
+                           question=q["q"], answer=q["a"], detail=q.get("detail", ""),
+                           example=q.get("example", ""), followUps=q.get("followups", []),
+                           tip=q["tip"])
+                      for i, q in enumerate(questions or QUESTIONS)],
         "aiTools": [dict(id=i + 1, sortOrder=i + 1, name=t["name"], category=t["category"],
                          bestFor=t["best_for"], howToUse=t["how"],
                          promptExample=t["prompt"], caution=t["caution"])
@@ -67,15 +90,19 @@ def csharp_seed(b):
         out.append("            Body = %s," % cs("\n\n".join(l["body"])))
         out.append("            KeyPoints = %s," % cs("\n".join(l["keyPoints"])))
         out.append("            CodeTitle = %s, Code = %s," % (cs(l["codeTitle"]), cs(l["code"])))
-        out.append("            Exercise = %s, Tags = %s, SortOrder = %d, IsPublished = true },"
+        out.append("            Exercise = %s, Tags = %s, SortOrder = %d, IsPublished = true,"
                    % (cs(l["exercise"]), cs(",".join(l["tags"])), l["sortOrder"]))
+        out.append("            SectionsJson = %s," % cs(json.dumps(l["sections"], ensure_ascii=False)))
+        out.append("            ComparisonJson = %s }," % cs(json.dumps(l["comparison"], ensure_ascii=False)))
     out.append("    };")
     out.append("")
     out.append("    public static IReadOnlyList<InterviewQuestion> Questions => new List<InterviewQuestion>")
     out.append("    {")
     for q in b["questions"]:
-        out.append("        new() { Topic = %s, Level = %s, Question = %s, Answer = %s, Tip = %s, SortOrder = %d },"
-                   % (cs(q["topic"]), cs(q["level"]), cs(q["question"]), cs(q["answer"]), cs(q["tip"]), q["sortOrder"]))
+        out.append("        new() { Topic = %s, Level = %s, Question = %s, Answer = %s, Detail = %s,"
+                   % (cs(q["topic"]), cs(q["level"]), cs(q["question"]), cs(q["answer"]), cs(q["detail"])))
+        out.append("            Example = %s, FollowUpsJson = %s, Tip = %s, SortOrder = %d },"
+                   % (cs(q["example"]), cs(json.dumps(q["followUps"], ensure_ascii=False)), cs(q["tip"]), q["sortOrder"]))
     out.append("    };")
     out.append("")
     out.append("    public static IReadOnlyList<AiTool> AiTools => new List<AiTool>")
@@ -96,7 +123,9 @@ def main():
     assert len(slugs) == len(set(slugs)), "duplicate lesson slug"
     track_slugs = {t["slug"] for t in b["tracks"]}
     assert all(l["trackSlug"] in track_slugs for l in b["lessons"])
-    assert all(q["topic"] in track_slugs for q in b["questions"])
+    assert all(q["topic"] in track_slugs or q["topic"] == "management" for q in b["questions"])
+    assert all(l["sections"] for l in b["lessons"]), "lesson without detailed sections"
+    assert all(len(l["sections"]) == len(l["keyPoints"]) for l in b["lessons"])
 
     with open(os.path.join(ROOT, "content", "content.json"), "w", encoding="utf-8") as f:
         json.dump(b, f, ensure_ascii=False, indent=2)

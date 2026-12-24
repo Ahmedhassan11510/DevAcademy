@@ -13,7 +13,11 @@ public class SecurityHeadersMiddleware(RequestDelegate next)
         headers["X-Content-Type-Options"] = "nosniff";
         headers["X-Frame-Options"] = "DENY";
         headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
-        headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'";
+        // الـ API ردوده JSON فأقوى CSP ممكنة هي منع كل شيء، لكن صفحة Swagger UI
+        // (Development فقط) تحتاج سكربتات وستايلات inline وإلا تظهر بيضاء
+        headers["Content-Security-Policy"] = context.Request.Path.StartsWithSegments("/swagger")
+            ? "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'"
+            : "default-src 'none'; frame-ancestors 'none'";
         headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()";
         await next(context);
     }

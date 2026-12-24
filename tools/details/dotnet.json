@@ -1,0 +1,506 @@
+{
+ "dotnet-roadmap": {
+  "sections": [
+   {
+    "title": "ابدأ بـ C# وOOP قبل أي Framework",
+    "explanation": "أكبر غلطة بيقع فيها المبتدئ إنه يفتح ASP.NET Core على طول ويبدأ ينسخ Controllers وهو مش فاهم اللغة اللي بيكتب بيها. الـ Framework في الآخر مجرد مكتبات مكتوبة بـ C#، وكل حاجة هتقابلك فيه — الـ Dependency Injection، الـ async/await، الـ LINQ، الـ Generics — دي مفاهيم لغة أصلًا. لو أساسك في C# ضعيف، كل خطأ هيبقى لغز، وهتلاقي نفسك بتحفظ خطوات من غير ما تفهم ليه. الترتيب الصح: أساسيات C# (متغيرات، شروط، حلقات، Methods، Collections)، وبعدها OOP بجد: Classes وObjects وEncapsulation وInheritance وPolymorphism وInterfaces، لأن أي مشروع .NET محترم مبني على المفاهيم دي. بعدها ادخل على الـ Framework وهتلاقي كل حاجة منطقية: الـ Controller كلاس، الـ Service كلاس، الـ DbContext كلاس. امتى تختصر؟ لو جاي من Java أو C++ وعارف OOP كويس، عدّي بسرعة على فروق C# بس (Properties، Delegates، Events، LINQ). أما لو دي أول لغة ليك، ادي الأساسيات وقتها، أسبوعين تلاتة تأسيس بيوفروا عليك شهور توهان بعدين. خد بالك إن C# الحديثة فيها مميزات بتسهل الشغل جدًا زي Records وPattern Matching وNullable Reference Types، ودي هتقابلك في أي كود إنتاجي، فمتذاكرش نسخة قديمة من اللغة. ولو حاسس إن الأساسيات مملة، اربط كل مفهوم بمثال من مشروع نفسك تعمله، هتلاقي الحماس رجع والمعلومة ثبتت أسرع بكتير من الحفظ المجرد.",
+    "example": "// نفس الفكرة اللي هتشوفها في أي API: كلاس بيمثل بيانات، وInterface بيمثل عقد\npublic class Lesson\n{\n    public int Id { get; set; }\n    public string Title { get; set; } = \"\";\n    public bool IsPublished { get; set; }\n}\n\npublic interface ILessonService\n{\n    Task<List<Lesson>> GetPublishedAsync();\n}\n// لو فاهم الكود ده، إنت جاهز تبدأ ASP.NET Core",
+    "mistake": "الغلطة الشائعة: حفظ خطوات إنشاء API من فيديو من غير فهم OOP، فأول تعديل حقيقي يوقفك. الصح: افهم الكلاس والـ Interface الأول، وبعدها الـ Framework هيبقى تطبيق عليهم."
+   },
+   {
+    "title": "مشروع صغير بعد كل مرحلة أهم من 10 فيديوهات",
+    "explanation": "المشاهدة بتديلك إحساس كاذب بالفهم، لأنك بتتابع حد بيحل المشاكل من غير ما تواجهها بنفسك. التعلم الحقيقي بيحصل لما تكتب الكود بإيدك ويطلعلك خطأ وتدور على حله. عشان كده بعد كل مرحلة اعمل مشروع صغير بيطبق اللي اتعلمته بس: بعد C# اعمل Console App لإدارة مهام أو مكتبة كتب، بعد OOP اعمل نظام حسابات بنكية بسيط، بعد ASP.NET Core اعمل API لمنتجات بـ CRUD كامل، وبعد EF Core اربطه بداتابيز حقيقية. المشروع الصغير بيكشف فجوات فهمك فورًا: هتكتشف إنك مش عارف تربط كلاسين ببعض، أو إن الـ async بيتلخبط معاك، فترجع تذاكر النقطة دي بتركيز. كمان المشاريع دي بتبقى معرض أعمالك قدام أي شركة. القاعدة العملية: نسبة المشاهدة للتطبيق تكون 30/70 على الأقل. ومتستناش المشروع المثالي، مشروع صغير شغال أحسن من مشروع ضخم في دماغك بس. ونصيحة عملية: انشر كل مشروع صغير على GitHub حتى لو بسيط، واكتب README يشرح اتعلمت إيه. ده بيبني عادة التوثيق من بدري، وبيخلي تقدمك مرئي ليك ولأي حد بيقيمك. ولما ترجع لمشروع قديم بعد شهور وتشوف الفرق، دي أقوى دفعة معنوية ممكن تاخدها في رحلة التعلم.",
+    "example": "سيناريو عملي لخطة تطبيق:\n1) بعد C#: تطبيق Console لحساب درجات الطلاب وترتيبهم.\n2) بعد OOP: نفس التطبيق لكن بكلاسات Student وCourse وGradeBook.\n3) بعد ASP.NET Core: حوّله لـ API فيه GET وPOST للطلاب.\n4) بعد EF Core: خزّن البيانات في SQL Server بدل List في الذاكرة.\nكل خطوة مشروع واحد بيكبر، وده أقرب حاجة لشغل حقيقي.",
+    "mistake": "الغلطة الشائعة: تخلص كورس كامل 40 ساعة من غير ما تكتب سطر من عندك. الصح: وقّف بعد كل درس وطبّق الفكرة في مشروعك الصغير قبل ما تكمل."
+   },
+   {
+    "title": "افهم HTTP وJSON وREST قبل ما تكتب أول Controller",
+    "explanation": "الـ API في جوهره كلام بين برنامجين عبر HTTP، فلو مش فاهم البروتوكول نفسه هتتعامل مع الـ Controller كأنه سحر. لازم تعرف: الـ Request بيتكون من Method وURL وHeaders وBody، والـ Response فيه Status Code وBody. الـ Methods ليها معنى: GET للقراءة، POST للإنشاء، PUT/PATCH للتعديل، DELETE للحذف. والـ Status Codes لغة تواصل: 200 نجاح، 201 اتعمل، 400 طلب غلط، 401 مش مسجل دخول، 403 ممنوع، 404 مش موجود، 500 غلطة سيرفر. وJSON هي صيغة تبادل البيانات بين الفرونت والباك. أما REST فهو أسلوب تصميم: الموارد أسماء في الـ URL زي /api/lessons/5، والفعل في الـ Method، مش /api/getLessonById. فهم الحاجات دي بيخليك تقرأ أي توثيق API، وتفهم أخطاء Postman، وتصمم Endpoints نضيفة من أول مرة. دي معرفة بتنفعك مع أي لغة أو Framework، مش .NET بس. جرّب بنفسك بأداة Postman أو حتى من المتصفح: ابعت طلبات وشوف الردود والهيدرز بعينك قبل ما تكتب أي كود. لما تشوف الطلب والرد خام، الـ Controller بعدها بيبقى مجرد مكان بيستقبل اللي شفته وبيرد بنفس الشكل، والسحر بيختفي ويحل محله فهم حقيقي قابل للبناء عليه.",
+    "example": "// طلب HTTP حقيقي بيوصلك في الـ Controller:\n// GET /api/lessons/5 HTTP/1.1\n// Authorization: Bearer eyJ...\n// Accept: application/json\n\n[HttpGet(\"{id:int}\")]\npublic async Task<IActionResult> GetById(int id)\n{\n    var lesson = await _service.GetByIdAsync(id);\n    return lesson is null ? NotFound() : Ok(lesson); // 404 أو 200\n}",
+    "mistake": "الغلطة الشائعة: ترجيع 200 مع رسالة خطأ في الـ Body. الصح: استخدم Status Code الصح، لأن الفرونت وأدوات المراقبة بيعتمدوا عليه."
+   },
+   {
+    "title": "المعمارية النظيفة مرحلة أخيرة مش أول خطوة",
+    "explanation": "Clean Architecture ممتازة للمشاريع الكبيرة اللي هتعيش وتكبر، لكنها لو اتطبقت على أول مشروع ليك هتبقى عبء: طبقات كتير وInterfaces لكل حاجة وانت لسه بتتعلم الأساسيات، فهتكره الموضوع كله. المعمارية حل لمشكلة، ولازم تحس بالمشكلة الأول عشان تقدّر الحل. ابدأ بمشروع واحد منظم كويس: Controllers وServices وModels في فولدرات واضحة، وافصل منطق الشغل عن الـ Controller. لما المشروع يكبر وتحس إن التعديل بقى بيكسر حاجات تانية، وإن التيست صعب، ساعتها ادرس Clean Architecture وهتفهم كل طبقة بتحل إيه. المنصة دي نفسها مثال: بدأت كفكرة تعليمية، ولما كبرت لـ 35 درس وAuth وAdmin، الطبقات بقت ضرورة. القاعدة: التعقيد لازم يكون على قد حجم المشروع وفريق الشغل، لا أكتر ولا أقل. مشروع صغير بمعمارية ضخمة زي ما تبني عمارة 20 دور لعيلة واحدة. وعلامة إنك جاهز للمعمارية النظيفة إنك تقدر تشرح كل طبقة بتحل مشكلة إيه من غير ما ترجع لتعريفات محفوظة. لو الشرح طلع من تجربتك مع كود متلخبط صعب تعديله، يبقى التوقيت صح. أما لو بتطبقها لأنها الموضة، فغالبًا هتدفع تكلفة التعقيد من غير ما تاخد الفايدة.",
+    "example": "تدرج واقعي لحجم المشروع:\n- مشروع تعليمي صغير: مشروع واحد، فولدرات Controllers/Services/Models.\n- مشروع متوسط بفريق صغير: افصل طبقة Data عن الـ API.\n- منتج هيعيش سنين ويتعدل كتير: Clean Architecture كاملة بـ Domain وApplication وInfrastructure وAPI.\nاختار على قد احتياجك الحالي، مش على قد طموحك.",
+    "mistake": "الغلطة الشائعة: نسخ قالب Clean Architecture جاهز لأول مشروع فتتوه في الطبقات. الصح: ابدأ بسيط، ولما الألم يظهر طبّق المعمارية وانت فاهم ليه."
+   }
+  ],
+  "comparison": {
+   "title": "الفرق بين التعلم بالمشاهدة والتعلم بالتطبيق",
+   "headers": [
+    "وجه المقارنة",
+    "مشاهدة فقط",
+    "تطبيق بمشاريع صغيرة"
+   ],
+   "rows": [
+    [
+     "الفهم",
+     "إحساس بالفهم يختفي عند أول مشكلة",
+     "فهم حقيقي لأنك واجهت الأخطاء وحليتها"
+    ],
+    [
+     "الاحتفاظ بالمعلومة",
+     "نسيان سريع بعد أيام",
+     "ثبات أطول لأن المعلومة مرتبطة بتجربة"
+    ],
+    [
+     "كشف الفجوات",
+     "متعرفش إيه اللي ناقصك",
+     "كل مشروع بيبين نقطة ضعفك بالضبط"
+    ],
+    [
+     "معرض الأعمال",
+     "لا شيء تعرضه في انترفيو",
+     "مشاريع حقيقية على GitHub"
+    ],
+    [
+     "السرعة الظاهرية",
+     "تبان أسرع في الأول",
+     "أبطأ في البداية وأسرع بكتير على المدى الطويل"
+    ]
+   ]
+  }
+ },
+ "oop-solid": {
+  "sections": [
+   {
+    "title": "Interface = عقد، التنفيذ قابل للتبديل والتيست",
+    "explanation": "الـ Interface بيقول «إيه اللي هيتعمل» من غير ما يقول «إزاي». لما الـ Controller يعتمد على ILessonService بدل LessonService نفسه، بقى مربوط بالعقد مش بالتنفيذ، فتقدر تبدل التنفيذ في أي وقت: مرة بيقرأ من الداتابيز، مرة من كاش، مرة نسخة وهمية للتيست. ده قلب مبدأ Dependency Inversion من SOLID، وهو اللي بيخلي الـ Dependency Injection ممكن أصلًا. فايدة تانية ضخمة: التيست. تقدر تعمل Mock للـ Interface وتختبر منطق الـ Controller من غير داتابيز حقيقية. امتى تستخدمه؟ لأي خدمة ليها تنفيذ قابل للتبديل أو هتتختبر أو بتتعامل مع عالم خارجي (داتابيز، إيميل، دفع). امتى يبقى زيادة؟ لو الكلاس بسيط وثابت ومفيش أي احتمال لتبديله، زي كلاس حسابات رياضية، الـ Interface هيبقى طبقة بلا فايدة. القاعدة: Interface عند حدود النظام والخدمات، مش لكل كلاس في المشروع. في ASP.NET Core تسجيل العقد مع تنفيذه بيتم في مكان واحد وقت إقلاع التطبيق، وباقي الكود بيطلب الـ Interface بس. وده معناه إن تبديل مزود إيميل أو بوابة دفع بيبقى تغيير سطر تسجيل واحد بدل مطاردة كل أماكن الاستخدام في المشروع كله، ودي قيمة عملية هتحسها أول مرة تحتاج تبدل خدمة خارجية فعلًا.",
+    "example": "public interface IEmailSender\n{\n    Task SendAsync(string to, string subject, string body);\n}\n\n// تنفيذ حقيقي للإنتاج\npublic class SmtpEmailSender : IEmailSender { /* ... */ }\n\n// تنفيذ وهمي للتيست، بيخزن الرسائل في الذاكرة بس\npublic class FakeEmailSender : IEmailSender\n{\n    public List<string> Sent { get; } = new();\n    public Task SendAsync(string to, string s, string b)\n    { Sent.Add(to); return Task.CompletedTask; }\n}",
+    "mistake": "الغلطة الشائعة: عمل Interface لكل كلاس حتى الـ DTOs والكلاسات البسيطة. الصح: Interface بس لما فيه تبديل أو تيست أو اعتماد خارجي."
+   },
+   {
+    "title": "كلاس واحد = مسؤولية واحدة وسبب واحد للتغيير",
+    "explanation": "مبدأ Single Responsibility بيقول إن الكلاس يكون ليه سبب واحد بس للتغيير. لو عندك كلاس UserService بيسجل مستخدمين، وبيبعت إيميلات، وبيولد تقارير PDF، وبيحسب ضرائب، فأي تعديل في أي جزء ممكن يكسر الباقي، وكل الفريق هيعدل في نفس الملف. الحل تفصل المسؤوليات: AuthService للتسجيل والدخول، EmailService للإيميلات، ReportService للتقارير. علامة الخطر إنك تلاقي الكلاس عدّى 300-400 سطر، أو اسمه بقى غامض زي Manager أو Helper أو Utility، أو الـ Constructor بتاعه مليان Dependencies. الفايدة العملية: تعديل أأمن، تيست أسهل، وقراءة أسرع لأن كل كلاس بيعمل حاجة واحدة واضحة. خد بالك إن المسؤولية الواحدة مش معناها Method واحدة، الكلاس ممكن يكون فيه Methods كتير طالما كلها بتخدم نفس الغرض. في المنصة دي مثلًا AuthService مسؤول عن الهوية والتوكنات بس، وContentService مسؤول عن الدروس والمسارات بس. اختبار سريع لسلامة التقسيم: لو احتجت تشرح الكلاس في جملة واحدة وطلعت الجملة فيها كلمة «و» كتير، غالبًا الكلاس شايل أكتر من مسؤولية. ولو تغيير متطلبات بسيط لمس ملفات كتير مش مترابطة، دي علامة تانية. التقسيم الجيد بيخلي أثر التغيير محصور ومتوقع، وده جوهر قابلية الصيانة على المدى الطويل.",
+    "example": "// غلط: كلاس واحد بيعمل كل حاجة\npublic class UserManager\n{\n    public void Register() { }\n    public void SendWelcomeEmail() { }\n    public byte[] GeneratePdfReport() { }\n    public decimal CalculateTax() { }\n}\n\n// صح: كل مسؤولية في كلاسها\npublic class AuthService { /* تسجيل ودخول وتوكنات */ }\npublic class EmailService { /* إرسال إيميلات */ }\npublic class ReportService { /* تقارير */ }",
+    "mistake": "الغلطة الشائعة: كلاس اسمه Helper فيه دوال من كل نوع. الصح: وزّع الدوال على كلاسات متخصصة باسم يوضح مسؤوليتها."
+   },
+   {
+    "title": "ضيف Feature بكلاس جديد بدل تعديل كود مستقر (OCP)",
+    "explanation": "مبدأ Open/Closed بيقول الكود يكون مفتوح للإضافة ومقفول للتعديل. الفكرة إن الكود اللي شغال ومستقر ومختبَر، كل ما تلمسه فيه مخاطرة إنك تكسر حاجة. فبدل ما تعدّل فيه عشان تضيف حالة جديدة، صممه من الأول بحيث الإضافة تكون بكلاس جديد. المثال الكلاسيكي: حساب خصومات. بدل سلسلة if/else بتكبر مع كل نوع عميل جديد، اعمل Interface اسمه IDiscountStrategy وكل نوع خصم كلاس لوحده، وإضافة نوع جديد تبقى كلاس جديد من غير لمس القديم. نفس الفكرة في طرق الدفع، وطرق إرسال الإشعارات، وصيغ التصدير. امتى يفرق؟ لما تتوقع أنواع جديدة هتتضاف مع الوقت. امتى يبقى مبالغة؟ لو الحالات ثابتة ومش هتتغير، الـ if البسيطة أوضح وأسهل. المبدأ ده مش معناه ممنوع تعدّل كود أبدًا، معناه صمّم نقاط التمدد المتوقعة بحيث الإضافة متبقاش جراحة في كود شغال. المبدأ ده بيشتغل حلو مع الـ Dependency Injection: تسجل كل الاستراتيجيات والخدمة تختار المناسبة حسب النوع، أو تحقن قائمة بكل التنفيذات وتطبقها كلها بالترتيب. كده إضافة سلوك جديد بتبقى تسجيل كلاس جديد في الإقلاع، من غير ما تفتح كود مستقر وتخاطر بكسر سلوك شغال ومختبَر عند عملاء حقيقيين.",
+    "example": "public interface IDiscountStrategy\n{\n    decimal Apply(decimal total);\n}\n\npublic class StudentDiscount : IDiscountStrategy\n{\n    public decimal Apply(decimal total) => total * 0.8m;\n}\n\npublic class VipDiscount : IDiscountStrategy\n{\n    public decimal Apply(decimal total) => total * 0.7m;\n}\n// نوع خصم جديد؟ كلاس جديد، والكود القديم زي ما هو",
+    "mistake": "الغلطة الشائعة: سلسلة if/else طويلة بتكبر مع كل حالة جديدة لحد ما تبقى غير قابلة للصيانة. الصح: Strategy Pattern لما الحالات بتزيد مع الوقت."
+   },
+   {
+    "title": "لو الـ Constructor بقى فيه 8 Dependencies، الكلاس غالبًا بيعمل أكتر من حاجة",
+    "explanation": "عدد الـ Dependencies في الـ Constructor مؤشر صحي ممتاز على تصميم الكلاس. كل Dependency معناها حاجة الكلاس محتاجها عشان يشتغل، فلو لقيت 8 أو 10، ده غالبًا معناه إن الكلاس شايل مسؤوليات كتير ومحتاج يتقسم. مثلًا Controller بيحقن 6 Services مختلفة، ده دليل إنه بيجمع شغل مش بتاعه. الحل مش تخفي المشكلة بـ Service Locator أو تحقن IServiceProvider وتسحب منه، لأن كده الاعتماديات بقت مخفية وأصعب في التيست. الحل الحقيقي: اسأل نفسك إيه المسؤولية الواحدة للكلاس ده، وانقل الباقي لكلاسات متخصصة، أو اجمع عمليات مرتبطة في Service وسيط. الرقم المعقول غالبًا 3-5 Dependencies. الاستثناءات موجودة، زي كلاس تنسيق (Orchestrator) شغلته أصلًا يجمع خدمات كتير، بس ده يكون قرار واعي مش صدفة. في التيست كمان، كل Dependency زيادة معناها Mock زيادة وتجهيز أطول، فالكلاس الصغير المركز أسهل في كل حاجة. ولما تقسم كلاس مزدحم، ابدأ بنقل المسؤولية الأوضح حدودًا الأول واختبر، وبعدين كرر. التقسيم دفعة واحدة مخاطرة، أما خطوات صغيرة آمنة فبتوصلك لنفس النتيجة من غير ما توقف الشغل. ومع الوقت هتلاحظ إن أسماء الكلاسات بقت أوضح والـ Constructors أقصر والتيستات أسرع في الكتابة والتشغيل.",
+    "example": "// علامة خطر: Constructor مزدحم\npublic class OrdersController(\n    IOrderRepo orders, IProductRepo products, IEmailSender email,\n    IPaymentService payment, IInvoiceService invoices,\n    IStockService stock, ILogger<OrdersController> logger)\n{ }\n\n// الأفضل: Service واحد بينسق عملية إنشاء الطلب\npublic class OrdersController(IOrderService orderService)\n{ }\n// وOrderService نفسه متقسم داخليًا لمسؤوليات واضحة",
+    "mistake": "الغلطة الشائعة: حقن IServiceProvider وسحب الخدمات منه لإخفاء العدد. الصح: قسّم الكلاس، لأن المشكلة في التصميم مش في شكل الـ Constructor."
+   }
+  ],
+  "comparison": {
+   "title": "الفرق بين Class وInterface",
+   "headers": [
+    "وجه المقارنة",
+    "Class",
+    "Interface"
+   ],
+   "rows": [
+    [
+     "الدور",
+     "تنفيذ فعلي فيه كود وحالة (بيانات)",
+     "عقد بيحدد إيه المطلوب من غير تنفيذ"
+    ],
+    [
+     "إنشاء Object",
+     "تقدر تعمل منه new مباشرة",
+     "مينفعش، لازم كلاس ينفذه"
+    ],
+    [
+     "الوراثة",
+     "كلاس واحد بس كأب (Single Inheritance)",
+     "الكلاس يقدر ينفذ Interfaces كتير"
+    ],
+    [
+     "الحالة والبيانات",
+     "بيخزن Fields وProperties بقيم",
+     "مفيش حالة، توقيعات Methods وProperties بس"
+    ],
+    [
+     "الاستخدام النموذجي",
+     "Entities وServices وDTOs",
+     "عقود الخدمات القابلة للتبديل والتيست"
+    ]
+   ]
+  }
+ },
+ "clean-architecture": {
+  "sections": [
+   {
+    "title": "Domain: Entities وقواعد بيزنس، صفر Packages خارجية",
+    "explanation": "طبقة الـ Domain هي قلب المشروع: فيها الـ Entities زي Lesson وUser وTrack، وقواعد البيزنس اللي مش بتتغير بتغير التكنولوجيا، زي إن الدرس المنشور بس هو اللي يظهر للطلاب، وإن كلمة السر متتخزنش نص صريح. الشرط الذهبي: الطبقة دي صفر Packages خارجية، مفيش EF Core ولا ASP.NET ولا أي مكتبة، C# نقي بس. ليه؟ لأن قواعد البيزنس هي أثمن ما في المشروع وأطولها عمرًا، فمينفعش تبقى رهينة مكتبة ممكن تتغير أو تتلغي. لو بكرة قررت تبدل SQL Server بـ PostgreSQL أو تنقل الـ API لحاجة تانية، الـ Domain يفضل زي ما هو. كمان التيست بيبقى سريع وسهل لأن مفيش اعتماديات خارجية. الغلطة اللي بتحصل كتير إن الـ Entity يبقى مجرد شنطة بيانات (Properties بس) وكل المنطق بره، وده اسمه Anemic Domain Model. الأفضل الـ Entity يحمي قواعده بنفسه: Methods زي Publish() وComplete() بتتحقق من الشروط قبل تغيير الحالة. كمان الـ Domain هو المكان الصح لقواعد زي حساب التقدم أو شروط النشر، لأنها قواعد بيزنس مش تفاصيل عرض أو تخزين. ولو القاعدة اتكتبت هنا مرة واحدة، كل القنوات اللي بتستخدمها، API أو Job أو تيست، هتاخد نفس السلوك بالضبط من غير تكرار ولا اختلافات صامتة بين الأماكن.",
+    "example": "// Domain نقي: مفيش using لأي مكتبة خارجية\npublic class Lesson\n{\n    public int Id { get; private set; }\n    public string Title { get; private set; } = \"\";\n    public bool IsPublished { get; private set; }\n\n    public void Publish()\n    {\n        if (string.IsNullOrWhiteSpace(Title))\n            throw new InvalidOperationException(\"لا يمكن نشر درس بلا عنوان\");\n        IsPublished = true;\n    }\n}",
+    "mistake": "الغلطة الشائعة: وضع Attributes بتاعة EF Core أو JSON على الـ Entity في الـ Domain. الصح: إعدادات EF في Fluent API داخل Infrastructure، والـ Domain نضيف."
+   },
+   {
+    "title": "Application: Services + Interfaces + DTOs",
+    "explanation": "طبقة Application هي المنسّق: فيها الـ Services اللي بتنفذ حالات الاستخدام (Use Cases) زي تسجيل مستخدم، إكمال درس، إضافة درس جديد. هي بتعرّف Interfaces للي محتاجاه من العالم الخارجي، زي ILessonRepository وICacheService وIJwtTokenService، لكنها متعرفش التنفيذ بيتم إزاي. وكمان فيها الـ DTOs: أشكال البيانات اللي بتدخل وتخرج، عشان الـ Entity الداخلي ميتعرضش للعالم بره ولا يتعدل من بره. اتجاه الاعتماد هنا هو السر: Application يعتمد على Domain بس، وInfrastructure هي اللي تعتمد على Application عشان تنفذ الـ Interfaces بتاعتها، يعني السهم مقلوب عن المعتاد وده اسمه Dependency Inversion. الفايدة إن منطق الشغل يفضل مستقل عن الداتابيز والويب، وتقدر تختبر الـ Services بـ Mocks للـ Interfaces من غير أي بنية تحتية. لو لقيت في Application أي using لـ EF Core أو HttpContext، يبقى فيه تسريب طبقات لازم يتصلح. لاحظ إن الـ DTOs هنا مش مجرد نسخ من الـ Entity، هي عقود مصممة على قد كل حالة استخدام: DTO للقائمة خفيف، وDTO للتفاصيل كامل، وDTO للإدخال فيه قواعد تحقق. التصميم ده بيحميك من تسريب حقول داخلية وبيخلي تغيير شكل الداتابيز ميكسرش الفرونت، لأن العقد الخارجي ثابت ومقصود.",
+    "example": "// Application يعرّف العقد، وInfrastructure تنفذه\npublic interface ILessonRepository\n{\n    Task<Lesson?> GetBySlugAsync(string slug, CancellationToken ct);\n    Task AddAsync(Lesson lesson, CancellationToken ct);\n}\n\npublic class ContentService(ILessonRepository lessons, ICacheService cache)\n{\n    public async Task<LessonDto?> GetLessonAsync(string slug, CancellationToken ct)\n    {\n        var lesson = await lessons.GetBySlugAsync(slug, ct);\n        return lesson is null ? null : LessonDto.From(lesson);\n    }\n}",
+    "mistake": "الغلطة الشائعة: إرجاع الـ Entity نفسه من الـ Service للـ Controller. الصح: DTO مخصص للعرض، عشان متسربش حقول داخلية ولا تربط الفرونت بشكل الداتابيز."
+   },
+   {
+    "title": "Infrastructure: EF Core + JWT + Cache + أي خدمة خارجية",
+    "explanation": "طبقة Infrastructure هي المكان اللي بتلمس فيه العالم الحقيقي: DbContext وإعدادات EF Core، تنفيذ الـ Repositories، توليد JWT والتحقق منه، MemoryCache أو Redis، إرسال الإيميلات، التعامل مع ملفات أو APIs خارجية. كل دي تفاصيل تقنية قابلة للتبديل، فمكانها هنا بعيد عن منطق البيزنس. هي بتعتمد على Application وDomain عشان تنفذ الـ Interfaces المعرفة هناك، والعكس ممنوع. الفايدة العملية تظهر وقت التغيير: عايز تبدل MemoryCache بـ Redis؟ تكتب تنفيذ جديد لـ ICacheService هنا وبس، وباقي المشروع ميحسش. عايز تبدل SQL Server؟ تعديلاتك محصورة هنا وفي الإعدادات. كمان أسرار الاتصال والمفاتيح بتتقرأ هنا من الإعدادات. لو المشروع صغير ممكن الطبقة دي تبقى رفيعة، وده طبيعي، المهم الحدود واضحة: أي كود بيكلم داتابيز أو شبكة أو قرص صلب مكانه Infrastructure، مش متناثر في الـ Services والـ Controllers. من أخطاء الطبقة دي الشائعة تسريب أنواع EF Core لبره، زي إرجاع IQueryable من Repository فيتأجل التنفيذ ويتلخبط مكان الاستعلام. الأصح الـ Repository يرجع نتائج منفذة أو DTOs، ويحتفظ بتفاصيل الاستعلام جواه. كده حدود الطبقة واضحة فعلًا مش مجرد أسماء فولدرات على الورق.",
+    "example": "// تنفيذ العقد داخل Infrastructure باستخدام EF Core\npublic class LessonRepository(AppDbContext db) : ILessonRepository\n{\n    public Task<Lesson?> GetBySlugAsync(string slug, CancellationToken ct) =>\n        db.Lessons.AsNoTracking()\n            .FirstOrDefaultAsync(l => l.Slug == slug, ct);\n\n    public async Task AddAsync(Lesson lesson, CancellationToken ct)\n    {\n        db.Lessons.Add(lesson);\n        await db.SaveChangesAsync(ct);\n    }\n}",
+    "mistake": "الغلطة الشائعة: كتابة استعلامات EF Core جوه الـ Controller أو الـ Service. الصح: الاستعلامات في Repository داخل Infrastructure، والـ Service يتعامل مع Interface بس."
+   },
+   {
+    "title": "API: Controllers رفيعة، مفيهاش منطق بيزنس",
+    "explanation": "طبقة API هي بوابة الدخول من الويب: Controllers بتستقبل HTTP Request، تتحقق من شكل المدخلات الأساسي، تنادي الـ Service المناسب، وترجع Response بالـ Status Code الصح. بس كده. أي منطق بيزنس، حسابات، شروط، استعلامات داتابيز، مكانه مش هنا. ليه الفصل ده مهم؟ لأن نفس منطق الشغل ممكن يتنادى من مكان تاني غير الويب، زي Background Job أو تطبيق موبايل أو تيست، فلو المنطق محبوس جوه Controller هيتكرر أو يستحيل إعادة استخدامه. وكمان الـ Controller الرفيع سهل القراءة: كل Endpoint كام سطر واضحين. علامة الخطر إن الـ Action عدّى 15-20 سطر أو فيه if متداخلة وحسابات. في الطبقة دي كمان بتعيش حاجات الويب الخاصة: Middleware، إعدادات CORS وRate Limiting، Swagger، وقراءة الـ Claims من التوكن وتمريرها للـ Service كقيم بسيطة زي userId، مش تمرير HttpContext نفسه لتحت. وفي التيست، الـ Controller الرفيع بيخلي اختبار الـ Service هو الأساس، واختبار الـ Controller مجرد تحقق من الربط والـ Status Codes. ولو احتجت تضيف قناة جديدة زي تطبيق موبايل أو واجهة تانية، نفس الـ Services بتتستخدم من غير نسخ منطق. دي القيمة الحقيقية لفصل البوابة عن الشغل نفسه.",
+    "example": "[ApiController]\n[Route(\"api/lessons\")]\npublic class LessonsController(ContentService content) : ControllerBase\n{\n    [HttpGet(\"{slug}\")]\n    public async Task<IActionResult> Get(string slug, CancellationToken ct)\n    {\n        var lesson = await content.GetLessonAsync(slug, ct);\n        return lesson is null ? NotFound() : Ok(lesson);\n    }\n}\n// استقبال، نداء Service، رد. مفيش منطق هنا",
+    "mistake": "الغلطة الشائعة: Controller فيه استعلامات EF وشروط بيزنس وحسابات. الصح: انقل المنطق لـ Service في Application وخلي الـ Controller بوابة بس."
+   }
+  ],
+  "comparison": {
+   "title": "الفرق بين طبقات Clean Architecture الأربع",
+   "headers": [
+    "وجه المقارنة",
+    "Domain + Application",
+    "Infrastructure + API"
+   ],
+   "rows": [
+    [
+     "المحتوى",
+     "Entities وقواعد بيزنس وServices وInterfaces وDTOs",
+     "EF Core وJWT وكاش وControllers وMiddleware"
+    ],
+    [
+     "الاعتماد على مكتبات",
+     "صفر أو شبه صفر، C# نقي",
+     "كل المكتبات والخدمات الخارجية هنا"
+    ],
+    [
+     "اتجاه الاعتماد",
+     "الكل يعتمد عليها، وهي لا تعتمد على حد",
+     "تعتمد على الطبقات الداخلية وتنفذ عقودها"
+    ],
+    [
+     "معدل التغيير",
+     "بطيء، قواعد البيزنس ثابتة نسبيًا",
+     "سريع، التكنولوجيا والأدوات بتتغير"
+    ],
+    [
+     "التيست",
+     "سريع ومعزول بـ Mocks",
+     "يحتاج داتابيز أو بيئة حقيقية غالبًا"
+    ]
+   ]
+  }
+ },
+ "di-lifetimes": {
+  "sections": [
+   {
+    "title": "Singleton: حالة مشتركة آمنة للقراءة أو Thread-Safe",
+    "explanation": "الـ Singleton بيتنشأ مرة واحدة بس طول عمر التطبيق، وكل الـ Requests بتشارك نفس النسخة. ده مناسب للحاجات الغالية في الإنشاء أو اللي حالتها ثابتة: إعدادات التطبيق، HttpClientFactory، كاش في الذاكرة، خدمة توليد التوكنات اللي بتقرأ مفتاح ثابت. الخطر الكبير إن الـ Requests بتشتغل بالتوازي على Threads مختلفة، فلو الـ Singleton بيخزن حالة قابلة للتعديل من غير حماية، هتحصل Race Conditions وبيانات مستخدم تتسرب لمستخدم تاني، ودي Bugs صامتة صعبة التكرار والاكتشاف. القاعدة: Singleton يا إما عديم حالة (Stateless) بيحسب ويرجع، يا إما حالته Thread-Safe باستخدام أدوات زي ConcurrentDictionary أو lock أو Interlocked. ومتخزنش فيه أبدًا بيانات خاصة بمستخدم أو Request. في المنصة دي خدمة الكاش Singleton لأنها بطبيعتها مشتركة، ومبنية على IMemoryCache اللي هو Thread-Safe أصلًا. قبل ما تسجل أي حاجة Singleton اسأل: هل مشاركة النسخة دي بين كل الطلبات آمنة تمامًا؟ فيه خدمات Singleton جاهزة في المنصة نفسها زي IMemoryCache وILoggerFactory، ودي مصممة أصلًا للمشاركة الآمنة. لما تسجل خدمتك Singleton، وثّق في تعليق ليه المشاركة آمنة، عشان اللي يعدل بعدك ميدخلش حالة قابلة للتعديل من غير ما ينتبه. تعليق صغير بيمنع Bug كبير صعب التتبع.",
+    "example": "// Singleton آمن: عديم حالة، بيقرأ إعدادات ثابتة بس\npublic class JwtTokenService(IOptions<JwtOptions> options)\n{\n    private readonly JwtOptions _options = options.Value;\n\n    public string CreateToken(int userId, string role)\n    {\n        // بيبني التوكن من المدخلات والإعدادات، من غير تخزين حالة\n        return BuildToken(userId, role, _options.Key);\n    }\n}\nbuilder.Services.AddSingleton<JwtTokenService>();",
+    "mistake": "الغلطة الشائعة: تخزين بيانات المستخدم الحالي في Singleton فتتخلط بين الطلبات. الصح: بيانات الطلب مكانها Scoped، والـ Singleton للحالة المشتركة الآمنة بس."
+   },
+   {
+    "title": "Scoped: DbContext وRepositories وServices الشغل",
+    "explanation": "الـ Scoped بيتنشأ مرة واحدة لكل Request، وكل اللي جوه نفس الطلب بيشارك نفس النسخة، وبعد ما الطلب يخلص النسخة بتترمي. ده الاختيار الطبيعي لأغلب خدمات الشغل: DbContext لأنه مصمم يشتغل على وحدة عمل واحدة ومش Thread-Safe، والـ Repositories اللي بتستخدمه، والـ Services اللي بتنسق العملية. مشاركة نفس الـ DbContext جوه الطلب مهمة: لو Service عدّل Entity وService تاني قرأه، الاتنين شايفين نفس النسخة المتعقبة، وSaveChanges واحدة بتحفظ كل التعديلات كوحدة واحدة. وبره الطلب مفيش تسريب حالة لطلب تاني لأن النسخة جديدة كل مرة. عشان كده AddDbContext بيسجل Scoped افتراضيًا. امتى متستخدمش Scoped؟ لو الخدمة غالية الإنشاء وثابتة الحالة، Singleton أوفر. ولو خفيفة جدًا وعديمة حالة، Transient ممكن. بس كقاعدة بداية: أي خدمة شغل بتتعامل مع داتابيز أو حالة طلب، سجلها Scoped وانت مطمئن. الـ Scope بيتحرر تلقائيًا في نهاية الطلب، فأي خدمة Scoped بتطبق IDisposable هتتنضف من غير تدخل منك. وده سبب إضافي متخزنش نسخ Scoped في أماكن تعيش أطول من الطلب، زي Fields في Singleton أو Static، لأنك كده بتكسر دورة الحياة المصممة وبتفتح باب تسريب موارد وبيانات.",
+    "example": "// التسجيل المعتاد لخدمات الشغل\nbuilder.Services.AddDbContext<AppDbContext>(opt =>\n    opt.UseSqlServer(connectionString)); // Scoped افتراضيًا\n\nbuilder.Services.AddScoped<ILessonRepository, LessonRepository>();\nbuilder.Services.AddScoped<ContentService>();\nbuilder.Services.AddScoped<AuthService>();\n// كل Request: نسخة جديدة، وجوه الطلب الكل بيشارك نفس DbContext",
+    "mistake": "الغلطة الشائعة: تسجيل DbContext كـ Singleton عشان الأداء. الصح: DbContext دايمًا Scoped، لأنه مش Thread-Safe وبيحتفظ بحالة متعقبة بتكبر مع الوقت."
+   },
+   {
+    "title": "Transient: خفيف وعديم حالة",
+    "explanation": "الـ Transient بيتنشأ نسخة جديدة في كل مرة بيتحقن أو بيتنادى، حتى لو جوه نفس الـ Request. ده مناسب للخدمات الخفيفة عديمة الحالة اللي إنشاؤها رخيص: Validators، محولات بيانات، خدمات حساب صغيرة، أو حاجة عايز كل مستخدم ليها نسخة مستقلة تمامًا. الميزة إن مفيش أي مشاركة حالة فمفيش مفاجآت، والعيب إن الإنشاء المتكرر ليه تكلفة لو الكلاس تقيل أو بيفتح اتصالات. خد بالك من فخ: لو Transient بيحقن Scoped زي DbContext، النسخ الكتير من الـ Transient هتشارك نفس الـ DbContext بتاع الطلب، وده طبيعي ومقصود. وفخ تاني: Transient قابل للـ Dispose بيتحرر مع نهاية الـ Scope اللي اتنشأ فيه، فمتخزنش نسخته في Singleton وإلا هتعيش طول عمر التطبيق وتتحول فعليًا لـ Singleton مقنّع. كقاعدة عملية، أغلب خدماتك هتكون Scoped، وTransient اختيار واعي لحالات خفيفة محددة، مش الاختيار الافتراضي لكل حاجة. فيه حالة Transient مهمة في الـ Middleware والـ Handlers الخفيفة اللي بتتنشأ لكل عملية، وبرضه في خدمات ممكن تحتفظ بحالة مؤقتة أثناء عملية واحدة بس. المعيار دايمًا: تكلفة الإنشاء صغيرة، والحالة لا تُشارك، والعمر قصير. لو شرط من دول اختل، راجع الاختيار قبل ما يتحول لمشكلة أداء أو سلوك غامض.",
+    "example": "// Transient مناسب: محوّل خفيف عديم حالة\npublic class LessonDtoMapper\n{\n    public LessonDto Map(Lesson lesson) => new(\n        lesson.Id, lesson.Title, lesson.Slug, lesson.IsPublished);\n}\n\nbuilder.Services.AddTransient<LessonDtoMapper>();\n// كل حقن = نسخة جديدة، ومفيش حالة مشتركة تخاف منها",
+    "mistake": "الغلطة الشائعة: تسجيل خدمة تقيلة أو صاحبة اتصالات كـ Transient فتتنشأ مئات المرات. الصح: Transient للخفيف عديم الحالة بس، والباقي Scoped أو Singleton."
+   },
+   {
+    "title": "ممنوع Singleton يعتمد على Scoped (Captive Dependency)",
+    "explanation": "دي أشهر غلطة Lifetimes وأخطرها لأنها صامتة: خدمة Singleton بتحقن خدمة Scoped زي DbContext أو Repository. اللي بيحصل إن الـ Singleton بيتنشأ مرة واحدة ويمسك نسخة الـ Scoped دي طول عمر التطبيق، فالـ DbContext اللي المفروض يعيش طلب واحد بس بقى عايش للأبد، بيشارك بين كل الطلبات بالتوازي وهو مش Thread-Safe، وذاكرته بتتملي Entities متعقبة، وبيانات قديمة بتظهر لمستخدمين تانيين. اسمها Captive Dependency لأن الـ Scoped بقى أسير عمر الـ Singleton. ASP.NET Core في بيئة Development بيرمي Exception واضح لو اكتشفها أثناء التحقق من الـ Scopes، وده سبب إضافي تشغّل دايمًا بـ Development محليًا. الحلول: يا تخلي الخدمة الأعلى Scoped هي كمان، يا لو لازم Singleton فعلًا، استخدم IServiceScopeFactory واعمل Scope جديد جوه كل عملية واخد الخدمة منه وحرره بعد ما تخلص. وده النمط المستخدم في Background Services اللي بتشتغل بره أي Request. وخد بالك إن نفس الخطر موجود بصورة أخف لما Singleton يمسك Transient صاحب حالة أو قابل للتحرير، لأنه هيعيش طول عمر التطبيق برضه. القاعدة العامة: الخدمة مينفعش تعتمد على خدمة عمرها أقصر منها لو هتحتفظ بيها. راجع شجرة الاعتماديات كلها مش العلاقة المباشرة بس، لأن الأسْر بيحصل عبر أي سلسلة.",
+    "example": "// غلط: Singleton ماسك DbContext Scoped طول العمر\npublic class CacheWarmer(AppDbContext db) { } // Captive Dependency!\n\n// صح: اعمل Scope جديد لكل عملية\npublic class CacheWarmer(IServiceScopeFactory scopeFactory)\n{\n    public async Task WarmAsync(CancellationToken ct)\n    {\n        using var scope = scopeFactory.CreateScope();\n        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();\n        var lessons = await db.Lessons.AsNoTracking().ToListAsync(ct);\n    }\n}",
+    "mistake": "الغلطة الشائعة: تجاهل Exception التحقق من الـ Scopes أو إطفاؤه. الصح: صلّح الـ Lifetime، لأن الخطأ ده بيحميك من تسريب بيانات بين المستخدمين."
+   }
+  ],
+  "comparison": {
+   "title": "الفرق بين Singleton وScoped وTransient",
+   "headers": [
+    "وجه المقارنة",
+    "Singleton",
+    "Scoped / Transient"
+   ],
+   "rows": [
+    [
+     "عدد النسخ",
+     "نسخة واحدة طول عمر التطبيق",
+     "Scoped: نسخة لكل Request، Transient: نسخة لكل حقن"
+    ],
+    [
+     "الحالة المشتركة",
+     "مشتركة بين كل الطلبات، لازم Thread-Safe",
+     "Scoped معزولة لكل طلب، Transient معزولة لكل استخدام"
+    ],
+    [
+     "أمثلة نموذجية",
+     "كاش، إعدادات، HttpClientFactory",
+     "Scoped: DbContext وServices، Transient: Validators خفيفة"
+    ],
+    [
+     "الخطر الأساسي",
+     "تسريب حالة بين المستخدمين وRace Conditions",
+     "Scoped: نسيان تحرير الموارد، Transient: تكلفة إنشاء متكرر"
+    ],
+    [
+     "قاعدة الاعتماد",
+     "مينفعش يعتمد على Scoped أو Transient صاحب حالة",
+     "Scoped يعتمد على Singleton عادي، والعكس ممنوع"
+    ]
+   ]
+  }
+ },
+ "async-linq": {
+  "sections": [
+   {
+    "title": "I/O دايمًا async + CancellationToken",
+    "explanation": "أي عملية بتستنى عالم خارجي — استعلام داتابيز، نداء API، قراءة ملف، إرسال إيميل — دي I/O، ولازم تكون async. السبب إن الـ Thread اللي بيخدم الطلب لو وقف يستنى الداتابيز ثانية كاملة، الـ Thread ده محجوز ومش بيخدم حد تاني، ومع ضغط المستخدمين الـ Threads بتخلص والسيرفر يختنق رغم إن المعالج فاضي. مع async، الـ Thread بيتحرر أثناء الانتظار يخدم طلبات تانية، ويرجع يكمل لما الرد يوصل، فالسيرفر يقدر يخدم آلاف الطلبات المتزامنة بعدد Threads قليل. الشريك الإلزامي هو CancellationToken: بيوصلك من الـ Controller وبيتلغي لو المستخدم قفل الصفحة أو قطع الاتصال، فتمرره لحد آخر استعلام عشان توقف شغل ملوش لازمة وتوفر موارد الداتابيز. القاعدة: async من أول الـ Controller لحد آخر طبقة، من غير ما تخلط Sync في النص. أما الحسابات على المعالج نفسه (CPU-bound) فدي مش شغل async، مكانها Task.Run في حالات محسوبة أو Background Jobs. قياس الفرق بيبان تحت الحمل مش في طلب واحد: طلب منفرد زمنه شبه ثابت، لكن مئات الطلبات المتزامنة هي اللي بتكشف خنقة الـ Threads. عشان كده متستغربش لو الكود المتزامن بان شغال كويس في التجربة المحلية وانهار أول يوم إطلاق حقيقي، فالمشكلة بتظهر مع التزامن مش مع الوظيفة.",
+    "example": "[HttpGet(\"{slug}\")]\npublic async Task<IActionResult> Get(string slug, CancellationToken ct)\n{\n    // الـ ct بيتلغي تلقائيًا لو العميل قطع الاتصال\n    var lesson = await _content.GetLessonAsync(slug, ct);\n    return lesson is null ? NotFound() : Ok(lesson);\n}\n\n// وفي الـ Repository بيتمرر لحد الاستعلام نفسه\npublic Task<Lesson?> GetBySlugAsync(string slug, CancellationToken ct) =>\n    db.Lessons.AsNoTracking()\n        .FirstOrDefaultAsync(l => l.Slug == slug, ct);",
+    "mistake": "الغلطة الشائعة: كتابة async في الـ Controller واستخدام ToList() المتزامنة في الـ Repository. الصح: السلسلة كلها async لحد آخر عملية I/O."
+   },
+   {
+    "title": "ممنوع .Result و .Wait() و async void (إلا Event Handlers)",
+    "explanation": "استخدام .Result أو .Wait() على Task بيحجز الـ Thread الحالي لحد ما العملية تخلص، وده بيضيع فايدة async كلها، والأخطر إنه ممكن يعمل Deadlock: العملية المستنية محتاجة ترجع لنفس الـ Thread المحجوز عشان تكمل، فالاتنين يستنوا بعض للأبد والطلب يعلّق. في ASP.NET Core الـ Deadlock الكلاسيكي أقل حدوثًا لعدم وجود SynchronizationContext، لكن حجز الـ Threads لسه بيخنق السيرفر تحت الضغط، والاستثناءات بتتغلف في AggregateException بتخفي السبب الحقيقي. أما async void فمشكلتها إن محدش يقدر يستناها أو يمسك استثناءاتها، فالخطأ فيها ممكن يوقع العملية كلها، وعشان كده مسموحة بس في Event Handlers اللي توقيعها مفروض عليك. القاعدة الذهبية: async بيعدي لفوق، لو Method بتنادي عملية async خليها هي كمان async وارجع Task، لحد ما توصل للـ Controller. لو مضطر تنادي كود async من مكان متزامن فعلًا، دي علامة إن التصميم محتاج مراجعة مش حلول ترقيعية. فيه استثناء عملي وحيد يستحق الذكر: كود الإقلاع والتهيئة قبل ما السيرفر يبدأ يستقبل طلبات، وحتى ده الأفضل يتعمل async بشكل منظم. أما جوه مسار الطلب، فأي حظر متزامن خطأ تصميمي. ولو مكتبة خارجية مفيهاش نسخة async، فكر في بديلها قبل ما تلجأ لحلول حاجبة بتخنق السيرفر.",
+    "example": "// غلط: حجز Thread ومخاطرة تعليق\nvar lessons = _service.GetLessonsAsync().Result;\n_service.SaveAsync().Wait();\n\n// غلط: استثناءات ضائعة ومحدش يقدر يستنى\npublic async void RefreshCache() { await LoadAsync(); }\n\n// صح: async بيعدي لفوق لحد الـ Controller\npublic async Task<IActionResult> Get(CancellationToken ct)\n{\n    var lessons = await _service.GetLessonsAsync(ct);\n    return Ok(lessons);\n}",
+    "mistake": "الغلطة الشائعة: استخدام .Result عشان الكود يشتغل بسرعة في مكان متزامن. الصح: حوّل السلسلة كلها لـ async، فالحل الترقيعي بيتحول لبطء وتعليق تحت الضغط."
+   },
+   {
+    "title": "Select للـ Projection قبل ToListAsync",
+    "explanation": "لما تحتاج تعرض قائمة دروس فيها العنوان والرابط بس، مفيش معنى تجيب الـ Entity كامل بكل حقوله، خصوصًا لو فيه نصوص طويلة زي جسم الدرس وكود المثال. الـ Projection بـ Select بيقول لـ EF Core يولد SQL بيجيب الأعمدة المطلوبة بس، ويرجع DTO جاهز للعرض. الفوايد متراكمة: بيانات أقل على الشبكة بين الداتابيز والسيرفر، ذاكرة أقل، سرعة أعلى، ومفيش Tracking لأن الناتج مش Entity. النقطة الحاسمة هي الترتيب: Select قبل ToListAsync معناها الترجمة لـ SQL بتحصل في الداتابيز، أما ToListAsync الأول وبعدها Select فمعناها جبت كل حاجة للذاكرة وبعدين فلترت، وده إهدار كامل. نفس المنطق ينطبق على Where وOrderBy وSkip/Take للترقيم: كلها قبل التنفيذ عشان تتحول لـ SQL. القاعدة: صِف الاستعلام كامل بـ LINQ، ونفّذ مرة واحدة في الآخر بـ ToListAsync أو FirstOrDefaultAsync. نفس مبدأ الـ Projection ينطبق على التجميعات: Count وAny وSum تتحول لحسابات داخل الداتابيز بدل جلب الصفوف وعدّها في الذاكرة. وAny بالذات أسرع من Count لما سؤالك مجرد الوجود، لأن الداتابيز بتوقف عند أول تطابق. تفاصيل صغيرة زي دي بتفرق جدًا لما الجداول تكبر والطلبات تتزاحم.",
+    "example": "// صح: Projection يتحول لـ SQL بيجيب 3 أعمدة بس\nvar lessons = await db.Lessons\n    .AsNoTracking()\n    .Where(l => l.IsPublished)\n    .OrderBy(l => l.SortOrder)\n    .Select(l => new LessonListDto(l.Id, l.Title, l.Slug))\n    .ToListAsync(ct);\n\n// غلط: جاب كل الدروس بكل حقولها للذاكرة الأول\nvar all = await db.Lessons.ToListAsync(ct);\nvar titles = all.Select(l => l.Title).ToList();",
+    "mistake": "الغلطة الشائعة: ToListAsync بدري وبعدها فلترة وترتيب في الذاكرة. الصح: كل عمليات LINQ قبل التنفيذ عشان EF يترجمها لـ SQL."
+   },
+   {
+    "title": "AsNoTracking لأي قراءة مش هتعدل عليها",
+    "explanation": "افتراضيًا EF Core بيتتبع كل Entity بيجيبه: بيحتفظ بنسخة من قيمه الأصلية ويراقب أي تعديل عشان يعرف يولد UPDATE عند SaveChanges. التتبع ده له تكلفة ذاكرة ومعالجة، ولو العملية قراءة وعرض بس، فهو تكلفة بلا أي فايدة. AsNoTracking بيقول لـ EF: هات البيانات وانساها، فالاستعلام أسرع والذاكرة أخف، خصوصًا في القوائم الكبيرة والتقارير. فيه فايدة جانبية مهمة: مفيش خطر تعديل بالصدفة يتسجل ويتحفظ مع SaveChanges لاحقة في نفس الطلب. امتى متستخدمهاش؟ لما ناوي تعدل وتحفظ، لأن الـ Entity غير المتعقب تعديلاته مش هتتلقط تلقائيًا. في المنصة دي كل قراءات المحتوى AsNoTracking، والتعديل من لوحة الأدمن بيجيب الـ Entity بـ Tracking عشان يحفظ. خليها عادة: أي استعلام قراءة يبدأ بـ AsNoTracking، وشيلها بس لما التعديل مقصود. ولو بتقرأ وتعدل في نفس العملية على Entities مختلفة، امزج بحذر: القراءات المرجعية AsNoTracking، والهدف المعدل بـ Tracking. وبعد الحفظ، الـ Entities المتعقبة بتفضل في الذاكرة لحد نهاية الطلب، فمتجلبش كميات ضخمة بـ Tracking لمجرد إنك هتعدل واحد منها، اجلب الهدف لوحده وعدّله.",
+    "example": "// قراءة وعرض: من غير تتبع\nvar tracks = await db.Tracks\n    .AsNoTracking()\n    .OrderBy(t => t.SortOrder)\n    .ToListAsync(ct);\n\n// تعديل وحفظ: تتبع مطلوب\nvar lesson = await db.Lessons.FirstAsync(l => l.Id == id, ct);\nlesson.Publish();\nawait db.SaveChangesAsync(ct); // EF عارف إيه اتغير",
+    "mistake": "الغلطة الشائعة: تعديل Entity جاي بـ AsNoTracking وتوقع إنه يتحفظ. الصح: للتعديل هات الـ Entity بـ Tracking أو اعمل Update صريح."
+   }
+  ],
+  "comparison": {
+   "title": "الفرق بين الكود المتزامن وAsync في عمليات I/O",
+   "headers": [
+    "وجه المقارنة",
+    "Sync مثل ToList()",
+    "Async مثل ToListAsync()"
+   ],
+   "rows": [
+    [
+     "الـ Thread أثناء الانتظار",
+     "محجوز ومش بيخدم طلبات تانية",
+     "بيتحرر يخدم طلبات تانية ويرجع عند الرد"
+    ],
+    [
+     "تحمل الضغط",
+     "الـ Threads تخلص بسرعة والسيرفر يختنق",
+     "آلاف الطلبات المتزامنة بعدد Threads قليل"
+    ],
+    [
+     "إلغاء العملية",
+     "صعب، العملية تكمل حتى لو العميل مشي",
+     "CancellationToken يوقف الشغل فورًا"
+    ],
+    [
+     "الاستثناءات",
+     "مباشرة وواضحة",
+     "واضحة مع await، وملفوفة ومخفية مع .Result"
+    ],
+    [
+     "الاستخدام الصح",
+     "حسابات سريعة على المعالج",
+     "أي I/O: داتابيز، شبكة، ملفات، إيميل"
+    ]
+   ]
+  }
+ },
+ "ef-core": {
+  "sections": [
+   {
+    "title": "AsNoTracking للقراءة، Tracking للتعديل بس",
+    "explanation": "الـ DbContext عنده ذاكرة داخلية اسمها Change Tracker، بيخزن فيها كل Entity جابه بحالته الأصلية، وعند SaveChanges بيقارن ويولد أوامر INSERT وUPDATE وDELETE المناسبة. دي ميزة عظيمة وقت التعديل لأنك بتغير Properties بس وEF بيتصرف. لكن في القراءة الخالصة، التتبع عبء: ذاكرة بتكبر مع كل Entity، وفحص تغييرات بيبطأ مع الحجم، واحتمالية إن تعديل غير مقصود في أي مكان بالطلب يتحفظ مع أول SaveChanges. عشان كده القاعدة: قراءة يعني AsNoTracking، تعديل يعني Tracking. فيه حالة وسط مهمة: لو جبت Entity بـ AsNoTracking وبعدين قررت تعدله، لازم تربطه بالـ Context بـ Update أو Attach، وإلا تعديلك هيضيع في صمت. وكمان خلي بالك إن الـ DbContext عمره طلب واحد، فالتتبع مش بيتراكم عبر الطلبات لو الـ Lifetime صح. في استعلامات التقارير والقوائم الطويلة الفرق في الأداء بيبقى ملحوظ فعلًا، مش مجرد تحسين نظري. فيه خيار وسط اسمه AsNoTrackingWithIdentityResolution بيجمع بين خفة عدم التتبع وحل تكرار نفس الـ Entity في العلاقات المتشعبة، وبيفيد في استعلامات Include كبيرة للعرض. مش لازم تبدأ بيه، بس اعرف إنه موجود لما تقابل تكرارات غريبة في نتائج العلاقات المتداخلة وانت في وضع القراءة فقط.",
+    "example": "// قراءة قائمة للعرض: AsNoTracking\nvar questions = await db.InterviewQuestions\n    .AsNoTracking()\n    .Where(q => q.Level == level)\n    .ToListAsync(ct);\n\n// تعديل: Tracking عشان SaveChanges تلقط التغيير\nvar question = await db.InterviewQuestions\n    .FirstAsync(q => q.Id == id, ct);\nquestion.Answer = newAnswer;\nawait db.SaveChangesAsync(ct);",
+    "mistake": "الغلطة الشائعة: نسيان AsNoTracking في استعلامات القوائم الكبيرة فتتضخم الذاكرة. الصح: اجعلها الافتراضي في كل قراءة، وشيلها عند التعديل بس."
+   },
+   {
+    "title": "احذر N+1: Include أو Select Projection",
+    "explanation": "مشكلة N+1 من أشهر قتلة الأداء الصامتين: تجيب قائمة مسارات باستعلام واحد، وبعدين لكل مسار تجيب دروسه باستعلام منفصل، فلو عندك 50 مسار بقى عندك 51 استعلام بدل واحد أو اتنين. المشكلة بتتفاقم مع Lazy Loading لأنه بيخفي الاستعلامات الإضافية ورا مجرد الوصول لـ Property، فالكود شكله نضيف والأداء كارثي. الحلول اتنين: Include بيجيب العلاقة مع الاستعلام الأساسي بـ JOIN أو استعلام إضافي مجمع واحد، وهو مناسب لما تحتاج الـ Entities كاملة. أو Select Projection بيصمم شكل الناتج بالضبط وبيجيب الأعمدة المطلوبة بس، وهو الأفضل غالبًا لشاشات العرض والقوائم. إزاي تكتشف المشكلة؟ فعّل Logging لاستعلامات EF في Development وبص على عدد الاستعلامات لكل طلب، لو لقيت نفس الاستعلام بيتكرر بباراميتر مختلف فدي N+1. القاعدة: فكر في شكل البيانات اللي الشاشة محتاجاه، واجلبه باستعلام مصمم، مش بتجميع قطع صغيرة. راجع كمان شكل الاستعلامات المولدة نفسها مش عددها بس، لأن Include لعلاقات كتير ممكن يولد JOIN ضخم بيكرر الصفوف ويضخم الناتج، وساعتها AsSplitQuery بيقسمه لاستعلامات مجمعة أخف. الأداء الحقيقي بييجي من قراءة الـ SQL المولد وفهمه، مش من تخمين إن LINQ شكله قصير يبقى سريع.",
+    "example": "// غلط: استعلام للمسارات + استعلام دروس لكل مسار\nvar tracks = await db.Tracks.ToListAsync(ct);\nforeach (var track in tracks)\n    track.Lessons = await db.Lessons\n        .Where(l => l.TrackId == track.Id).ToListAsync(ct);\n\n// صح: Projection واحد بشكل الشاشة بالضبط\nvar result = await db.Tracks.AsNoTracking()\n    .Select(t => new TrackDto(t.Id, t.Title,\n        t.Lessons.Count(l => l.IsPublished)))\n    .ToListAsync(ct);",
+    "mistake": "الغلطة الشائعة: تفعيل Lazy Loading ونسيانه، فكل وصول لعلاقة يبقى استعلام مخفي. الصح: Include أو Projection صريح، وراقب عدد الاستعلامات في اللوج."
+   },
+   {
+    "title": "Fluent API Configurations منفصلة لكل Entity",
+    "explanation": "إعدادات الـ Entities في EF Core ليها مكانين: Attributes فوق الـ Properties، أو Fluent API في كلاسات Configuration منفصلة. الطريقة التانية هي الاحترافية لسببين: أولًا الـ Entity في الـ Domain يفضل نضيف من غير أي معرفة بـ EF أو الداتابيز، وده شرط Clean Architecture. ثانيًا كل الإعدادات المتقدمة متاحة بس في Fluent API: Unique Indexes، علاقات معقدة، أطوال أعمدة، قيم افتراضية، Check Constraints، وConcurrency Tokens زي RowVersion. التنظيم الصح: كلاس Configuration لكل Entity بيطبق IEntityTypeConfiguration<T>، والـ DbContext بيجمعهم تلقائيًا بـ ApplyConfigurationsFromAssembly، فإضافة Entity جديد معناها ملف إعدادات جديد من غير لمس الـ DbContext. كده كل ملف صغير ومركز ومراجعته سهلة. الـ Attributes مقبولة في المشاريع الصغيرة السريعة، لكن أول ما المشروع يكبر أو تطبق معمارية نظيفة، Fluent API المنفصلة هي الاختيار الصح. الـ Configurations المنفصلة بتسهل كمان مراجعة تغييرات الموديل في Git، لأن تعديل إعدادات Entity بيظهر في ملفه بس بدل ملف ضخم بيتصادم فيه شغل الفريق. وسمّي القيود والفهارس المهمة بأسماء واضحة لما تحتاج، عشان رسائل أخطاء الداتابيز تبقى مفهومة وقت الحوادث بدل أسماء مولدة غامضة.",
+    "example": "public class LessonConfiguration : IEntityTypeConfiguration<Lesson>\n{\n    public void Configure(EntityTypeBuilder<Lesson> b)\n    {\n        b.HasKey(l => l.Id);\n        b.Property(l => l.Title).HasMaxLength(200).IsRequired();\n        b.HasIndex(l => l.Slug).IsUnique();\n        b.HasOne(l => l.Track).WithMany(t => t.Lessons)\n            .HasForeignKey(l => l.TrackId);\n        b.Property(l => l.RowVersion).IsRowVersion();\n    }\n}\n// وفي DbContext: modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);",
+    "mistake": "الغلطة الشائعة: تكديس كل إعدادات الموديل في OnModelCreating واحد عملاق. الصح: Configuration منفصلة لكل Entity وتجميع تلقائي من الـ Assembly."
+   },
+   {
+    "title": "Unique Index على Email/Slug في الداتابيز مش في الكود بس",
+    "explanation": "فحص التكرار في الكود، زي إنك تتأكد إن الإيميل مش مسجل قبل الإدخال، ضروري لتجربة مستخدم كويسة ورسالة خطأ واضحة، لكنه مش حماية كافية لوحده. السبب هو التزامن: طلبان ممكن يوصلوا في نفس اللحظة، الاتنين يفحصوا ويلاقوا الإيميل فاضي، والاتنين يدخلوا، فيبقى عندك حسابين بنفس الإيميل. دي اسمها Race Condition، وحلها الوحيد الموثوق هو Unique Index على مستوى الداتابيز، لأنه بيفرض القاعدة لحظة الكتابة نفسها مهما كان مصدرها. النمط الصح مزدوج: افحص في الكود عشان ترجع خطأ ودود 409 Conflict في الحالة العادية، وحط Unique Index كشبكة أمان أخيرة، وامسك DbUpdateException لو حصل سباق نادر وحوله لنفس رسالة التعارض. نفس المنطق ينطبق على Slug الدرس، ورقم الطلب، وأي قيمة البيزنس بيقول إنها فريدة. القاعدة العامة: قواعد سلامة البيانات مكانها الداتابيز، والكود بيحسن التجربة حوالينها بس. وعند إضافة Unique Index لجدول فيه بيانات قديمة، اتأكد الأول إن مفيش تكرارات موجودة فعلًا، وإلا الـ Migration هتفشل وقت النشر. نضّف البيانات أو ادمج المكرر قبل فرض القيد، وجرّب الـ Migration على نسخة قريبة من الإنتاج. خطوة تحضير صغيرة بتمنع فشل نشر محرج قدام الفريق كله.",
+    "example": "// في Configuration: الفرادة مفروضة في الداتابيز\nb.HasIndex(u => u.Email).IsUnique();\n\n// وفي الخدمة: فحص ودود + مسك سباق نادر\nif (await db.Users.AnyAsync(u => u.Email == email, ct))\n    throw new ConflictException(\"الإيميل مسجل بالفعل\");\n\ntry { await db.SaveChangesAsync(ct); }\ncatch (DbUpdateException)\n{\n    throw new ConflictException(\"الإيميل مسجل بالفعل\");\n}",
+    "mistake": "الغلطة الشائعة: الاعتماد على فحص الكود بس لمنع التكرار. الصح: Unique Index في الداتابيز دايمًا، والفحص في الكود لتحسين الرسالة فقط."
+   }
+  ],
+  "comparison": {
+   "title": "الفرق بين Include وSelect Projection",
+   "headers": [
+    "وجه المقارنة",
+    "Include",
+    "Select Projection"
+   ],
+   "rows": [
+    [
+     "الناتج",
+     "Entities كاملة بعلاقاتها",
+     "DTO بشكل مصمم على قد الشاشة"
+    ],
+    [
+     "الأعمدة المجلوبة",
+     "كل أعمدة الـ Entity والعلاقات",
+     "الأعمدة المطلوبة بس"
+    ],
+    [
+     "التتبع",
+     "Entities متعقبة افتراضيًا، قابلة للتعديل",
+     "ناتج غير متعقب، للعرض فقط"
+    ],
+    [
+     "الأداء",
+     "أثقل، خصوصًا مع علاقات كتير",
+     "أخف وأسرع في القوائم وشاشات العرض"
+    ],
+    [
+     "الاستخدام الأنسب",
+     "هتعدل على البيانات أو محتاج الـ Entity كامل",
+     "قوائم وتقارير وأي قراءة للعرض"
+    ]
+   ]
+  }
+ },
+ "memory-cache": {
+  "sections": [
+   {
+    "title": "Cache-Aside: اقرأ من الكاش، عند الغياب املأه من الداتابيز",
+    "explanation": "نمط Cache-Aside هو أبسط وأشهر طريقة لاستخدام الكاش: قبل ما تروح للداتابيز، بص في الكاش بمفتاح معروف. لو لقيت البيانات، ارجع بيها فورًا من الذاكرة في أجزاء من الميلي ثانية. لو ملقيتهاش (Cache Miss)، اجلبها من الداتابيز، خزنها في الكاش، وبعدين ارجع بيها، فالطلبات اللي بعدها تستفيد. النمط ده مناسب للبيانات اللي بتتقرأ كتير وبتتغير قليل، زي قائمة المسارات والدروس المنشورة وإحصائيات المنصة: مئات الطلاب بيطلبوها كل دقيقة وهي ثابتة تقريبًا. الفايدة مزدوجة: استجابة أسرع للمستخدم، وحمل أقل بكتير على الداتابيز. خد بالك من حالة Cache Stampede: لو الكاش انتهى ولحظتها وصلت مئات الطلبات مع بعض، كلها هتروح للداتابيز في نفس الوقت. الحلول المتقدمة قفل أو تحديث مبكر، لكن في أغلب المشاريع مدة انتهاء معقولة وإبطال عند التعديل كافيين. ابدأ بالقياس: كاشّي بس اللي ثبت إنه بطيء أو مكلف، مش كل حاجة. تسمية المفاتيح بنظام ثابت زي tracks:all وlesson:{slug} بتسهل الإبطال والتتبع واكتشاف الأخطاء. ولو البيانات ليها نسخ أو لغات مختلفة، حط البعد ده في المفتاح من الأول بدل ما تكتشف الخلط بعدين. المفتاح المصمم كويس نصف سلامة الكاش، لأن أغلب الكوارث بتيجي من مفاتيح عامة زيادة عن اللزوم.",
+    "example": "public async Task<List<TrackDto>> GetTracksAsync(CancellationToken ct)\n{\n    const string key = \"tracks:all\";\n    if (cache.TryGetValue(key, out List<TrackDto>? cached))\n        return cached!;\n\n    var tracks = await repo.GetAllTracksAsync(ct);\n    cache.Set(key, tracks, TimeSpan.FromMinutes(10));\n    return tracks;\n}\n// أول طلب يملأ الكاش، واللي بعده يقرأ من الذاكرة",
+    "mistake": "الغلطة الشائعة: كاشّي كل حاجة من أول يوم من غير قياس. الصح: قِس الأول، وكاشّي البيانات الساخنة ثابتة المحتوى بس."
+   },
+   {
+    "title": "مدة انتهاء قصيرة + إبطال فوري عند التعديل",
+    "explanation": "أصعب مشكلة في الكاش مش التخزين، إنما معرفة إمتى البيانات بقت قديمة. عندك أداتين بيكملوا بعض: مدة انتهاء (Expiration) بتخلي النسخة تموت لوحدها بعد وقت محدد، وإبطال صريح (Invalidation) بيمسح المفتاح لحظة ما البيانات تتعدل. الاعتماد على الانتهاء بس معناه بيانات قديمة تظهر لحد ما المدة تخلص، ولو المدة طويلة التجربة تبقى محيرة: الأدمن يضيف درس وميظهرش. والاعتماد على الإبطال بس خطر لو نسيت مكان تعديل واحد. الحل العملي في المنصة دي: مدة 10 دقائق كشبكة أمان، وإبطال فوري لمفاتيح المحتوى عند أي إضافة أو تعديل أو حذف من الأدمن، فالتغيير يظهر لحظيًا. اختار المدة حسب تحملك للقدم: إحصائيات ممكن تستحمل دقائق، أسعار أو أرصدة لا. ولو البيانات بتتعدل من بره تطبيقك، زي سكربت داتابيز مباشر، الإبطال مش هيحصل، فالمدة القصيرة هي حمايتك الوحيدة. راقب نسبة الإصابة Hit Ratio لو متاحة، لأن كاش أغلب طلباته Misses معناه مدة قصيرة زيادة أو مفاتيح بتتغير باستمرار أو بيانات مش مناسبة للكاش أصلًا. القياس بيحول قرارات الكاش من انطباعات لأرقام، وبيبين إذا كان الكاش بيخدم فعلًا ولا مجرد تعقيد إضافي بلا عائد حقيقي.",
+    "example": "// عند تعديل المحتوى: امسح المفاتيح المتأثرة فورًا\npublic async Task UpdateLessonAsync(int id, LessonInput input, CancellationToken ct)\n{\n    await repo.UpdateAsync(id, input, ct);\n    cache.Remove(\"tracks:all\");\n    cache.Remove($\"lesson:{input.Slug}\");\n    cache.Remove(\"stats\");\n}\n// ومع مدة انتهاء 10 دقائق عند التخزين كشبكة أمان إضافية",
+    "mistake": "الغلطة الشائعة: مدة انتهاء ساعة من غير إبطال، فالتعديلات متظهرش ويفتكر المستخدم إن الحفظ فشل. الصح: إبطال فوري عند التعديل ومدة قصيرة كاحتياط."
+   },
+   {
+    "title": "بيانات شخصية = مفتاح فيه UserId أو بلا كاش",
+    "explanation": "أخطر غلطة كاش هي تسريب بيانات مستخدم لمستخدم تاني. لو كاشّيت تقدم الطالب أو ملفه الشخصي أو طلباته بمفتاح عام زي user-progress، أول طالب يطلب هيملأ الكاش ببياناته، وكل اللي بعده هياخدوا بياناته هو. دي مش بس Bug، دي كارثة خصوصية وثقة. القاعدة صارمة: أي بيانات خاصة بمستخدم يا إما مفتاحها يحتوي UserId بشكل صريح زي progress:42، يا إما متتكاشّاش أصلًا لو حساسة أو بتتغير بسرعة. وخد بالك من الحالات الرمادية: قائمة دروس عامة لكن فيها علامة مكتمل خاصة بكل طالب، دي بيانات مختلطة، يا تفصل الجزء العام المتكاشّي عن الجزء الشخصي، يا المفتاح يبقى بالمستخدم. نفس الحذر ينطبق على بيانات الأدمن والصلاحيات. قبل ما تكاشّي أي حاجة اسأل: لو النسخة دي وصلت لمستخدم تاني، إيه أسوأ حاجة تحصل؟ لو الإجابة مخيفة، صمم المفتاح بحذر أو بلاش كاش. نفس الحذر ينطبق على كاش المتصفح والـ CDN: أي رد فيه بيانات شخصية لازم هيدرز تمنع تخزينه المشترك، وإلا ممكن يتقدم لغير صاحبه. راجع Cache-Control للـ Endpoints المحمية وخليه private أو no-store حسب الحساسية. سلامة الكاش مسؤولية على كل طبقة، مش طبقة السيرفر بس.",
+    "example": "// غلط: مفتاح عام لبيانات شخصية = تسريب\ncache.Set(\"my-progress\", progress, TimeSpan.FromMinutes(5));\n\n// صح: المفتاح مربوط بالمستخدم\nvar key = $\"progress:{userId}\";\nif (!cache.TryGetValue(key, out List<int>? done))\n{\n    done = await repo.GetCompletedLessonIdsAsync(userId, ct);\n    cache.Set(key, done, TimeSpan.FromMinutes(5));\n}",
+    "mistake": "الغلطة الشائعة: كاشّي رد Endpoint بيرجع بيانات المستخدم الحالي بمفتاح ثابت. الصح: UserId داخل المفتاح دايمًا، أو لا كاش للبيانات الحساسة."
+   },
+   {
+    "title": "أكتر من سيرفر؟ Redis بدل MemoryCache",
+    "explanation": "الـ MemoryCache بيعيش جوه ذاكرة عملية التطبيق نفسها، فهو الأسرع على الإطلاق ومفيش تكلفة شبكة، لكنه مربوط بنسخة سيرفر واحدة. أول ما تشغل أكتر من نسخة ورا Load Balancer، كل نسخة بيبقى ليها كاشها المستقل: تعديل يوصل لنسخة ويبطل كاشها، والنسخة التانية تفضل تقدم بيانات قديمة، والمستخدم يشوف نتائج مختلفة حسب النسخة اللي وقع عليها. هنا بييجي دور Redis: كاش موزع خارجي كل النسخ بتشاركه، فالإبطال مرة واحدة يسري على الكل، وبيانات الجلسات والكاش بتعيش حتى لو نسخة تطبيق وقعت واتبدلت. المقابل تكلفة تشغيل خدمة إضافية وزمن شبكة صغير في كل قراءة. القرار العملي: سيرفر واحد وبداية مشروع، MemoryCache كافي وبسيط. توسع أفقي أو جلسات مشتركة أو Rate Limiting موزع، Redis هو الصح. ولو صممت من الأول ورا Interface زي ICacheService، التبديل بيبقى تنفيذ جديد من غير لمس باقي الكود، وده بالضبط اللي المنصة دي عاملاه. عند الانتقال لـ Redis خطط لمفاتيح بمساحات أسماء واضحة ومدة انتهاء لكل نوع بيانات، وفكر في ماذا يحدث لو Redis وقع: التطبيق يكمل من الداتابيز ببطء مقبول ولا ينهار؟ الكاش لازم يبقى تحسين أداء مش نقطة فشل وحيدة، فصمم مسار الرجوع للداتابيز من أول يوم.",
+    "example": "// العقد ثابت، والتنفيذ بيتبدل حسب حجم التشغيل\npublic interface ICacheService\n{\n    Task<T?> GetAsync<T>(string key, CancellationToken ct);\n    Task SetAsync<T>(string key, T value, TimeSpan ttl, CancellationToken ct);\n    Task RemoveAsync(string key, CancellationToken ct);\n}\n// سيرفر واحد: MemoryCacheService\n// أكتر من سيرفر: RedisCacheService بنفس العقد",
+    "mistake": "الغلطة الشائعة: تشغيل نسخ متعددة بـ MemoryCache وملاحظة بيانات مختلفة بين الطلبات. الصح: كاش موزع Redis أول ما يبقى فيه أكتر من نسخة."
+   }
+  ],
+  "comparison": {
+   "title": "الفرق بين MemoryCache وRedis",
+   "headers": [
+    "وجه المقارنة",
+    "MemoryCache",
+    "Redis"
+   ],
+   "rows": [
+    [
+     "مكان التخزين",
+     "ذاكرة عملية التطبيق نفسها",
+     "خدمة خارجية مستقلة على الشبكة"
+    ],
+    [
+     "السرعة",
+     "الأسرع، من غير أي شبكة",
+     "سريع جدًا مع زمن شبكة صغير"
+    ],
+    [
+     "أكتر من سيرفر",
+     "كل نسخة كاش مستقل وبيانات ممكن تختلف",
+     "كاش واحد مشترك وإبطال موحد للكل"
+    ],
+    [
+     "البقاء بعد إعادة التشغيل",
+     "بيضيع مع كل Restart",
+     "بيفضل موجود مستقل عن التطبيق"
+    ],
+    [
+     "تكلفة التشغيل",
+     "صفر، مدمج في .NET",
+     "خدمة إضافية تتشغل وتتراقب وتتأمن"
+    ]
+   ]
+  }
+ },
+ "middleware-errors": {
+  "sections": [
+   {
+    "title": "الترتيب: Exceptions ← Headers ← CORS ← AuthN ← AuthZ ← RateLimit",
+    "explanation": "الـ Middleware سلسلة مراحل كل طلب بيعدي عليها بالترتيب اللي كتبته في Program.cs، والترتيب هنا مش شكليات، هو منطق. معالج الاستثناءات لازم يكون أول واحد عشان يمسك أخطاء كل اللي بعده، لو اتأخر الأخطاء اللي قبله هتفلت من غير معالجة موحدة. Security Headers بدري عشان تتطبق على كل الردود حتى ردود الأخطاء والرفض. CORS قبل Authentication لأن طلبات Preflight من المتصفح بتيجي من غير توكن، ولو Auth وقفها المتصفح هيمنع الطلب الأصلي. Authentication قبل Authorization بديهية: لازم تعرف مين المستخدم قبل ما تقرر مسموح له بإيه، وعكسهم يخلي كل حاجة ترجع 401 أو 403 من غير سبب واضح. وRate Limiting في مكان يحمي الـ Endpoints الحساسة زي تسجيل الدخول من المحاولات المتكررة. المنصة دي نفسها وقعت في فخ ترتيب فعلي: هيدر CSP صارم اتطبق على صفحة Swagger فظهرت بيضاء، والحل كان استثناء مسار Swagger. كل Middleware تضيفه اسأل: مكانه في السلسلة بيأثر على مين قبله وبعده؟ جرّب ترتيبك بطلبات حقيقية: طلب Preflight من المتصفح، وطلب من غير توكن، وطلب بتوكن مستخدم عادي لEndpoint أدمن. التلاتة دول بيكشفوا أغلب أخطاء الترتيب فورًا بأكواد 401 و403 واضحة. اختبار الـ Pipeline بسلوكه الفعلي أصدق من قراءة الكود، لأن التفاعلات بين المراحل مش دايمًا بديهية.",
+    "example": "// ترتيب مقصود، كل سطر مكانه له سبب\napp.UseExceptionHandler();          // أول واحد: يمسك أخطاء الكل\napp.UseMiddleware<SecurityHeadersMiddleware>();\napp.UseCors(\"Frontend\");            // قبل Auth عشان Preflight\napp.UseAuthentication();            // مين انت؟\napp.UseAuthorization();             // مسموح لك بإيه؟\napp.UseRateLimiter();               // حماية من الإغراق\napp.MapControllers();               // في الآخر خالص",
+    "mistake": "الغلطة الشائعة: وضع Authorization قبل Authentication أو CORS بعدهما. الصح: AuthN ثم AuthZ، وCORS قبل Auth عشان طلبات Preflight تعدي."
+   },
+   {
+    "title": "ProblemDetails موحد + TraceId، بلا Stack Trace للعميل",
+    "explanation": "لما يحصل خطأ، العميل محتاج يعرف حاجتين: إيه نوع المشكلة، وهل يقدر يتصرف. صيغة ProblemDetails القياسية RFC 7807 بتوحد شكل كل الأخطاء: type وtitle وstatus وتفاصيل آمنة، فالفرونت يقدر يعالج كل الأخطاء بكود واحد بدل تخمين شكل كل Endpoint. الشريك المهم هو TraceId: معرف فريد للطلب بيظهر في الرد وفي اللوج، فالمستخدم يبلغك بالرقم وتوصل للسطر الصح في ثواني بدل البحث الأعمى. اللي ممنوع تمامًا يطلع للعميل: Stack Trace، رسائل الداتابيز الخام، أسماء جداول أو أعمدة، أو مسارات ملفات السيرفر، لأن دي خريطة مجانية للمهاجم وبتكشف بنيتك الداخلية. التفاصيل الكاملة مكانها اللوج على السيرفر بس. وفرّق بين أخطاء متوقعة زي 404 و409 ورسائلها ودودة ومفيدة، وأخطاء غير متوقعة 500 رسالتها عامة: حدث خطأ، حاول مرة أخرى، مع TraceId. المنصة دي بتطبق ده بـ Global Exception Handler واحد لكل الـ API. خلي رسائل الأخطاء المتوقعة بلغة المستخدم ومفيدة لاتخاذ قرار، زي الإيميل مسجل بالفعل أو الدرس غير موجود، ومتخلطش بينها وبين أخطاء التحقق من المدخلات اللي ممكن تحمل تفاصيل حقول. التمييز ده بيخلي الفرونت يعرض تجربة واضحة بدل رسالة عامة محبطة في كل المواقف.",
+    "example": "// رد خطأ موحد وآمن للعميل:\n// {\n//   \"type\": \"https://httpstatuses.io/409\",\n//   \"title\": \"الإيميل مسجل بالفعل\",\n//   \"status\": 409,\n//   \"traceId\": \"0HN7K2...\"\n// }\n\n// وفي المعالج العام: التفاصيل في اللوج بس\nlogger.LogError(exception, \"Unhandled error {TraceId}\", http.TraceIdentifier);\nhttp.Response.StatusCode = status;\nawait http.Response.WriteAsJsonAsync(new { title, status, traceId }, ct);",
+    "mistake": "الغلطة الشائعة: إرجاع exception.Message الخام للعميل في Production. الصح: رسالة آمنة موحدة وTraceId، والتفاصيل الكاملة في اللوج فقط."
+   },
+   {
+    "title": "Structured Logging بخصائص، مش نصوص حرة",
+    "explanation": "اللوج النصي الحر زي «حصل خطأ عند المستخدم» شكله مقبول وقت الكتابة وعديم الفايدة وقت المشكلة، لأنك مش قادر تبحث أو تفلتر أو تجمع. الـ Structured Logging بيخزن كل حدث كبيانات منظمة: رسالة قالب وخصائص منفصلة زي UserId وLessonId وDuration وStatusCode، فتقدر تسأل أسئلة دقيقة: كل أخطاء المستخدم 42، أو أبطأ Endpoints النهاردة، أو نسبة 500 بعد آخر نشر. في .NET ده بيتحقق بكتابة الخصائص بين أقواس معقوفة في قالب الرسالة وتمريرها كقيم منفصلة، مش دمجها في نص بـ String Interpolation. أدوات زي Serilog بتجمع اللوجات وتبعتها لمكان مركزي قابل للبحث. مستويات اللوج كمان مهمة: Information للأحداث الطبيعية المهمة، Warning لحاجة غريبة بس عدت، Error لفشل محتاج انتباه. لوج زيادة بيغرقك وبيكلف تخزين، ولوج ناقص بيخليك أعمى وقت الحادثة، فاختار أحداث ليها قيمة تشخيصية حقيقية. اتفق مع فريقك على قاموس خصائص موحد: UserId وTraceId وDurationMs بنفس الأسماء في كل مكان، عشان الاستعلامات والتنبيهات تبقى ثابتة. اختلاف التسمية بين الخدمات بيكسر التجميع وبيضيع قيمة اللوج المنظم. واربط اللوجات بـ TraceId واحد عبر الخدمات لو النظام موزع، عشان تتبع الطلب من أوله لآخره.",
+    "example": "// غلط: نص حر مش قابل للبحث أو الفلترة\nlogger.LogInformation($\"User {userId} completed lesson {lessonId}\");\n\n// صح: خصائص منظمة تقدر تفلتر وتجمع بيها\nlogger.LogInformation(\n    \"User {UserId} completed lesson {LessonId} in {DurationMs}ms\",\n    userId, lessonId, elapsed.TotalMilliseconds);\n// دلوقتي تقدر تسأل: كل أحداث UserId=42 أو الدروس الأبطأ",
+    "mistake": "الغلطة الشائعة: دمج القيم في نص الرسالة بـ Interpolation. الصح: قالب بخصائص مسماة وقيم منفصلة عشان اللوج يبقى قابل للبحث."
+   },
+   {
+    "title": "ممنوع تسجيل Password أو Token في أي لوج",
+    "explanation": "اللوجات بتتعامل غالبًا كأنها مكان آمن، وهي في الحقيقة من أخطر أماكن تسريب الأسرار: بتتخزن فترات طويلة، وبتتشارك مع أدوات مراقبة خارجية، وبيطلع عليها ناس أكتر من اللي بيطلعوا على الداتابيز. تسجيل كلمة سر أو JWT أو Refresh Token أو مفتاح API في لوج معناه إن أي حد يوصل للوج يقدر ينتحل المستخدم أو يدخل النظام، وحتى لو حذفته بعدين ممكن يكون اتنسخ أو اتأرشف. القاعدة صارمة: لا Passwords، لا Tokens، لا أسرار، لا بيانات بطاقات، في أي مستوى لوج ومن غير استثناءات مؤقتة للتجربة. البديل الآمن تسجيل معرفات غير حساسة: UserId بدل الإيميل وكلمة السر، وآخر 4 حروف بس لو محتاج تتبع بطاقة. وخد بالك من التسريب غير المباشر: تسجيل جسم الطلب كامل في Endpoint تسجيل الدخول، أو Headers فيها Authorization، أو Connection String في رسالة خطأ. راجع إعدادات اللوج التلقائي للطلبات واستثنِ الحقول الحساسة صراحة. لو اكتشفت سرًا اتسجل فعلًا، اعتبره مكشوفًا وبدّله فورًا، لأن حذف السطر من اللوج مش ضمان إنه متنقلش لنسخ احتياطية أو أدوات خارجية. التدوير السريع للأسرار المتسربة أهم من إخفاء الأثر. واعمل مراجعة دورية لعينات اللوج للتأكد إن مفيش حقول حساسة بتتسرب من إعدادات جديدة.",
+    "example": "// غلط كارثي: أسرار في اللوج\nlogger.LogInformation(\"Login attempt {Email} {Password}\", email, password);\nlogger.LogDebug(\"Token: {Token}\", refreshToken);\n\n// صح: معرفات آمنة بس\nlogger.LogInformation(\"Login succeeded for user {UserId}\", user.Id);\nlogger.LogWarning(\"Login failed for user {UserId} from {Ip}\",\n    user?.Id, http.Connection.RemoteIpAddress);",
+    "mistake": "الغلطة الشائعة: تسجيل جسم طلب تسجيل الدخول كامل لأغراض التجربة ونسيانه. الصح: لا أسرار في اللوج أبدًا، معرفات آمنة فقط."
+   }
+  ],
+  "comparison": {
+   "title": "الفرق بين Authentication وAuthorization",
+   "headers": [
+    "وجه المقارنة",
+    "Authentication",
+    "Authorization"
+   ],
+   "rows": [
+    [
+     "السؤال اللي بيجاوب عليه",
+     "مين انت؟ إثبات الهوية",
+     "مسموح لك بإيه؟ فحص الصلاحيات"
+    ],
+    [
+     "الأدوات",
+     "JWT، كلمة سر، بصمة، تسجيل دخول",
+     "Roles وPolicies وفحص ملكية السجل"
+    ],
+    [
+     "ترتيبه في الـ Pipeline",
+     "الأول دايمًا",
+     "بعده، لأنه يعتمد على الهوية المعروفة"
+    ],
+    [
+     "كود الرفض",
+     "401 Unauthorized: مش مسجل أو التوكن باطل",
+     "403 Forbidden: معروف بس مش مسموح"
+    ],
+    [
+     "مثال من المنصة",
+     "التحقق من JWT في كل طلب محمي",
+     "AdminOnly policy على إضافة الدروس"
+    ]
+   ]
+  }
+ }
+}

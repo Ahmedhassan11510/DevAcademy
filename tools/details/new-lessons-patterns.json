@@ -1,0 +1,350 @@
+{
+ "lessons": [
+  {
+   "track": "architecture",
+   "slug": "design-patterns-creational-structural",
+   "title": "Design Patterns (1): الإنشائية والهيكلية — حلول مجرّبة بدل إعادة اختراع العجلة",
+   "level": "متوسط",
+   "minutes": 35,
+   "summary": "ليه الـ Patterns مهمة وإمتى تبقى تعقيد زيادة، مع Singleton وFactory وBuilder وAdapter وDecorator وFacade وProxy بأمثلة دفع وكاش وLogging وAPIs خارجية.",
+   "body": [
+    "الـ Design Pattern مش مكتبة ولا كود جاهز تنسخه، هو اسم متفق عليه لحل مشكلة بتتكرر في مشاريع كتير: إزاي أنشئ كائن من غير ما أربط الكود بنوعه؟ إزاي أضيف سلوك من غير ما أعدّل كلاس شغال؟ قيمة النمط الحقيقية إنه لغة مشتركة بين المطورين: لما تقول «ده Factory» أو «هنلفّه بـ Decorator» الفريق كله بيفهم قصدك من غير شرح طويل، وبتستفيد من خبرة ناس واجهت المشكلة قبلك واكتشفت مزالقها.",
+    "الأنماط بتتقسم تاريخيًا لثلاث عائلات: إنشائية (Creational) بتتحكم في طريقة إنشاء الكائنات زي Singleton وFactory وBuilder، وهيكلية (Structural) بتنظم العلاقة بين الكلاسات زي Adapter وDecorator وFacade وProxy، وسلوكية (Behavioral) بتنظم التواصل وتوزيع المسؤوليات ودي درسنا الجاي. أغلب الأنماط في جوهرها تطبيق عملي لمبادئ SOLID: الاعتماد على Interface بدل تنفيذ محدد، وفتح الكود للإضافة وقفله للتعديل.",
+    "الخطر المقابل هو الـ Over-Engineering: تطبيق أنماط على مشكلة بسيطة لمجرد إنها «شكلها احترافي». القاعدة العملية: ابدأ بأبسط حل شغال، ولما تلاحظ ألم حقيقي — if متشعبة بتكبر، أو تعديل صغير بيكسر أماكن كتير، أو إنشاء كائن بقى معقّد — ساعتها النمط المناسب بيبقى علاج مش زينة. في الدرس ده هنشوف كل نمط من زاوية: المشكلة اللي بيحلها، وشكله في كود C# حقيقي، والغلطة الشائعة فيه."
+   ],
+   "points": [
+    "الـ Pattern حل مجرّب لمشكلة متكررة، مش زينة في الكود",
+    "Singleton: نسخة واحدة بس، وخطرها الحالة المشتركة",
+    "Factory: إنشاء الكائن من غير ما تعرف نوعه بالضبط",
+    "Builder: بناء كائن معقّد خطوة خطوة بوضوح",
+    "Adapter وFacade: ترجمة واجهة وتبسيط نظام معقّد",
+    "Decorator وProxy: إضافة سلوك أو تحكّم من غير تعديل الأصلي"
+   ],
+   "code_title": "Factory + Decorator معًا: بوابات دفع مع Logging وكاش من غير لمس الكود الأصلي",
+   "code": "public interface IPaymentGateway\n{\n    Task<PaymentResult> PayAsync(decimal amount, string currency);\n}\n\n// Factory: اختيار التنفيذ حسب الإعدادات في مكان واحد\npublic static class PaymentGatewayFactory\n{\n    public static IPaymentGateway Create(string provider, IServiceProvider sp) =>\n        provider switch\n        {\n            \"stripe\" => sp.GetRequiredService<StripeGateway>(),\n            \"paymob\" => sp.GetRequiredService<PaymobGateway>(),\n            _ => throw new ArgumentOutOfRangeException(nameof(provider))\n        };\n}\n\n// Decorator: نفس الواجهة، يضيف Logging حول أي بوابة\npublic class LoggingGateway(IPaymentGateway inner, ILogger<LoggingGateway> log)\n    : IPaymentGateway\n{\n    public async Task<PaymentResult> PayAsync(decimal amount, string currency)\n    {\n        log.LogInformation(\"Paying {Amount} {Currency}\", amount, currency);\n        var result = await inner.PayAsync(amount, currency);\n        log.LogInformation(\"Result: {Status}\", result.Status);\n        return result;\n    }\n}",
+   "exercise": "عندك خدمة إرسال إشعارات (Email وSMS وPush). صمّم Factory يختار القناة حسب نوع الإشعار، وبعدين اعمل Decorator يضيف إعادة محاولة (Retry) عند الفشل من غير ما تعدّل أي قناة أصلية. اكتب الكود واشرح في سطرين ليه الحل ده أسهل في الإضافة من if كبيرة.",
+   "tags": [
+    "design-patterns",
+    "singleton",
+    "factory",
+    "builder",
+    "adapter",
+    "decorator",
+    "facade",
+    "proxy",
+    "solid"
+   ]
+  },
+  {
+   "track": "architecture",
+   "slug": "design-patterns-behavioral",
+   "title": "Design Patterns (2): السلوكية — Strategy وObserver وCommand وMediator وState",
+   "level": "متوسط",
+   "minutes": 38,
+   "summary": "تنظيم السلوك والتواصل بين الكائنات: تبديل خوارزميات، إشعارات، تغليف طلبات، CQRS، وحالات الكائن، وعلاقة كل ده بـ SOLID وبأنماط ASP.NET Core الجاهزة.",
+   "body": [
+    "لو الأنماط الإنشائية والهيكلية بتنظم إنشاء الكائنات وتركيبها، فالأنماط السلوكية بتنظم مين يعمل إيه وإزاي الكائنات تكلم بعضها. أغلب مشاكل الكود المتشابك سلوكية في الأصل: if طويلة لاختيار طريقة حساب، أو كلاس يعرف تفاصيل كل اللي حواليه عشان يبلغهم بتغيير، أو منطق تنفيذ الطلب ملزوق في زرار الواجهة. الأنماط السلوكية بتفك الاشتباك ده بتوزيع المسؤولية على كائنات صغيرة مركزة لكل منها دور واضح.",
+    "هتلاحظ إن كل نمط هنا ترجمة عملية لمبدأ من SOLID: Strategy وState بيحققوا Open/Closed لأنك تضيف سلوكًا جديدًا بكلاس جديد بدل تعديل شرط متشعب، وCommand وMediator بيفصلوا المسؤوليات ويقللوا الارتباط المباشر، وObserver بيخلي الناشر ميعرفش مين مهتم بالحدث أصلًا. فهم العلاقة دي أهم من حفظ أسماء الأنماط، لأنها بتخليك تتعرف على النمط المناسب من شكل الألم في الكود.",
+    "الخبر الحلو إنك بتستخدم أنماط سلوكية كل يوم من غير ما تسميها: الـ Middleware في ASP.NET Core سلسلة مسؤوليات، والـ Events والـ SignalR صورة من Observer، وأوامر MediatR تطبيق لـ Command وMediator معًا. الدرس ده بيربط الأسماء النظرية باللي في إيدك فعليًا، وبيوضح إمتى النمط يستاهل وإمتى دالة بسيطة أو Event عادي يكفي."
+   ],
+   "points": [
+    "Strategy: تبديل الخوارزمية وقت التشغيل من غير if متشعبة",
+    "Observer: إشعار المهتمين عند حدوث تغيير",
+    "Command: تغليف الطلب ككائن قابل للتخزين والتراجع",
+    "Mediator وCQRS: فصل الإرسال عن التنفيذ وفصل القراءة عن الكتابة",
+    "State وTemplate Method: سلوك حسب الحالة وهيكل ثابت بخطوات متغيرة",
+    "أنماط جاهزة في ASP.NET Core: Middleware وDI وOptions"
+   ],
+   "code_title": "Strategy لحساب الخصم + Command لتنفيذ الطلب",
+   "code": "public interface IDiscountStrategy\n{\n    decimal Apply(decimal total, Customer customer);\n}\n\npublic class NoDiscount : IDiscountStrategy\n{\n    public decimal Apply(decimal total, Customer c) => total;\n}\n\npublic class VipDiscount : IDiscountStrategy\n{\n    public decimal Apply(decimal total, Customer c) => total * 0.85m;\n}\n\npublic class CheckoutService(IDiscountStrategy discount)\n{\n    public decimal FinalTotal(Order order) =>\n        discount.Apply(order.Total, order.Customer);\n}\n\n// Command: الطلب نفسه كائن له بيانات وتنفيذ مستقل\npublic record PlaceOrderCommand(int CustomerId, List<OrderItem> Items);\n\npublic class PlaceOrderHandler(AppDbContext db)\n{\n    public async Task<int> HandleAsync(PlaceOrderCommand cmd)\n    {\n        var order = Order.Create(cmd.CustomerId, cmd.Items);\n        db.Orders.Add(order);\n        await db.SaveChangesAsync();\n        return order.Id;\n    }\n}",
+   "exercise": "عندك نظام شحن بثلاث طرق حساب تكلفة (عادي، سريع، مجاني فوق مبلغ معين) وشرط if بيكبر. حوّله إلى Strategy، وبعدين فكّر: لو حالة الطلب بتتغير (جديد، مدفوع، مشحون، ملغي) وكل حالة لها تصرفات مسموحة مختلفة، أنهِي نمط أنسب وليه؟ اكتب الكود والتعليل.",
+   "tags": [
+    "design-patterns",
+    "strategy",
+    "observer",
+    "command",
+    "mediator",
+    "cqrs",
+    "state",
+    "template-method",
+    "solid"
+   ]
+  },
+  {
+   "track": "architecture",
+   "slug": "domain-driven-design",
+   "title": "Domain-Driven Design: لما الكود يتكلم لغة البيزنس",
+   "level": "متقدم",
+   "minutes": 40,
+   "summary": "Ubiquitous Language وEntity وValue Object وAggregate وDomain Events وBounded Context، والفرق بين Rich وAnemic Model، وإمتى DDD يستاهل تكلفته وإمتى لا.",
+   "body": [
+    "Domain-Driven Design أو DDD منهجية لبناء برمجيات معقدة بحيث يكون نموذج الكود انعكاسًا أمينًا لطريقة تفكير أهل البيزنس، مش مجرد جداول وشاشات CRUD. الفكرة المركزية إن أصعب جزء في المشاريع الكبيرة مش التقنية، لكن فهم القواعد: إمتى الطلب يقبل الإلغاء؟ مين يقدر يعتمد إجازة؟ إيه شروط استحقاق خصم؟ لو القواعد دي متناثرة في Controllers وخدمات وشاشات، أي تعديل بيبقى مغامرة. DDD بيجمعها في نموذج Domain واضح بلغة مشتركة مع الخبراء.",
+    "المنهجية لها جانب استراتيجي وجانب تكتيكي. الاستراتيجي بيقسم النظام الكبير إلى Bounded Contexts لكل منها نموذجه ولغته، ويرسم العلاقات بينها في Context Map. والتكتيكي بيقدم لبنات البناء داخل كل سياق: Entity وValue Object وAggregate وDomain Event وRepository، مع فرق مهم بين Application Service اللي بينسّق حالة استخدام كاملة (يجلب، ينادي الكيان، يحفظ، ينشر حدثًا) من غير قواعد بيزنس خاصة به، وDomain Service اللي بيحمل قاعدة بيزنس لا تنتمي طبيعيًا لكيان واحد، زي حساب سعر يتقاطع فيه العميل والمنتج والعروض. مش لازم تطبق الكل مرة واحدة؛ حتى أخذ فكرتين أو ثلاث — لغة موحدة، كيانات غنية بالقواعد، حدود اتساق واضحة — بيرفع جودة أغلب المشاريع.",
+    "في المقابل DDD له تكلفة حقيقية: وقت أطول في النمذجة، وملفات وطبقات أكثر، ومنحنى تعلم للفريق. لمشروع CRUD بسيط أو نموذج أولي سريع، التكلفة دي لا تستاهل. الدرس ده بيشرح اللبنات الأساسية بأمثلة طلبات وحجوزات وحسابات، وبيختم بمعايير عملية تقرر بيها: إمتى DDD استثمار رابح وإمتى يبقى تعقيدًا بلا عائد."
+   ],
+   "points": [
+    "Ubiquitous Language: نفس لغة البيزنس في الكلام والكود",
+    "Entity مقابل Value Object: هوية مستمرة مقابل قيمة بلا هوية",
+    "Aggregate وAggregate Root: حدود الاتساق والمعاملة الواحدة",
+    "Domain Events: إعلان ما حدث بدل ربط كل شيء ببعضه",
+    "Bounded Context: نفس الكلمة بمعانٍ مختلفة في سياقات مختلفة",
+    "Rich Model مقابل Anemic، وإمتى DDD يستاهل تكلفته"
+   ],
+   "code_title": "Aggregate غني بالقواعد: طلب يحمي حالته وينشر حدثًا",
+   "code": "public class Order // Aggregate Root\n{\n    private readonly List<OrderItem> _items = [];\n    private readonly List<IDomainEvent> _events = [];\n\n    public int Id { get; private set; }\n    public OrderStatus Status { get; private set; } = OrderStatus.New;\n    public IReadOnlyList<OrderItem> Items => _items;\n    public IReadOnlyList<IDomainEvent> Events => _events;\n    public Money Total => _items.Aggregate(Money.Zero, (sum, i) => sum + i.LineTotal);\n\n    public void AddItem(Product product, int quantity)\n    {\n        if (Status != OrderStatus.New)\n            throw new DomainException(\"لا يمكن تعديل طلب بعد تأكيده\");\n        _items.Add(new OrderItem(product.Id, product.Price, quantity));\n    }\n\n    public void Confirm()\n    {\n        if (_items.Count == 0)\n            throw new DomainException(\"لا يمكن تأكيد طلب فارغ\");\n        Status = OrderStatus.Confirmed;\n        _events.Add(new OrderConfirmed(Id, Total));\n    }\n}\n\n// Value Object: قيمة بلا هوية، تساويها بقيمتها\npublic record Money(decimal Amount, string Currency)\n{\n    public static Money Zero => new(0, \"EGP\");\n    public static Money operator +(Money a, Money b) =>\n        a.Currency == b.Currency ? new(a.Amount + b.Amount, a.Currency)\n                                 : throw new DomainException(\"عملات مختلفة\");\n}",
+   "exercise": "صمّم Aggregate لحجز قاعة تدريب: ما الكيان الجذري؟ ما الـ Value Objects (فترة زمنية، مبلغ)؟ ما القواعد التي يحميها (لا حجز متداخل، لا إلغاء قبل الموعد بساعتين)؟ وما الأحداث التي ينشرها؟ اكتب الكود الأساسي وحدد ما يبقى خارج الـ Aggregate ولماذا.",
+   "tags": [
+    "ddd",
+    "domain-driven-design",
+    "aggregate",
+    "value-object",
+    "domain-events",
+    "bounded-context",
+    "rich-model",
+    "clean-architecture"
+   ]
+  }
+ ],
+ "details": {
+  "design-patterns-creational-structural": {
+   "sections": [
+    {
+     "title": "الـ Pattern حل مجرّب لمشكلة متكررة، مش زينة في الكود",
+     "explanation": "الـ Design Pattern هو حل معروف ومجرّب لمشكلة تصميم بتتكرر، زي إنشاء كائنات بأنواع مختلفة أو إضافة سلوك من غير تعديل كود مستقر. أهميته مش في شكله، لكن في حاجتين: أولًا بيختصر عليك أخطاء ناس قبلك اكتشفوها بالطريقة الصعبة، وثانيًا بيديك لغة مشتركة مع الفريق، فبدل ما تشرح عشر دقائق إزاي هتلف خدمة بخدمة تانية بنفس الواجهة، تقول «Decorator» والكل يفهم. لكن النمط له تكلفة: كلاسات وInterfaces زيادة وطبقات تجريد بتخلي تتبّع الكود أصعب على القارئ الجديد. عشان كده القاعدة: طبّق النمط لما المشكلة موجودة فعلًا أو متوقعة بقوة، مش استباقيًا لكل احتمال. علامات إنك محتاجه: كود إنشاء مكرر في أماكن كتير، if/switch بتكبر مع كل نوع جديد، تعديل بسيط بيجبرك تلمس ملفات كتير، أو صعوبة في عمل Mock للاختبار. وعلامات الـ Over-Engineering: Interface بتنفيذ واحد عمره ما هيتغير، أو Factory بيرجع نفس النوع دائمًا، أو طبقات وسيطة لا تضيف أي قرار. اسأل نفسك قبل أي نمط: إيه الألم اللي بيعالجه هنا تحديدًا؟ لو مفيش إجابة واضحة، الحل البسيط أنضف.",
+     "example": "// قبل: منطق الإنشاء مكرر ومتشعب في كل مكان\nif (type == \"email\") sender = new EmailSender(smtp);\nelse if (type == \"sms\") sender = new SmsSender(apiKey);\nelse if (type == \"push\") sender = new PushSender(fcm);\n\n// بعد: قرار الإنشاء في مكان واحد له اسم معروف (Factory)\nvar sender = NotificationFactory.Create(type, services);",
+     "mistake": "غلطة شائعة: حفظ الأنماط وتطبيقها بالحرف من كتاب قديم. الأنماط في C# الحديثة أبسط بفضل الـ DI والـ Generics والـ Lambdas؛ خد الفكرة وطبّقها بأدوات لغتك الحالية."
+    },
+    {
+     "title": "Singleton: نسخة واحدة بس، وخطرها الحالة المشتركة",
+     "explanation": "Singleton بيضمن إن للكلاس نسخة واحدة فقط طول عمر التطبيق، وإن الوصول لها من نقطة معروفة. ده مناسب للحاجات الغالية في الإنشاء أو اللي بطبيعتها واحدة: إعدادات التطبيق، عميل HTTP مهيأ، أو كاش في الذاكرة. في ASP.NET Core نادرًا ما تكتب Singleton بنفسك بالطريقة الكلاسيكية، لأن حاوية الـ Dependency Injection بتعمله لك بتسجيل AddSingleton، وده أفضل لأنه قابل للاستبدال في الاختبارات ومش مربوط بكودك بشكل جامد. الخطر الأكبر هو الحالة المشتركة القابلة للتعديل: لو النسخة الوحيدة بتحمل بيانات مستخدم أو طلب معين، كل الطلبات المتزامنة هتشاركها وتتلخبط، وده من أشهر أسباب أخطاء «البيانات بتظهر لمستخدم تاني». القاعدة الذهبية: Singleton لازم يكون عديم حالة خاصة بالمستخدم (Stateless) أو Thread-Safe بالكامل لو بيخزن حاجة، زي MemoryCache المصمم لكده. كمان احذر الـ Captive Dependency: خدمة Singleton تمسك خدمة Scoped زي DbContext فتعيش أطول منه وتضرب أو تشارك سياق بين طلبات. لو محتاج بيانات لكل طلب، مكانها Scoped مش Singleton مهما كان الإغراء أو بدا الحل أسرع.",
+     "example": "// التسجيل الصح في ASP.NET Core بدل كتابة Singleton يدويًا\nbuilder.Services.AddSingleton<ICacheService, MemoryCacheService>(); // عديم حالة مستخدم وThread-Safe\nbuilder.Services.AddScoped<AppDbContext>(); // نسخة لكل Request\n\n// خطأ: Singleton يمسك DbContext (Scoped) = Captive Dependency\npublic class ReportService(AppDbContext db) { /* لو اتسجل Singleton هيشارك السياق بين كل الطلبات */ }",
+     "mistake": "غلطة شائعة: استخدام Singleton كمتغير عام لتخزين «المستخدم الحالي». الصح: بيانات الطلب مكانها Scoped Service أو HttpContext، والـ Singleton للخدمات عديمة الحالة فقط."
+    },
+    {
+     "title": "Factory: إنشاء الكائن من غير ما تعرف نوعه بالضبط",
+     "explanation": "Factory بيجمع قرار «أنهي تنفيذ أنشئ؟» في مكان واحد، ويرجع لك كائن من خلال Interface من غير ما الكود المستهلك يعرف النوع الحقيقي أو تفاصيل إنشائه. المشكلة اللي بيحلها: لما يكون عندك عائلة تنفيذات — بوابات دفع، قنوات إشعارات، مزودو تخزين ملفات — واختيار التنفيذ بيتحدد من إعدادات أو نوع طلب أو بلد المستخدم. من غير Factory هتلاقي نفس الـ switch منسوخة في كل مكان بيحتاج الخدمة، وأي نوع جديد هيجبرك تعدّل كل الأماكن دي. مع Factory التعديل في مكان واحد، والمستهلك بيتعامل مع العقد بس. فيه درجات: Simple Factory دالة ثابتة بترجع تنفيذ حسب مدخل، وFactory Method بيخلي كلاسات وريثة تقرر النوع، وAbstract Factory بينشئ عائلة كاملة متناسقة من الكائنات. في مشاريع .NET الحديثة غالبًا Simple Factory أو دالة تسجيل في الـ DI بتكفي، وممكن تستخدم Func<T> أو IServiceProvider بحذر. المهم إن قرار الإنشاء يبقى معزول ومسمى، مش متناثر. ولو الاختيار ثابت ومش هيتغير أبدًا، متعملش Factory أصلًا؛ الحقن المباشر أبسط.",
+     "example": "public interface IFileStorage { Task SaveAsync(string name, Stream data); }\n\npublic static IFileStorage CreateStorage(IConfiguration cfg, IServiceProvider sp) =>\n    cfg[\"Storage:Provider\"] switch\n    {\n        \"azure\" => sp.GetRequiredService<AzureBlobStorage>(),\n        \"s3\"    => sp.GetRequiredService<S3Storage>(),\n        _       => sp.GetRequiredService<LocalDiskStorage>()\n    };\n\n// المستهلك يعرف العقد فقط\npublic class UploadService(IFileStorage storage) { /* ... */ }",
+     "mistake": "غلطة شائعة: Factory ضخم بيجمع إنشاء كل حاجة في المشروع فيبقى نقطة اختناق. اعمل Factory متخصص لكل عائلة تنفيذات، أو اعتمد على تسجيلات الـ DI لما الاختيار ثابت."
+    },
+    {
+     "title": "Builder: بناء كائن معقّد خطوة خطوة بوضوح",
+     "explanation": "Builder بيحل مشكلة الكائن اللي إنشاؤه معقّد: خصائص كتير، بعضها اختياري، وبعضها محتاج تحقق أو ترتيب معين. البديل السيئ هو Constructor بعشرة معاملات نصفها اختياري، أو كائن فاضي تملأ خصائصه في أماكن متفرقة فيبقى في حالة ناقصة ممكن تُستخدم بالغلط. الـ Builder بيديك واجهة متسلسلة مقروءة (Fluent) تبني خطوة خطوة، وفي النهاية دالة Build تتحقق إن كل الشروط مكتملة قبل ما ترجع كائن سليم جاهز. أمثلة واقعية: بناء استعلام بحث بفلاتر اختيارية، تجهيز رسالة بريد بمرفقات وقوالب، إعداد HttpRequest بعناوين ومحاولات إعادة، أو بناء كائنات الاختبار في الـ Unit Tests بقيم افتراضية معقولة وتعديل ما يهم الاختبار فقط. في C# الحديثة أحيانًا تكفي الـ Object Initializer مع خصائص required وinit، أو الـ Records مع with، فمتعملش Builder إلا لما البناء نفسه فيه منطق أو تحقق أو خطوات إلزامية. القاعدة: لو القارئ بيتلخبط في ترتيب المعاملات أو فيه قيم اختيارية كتير بتركيبات مختلفة، Builder بيكسب؛ لو ثلاث خصائص واضحة، Constructor بسيط أنضف.",
+     "example": "var email = new EmailBuilder()\n    .To(user.Email)\n    .Subject(\"تأكيد طلبك\")\n    .WithTemplate(\"order-confirmation\", new { user.Name, order.Total })\n    .Attach(invoicePdf, \"invoice.pdf\")\n    .SendAt(DateTime.UtcNow.AddMinutes(5))\n    .Build(); // هنا التحقق: مستلم وعنوان ومحتوى موجودون فعلًا",
+     "mistake": "غلطة شائعة: Builder بيسمح بإعادة استخدامه بعد Build فيشارك نفس الحالة بين كائنين. خلي كل عملية بناء تبدأ بـ Builder جديد، أو صفّر الحالة بعد Build."
+    },
+    {
+     "title": "Adapter وFacade: ترجمة واجهة وتبسيط نظام معقّد",
+     "explanation": "Adapter وFacade قريبين في الشكل لكن غرضهما مختلف. الـ Adapter بيترجم واجهة موجودة لواجهة تانية كودك متوقعها: عندك مكتبة دفع خارجية بدوال وأسماء غريبة، أو API قديم بيرجع XML، فتعمل كلاس وسيط ينفذ الـ Interface بتاعك ويحوّل النداءات والبيانات من وراه. فايدته الكبرى عزل كودك عن تفاصيل الطرف الخارجي؛ لو غيّرت المزود، بتغيّر الـ Adapter بس وباقي المشروع ميلمسش. أما الـ Facade فبيبسّط نظامًا داخليًا معقّدًا بواجهة واحدة سهلة: عملية «إتمام الطلب» وراها فحص مخزون وحجز ودفع وإشعار وفاتورة، والـ Facade بيقدم دالة واحدة CheckoutAsync تخفي الترتيب والتفاصيل عن المستدعي. الفرق الجوهري: Adapter يكيّف واجهة لا تملكها لتناسبك، وFacade يختصر واجهات كتير تملكها في مدخل واحد. الاتنين بيخدموا مبدأ تقليل الارتباط، لكن احذر أن يتحول الـ Facade إلى كلاس عملاق يعرف كل شيء ويفعل كل شيء؛ لو كبر زيادة قسّمه حسب حالات استخدام واضحة. واحذر Adapter بيخفي أخطاء المزود الخارجي أو يبتلعها؛ ترجم الأخطاء لاستثناءات مفهومة في نطاقك بدل تمريرها خام أو إخفائها.",
+     "example": "// Adapter: واجهة مزود خارجي غريبة خلف عقدك أنت\npublic class PaymobAdapter(PaymobClient client) : IPaymentGateway\n{\n    public async Task<PaymentResult> PayAsync(decimal amount, string currency)\n    {\n        var resp = await client.ChargeInCents((long)(amount * 100), currency);\n        return resp.Success ? PaymentResult.Ok(resp.TxnId) : PaymentResult.Fail(resp.Reason);\n    }\n}\n\n// Facade: خطوات كتير خلف دالة واحدة\npublic class CheckoutFacade(IInventory inv, IPaymentGateway pay, INotifier notify)\n{\n    public async Task CheckoutAsync(Order order) { /* حجز ثم دفع ثم إشعار بالترتيب الصح */ }\n}",
+     "mistake": "غلطة شائعة: خلط النمطين في كلاس واحد بيترجم واجهة خارجية وينسّق عمليات داخلية معًا. افصل المسؤوليتين: Adapter للترجمة، وFacade أو Application Service للتنسيق."
+    },
+    {
+     "title": "Decorator وProxy: إضافة سلوك أو تحكّم من غير تعديل الأصلي",
+     "explanation": "Decorator بيضيف سلوكًا حول كائن من غير ما يعدّل كوده: نفس الـ Interface، وجواه مرجع للتنفيذ الأصلي، فينفذ شغله الإضافي قبل أو بعد النداء. أمثلة يومية: Logging حول Repository، كاش حول خدمة بتجيب بيانات بطيئة، إعادة محاولة حول نداء شبكة، أو قياس زمن التنفيذ. قوته إنك تركّب طبقات حسب الحاجة وتختبر كل طبقة لوحدها، وده تطبيق مباشر لمبدأ Open/Closed. الـ Proxy شكله مشابه جدًا — وسيط بنفس الواجهة — لكن قصده التحكم في الوصول للكائن الحقيقي: تأجيل إنشائه الغالي لحد ما يُحتاج فعلًا (Lazy)، أو فحص صلاحية قبل التنفيذ، أو الاتصال بكائن بعيد عبر الشبكة كأنه محلي. الفرق في النية: Decorator يضيف سلوكًا، وProxy يتحكم في الوصول. في .NET هتقابل الفكرة في مكتبات زي Scrutor لتسجيل Decorators في الـ DI، وفي EF Core لما يولّد Proxies للـ Lazy Loading. احذر تركيب طبقات كتير بلا داعٍ فيصعب تتبّع ترتيب التنفيذ، واحذر Decorator بيغيّر معنى العملية أو يخفي أخطاء؛ الطبقة الإضافية لازم تكون شفافة للمستهلك من حيث العقد.",
+     "example": "// Decorator كاش حول خدمة محتوى بطيئة\npublic class CachedContentService(IContentService inner, IMemoryCache cache)\n    : IContentService\n{\n    public Task<Lesson> GetLessonAsync(string slug) =>\n        cache.GetOrCreateAsync($\"lesson:{slug}\", _ => inner.GetLessonAsync(slug));\n}\n\n// Proxy صلاحيات: يتحقق قبل ما يمرر النداء\npublic class SecuredAdminService(IAdminService inner, ICurrentUser user) : IAdminService\n{\n    public Task DeleteLessonAsync(int id) =>\n        user.IsAdmin ? inner.DeleteLessonAsync(id)\n                     : throw new ForbiddenException(\"غير مصرح\");\n}",
+     "mistake": "غلطة شائعة: Decorator بيبتلع الاستثناءات ويرجع قيمة افتراضية صامتة، فيختفي الخطأ الحقيقي. سجّل ومرّر الاستثناء، أو حوّله لخطأ مفهوم، لكن متخفيهوش."
+    }
+   ],
+   "comparison": {
+    "title": "الفرق بين Factory وBuilder",
+    "headers": [
+     "وجه المقارنة",
+     "Factory",
+     "Builder"
+    ],
+    "rows": [
+     [
+      "المشكلة اللي بيحلها",
+      "اختيار أنهِي تنفيذ أنشئ من عائلة بدائل",
+      "بناء كائن واحد معقّد بخيارات كتير"
+     ],
+     [
+      "الناتج",
+      "كائن جاهز من خلال Interface، نوعه مخفي",
+      "كائن مكتمل بعد خطوات متسلسلة وتحقق أخير"
+     ],
+     [
+      "شكل الاستخدام",
+      "نداء واحد بمدخل يحدد النوع أو الإعداد",
+      "سلسلة دوال Fluent ثم Build"
+     ],
+     [
+      "مثال واقعي",
+      "اختيار بوابة دفع حسب المزود",
+      "تجهيز إيميل بمرفقات وقالب وموعد إرسال"
+     ],
+     [
+      "إمتى يبقى زيادة",
+      "التنفيذ واحد وثابت دائمًا",
+      "خصائص قليلة وواضحة تكفيها Constructor"
+     ],
+     [
+      "علاقته بـ SOLID",
+      "يعزل قرار الإنشاء عن المستهلك (DIP)",
+      "يفصل البناء عن التمثيل ويحمي سلامة الكائن"
+     ]
+    ]
+   }
+  },
+  "design-patterns-behavioral": {
+   "sections": [
+    {
+     "title": "Strategy: تبديل الخوارزمية وقت التشغيل من غير if متشعبة",
+     "explanation": "Strategy بيغلّف كل طريقة لتنفيذ مهمة في كلاس مستقل خلف Interface واحد، والكود المستهلك يختار الطريقة أو تُحقن له من بره. المشكلة اللي بيحلها مألوفة: حساب خصم أو ضريبة أو تكلفة شحن أو ترتيب نتائج، وكل نوع عميل أو بلد له قاعدة، فتتولد if/switch طويلة بتتعدل مع كل قاعدة جديدة وبتخاطر بكسر القواعد القديمة. مع Strategy كل قاعدة كلاس صغير قابل للاختبار لوحده، وإضافة قاعدة جديدة تعني كلاسًا جديدًا وتسجيله، من غير لمس الكود المستقر، وده Open/Closed بعينه. الاختيار ممكن يكون من إعدادات، أو من بيانات الطلب، أو Factory صغير يقرر حسب النوع. في C# أحيانًا تكفي دالة Func كاستراتيجية خفيفة لو المنطق سطرين، لكن لما القاعدة تكبر أو تحتاج اعتماديات واختبارات، الكلاس أوضح. احذر تحويل كل شرط بسيط لاستراتيجيات؛ شرطين ثابتين مش محتاجين نمط. العلامة إنك محتاجه: الشرط بيكبر بانتظام، أو نفس الاختيار مكرر في أماكن متعددة، أو اختبار قاعدة واحدة بيجبرك تجهز النظام كله من أوله لآخره في كل مرة.",
+     "example": "public interface IShippingCost\n{\n    decimal Calculate(Order order);\n}\n\npublic class StandardShipping : IShippingCost\n{\n    public decimal Calculate(Order o) => o.WeightKg * 10;\n}\n\npublic class FreeOverThreshold : IShippingCost\n{\n    public decimal Calculate(Order o) => o.Total >= 1000 ? 0 : o.WeightKg * 10;\n}\n\n// الاختيار من الإعدادات أو نوع العميل، والمستهلك لا يعرف التفاصيل\npublic class OrderService(IShippingCost shipping) { /* ... */ }",
+     "mistake": "غلطة شائعة: استراتيجيات بتشارك حالة قابلة للتعديل بين الطلبات. خلي كل Strategy عديمة حالة أو سجّلها بعمر مناسب في الـ DI، ومرّر بيانات الطلب كمعاملات."
+    },
+    {
+     "title": "Observer: إشعار المهتمين عند حدوث تغيير",
+     "explanation": "Observer بينظم علاقة واحد بكثير: كائن ناشر يعلن إن حدثًا حصل، ومهتمون مشتركون يستقبلوا الإشعار ويتصرفوا، من غير ما الناشر يعرف مين هم أو بيعملوا إيه. ده بيحل مشكلة الارتباط المباشر لما إتمام طلب مثلًا يحتاج إرسال إيميل وتحديث مخزون ومنح نقاط ولاء وتسجيل تحليلات؛ من غير النمط هتلاقي خدمة الطلبات تعرف كل الخدمات دي وتناديها واحدة واحدة، وأي مهتم جديد يعني تعديلها. مع Observer الخدمة تنشر حدث OrderPlaced، وكل مهتم يشترك ويعالج بطريقته، والإضافة تتم باشتراك جديد لا بتعديل الناشر. في .NET هتقابل النمط في الـ Events والـ Delegates، وفي SignalR لإشعار العملاء المتصلين، وفي Domain Events داخل DDD، وفي مكتبات الرسائل لما الحدث يعبر حدود العملية. نقاط الحذر: ترتيب المعالجين غير مضمون فلا تبنِ منطقًا يعتمد عليه، ومعالج بطيء أو فاشل ممكن يعطّل الناشر لو التنفيذ متزامن، ففكّر في المعالجة غير المتزامنة وإعادة المحاولة للأحداث المهمة، واحذر تسرب الذاكرة لما مشترك يعيش أطول من الناشر في التطبيقات طويلة العمر.",
+     "example": "// حدث داخل العملية: الناشر لا يعرف المعالجين\npublic record OrderPlaced(int OrderId, decimal Total);\n\npublic class OrderService(IEventPublisher events)\n{\n    public async Task PlaceAsync(Order order)\n    {\n        // حفظ الطلب أولًا...\n        await events.PublishAsync(new OrderPlaced(order.Id, order.Total));\n    }\n}\n\n// كل مهتم يعالج بطريقته: إيميل، نقاط ولاء، تحليلات\npublic class SendConfirmationEmail : IEventHandler<OrderPlaced> { /* ... */ }",
+     "mistake": "غلطة شائعة: تنفيذ آثار جانبية حاسمة (خصم مخزون، دفع) كمعالج حدث صامت يفشل من غير ما حد يحس. ما لا يحتمل الفشل الصامت يحتاج معاملة واضحة أو Outbox مع إعادة محاولة ومراقبة."
+    },
+    {
+     "title": "Command: تغليف الطلب ككائن قابل للتخزين والتراجع",
+     "explanation": "Command بيحوّل الطلب نفسه إلى كائن له بيانات، بدل ما يكون نداء دالة مباشر. الفرق يبان بسيط لكنه بيفتح إمكانيات كبيرة: تقدر تخزن الطلب في قائمة انتظار وتنفذه لاحقًا، تسجله للتدقيق، تعيد تنفيذه عند الفشل، تجمعه مع أوامر تانية، أو تدعم التراجع Undo لو كل أمر يعرف يعكس نفسه. أمثلة واقعية: أوامر محرر نصوص، عمليات بنكية مجدولة، مهام خلفية، وطلبات API في معمارية CQRS حيث كل عملية كتابة لها Command وHandler مستقل. الفصل بين «إيه المطلوب» و«إزاي يتنفذ ومين ينفذه» بيخلي الواجهة أو الـ Controller مجرد مرسل، ومنطق التنفيذ في Handler قابل للاختبار لوحده بمدخلات واضحة. كمان بيخلي إضافة سلوك عابر زي التحقق والتسجيل وقياس الزمن تتم حول كل الأوامر بشكل موحد بدل تكرارها في كل مكان. مش كل دالة تستاهل تبقى Command؛ لو العملية بسيطة ومباشرة ومش محتاجة تأجيل أو تدقيق أو تراجع، نداء خدمة عادي أنضف. العلامة: الطلب محتاج يسافر عبر الزمن أو الحدود، أو يتعامل معاملة موحدة مع طلبات تانية.",
+     "example": "// الطلب كائن بيانات، والتنفيذ في Handler منفصل\npublic record CancelOrderCommand(int OrderId, string Reason);\n\npublic class CancelOrderHandler(AppDbContext db, IEventPublisher events)\n{\n    public async Task HandleAsync(CancelOrderCommand cmd)\n    {\n        var order = await db.Orders.FindAsync(cmd.OrderId)\n            ?? throw new NotFoundException(\"الطلب غير موجود\");\n        order.Cancel(cmd.Reason); // قواعد الحالة داخل الكيان\n        await db.SaveChangesAsync();\n        await events.PublishAsync(new OrderCancelled(order.Id));\n    }\n}",
+     "mistake": "غلطة شائعة: Command بيحمل منطق تنفيذ واعتماديات جواه فيتحول لكلاس خدمة متنكر. خلي الأمر بيانات صافية، والتنفيذ كله في الـ Handler."
+    },
+    {
+     "title": "Mediator وCQRS: فصل الإرسال عن التنفيذ وفصل القراءة عن الكتابة",
+     "explanation": "Mediator بيحط وسيطًا بين المرسل والمنفذ: بدل ما الـ Controller يعرف الخدمة والـ Handler وكل اعتمادياته، يبعت طلبًا للوسيط وهو يوجّهه للمعالج الصحيح. ده بيقلل الارتباط وبيخلي إضافة سلوك عابر حول كل الطلبات سهلة من نقطة واحدة، زي التحقق من المدخلات والتسجيل والكاش وقياس الأداء، وهو ما تفعله مكتبات مثل MediatR بسلوكيات Pipeline. أما CQRS فهو فصل نموذج الكتابة عن نموذج القراءة: الأوامر تغيّر الحالة وتمر بقواعد البيزنس، والاستعلامات تقرأ بيانات مهيأة للعرض مباشرة من غير تحميل كيانات كاملة. الفصل ده مفيد لما القراءة أثقل بكتير من الكتابة أو أشكال العرض مختلفة عن نموذج التخزين، وبيسمح بتحسين كل جانب لوحده. لكن CQRS الكامل بقاعدتي بيانات ومزامنة بينهما تعقيد كبير لا يستاهله أغلب المشاريع؛ الصورة الخفيفة الشائعة هي نفس الداتابيز مع Commands وQueries منفصلة في الكود، وProjection للقراءة. ابدأ بالخفيف، ومتروحش للثقيل إلا بقياسات وحاجة حقيقية للتوسع أو اختلاف جذري بين نموذجي القراءة والكتابة في مشروعك الفعلي القائم لا في الخيال أو التوقعات البعيدة.",
+     "example": "// Controller يرسل فقط، والوسيط يوجّه\n[HttpPost(\"{id}/cancel\")]\npublic async Task<IActionResult> Cancel(int id, CancelRequest req, IMediator mediator)\n{\n    await mediator.Send(new CancelOrderCommand(id, req.Reason));\n    return NoContent();\n}\n\n// Query منفصلة للقراءة: Projection مباشر بلا كيانات كاملة\npublic record GetOrderSummaryQuery(int OrderId);\n// Handler يقرأ بـ Select وAsNoTracking ويرجع DTO جاهز للعرض",
+     "mistake": "غلطة شائعة: تطبيق CQRS كامل بقاعدتين ومزامنة أحداث في مشروع CRUD صغير. ابدأ بفصل الكود فقط، وخلّي التعقيد الإضافي ردًا على مشكلة مقاسة لا موضة معمارية."
+    },
+    {
+     "title": "State وTemplate Method: سلوك حسب الحالة وهيكل ثابت بخطوات متغيرة",
+     "explanation": "State بيعالج كائنًا سلوكه بيتغير حسب حالته: طلب جديد يقبل التعديل والإلغاء، مدفوع يقبل الشحن، مشحون لا يقبل الإلغاء، ملغي لا يقبل شيئًا تقريبًا. البديل السيئ شروط متشعبة على الحالة في كل دالة بتكبر وبتتناقض مع الوقت. في النمط كل حالة كلاس يعرف التصرفات المسموحة وانتقالاته للحالة التالية، فتتجمع قواعد كل حالة في مكان واحد وإضافة حالة جديدة لا تلمس الباقي. قريب منه Strategy في الشكل، والفرق أن Strategy اختيار خوارزمية من بره، بينما State انتقالات داخلية يقودها الكائن نفسه عبر عمره. أما Template Method فيثبّت هيكل خوارزمية في كلاس أساسي ويترك خطوات محددة للورثة: مثلًا معالجة ملف استيراد دائمًا قراءة ثم تحقق ثم حفظ ثم تقرير، لكن صيغة القراءة تختلف بين CSV وExcel. في C# الحديثة ممكن تحقق نفس الفكرة بتمرير دوال أو Interfaces صغيرة بدل الوراثة، والوراثة العميقة عمومًا أقل مرونة من التركيب. اختر State لما الحالات والانتقالات كتير ومهمة للبيزنس، وTemplate Method لما الهيكل ثابت فعلًا والاختلاف في خطوات محددة.",
+     "example": "public abstract class OrderState\n{\n    public virtual void Cancel(Order o) => throw new InvalidOperationException(\"لا يمكن الإلغاء في هذه الحالة\");\n    public virtual void Ship(Order o) => throw new InvalidOperationException(\"لا يمكن الشحن الآن\");\n}\n\npublic class PaidState : OrderState\n{\n    public override void Ship(Order o) => o.MoveTo(new ShippedState());\n    public override void Cancel(Order o) => o.MoveTo(new CancelledState()); // مع استرداد\n}\n\npublic class ShippedState : OrderState { /* الإلغاء والشحن مرفوضان افتراضيًا */ }",
+     "mistake": "غلطة شائعة: حالات كتير بلا انتقالات حقيقية أو قواعد مختلفة، فتتحول لملفات فارغة. لو الحالة مجرد قيمة للعرض، Enum مع تحقق بسيط في الكيان يكفي."
+    },
+    {
+     "title": "أنماط جاهزة في ASP.NET Core: Middleware وDI وOptions",
+     "explanation": "أجمل ما في تعلم الأنماط إنك تكتشف إن الإطار اللي بتستخدمه مبني عليها. الـ Middleware سلسلة Chain of Responsibility: كل حلقة تقرر تمرر الطلب للي بعدها أو توقفه، وترتيبها هو منطقها، عشان كده المصادقة قبل التفويض ومعالج الأخطاء أولًا. الـ Dependency Injection تطبيق لفكرة الاعتماد على تجريدات وحقن التنفيذ من بره، وبيجمع معاه Factory ضمنيًا لما الحاوية تنشئ الكائنات واعتمادياتها، وSingleton وScoped وTransient هي قرارات عمر النسخ. نمط Options بيغلّف إعدادات مكتوبة بقوة النوع بدل قراءة مفاتيح نصية متناثرة، فتكتشف أخطاء الإعداد بدري. الـ Filters والـ Interceptors صورة من Decorator حول تنفيذ الـ Action، والـ Hosted Services والـ Background Queue تطبيق لفكرة Command المؤجل، وSignalR مبني على Observer. فهم الخريطة دي بيخليك تستخدم الإطار بوعي: تعرف ليه ترتيب الـ Middleware مهم، وليه حقن Interface بيخلي الاختبار ممكن، وإمتى تضيف Decorator بنفسك حول خدمة بدل تعديلها. الأنماط مش مادة نظرية منفصلة عن شغلك اليومي؛ هي أسماء دقيقة لما تفعله أصلًا كل يوم.",
+     "example": "// Chain of Responsibility: ترتيب الحلقات هو المنطق\napp.UseExceptionHandler();      // يمسك أخطاء ما بعده\napp.UseSecurityHeaders();\napp.UseAuthentication();        // مين أنت؟\napp.UseAuthorization();         // مسموح لك بإيه؟\napp.MapControllers();\n\n// Options Pattern: إعدادات مكتوبة النوع بدل مفاتيح نصية\nbuilder.Services.Configure<JwtOptions>(builder.Configuration.GetSection(\"Jwt\"));",
+     "mistake": "غلطة شائعة: إعادة اختراع ما يوفره الإطار، زي كتابة حاوية DI يدوية أو نظام إعدادات خاص. اعرف أنماط الإطار أولًا وابنِ عليها، واكتب نمطك بس لما الإطار لا يغطي الحاجة."
+    }
+   ],
+   "comparison": {
+    "title": "الفرق بين Strategy وState",
+    "headers": [
+     "وجه المقارنة",
+     "Strategy",
+     "State"
+    ],
+    "rows": [
+     [
+      "الفكرة",
+      "تبديل خوارزمية تنفيذ مهمة واحدة",
+      "تغيّر سلوك الكائن كله حسب حالته الحالية"
+     ],
+     [
+      "مين يختار",
+      "المستهلك أو الإعدادات من بره",
+      "الكائن نفسه ينتقل بين حالاته عبر عمره"
+     ],
+     [
+      "مثال",
+      "طريقة حساب خصم أو شحن",
+      "طلب: جديد، مدفوع، مشحون، ملغي"
+     ],
+     [
+      "الانتقالات",
+      "لا توجد انتقالات، اختيار ثابت غالبًا",
+      "انتقالات محكومة بقواعد بين الحالات"
+     ],
+     [
+      "شكل الكود",
+      "Interface وكلاس لكل خوارزمية",
+      "Interface وكلاس لكل حالة يعرف المسموح له"
+     ],
+     [
+      "إمتى يبقى زيادة",
+      "شرطان ثابتان بسيطان",
+      "حالة للعرض فقط يكفيها Enum"
+     ]
+    ]
+   }
+  },
+  "domain-driven-design": {
+   "sections": [
+    {
+     "title": "Ubiquitous Language: نفس لغة البيزنس في الكلام والكود",
+     "explanation": "اللغة الموحدة تعني إن المصطلحات اللي بيستخدمها خبير البيزنس في الاجتماعات هي نفسها أسماء الكلاسات والدوال والحالات في الكود، من غير ترجمة ذهنية بين عالمين. لو المحاسب بيقول «اعتماد الفاتورة» و«ترحيل القيد»، الكود يقول ApproveInvoice وPostEntry، مش UpdateStatus بقيمة 3. الفايدة عملية جدًا: سوء الفهم بيقل لأن الكلمة الواحدة لها معنى واحد متفق عليه، والمناقشات مع العميل بتتحول مباشرة لتصميم، واكتشاف تناقض في المصطلحات بيكشف غالبًا تناقضًا في فهم القواعد نفسها قبل ما يبقى Bug. بناء اللغة دي شغل مستمر: اسمع ألفاظ الخبراء، اسأل عن الفروق الدقيقة بين «إلغاء» و«إرجاع» و«استبدال»، ووثّق المعاني في قاموس صغير للمشروع، وعدّل الكود لما اللغة تتطور بدل ما تسيب أسماء قديمة مضللة. داخل كل Bounded Context اللغة موحدة، لكن نفس الكلمة ممكن تختلف بين سياقات، وده طبيعي ومتوقع. علامة نجاحها إن مطور جديد يقرأ الكود فيفهم البيزنس، وإن خبير البيزنس يسمع أسماء الدوال فيتعرف على عمليته فيها من غير شرح إضافي طويل أو ترجمة ذهنية مرهقة.",
+     "example": "// لغة تقنية غامضة تخفي القاعدة\norder.Status = 3;\nservice.Update(order);\n\n// لغة البيزنس نفسها في الكود\norder.Confirm();          // تأكيد الطلب بعد فحص بنوده\ninvoice.Approve(manager); // اعتماد الفاتورة بصلاحية مدير\nleaveRequest.Reject(\"رصيد غير كافٍ\");",
+     "mistake": "غلطة شائعة: أسماء عامة زي Data وInfo وProcess وManager لكل شيء. سمِّ الأشياء بأفعال ومصطلحات البيزنس الدقيقة، فالاسم الجيد نصف التوثيق."
+    },
+    {
+     "title": "Entity مقابل Value Object: هوية مستمرة مقابل قيمة بلا هوية",
+     "explanation": "الفرق الجوهري بين Entity وValue Object هو الهوية. الـ Entity له هوية مستمرة عبر الزمن: العميل رقم 42 يفضل نفس العميل حتى لو غيّر اسمه وعنوانه، والطلب يفضل نفس الطلب وهو ينتقل بين حالاته، فالمساواة بين كيانين بهويتهما لا بخصائصهما. أما الـ Value Object فلا هوية له، وقيمته في خصائصه: مبلغ مالي، عنوان، فترة زمنية، بريد إلكتروني؛ مبلغا 100 جنيه متساويان تمامًا وقابلان للتبادل، وأي تعديل ينتج قيمة جديدة بدل تعديل القديمة، فهو Immutable بطبيعته. التمييز ده بيبسّط التصميم جدًا: قواعد التحقق تعيش داخل الـ Value Object نفسه، فلا يوجد بريد إلكتروني غير صالح أو مبلغ بعملة مجهولة يتنقل في النظام، والعمليات الحسابية على المبالغ والفترات تبقى دوال واضحة بدل حسابات متناثرة. في C# الـ Records مناسبة جدًا للـ Value Objects لأن مساواتها بالقيمة افتراضيًا. اسأل عن كل مفهوم: هل يهمني تتبّع هذا الشيء بعينه عبر التغييرات؟ إن نعم فهو Entity، وإن كانت قيمته فقط ما يهم فهو Value Object. كثير من الحقول البدائية في الكيانات — نصوص وأرقام عارية — تستحق أن تصبح Value Objects تحمل قواعدها.",
+     "example": "// Value Objects تحمل قواعدها ولا تُنشأ بقيم فاسدة\npublic record EmailAddress\n{\n    public string Value { get; }\n    public EmailAddress(string value)\n    {\n        if (!value.Contains('@')) throw new DomainException(\"بريد غير صالح\");\n        Value = value.Trim().ToLowerInvariant();\n    }\n}\n\npublic record DateRange(DateOnly From, DateOnly To)\n{\n    public int Days => To.DayNumber - From.DayNumber + 1;\n    public bool Overlaps(DateRange other) => From <= other.To && other.From <= To;\n}",
+     "mistake": "غلطة شائعة: تمثيل كل شيء بنصوص وأرقام بدائية (Primitive Obsession) فتتناثر قواعد التحقق في كل مكان. حوّل المفاهيم ذات القواعد إلى Value Objects صغيرة."
+    },
+    {
+     "title": "Aggregate وAggregate Root: حدود الاتساق والمعاملة الواحدة",
+     "explanation": "الـ Aggregate مجموعة كائنات تُعامل كوحدة واحدة للاتساق: طلب وبنوده مثلًا، بحيث لا تُعدّل البنود إلا من خلال الطلب نفسه وهو الـ Aggregate Root، المدخل الوحيد من الخارج. الفكرة إن قواعد السلامة — مجموع الطلب، منع تعديل طلب مؤكد، حد أقصى للبنود — تُحمى في مكان واحد، ولا يستطيع كود خارجي أن يضع المجموعة في حالة متناقضة بتعديل جزء منها مباشرة. عمليًا: خصائص للقراءة فقط من الخارج، ودوال على الجذر تنفذ العمليات وتتحقق من القواعد، ومراجع للأجريجيتات الأخرى بالهوية فقط لا بكائنات كاملة، وRepository واحد لكل جذر. حدود الـ Aggregate هي أيضًا حدود المعاملة: ما داخلها يتسق فورًا في Transaction واحدة، وما خارجها يتسق لاحقًا غالبًا عبر أحداث. اختيار الحجم فنّ: كبير زيادة يعني قفلًا وتنافسًا وبطئًا وتحميل بيانات كثيرة لكل عملية، وصغير زيادة يعني قواعد متناثرة بين وحدات. القاعدة العملية: اجعل الـ Aggregate أصغر ما يمكن مع حماية قواعده الحقيقية، واسأل دائمًا ما الذي يجب أن يكون متسقًا في نفس اللحظة فعلًا.",
+     "example": "public class Order // الجذر: المدخل الوحيد\n{\n    private readonly List<OrderItem> _items = [];\n    public IReadOnlyList<OrderItem> Items => _items; // قراءة فقط من الخارج\n    public int CustomerId { get; private set; }     // مرجع بالهوية لا كائن كامل\n\n    public void RemoveItem(int productId)\n    {\n        if (Status != OrderStatus.New)\n            throw new DomainException(\"الطلب المؤكد لا يُعدَّل\");\n        _items.RemoveAll(i => i.ProductId == productId);\n    }\n}\n\n// Repository للجذر فقط، لا لبنوده\npublic interface IOrderRepository { Task<Order?> GetByIdAsync(int id); }",
+     "mistake": "غلطة شائعة: Aggregate عملاق يضم العميل وطلباته وفواتيره كلها فيُحمَّل كله لكل عملية صغيرة. قسّم حسب حدود الاتساق الفعلية، واربط بالهويات والأحداث."
+    },
+    {
+     "title": "Domain Events: إعلان ما حدث بدل ربط كل شيء ببعضه",
+     "explanation": "Domain Event إعلان بصيغة الماضي إن شيئًا مهمًا للبيزنس قد حدث: تم تأكيد الطلب، تم اعتماد الإجازة، انخفض المخزون عن الحد. الكيان ينشر الحدث عند وقوعه، ومعالجون آخرون يتصرفون: إرسال إشعار، تحديث تقرير، منح نقاط، أو بدء عملية في سياق آخر، من غير أن يعرف الكيان منهم أحدًا. ده بيحقق فصلًا نظيفًا بين قلب القواعد والآثار الجانبية، وبيخلي إضافة أثر جديد اشتراكًا جديدًا لا تعديلًا في الكيان. التسمية بالماضي مهمة لأن الحدث حقيقة وقعت لا طلب قابل للرفض؛ طلب التنفيذ مكانه Command. تقنيًا تُجمع الأحداث داخل الـ Aggregate أثناء العملية، وتُنشر بعد نجاح الحفظ حتى لا تعلن عن شيء لم يُحفظ، وفي الأنظمة الأكبر يُستخدم نمط Outbox لحفظ الحدث مع البيانات في معاملة واحدة ثم نشره بموثوقية مع إعادة محاولة. انتبه لحدود الاتساق: ما يحدث عبر حدث يحدث لاحقًا، فصمّم تجربة المستخدم والبيانات على تقبّل التأخير القصير، ولا تجعل قاعدة حاسمة فورية تعتمد على معالج حدث قد يتأخر أو يفشل بصمت. الأحداث أيضًا سجل تاريخي قيم للتدقيق وفهم ما جرى.",
+     "example": "public record OrderConfirmed(int OrderId, Money Total, DateTime OccurredAt) : IDomainEvent;\n\n// داخل الكيان عند التأكيد\n_events.Add(new OrderConfirmed(Id, Total, DateTime.UtcNow));\n\n// معالج مستقل: أثر جانبي لا يعرفه الكيان\npublic class AwardLoyaltyPoints : IEventHandler<OrderConfirmed>\n{\n    public Task HandleAsync(OrderConfirmed e) => /* منح نقاط حسب المبلغ */ Task.CompletedTask;\n}",
+     "mistake": "غلطة شائعة: نشر الحدث قبل حفظ البيانات فيصل المعالجون لبيانات غير موجودة أو ملغاة. انشر بعد نجاح الحفظ، أو استخدم Outbox للموثوقية الكاملة."
+    },
+    {
+     "title": "Bounded Context: نفس الكلمة بمعانٍ مختلفة في سياقات مختلفة",
+     "explanation": "الـ Bounded Context حدود صريحة داخلها نموذج ولغة بمعانٍ محددة، وخارجها قد تعني الكلمات نفسها أشياء مختلفة. كلمة «منتج» في سياق المبيعات تعني اسمًا وسعرًا ووصفًا تسويقيًا، وفي المخزون تعني رمزًا وكمية وموقع رف، وفي الشحن تعني وزنًا وأبعادًا. محاولة بناء نموذج واحد عملاق يرضي الجميع تنتج كلاسًا منتفخًا بخصائص نصفها فارغ دائمًا وقواعد متناقضة. الحل تقسيم النظام لسياقات لكل منها نموذجه المركز، وترجمة واعية عند الحدود بينها، ويرسم الـ Context Map العلاقات: من يعتمد على من، وأين توجد طبقة ترجمة Anti-Corruption Layer تحمي نموذجك من نموذج خارجي فوضوي أو قديم. السياق ليس بالضرورة خدمة مستقلة؛ ممكن يعيش داخل نفس التطبيق كوحدة منظمة بمجلدات وحدود واضحة، والتحويل لخدمات منفصلة قرار لاحق حسب الحاجة للتوسع أو استقلالية الفرق. علامات رسم الحدود: اختلاف معاني المصطلحات، اختلاف قواعد التغيير وسرعته، وفرق مختلفة مسؤولة. ابدأ بحدود منطقية داخل مشروع واحد، فهي أرخص بكثير من تقسيم فيزيائي مبكر يضيف شبكة وتوزيعًا وتعقيد تشغيل بلا عائد حقيقي.",
+     "example": "// نفس الكلمة، نموذجان مختلفان بحق\nnamespace Sales;\npublic class Product { public string Name; public Money Price; public string MarketingDescription; }\n\nnamespace Inventory;\npublic class Product { public string Sku; public int QuantityOnHand; public string ShelfLocation; }\n\n// عند الحد: ترجمة صريحة بدل مشاركة نموذج واحد منتفخ\nvar stockItem = new Inventory.Product { Sku = salesProduct.Sku, /* ... */ };",
+     "mistake": "غلطة شائعة: تقسيم كل سياق إلى Microservice من أول يوم. ابدأ بوحدات منطقية داخل تطبيق واحد، وافصل فيزيائيًا فقط عند حاجة مثبتة للتوسع أو الاستقلالية."
+    },
+    {
+     "title": "Rich Model مقابل Anemic، وإمتى DDD يستاهل تكلفته",
+     "explanation": "النموذج الفقير Anemic Model كيانات عبارة عن خصائص مكشوفة بلا سلوك، وكل القواعد في خدمات خارجية تعدّل الخصائص مباشرة، فيصبح الكيان مجرد حاوية بيانات والقواعد متناثرة وقابلة للتجاوز من أي مكان. النموذج الغني Rich Model عكسه: الكيان يحمي حالته بخصائص لا تُعدّل من الخارج ودوال بأسماء البيزنس تتحقق من القواعد قبل أي تغيير، فلا توجد حالة فاسدة يمكن الوصول لها. الفرق يظهر عند التعديل: في الغني تغيّر قاعدة الإلغاء في مكان واحد وكل المستدعين يستفيدون، وفي الفقير تطارد الشروط في كل خدمة وشاشة. أما قرار تبني DDD كاملًا فيعتمد على تعقيد القواعد وعمر المشروع: يستاهل لما القواعد كثيرة ومتغيرة ومتشابكة، والفريق كبير أو سيكبر، والتعاون مع خبراء بيزنس متاح. ولا يستاهل لمشروع CRUD بسيط أو نموذج أولي لاختبار فكرة أو أداة داخلية صغيرة، حيث هيكل بسيط نظيف أسرع وأوضح. الصورة الوسطى العملية لأغلب المشاريع: خذ من DDD لغته الموحدة وكياناته الغنية وحدود اتساقه، واترك التكتيكات الثقيلة حتى تطلبها مشكلة حقيقية. المعمارية الجيدة قرار اقتصادي قبل أن تكون ذوقًا تقنيًا.",
+     "example": "// Anemic: خصائص مكشوفة والقاعدة متناثرة بره\norder.Status = OrderStatus.Cancelled; // أي كود يقدر يعمل كده في أي وقت\n\n// Rich: القاعدة داخل الكيان ولا تُتجاوز\npublic void Cancel(string reason)\n{\n    if (Status == OrderStatus.Shipped)\n        throw new DomainException(\"طلب مشحون لا يُلغى، يُرجع بعد الاستلام\");\n    Status = OrderStatus.Cancelled;\n    _events.Add(new OrderCancelled(Id, reason));\n}",
+     "mistake": "غلطة شائعة: تطبيق DDD كامل بكل طبقاته على مشروع إدخال وعرض بسيط فيتضخم الكود بلا عائد. قس تعقيد القواعد أولًا، وخذ من المنهجية بقدر المشكلة."
+    }
+   ],
+   "comparison": {
+    "title": "الفرق بين Entity وValue Object",
+    "headers": [
+     "وجه المقارنة",
+     "Entity",
+     "Value Object"
+    ],
+    "rows": [
+     [
+      "الهوية",
+      "له هوية مستمرة عبر الزمن",
+      "لا هوية، قيمته في خصائصه"
+     ],
+     [
+      "المساواة",
+      "بهويته حتى لو تغيرت خصائصه",
+      "بقيم خصائصه، والمتساويان قابلان للتبادل"
+     ],
+     [
+      "التعديل",
+      "يتغير عبر دوال تحمي قواعده",
+      "Immutable، التعديل ينتج قيمة جديدة"
+     ],
+     [
+      "أمثلة",
+      "عميل، طلب، حجز، فاتورة",
+      "مبلغ مالي، عنوان، فترة زمنية، بريد إلكتروني"
+     ],
+     [
+      "التخزين",
+      "صف بهوية في جدول",
+      "يُخزن غالبًا كجزء من كيانه المالك"
+     ],
+     [
+      "في C#",
+      "Class بهوية وخصائص محمية",
+      "Record مساواته بالقيمة افتراضيًا"
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -39,6 +39,10 @@ public class Lesson : BaseEntity
     public string Code { get; set; } = "";
     public string Exercise { get; set; } = "";
     public string Tags { get; set; } = "";           // مفصولة بفاصلة
+    /// <summary>شرح مفصّل لكل نقطة (JSON): عنوان وشرح ومثال وغلطة شائعة.</summary>
+    public string SectionsJson { get; set; } = "[]";
+    /// <summary>جدول مقارنة "الفرق بين ده وده" (JSON) أو null.</summary>
+    public string ComparisonJson { get; set; } = "null";
     public int SortOrder { get; set; }
     public bool IsPublished { get; set; } = true;
 
@@ -49,9 +53,13 @@ public class Lesson : BaseEntity
 public class InterviewQuestion : BaseEntity
 {
     public string Topic { get; set; } = "";          // نفس Slug المسار
-    public string Level { get; set; } = "";          // Junior / Mid / Senior
+    public string Level { get; set; } = "";          // Fresh / Junior / Mid / Senior / Tech Lead / Project Manager
     public string Question { get; set; } = "";
     public string Answer { get; set; } = "";
+    /// <summary>شرح مفصّل ورا الإجابة المختصرة + مثال + أسئلة متابعة (JSON array).</summary>
+    public string Detail { get; set; } = "";
+    public string Example { get; set; } = "";
+    public string FollowUpsJson { get; set; } = "[]";
     public string Tip { get; set; } = "";
     public int SortOrder { get; set; }
 }
