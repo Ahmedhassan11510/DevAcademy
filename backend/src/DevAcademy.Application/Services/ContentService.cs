@@ -70,12 +70,19 @@ public class ContentService(
     {
         term = (term ?? "").Trim();
         if (term.Length < 2) return [];
-        var all = await GetAllLessonsAsync(ct);
-        return all.Where(l =>
-                l.Title.Contains(term, StringComparison.OrdinalIgnoreCase) ||
-                l.Summary.Contains(term, StringComparison.OrdinalIgnoreCase) ||
-                l.Tags.Any(t => t.Contains(term, StringComparison.OrdinalIgnoreCase)))
-            .Take(30).ToList();
+        // بحث عميق: العنوان والملخص والوسوم أولًا، ثم نص الدرس وشرحه المفصّل
+        var all = await lessons.GetPublishedAsync(null, ct);
+        bool Hit(string? text) => text?.Contains(term, StringComparison.OrdinalIgnoreCase) == true;
+        return all
+            .Select(l => (Lesson: l, Rank:
+                Hit(l.Title) ? 0 :
+                Hit(l.Summary) || Hit(l.Tags) ? 1 :
+                Hit(l.KeyPoints) || Hit(l.Body) || Hit(l.SectionsJson) ? 2 : -1))
+            .Where(x => x.Rank >= 0)
+            .OrderBy(x => x.Rank).ThenBy(x => x.Lesson.SortOrder)
+            .Take(30)
+            .Select(x => LessonListDto.From(x.Lesson))
+            .ToList();
     }
 
     public async Task<IReadOnlyList<QuestionDto>> GetQuestionsAsync(string? topic, string? level, CancellationToken ct)

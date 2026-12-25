@@ -48,7 +48,7 @@ export class ApiService {
     return this.get(`/lessons${query}`, content =>
       content.lessons
         .filter(l => !track || l.trackSlug === track)
-        .map(({ body, keyPoints, codeTitle, code, exercise, sections, comparison, ...item }) => item));
+        .map(({ body, keyPoints, codeTitle, code, exercise, sections, comparison, prerequisites, ...item }) => item));
   }
 
   getLesson(slug: string): Observable<Lesson | null> {
@@ -59,11 +59,25 @@ export class ApiService {
   searchLessons(term: string): Observable<LessonListItem[]> {
     return this.get(`/lessons/search?q=${encodeURIComponent(term)}`, content => {
       const t = term.trim().toLowerCase();
+      const rank = (l: Lesson) =>
+        l.title.toLowerCase().includes(t) ? 0
+        : l.summary.toLowerCase().includes(t)
+          || l.tags.some(tag => tag.toLowerCase().includes(t)) ? 1
+        : l.keyPoints.some(k => k.toLowerCase().includes(t))
+          || l.body.some(b => b.toLowerCase().includes(t))
+          || (l.sections ?? []).some(sec =>
+              sec.title.toLowerCase().includes(t)
+              || sec.explanation.toLowerCase().includes(t)) ? 2
+        : -1;
       return content.lessons
-        .filter(l => l.title.toLowerCase().includes(t)
-          || l.summary.toLowerCase().includes(t)
-          || l.tags.some(tag => tag.toLowerCase().includes(t)))
-        .map(({ body, keyPoints, codeTitle, code, exercise, sections, comparison, ...item }) => item);
+        .map(l => ({ l, r: rank(l) }))
+        .filter(x => x.r >= 0)
+        .sort((a, b) => a.r - b.r)
+        .slice(0, 30)
+        .map(({ l }) => {
+          const { body, keyPoints, codeTitle, code, exercise, sections, comparison, prerequisites, ...item } = l;
+          return item;
+        });
     });
   }
 

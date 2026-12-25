@@ -32,6 +32,15 @@ TRACKS = [
     dict(slug="security", name="السيكيورتي", icon="⬣", color="#f59e0b",
          tagline="JWT وRoles وحماية الباك والفرونت من أشهر الثغرات",
          description="Authentication وAuthorization صح، Refresh Token Rotation، حماية من SQL Injection وXSS وCSRF وIDOR، وChecklist عملية قبل أي Deploy."),
+    dict(slug="algorithms", name="الخوارزميات وتصميم الأنظمة", icon="∑", color="#0891b2",
+         tagline="هياكل بيانات وBig O وحل مشاكل وSystem Design للانترفيو والشغل",
+         description="من هياكل البيانات والتعقيد وأنماط حل المشاكل في الانترفيو، لحد تصميم أنظمة كبيرة: Load Balancer وCaching وتوسيع الداتابيز وأمثلة كاملة بمفاضلاتها."),
+    dict(slug="devops", name="النشر والـ DevOps", icon="🚀", color="#ea580c",
+         tagline="Docker وCI/CD ونشر حقيقي على سيرفر بـ Domain وSSL ومراقبة",
+         description="رحلة المشروع من جهازك للإنترنت: حاويات Docker، أتمتة البناء والاختبار والنشر بـ GitHub Actions، اختيار الاستضافة وHTTPS، والمراقبة والنسخ الاحتياطي بعد الإطلاق."),
+    dict(slug="projects", name="مشاريع تطبيقية كاملة", icon="🏗", color="#65a30d",
+         tagline="ابنِ مشاريع حقيقية خطوة بخطوة من الصفر للنهاية",
+         description="مشاريع متدرجة تبنيها بنفسك: To-Do API للمبتدئ، متجر Full-Stack بـ Angular و.NET للمتوسط، وتطبيق شات Real-time بـ SignalR للمتقدم، بخطوات وكود وأخطاء شائعة."),
 ]
 
 LESSONS = []

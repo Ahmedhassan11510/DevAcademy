@@ -19,6 +19,7 @@ export interface Comparison {
 export interface Lesson extends LessonListItem {
   body: string[]; keyPoints: string[]; codeTitle: string; code: string; exercise: string;
   sections?: LessonSection[]; comparison?: Comparison | null;
+  prerequisites?: string[];
 }
 
 export interface InterviewQuestion {
@@ -60,3 +61,14 @@ export const LEVELS = [
 ];
 export const levelLabel = (level: string) =>
   LEVELS.find(l => l.value === level)?.label ?? level;
+
+export interface GlossaryTerm {
+  term: string; arabic: string; definition: string; related: string;
+}
+export interface QuizQuestion {
+  q: string; options: string[]; answer: number; explain: string;
+}
+export interface LearningPath {
+  slug: string; title: string; goal: string; level: string;
+  description: string; lessons: string[];
+}
