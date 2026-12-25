@@ -1,1 +1,30 @@
-{"profiles":{"http":{"applicationUrl":"http://localhost:5080","commandName":"Project","dotnetRunMessages":true,"environmentVariables":{"ASPNETCORE_ENVIRONMENT":"Development"},"launchBrowser":true,"launchUrl":"swagger"}}}
+{
+  "profiles": {
+    "http": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "http://localhost:5080",
+      "dotnetRunMessages": true
+    },
+    "IIS Express": {
+      "commandName": "IISExpress",
+      "launchBrowser": true,
+      "launchUrl": "swagger",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  },
+  "iisSettings": {
+    "windowsAuthentication": false,
+    "anonymousAuthentication": true,
+    "iisExpress": {
+      "applicationUrl": "http://localhost:51151/",
+      "sslPort": 44381
+    }
+  }
+}
