@@ -10,7 +10,7 @@ name: Deploy Frontend to GitHub Pages
 
 on:
   push:
-    branches: [feature/dev-academy-platform]
+    branches: [main]
     paths: ['frontend/**', '.github/workflows/deploy-pages.yml']
   workflow_dispatch:
 
