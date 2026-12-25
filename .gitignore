@@ -11,3 +11,4 @@ dist/
 # عام
 *.log
 .DS_Store
+/backend/.vs
