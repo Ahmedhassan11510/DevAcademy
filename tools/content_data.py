@@ -8,6 +8,9 @@ Edit content here, then re-run the generator. Never edit generated files by hand
 """
 
 TRACKS = [
+    dict(slug="foundations", name="الأساسيات من الصفر", icon="🌱", color="#16a34a",
+         tagline="ابدأ من هنا لو عمرك ما كتبت كود: برمجة وويب وGit خطوة خطوة",
+         description="مسار البداية الكاملة: يعني إيه برمجة، المتغيرات والشروط والحلقات والدوال والقوائم، التفكير في حل المشاكل، إزاي الويب بيشتغل، وGit وGitHub — بتشبيهات بسيطة ومن غير افتراض أي معرفة سابقة."),
     dict(slug="dotnet", name=".NET و C#", icon="◆", color="#512bd4",
          tagline="من أساسيات C# لحد Clean Architecture والـ Performance",
          description="مسار كامل: C# وOOP وLINQ وAsync، ASP.NET Core Web API، EF Core، Dependency Injection، Caching، وتصميم معماري نظيف قابل للاختبار والتوسع."),
