@@ -1,6 +1,6 @@
 import { Component, inject, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LessonListItem } from '../core/models';
+import { LessonListItem, levelLabel } from '../core/models';
 import { ProgressService } from '../core/progress.service';
 
 @Component({
@@ -10,7 +10,7 @@ import { ProgressService } from '../core/progress.service';
   template: `
     <a class="card" [routerLink]="['/lesson', lesson.slug]" style="display:block">
       <div class="meta">
-        <span class="chip">{{ lesson.level }}</span>
+        <span class="chip">{{ levelLabel(lesson.level) }}</span>
         <span>⏱ {{ lesson.minutes }} دقيقة</span>
         @if (progress.isCompleted(lesson.id)) {
           <span class="done-badge">✔ مكتمل</span>
@@ -29,4 +29,5 @@ import { ProgressService } from '../core/progress.service';
 export class LessonCardComponent {
   @Input({ required: true }) lesson!: LessonListItem;
   progress = inject(ProgressService);
+  levelLabel = levelLabel;
 }

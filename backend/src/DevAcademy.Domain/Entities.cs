@@ -30,7 +30,9 @@ public class Lesson : BaseEntity
     public string TrackSlug { get; set; } = "";
     public string Slug { get; set; } = "";
     public string Title { get; set; } = "";
-    public string Level { get; set; } = "";          // مبتدئ / متوسط / متقدم
+    public string Level { get; set; } = "";          // Fresh / Junior / Mid / Senior / Lead
+    /// <summary>القسم/الموضوع داخل المسار (مثل: OOP بالتفصيل، Entity Framework والأداء).</summary>
+    public string LessonGroup { get; set; } = "";
     public int Minutes { get; set; }
     public string Summary { get; set; } = "";
     public string Body { get; set; } = "";           // فقرات مفصولة بسطر فارغ
