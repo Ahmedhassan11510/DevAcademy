@@ -13,10 +13,10 @@ public record TrackDto(string Slug, string Name, string Icon, string Color,
 }
 
 public record LessonListDto(int Id, string TrackSlug, string Slug, string Title,
-    string Level, int Minutes, string Summary, IReadOnlyList<string> Tags, int SortOrder)
+    string Level, string Group, int Minutes, string Summary, IReadOnlyList<string> Tags, int SortOrder)
 {
     public static LessonListDto From(Lesson l) => new(l.Id, l.TrackSlug, l.Slug, l.Title,
-        l.Level, l.Minutes, l.Summary, Split(l.Tags, ','), l.SortOrder);
+        l.Level, l.LessonGroup, l.Minutes, l.Summary, Split(l.Tags, ','), l.SortOrder);
 
     internal static IReadOnlyList<string> Split(string value, char sep) =>
         string.IsNullOrWhiteSpace(value)
@@ -29,14 +29,14 @@ public record ComparisonDto(string Title, IReadOnlyList<string> Headers,
     IReadOnlyList<IReadOnlyList<string>> Rows);
 
 public record LessonDto(int Id, string TrackSlug, string Slug, string Title, string Level,
-    int Minutes, string Summary, IReadOnlyList<string> Body, IReadOnlyList<string> KeyPoints,
+    string Group, int Minutes, string Summary, IReadOnlyList<string> Body, IReadOnlyList<string> KeyPoints,
     string CodeTitle, string Code, string Exercise, IReadOnlyList<string> Tags, int SortOrder,
     IReadOnlyList<LessonSectionDto> Sections, ComparisonDto? Comparison)
 {
     private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
 
     public static LessonDto From(Lesson l) => new(l.Id, l.TrackSlug, l.Slug, l.Title, l.Level,
-        l.Minutes, l.Summary,
+        l.LessonGroup, l.Minutes, l.Summary,
         l.Body.Split("\n\n", StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries),
         LessonListDto.Split(l.KeyPoints, '\n'),
         l.CodeTitle, l.Code, l.Exercise, LessonListDto.Split(l.Tags, ','), l.SortOrder,

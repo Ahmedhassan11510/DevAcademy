@@ -1,6 +1,6 @@
 import { Component, computed, inject, Input, OnChanges, signal } from '@angular/core';
 import { ApiService } from '../core/api.service';
-import { LessonListItem, Track } from '../core/models';
+import { LessonListItem, LEVELS, Track } from '../core/models';
 import { LessonCardComponent } from '../shared/lesson-card';
 
 @Component({
@@ -17,19 +17,25 @@ import { LessonCardComponent } from '../shared/lesson-card';
     }
 
     <div class="filters">
-      @for (level of levels; track level) {
-        <button class="filter-btn" [class.active]="selectedLevel() === level"
-                (click)="selectedLevel.set(level)">{{ level }}</button>
+      <button class="filter-btn" [class.active]="selectedLevel() === 'الكل'"
+              (click)="selectedLevel.set('الكل')">كل المستويات</button>
+      @for (level of levels; track level.value) {
+        <button class="filter-btn" [class.active]="selectedLevel() === level.value"
+                (click)="selectedLevel.set(level.value)">{{ level.label }}</button>
       }
     </div>
 
-    @if (filtered().length) {
-      <div class="grid">
-        @for (lesson of filtered(); track lesson.id) {
-          <app-lesson-card [lesson]="lesson" />
-        }
-      </div>
-    } @else {
+    @for (group of grouped(); track group.name) {
+      <section style="margin-top:34px">
+        <h2 style="margin-bottom:4px">📂 {{ group.name }}</h2>
+        <p class="section-sub">{{ group.lessons.length }} درس بالترتيب التعليمي</p>
+        <div class="grid">
+          @for (lesson of group.lessons; track lesson.id) {
+            <app-lesson-card [lesson]="lesson" />
+          }
+        </div>
+      </section>
+    } @empty {
       <div class="empty">لا توجد دروس في هذا المستوى بعد.</div>
     }
   `,
@@ -40,7 +46,7 @@ export class TrackPage implements OnChanges {
   private api = inject(ApiService);
   track = signal<Track | null>(null);
   lessons = signal<LessonListItem[]>([]);
-  levels = ['الكل', 'مبتدئ', 'متوسط', 'متقدم'];
+  levels = LEVELS;
   selectedLevel = signal('الكل');
 
   // computed: يتحسب بس لما الدروس أو الفلتر يتغيروا (لا Getter يبني Array كل دورة فحص)
@@ -49,6 +55,18 @@ export class TrackPage implements OnChanges {
     return level === 'الكل'
       ? this.lessons()
       : this.lessons().filter(l => l.level === level);
+  });
+
+  // الدروس مجمعة تحت أقسام/مواضيع المسار بالترتيب التعليمي
+  grouped = computed(() => {
+    const groups: { name: string; lessons: LessonListItem[] }[] = [];
+    for (const lesson of this.filtered()) {
+      const name = lesson.group || 'عام';
+      let group = groups.find(g => g.name === name);
+      if (!group) { group = { name, lessons: [] }; groups.push(group); }
+      group.lessons.push(lesson);
+    }
+    return groups;
   });
 
   ngOnChanges(): void {
