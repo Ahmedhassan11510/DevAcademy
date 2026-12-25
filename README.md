@@ -151,3 +151,28 @@ frontend/src/app/
 عدّل `tools/content_data.py` ثم شغّل `python3 tools/generate_content.py` — يتحدث Seed الباك إند
 والمحتوى الاحتياطي للفرونت معًا. ملحوظة: الـ Seed يزرع عند أول تشغيل على داتابيز فارغة فقط؛
 لإعادة الزرع احذف الداتابيز أو عدّل المحتوى من لوحة الأدمن.
+
+## النشر (Publish)
+
+### الفرونت على GitHub Pages (تلقائي)
+ملف `.github/workflows/deploy-pages.yml` بيبني الفرونت وينشره على GitHub Pages مع كل Push على برانش المنصة.
+فعّله مرة واحدة من الريبو: **Settings ← Pages ← Source: GitHub Actions**، والموقع هيبقى على:
+`https://ahmedhassan11510.github.io/DevAcademy/`
+
+> GitHub Pages استضافة ملفات ثابتة فقط، فالباك إند (.NET + SQL Server) ما بيشتغلش عليها.
+> من غير باك، الموقع المنشور بيشتغل بالمحتوى الاحتياطي المدمج: تعلم وقراءة وكويزات وقاموس ومسارات،
+> من غير تسجيل دخول أو لوحة أدمن أو مزامنة تقدم.
+
+### الباك إند على استضافة حاويات
+`backend/Dockerfile` جاهز لـ Render أو Railway أو Fly.io أو أي VPS. متغيرات البيئة المطلوبة:
+`Jwt__Key`، و`ConnectionStrings__DefaultConnection` (SQL Server)، و`Cors__Origins__0=https://ahmedhassan11510.github.io`،
+و`Seed__AdminEmail` / `Seed__AdminPassword` لإنشاء الأدمن أول مرة.
+بعد النشر حط عنوان الباك في متغير الريبو `API_URL` (Settings ← Secrets and variables ← Actions ← Variables)
+بقيمة زي `https://devacademy-api.onrender.com/api`، وشغّل الـ Workflow تاني عشان الفرونت يكلم الباك الحقيقي.
+
+### الكل مرة واحدة بـ Docker Compose (محلي أو VPS)
+```bash
+cp .env.example .env   # واملأ الأسرار
+docker compose up -d --build
+```
+الفرونت على `http://localhost:4200` والباك وSwagger على `http://localhost:5080/swagger`، مع SQL Server في حاوية وبياناته في Volume ثابت.

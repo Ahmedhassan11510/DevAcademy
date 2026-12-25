@@ -11,3 +11,6 @@ dist/
 # عام
 *.log
 .DS_Store
+
+# أسرار محلية
+.env
