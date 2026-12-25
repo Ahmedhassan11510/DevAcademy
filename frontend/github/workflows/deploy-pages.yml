@@ -1,0 +1,59 @@
+name: Deploy Frontend to GitHub Pages
+
+# ينشر الفرونت (Angular) على GitHub Pages تلقائيًا مع كل Push على برانش المنصة،
+# أو يدويًا من تبويب Actions. الباك إند لا يعمل على GitHub Pages (استضافة ملفات
+# ثابتة فقط) ويُنشر منفصلًا بالـ Dockerfile؛ عنوانه يوضع في متغير الريبو API_URL
+# (Settings > Secrets and variables > Actions > Variables) مثل:
+# https://devacademy-api.onrender.com/api
+# من غير API_URL الموقع يعمل بالمحتوى الاحتياطي المدمج (تعلم وقراءة وكويزات،
+# من غير تسجيل دخول أو لوحة أدمن).
+
+on:
+  push:
+    branches: [main]
+    paths: ['frontend/**', '.github/workflows/deploy-pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install and build
+        working-directory: frontend
+        env:
+          API_URL: ${{ vars.API_URL }}
+        run: |
+          npm ci
+          if [ -n "$API_URL" ]; then
+            sed -i "s|http://localhost:5080/api|$API_URL|" src/environments/environment.ts
+          fi
+          npx ng build --base-href /DevAcademy/
+          cp dist/dev-academy/browser/index.html dist/dev-academy/browser/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist/dev-academy/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
