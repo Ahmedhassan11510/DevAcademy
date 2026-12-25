@@ -28,16 +28,103 @@ def load_details():
     return sections, extra_lessons, questions
 
 
+# تقسيم كل مسار لمواضيع/أقسام تعليمية مرتبة، ومستوى كل درس
+GROUP_ORDER = {
+    "foundations": ["البداية من الصفر"],
+    "dotnet": ["أساسيات C#", "OOP بالتفصيل", "أساسيات .NET والويب",
+               "Entity Framework والأداء", "المعمارية والبنية التحتية", "التشغيل والـ Compile"],
+    "angular": ["أساسيات الويب وAngular", "المفاهيم الأساسية", "RxJS", "Forms وHTTP"],
+    "ionic": ["أساسيات Ionic", "التنقل والأداء", "التخزين والأمان والإشعارات"],
+    "sql": ["أساسيات قواعد البيانات", "الاستعلامات والعلاقات", "التصميم والأداء", "أمان قواعد البيانات"],
+    "ai": ["أساسيات الذكاء الاصطناعي", "الأدوات والاستخدام اليومي", "دمج AI في التطبيقات"],
+    "architecture": ["أساسيات كتابة الكود", "Design Patterns وDDD",
+                     "أنواع المعمارية وهيكلة الكود", "الاختبارات"],
+    "security": ["أساسيات السيكيورتي", "الهوية والتوكنات والصلاحيات", "حماية التطبيق"],
+}
+LESSON_GROUP = {
+    "dotnet-roadmap": "أساسيات .NET والويب", "oop-solid": "OOP بالتفصيل",
+    "clean-architecture": "المعمارية والبنية التحتية", "di-lifetimes": "المعمارية والبنية التحتية",
+    "async-linq": "Entity Framework والأداء", "ef-core": "Entity Framework والأداء",
+    "memory-cache": "Entity Framework والأداء", "middleware-errors": "المعمارية والبنية التحتية",
+    "how-code-compiles-runs": "التشغيل والـ Compile", "runtime-types": "التشغيل والـ Compile",
+    "angular-roadmap": "المفاهيم الأساسية", "components-signals": "المفاهيم الأساسية",
+    "routing-guards": "المفاهيم الأساسية", "http-interceptors": "Forms وHTTP",
+    "reactive-forms": "Forms وHTTP", "rxjs-essentials": "RxJS",
+    "ionic-roadmap": "أساسيات Ionic", "ionic-navigation": "التنقل والأداء",
+    "ionic-storage-security": "التخزين والأمان والإشعارات",
+    "ionic-performance": "التنقل والأداء", "ionic-push-native": "التخزين والأمان والإشعارات",
+    "sql-roadmap": "الاستعلامات والعلاقات", "joins-groupby": "الاستعلامات والعلاقات",
+    "schema-design": "التصميم والأداء", "indexes-plans": "التصميم والأداء",
+    "transactions-locking": "التصميم والأداء", "sql-security": "أمان قواعد البيانات",
+    "ai-tools-map": "الأدوات والاستخدام اليومي", "prompt-engineering": "الأدوات والاستخدام اليومي",
+    "ai-in-editor": "الأدوات والاستخدام اليومي", "ai-api-integration": "دمج AI في التطبيقات",
+    "ai-rag-agents": "دمج AI في التطبيقات",
+    "jwt-roles": "الهوية والتوكنات والصلاحيات", "refresh-token-rotation": "الهوية والتوكنات والصلاحيات",
+    "owasp-top": "حماية التطبيق", "frontend-security": "حماية التطبيق",
+    "security-checklist": "حماية التطبيق",
+    "design-patterns-creational-structural": "Design Patterns وDDD",
+    "design-patterns-behavioral": "Design Patterns وDDD", "domain-driven-design": "Design Patterns وDDD",
+    "architecture-styles": "أنواع المعمارية وهيكلة الكود", "code-organization": "أنواع المعمارية وهيكلة الكود",
+    "testing-types-pyramid": "الاختبارات", "unit-testing-mock": "الاختبارات",
+    "integration-e2e-testing": "الاختبارات",
+}
+TRACK_OVERRIDE = {"how-code-compiles-runs": "dotnet", "runtime-types": "dotnet"}
+LEVEL_MAP = {"مبتدئ": "Junior", "متوسط": "Mid", "متقدم": "Senior"}
+LEVEL_OVERRIDE = {
+    "architecture-styles": "Lead", "domain-driven-design": "Lead",
+    "solid-detailed": "Mid", "oop-interface-abstract-composition": "Mid",
+    "csharp-generics-nullable-exceptions": "Mid",
+    "design-patterns-creational-structural": "Senior", "design-patterns-behavioral": "Senior",
+    "integration-e2e-testing": "Senior",
+}
+
+
+def lesson_group(l):
+    return l.get("group") or LESSON_GROUP.get(l["slug"], "عام")
+
+
+def lesson_level(l):
+    if l["slug"] in LEVEL_OVERRIDE:
+        return LEVEL_OVERRIDE[l["slug"]]
+    if l["track"] == "foundations":
+        return "Fresh"
+    return LEVEL_MAP.get(l["level"], l["level"])
+
+
 def bundle():
     sections, extra_lessons, questions = load_details()
     lessons = []
     counters = {}
-    for l in LESSONS + extra_lessons:
+    all_lessons = LESSONS + extra_lessons
+    for l in all_lessons:
+        l["track"] = TRACK_OVERRIDE.get(l["slug"], l["track"])
+    track_rank = {t["slug"]: i for i, t in enumerate(TRACKS)}
+    priority = {slug: i for i, slug in enumerate([
+        "what-is-programming", "variables-data-types", "conditions-loops", "functions-methods",
+        "arrays-collections-basics", "debugging-thinking", "how-web-works", "git-github-basics",
+        "csharp-basics-syntax", "csharp-collections-strings", "csharp-generics-nullable-exceptions",
+        "oop-why", "oop-encapsulation-abstraction", "oop-inheritance-polymorphism",
+        "oop-interface-abstract-composition", "solid-detailed", "oop-solid",
+        "dotnet-what-is", "aspnet-core-basics", "dependency-injection-basics", "ef-core-basics",
+        "config-environments-basics", "dotnet-roadmap",
+        "html-css-basics", "javascript-basics", "typescript-basics", "angular-concepts-basics",
+        "ionic-basics-from-zero", "database-what-is", "sql-select-basics", "sql-crud-basics",
+        "security-basics-from-zero", "ai-basics-from-zero", "clean-code-basics",
+    ])}
+    def sort_key(l):
+        groups = GROUP_ORDER.get(l["track"], [])
+        group = lesson_group(l)
+        return (track_rank.get(l["track"], 99),
+                groups.index(group) if group in groups else 99,
+                priority.get(l["slug"], 500))
+    all_lessons.sort(key=sort_key)  # ترتيب تعليمي: مسار ثم قسم، ثابت داخل القسم
+    for l in all_lessons:
         counters[l["track"]] = counters.get(l["track"], 0) + 1
         lessons.append({
             "id": len(lessons) + 1,
             "trackSlug": l["track"], "slug": l["slug"], "title": l["title"],
-            "level": l["level"], "minutes": l["minutes"], "summary": l["summary"],
+            "group": lesson_group(l),
+            "level": lesson_level(l), "minutes": l["minutes"], "summary": l["summary"],
             "body": l["body"], "keyPoints": l["points"],
             "codeTitle": l["code_title"], "code": l["code"],
             "exercise": l["exercise"], "tags": l["tags"],
@@ -84,8 +171,8 @@ def csharp_seed(b):
     out.append("    public static IReadOnlyList<Lesson> Lessons => new List<Lesson>")
     out.append("    {")
     for l in b["lessons"]:
-        out.append("        new() { TrackSlug = %s, Slug = %s, Title = %s, Level = %s, Minutes = %d,"
-                   % (cs(l["trackSlug"]), cs(l["slug"]), cs(l["title"]), cs(l["level"]), l["minutes"]))
+        out.append("        new() { TrackSlug = %s, Slug = %s, Title = %s, Level = %s, LessonGroup = %s, Minutes = %d,"
+                   % (cs(l["trackSlug"]), cs(l["slug"]), cs(l["title"]), cs(l["level"]), cs(l["group"]), l["minutes"]))
         out.append("            Summary = %s," % cs(l["summary"]))
         out.append("            Body = %s," % cs("\n\n".join(l["body"])))
         out.append("            KeyPoints = %s," % cs("\n".join(l["keyPoints"])))

@@ -14,10 +14,12 @@ import { ProgressService } from './core/progress.service';
         <a class="logo" routerLink="/">🎓 <b>DevAcademy</b></a>
         <nav class="nav">
           <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">الرئيسية</a>
+          <a routerLink="/track/foundations" routerLinkActive="active">الأساسيات</a>
           <a routerLink="/track/dotnet" routerLinkActive="active">.NET</a>
           <a routerLink="/track/angular" routerLinkActive="active">Angular</a>
           <a routerLink="/track/ionic" routerLinkActive="active">Ionic</a>
           <a routerLink="/track/sql" routerLinkActive="active">SQL</a>
+          <a routerLink="/track/architecture" routerLinkActive="active">المعمارية</a>
           <a routerLink="/ai-tools" routerLinkActive="active">أدوات AI</a>
           <a routerLink="/security" routerLinkActive="active">السيكيورتي</a>
           <a routerLink="/interview" routerLinkActive="active">أسئلة الانترفيو</a>

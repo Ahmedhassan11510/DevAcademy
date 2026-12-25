@@ -1,7 +1,7 @@
 import { Component, computed, inject, Input, OnChanges, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ApiService } from '../core/api.service';
-import { Lesson, LessonListItem } from '../core/models';
+import { Lesson, LessonListItem, levelLabel } from '../core/models';
 import { ProgressService } from '../core/progress.service';
 
 @Component({
@@ -13,7 +13,8 @@ import { ProgressService } from '../core/progress.service';
       <article style="padding:38px 0 0;max-width:880px;margin:0 auto">
         <div class="meta">
           <a [routerLink]="['/track', l.trackSlug]" class="chip">← مسار {{ trackName() }}</a>
-          <span class="chip">{{ l.level }}</span>
+          <span class="chip">{{ levelLabel(l.level) }}</span>
+          @if (l.group) { <span class="chip green">📂 {{ l.group }}</span> }
           <span>⏱ {{ l.minutes }} دقيقة</span>
           @for (tag of l.tags; track tag) { <span class="chip green">{{ tag }}</span> }
         </div>
@@ -87,6 +88,19 @@ import { ProgressService } from '../core/progress.service';
           </button>
         </div>
 
+        @if (related().length) {
+          <h2 style="margin-top:36px">🔗 دروس مرتبطة في نفس الموضوع</h2>
+          <div class="grid">
+            @for (r of related(); track r.id) {
+              <a class="card" [routerLink]="['/lesson', r.slug]" style="display:block">
+                <div class="meta"><span class="chip">{{ levelLabel(r.level) }}</span><span>⏱ {{ r.minutes }} دقيقة</span></div>
+                <h3>{{ r.title }}</h3>
+                <p>{{ r.summary }}</p>
+              </a>
+            }
+          </div>
+        }
+
         <nav class="lesson-nav">
           @if (prev(); as p) {
             <a class="btn ghost" [routerLink]="['/lesson', p.slug]">→ السابق: {{ p.title }}</a>
@@ -121,6 +135,14 @@ export class LessonPage implements OnChanges {
     const i = this.index();
     return i > 0 ? this.siblings()[i - 1] : null;
   });
+  related = computed(() => {
+    const current = this.lesson();
+    if (!current) return [];
+    return this.siblings()
+      .filter(l => l.group === current.group && l.slug !== current.slug)
+      .slice(0, 4);
+  });
+  levelLabel = levelLabel;
   next = computed(() => {
     const i = this.index();
     return i >= 0 && i < this.siblings().length - 1 ? this.siblings()[i + 1] : null;

@@ -37,7 +37,7 @@ public static class DbInitializer
         var needsSync = await db.Tracks.CountAsync(ct) != ContentSeed.Tracks.Count
             || await db.Lessons.CountAsync(ct) < ContentSeed.Lessons.Count
             || await db.InterviewQuestions.CountAsync(ct) < ContentSeed.Questions.Count
-            || await db.Lessons.AnyAsync(l => l.SectionsJson == "[]", ct);
+            || await db.Lessons.AnyAsync(l => l.SectionsJson == "[]" || l.LessonGroup == "", ct);
         if (needsSync)
         {
             var tracks = await db.Tracks.ToDictionaryAsync(t => t.Slug, ct);
@@ -58,7 +58,8 @@ public static class DbInitializer
                 if (lessons.TryGetValue(seed.Slug, out var lesson))
                 {
                     lesson.TrackSlug = seed.TrackSlug; lesson.Title = seed.Title;
-                    lesson.Level = seed.Level; lesson.Minutes = seed.Minutes;
+                    lesson.Level = seed.Level; lesson.LessonGroup = seed.LessonGroup;
+                    lesson.Minutes = seed.Minutes;
                     lesson.Summary = seed.Summary; lesson.Body = seed.Body;
                     lesson.KeyPoints = seed.KeyPoints; lesson.CodeTitle = seed.CodeTitle;
                     lesson.Code = seed.Code; lesson.Exercise = seed.Exercise;

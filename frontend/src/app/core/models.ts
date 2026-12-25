@@ -5,7 +5,7 @@ export interface Track {
 
 export interface LessonListItem {
   id: number; trackSlug: string; slug: string; title: string; level: string;
-  minutes: number; summary: string; tags: string[]; sortOrder: number;
+  group: string; minutes: number; summary: string; tags: string[]; sortOrder: number;
 }
 
 export interface LessonSection {
@@ -49,3 +49,14 @@ export interface ContentBundle {
   questions: InterviewQuestion[];
   aiTools: AiTool[];
 }
+
+/** مستويات التعلم الموحدة في المنصة كلها، من بداية الطريق للقيادة. */
+export const LEVELS = [
+  { value: 'Fresh', label: 'Fresh — بداية الطريق' },
+  { value: 'Junior', label: 'Junior — مبتدئ' },
+  { value: 'Mid', label: 'Mid — متوسط' },
+  { value: 'Senior', label: 'Senior — متقدم' },
+  { value: 'Lead', label: 'Lead — قيادي' },
+];
+export const levelLabel = (level: string) =>
+  LEVELS.find(l => l.value === level)?.label ?? level;
