@@ -18,6 +18,8 @@ export const routes: Routes = [
   { path: '', loadComponent: () => import('./pages/home.page').then(m => m.HomePage) },
   { path: 'track/:slug', loadComponent: () => import('./pages/track.page').then(m => m.TrackPage) },
   { path: 'lesson/:slug', loadComponent: () => import('./pages/lesson.page').then(m => m.LessonPage) },
+  { path: 'paths', loadComponent: () => import('./pages/paths.page').then(m => m.PathsPage) },
+  { path: 'glossary', loadComponent: () => import('./pages/glossary.page').then(m => m.GlossaryPage) },
   { path: 'interview', loadComponent: () => import('./pages/interview.page').then(m => m.InterviewPage) },
   { path: 'ai-tools', loadComponent: () => import('./pages/ai-tools.page').then(m => m.AiToolsPage) },
   { path: 'security', loadComponent: () => import('./pages/security.page').then(m => m.SecurityPage) },

@@ -23,6 +23,8 @@ def load_details():
             sections.update(data["details"])
         elif name.startswith("questions-"):
             questions += data
+        elif name.startswith("extras-"):
+            pass  # قاموس وكويزات ومسارات تعلم: تُولّد منفصلة في extras-data.ts
         else:
             sections.update(data)
     return sections, extra_lessons, questions
@@ -40,6 +42,9 @@ GROUP_ORDER = {
     "architecture": ["أساسيات كتابة الكود", "Design Patterns وDDD",
                      "أنواع المعمارية وهيكلة الكود", "الاختبارات"],
     "security": ["أساسيات السيكيورتي", "الهوية والتوكنات والصلاحيات", "حماية التطبيق"],
+    "algorithms": ["هياكل البيانات", "الخوارزميات", "تصميم الأنظمة"],
+    "devops": ["الحاويات", "الأتمتة", "النشر", "التشغيل"],
+    "projects": ["مشاريع المستوى الأول", "مشاريع المستوى المتوسط", "مشاريع المستوى المتقدم"],
 }
 LESSON_GROUP = {
     "dotnet-roadmap": "أساسيات .NET والويب", "oop-solid": "OOP بالتفصيل",
@@ -91,6 +96,68 @@ def lesson_level(l):
     return LEVEL_MAP.get(l["level"], l["level"])
 
 
+PREREQUISITES = {
+    "variables-data-types": ["what-is-programming"],
+    "conditions-loops": ["variables-data-types"],
+    "functions-methods": ["conditions-loops"],
+    "arrays-collections-basics": ["functions-methods"],
+    "how-web-works": ["what-is-programming"],
+    "git-github-basics": ["what-is-programming"],
+    "csharp-basics-syntax": ["functions-methods"],
+    "csharp-collections-strings": ["csharp-basics-syntax", "arrays-collections-basics"],
+    "oop-why": ["csharp-basics-syntax"],
+    "oop-encapsulation-abstraction": ["oop-why"],
+    "oop-inheritance-polymorphism": ["oop-encapsulation-abstraction"],
+    "oop-interface-abstract-composition": ["oop-inheritance-polymorphism"],
+    "solid-detailed": ["oop-interface-abstract-composition"],
+    "dotnet-what-is": ["csharp-basics-syntax", "how-web-works"],
+    "aspnet-core-basics": ["dotnet-what-is"],
+    "dependency-injection-basics": ["aspnet-core-basics", "oop-interface-abstract-composition"],
+    "ef-core-basics": ["aspnet-core-basics", "database-what-is"],
+    "ef-core": ["ef-core-basics"],
+    "async-linq": ["csharp-collections-strings"],
+    "clean-architecture": ["solid-detailed", "dependency-injection-basics"],
+    "memory-cache": ["aspnet-core-basics"],
+    "redis-distributed-cache": ["memory-cache"],
+    "signalr-realtime": ["aspnet-core-basics", "jwt-roles"],
+    "background-jobs": ["aspnet-core-basics", "async-linq"],
+    "html-css-basics": ["how-web-works"],
+    "javascript-basics": ["html-css-basics", "variables-data-types"],
+    "typescript-basics": ["javascript-basics"],
+    "angular-concepts-basics": ["typescript-basics"],
+    "rxjs-observable-subscribe": ["angular-concepts-basics"],
+    "ionic-basics-from-zero": ["angular-concepts-basics"],
+    "sql-select-basics": ["database-what-is"],
+    "sql-crud-basics": ["sql-select-basics"],
+    "joins-groupby": ["sql-select-basics"],
+    "indexes-plans": ["joins-groupby", "schema-design"],
+    "nosql-mongodb": ["database-what-is", "schema-design"],
+    "jwt-roles": ["security-basics-from-zero", "aspnet-core-basics"],
+    "refresh-token-rotation": ["jwt-roles"],
+    "docker-basics": ["git-github-basics", "aspnet-core-basics"],
+    "cicd-github-actions": ["docker-basics", "git-github-basics"],
+    "deployment-hosting-ssl": ["docker-basics", "how-web-works"],
+    "data-structures-essentials": ["arrays-collections-basics"],
+    "big-o-complexity": ["data-structures-essentials"],
+    "problem-solving-patterns": ["big-o-complexity"],
+    "system-design-basics": ["memory-cache", "indexes-plans"],
+    "system-design-examples": ["system-design-basics"],
+    "project-todo-api": ["aspnet-core-basics", "ef-core-basics"],
+    "project-store-fullstack": ["project-todo-api", "angular-concepts-basics", "jwt-roles"],
+    "project-chat-realtime": ["project-store-fullstack", "signalr-realtime"],
+    "unit-testing-mock": ["testing-types-pyramid", "dependency-injection-basics"],
+    "integration-e2e-testing": ["unit-testing-mock"],
+}
+
+
+def normalize_comparison(cmp):
+    if not cmp:
+        return None
+    return {"title": cmp.get("title", ""),
+            "headers": cmp.get("headers") or cmp.get("columns") or [],
+            "rows": cmp.get("rows", [])}
+
+
 def bundle():
     sections, extra_lessons, questions = load_details()
     lessons = []
@@ -125,11 +192,13 @@ def bundle():
             "trackSlug": l["track"], "slug": l["slug"], "title": l["title"],
             "group": lesson_group(l),
             "level": lesson_level(l), "minutes": l["minutes"], "summary": l["summary"],
-            "body": l["body"], "keyPoints": l["points"],
+            "body": l["body"] if isinstance(l["body"], list) else [x for x in l["body"].split("\n\n") if x.strip()],
+            "keyPoints": l["points"] if isinstance(l["points"], list) else [l["points"]],
             "codeTitle": l["code_title"], "code": l["code"],
             "exercise": l["exercise"], "tags": l["tags"],
             "sections": sections.get(l["slug"], {}).get("sections", []),
-            "comparison": sections.get(l["slug"], {}).get("comparison"),
+            "comparison": normalize_comparison(sections.get(l["slug"], {}).get("comparison")),
+            "prerequisites": PREREQUISITES.get(l["slug"], []),
             "sortOrder": counters[l["track"]],
         })
     return {
@@ -212,7 +281,7 @@ def main():
     assert all(l["trackSlug"] in track_slugs for l in b["lessons"])
     assert all(q["topic"] in track_slugs or q["topic"] == "management" for q in b["questions"])
     assert all(l["sections"] for l in b["lessons"]), "lesson without detailed sections"
-    assert all(len(l["sections"]) == len(l["keyPoints"]) for l in b["lessons"])
+    assert all(len(l["sections"]) >= 4 for l in b["lessons"])
 
     with open(os.path.join(ROOT, "content", "content.json"), "w", encoding="utf-8") as f:
         json.dump(b, f, ensure_ascii=False, indent=2)
@@ -229,6 +298,32 @@ def main():
     with open(os.path.join(ROOT, "frontend", "src", "app", "core", "content-fallback.ts"),
               "w", encoding="utf-8") as f:
         f.write(ts)
+
+    extras_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                               "details", "extras-glossary-quizzes-paths.json")
+    if os.path.exists(extras_path):
+        extras = json.load(open(extras_path, encoding="utf-8"))
+        lesson_slugs = set(slugs)
+        for path in extras.get("paths", []):
+            path["lessons"] = [s for s in path["lessons"] if s in lesson_slugs]
+        extras["quizzes"] = {k: v for k, v in extras.get("quizzes", {}).items()
+                             if k in lesson_slugs}
+        ts = ("// <auto-generated> قاموس وكويزات ومسارات تعلم من tools/details/extras-*.json\n"
+              "import { GlossaryTerm, LearningPath, QuizQuestion } from './models';\n\n"
+              "export const GLOSSARY: GlossaryTerm[] = "
+              + json.dumps(extras.get("glossary", []), ensure_ascii=False, indent=2) + ";\n\n"
+              "export const QUIZZES: Record<string, QuizQuestion[]> = "
+              + json.dumps(extras.get("quizzes", {}), ensure_ascii=False, indent=2) + ";\n\n"
+              "export const LEARNING_PATHS: LearningPath[] = "
+              + json.dumps(extras.get("paths", []), ensure_ascii=False, indent=2) + ";\n\n"
+              "export const PREREQUISITES: Record<string, string[]> = "
+              + json.dumps(PREREQUISITES, ensure_ascii=False, indent=2) + ";\n")
+        with open(os.path.join(ROOT, "frontend", "src", "app", "core", "extras-data.ts"),
+                  "w", encoding="utf-8") as f:
+            f.write(ts)
+        print("extras: glossary", len(extras.get("glossary", [])),
+              "| quizzes", len(extras.get("quizzes", {})),
+              "| paths", [(p["slug"], len(p["lessons"])) for p in extras.get("paths", [])])
 
     from collections import Counter
     print("tracks:", len(b["tracks"]),

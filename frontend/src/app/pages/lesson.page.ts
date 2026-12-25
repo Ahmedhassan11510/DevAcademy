@@ -2,6 +2,8 @@ import { Component, computed, inject, Input, OnChanges, signal } from '@angular/
 import { RouterLink } from '@angular/router';
 import { ApiService } from '../core/api.service';
 import { Lesson, LessonListItem, levelLabel } from '../core/models';
+import { PREREQUISITES, QUIZZES } from '../core/extras-data';
+import { QuizQuestion } from '../core/models';
 import { ProgressService } from '../core/progress.service';
 
 @Component({
@@ -20,6 +22,19 @@ import { ProgressService } from '../core/progress.service';
         </div>
         <h1 style="font-size:36px;line-height:1.4">{{ l.title }}</h1>
         <p style="color:var(--muted);font-size:19px">{{ l.summary }}</p>
+
+        @if (prereqLessons().length) {
+          <div class="points" style="margin-bottom:18px">
+            <h3>🧱 قبل الدرس ده، يفضل تكون قريت</h3>
+            <div class="meta">
+              @for (pre of prereqLessons(); track pre.slug) {
+                <a class="chip green" [routerLink]="['/lesson', pre.slug]">
+                  {{ progress.isCompleted(pre.id) ? '✅' : '⬜' }} {{ pre.title }}
+                </a>
+              }
+            </div>
+          </div>
+        }
 
         <div class="lesson-body">
           @for (paragraph of l.body; track $index) {
@@ -82,6 +97,33 @@ import { ProgressService } from '../core/progress.service';
           <p style="margin:0">{{ l.exercise }}</p>
         </div>
 
+        @if (quiz().length) {
+          <h2 style="margin-top:36px">✍️ اختبر نفسك</h2>
+          @for (q of quiz(); let qi = $index; track qi) {
+            <div class="card qa" style="margin-bottom:12px">
+              <p style="margin-top:0"><strong>{{ qi + 1 }}. {{ q.q }}</strong></p>
+              <div style="display:grid;gap:8px">
+                @for (option of q.options; let oi = $index; track oi) {
+                  <button class="filter-btn" style="text-align:right"
+                          [style.border-color]="answerStyle(qi, oi, q)"
+                          (click)="answer(qi, oi)">{{ option }}</button>
+                }
+              </div>
+              @if (answers()[qi] !== undefined) {
+                <p class="tip" style="margin-bottom:0">
+                  {{ answers()[qi] === q.answer ? '✅ صح!' : '❌ مش دي.' }} {{ q.explain }}
+                </p>
+              }
+            </div>
+          }
+          @if (quizDone()) {
+            <p class="section-sub" style="text-align:center">
+              نتيجتك: {{ quizScore() }} من {{ quiz().length }}
+              {{ quizScore() === quiz().length ? '🎉 ممتاز، علّم الدرس كمكتمل' : '— راجع الشرح وحاول تاني' }}
+            </p>
+          }
+        }
+
         <div style="text-align:center;margin:30px 0">
           <button class="btn" [class.ghost]="progress.isCompleted(l.id)" (click)="progress.toggle(l.id)">
             {{ progress.isCompleted(l.id) ? '✔ أنهيت هذا الدرس (اضغط للإلغاء)' : 'علّم الدرس كمكتمل' }}
@@ -127,6 +169,30 @@ export class LessonPage implements OnChanges {
   notFound = signal(false);
   copied = signal(false);
   private siblings = signal<LessonListItem[]>([]);
+  private allLessons = signal<LessonListItem[]>([]);
+  answers = signal<Record<number, number>>({});
+
+  quiz = computed<QuizQuestion[]>(() => QUIZZES[this.lesson()?.slug ?? ''] ?? []);
+  quizDone = computed(() =>
+    this.quiz().length > 0 && Object.keys(this.answers()).length === this.quiz().length);
+  quizScore = computed(() =>
+    this.quiz().filter((q, i) => this.answers()[i] === q.answer).length);
+  prereqLessons = computed(() => {
+    const slugs = PREREQUISITES[this.lesson()?.slug ?? ''] ?? [];
+    const bySlug = new Map(this.allLessons().map(l => [l.slug, l]));
+    return slugs.map(slug => bySlug.get(slug)).filter((l): l is LessonListItem => !!l);
+  });
+
+  answer(qi: number, oi: number): void {
+    this.answers.update(a => ({ ...a, [qi]: oi }));
+  }
+
+  answerStyle(qi: number, oi: number, q: QuizQuestion): string {
+    const chosen = this.answers()[qi];
+    if (chosen === undefined) return '';
+    if (oi === q.answer) return 'var(--green, #16a34a)';
+    return oi === chosen ? 'var(--red, #dc2626)' : '';
+  }
   trackName = signal('');
 
   private index = computed(() =>
@@ -152,10 +218,12 @@ export class LessonPage implements OnChanges {
     this.lesson.set(null);
     this.notFound.set(false);
     this.copied.set(false);
+    this.answers.set({});
     this.api.getLesson(this.slug).subscribe(lesson => {
       if (!lesson) { this.notFound.set(true); return; }
       this.lesson.set(lesson);
       this.api.getLessons(lesson.trackSlug).subscribe(list => this.siblings.set(list));
+      this.api.getLessons().subscribe(list => this.allLessons.set(list));
       this.api.getTracks().subscribe(tracks =>
         this.trackName.set(tracks.find(t => t.slug === lesson.trackSlug)?.name ?? lesson.trackSlug));
     });
