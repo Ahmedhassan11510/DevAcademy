@@ -64,6 +64,24 @@ import { LessonCardComponent } from '../shared/lesson-card';
     </div>
 
     <div class="grid" style="margin-top:44px">
+      <a class="card" routerLink="/paths" style="display:block">
+        <div class="track-icon" style="background:#0891b2">🧭</div>
+        <h3>مسارات تعلم حسب هدفك</h3>
+        <p>Backend أو Full-Stack أو Mobile أو تحضير انترفيو: ترتيب دروس جاهز عبر المسارات مع نسبة تقدمك.</p>
+        <span class="chip green">ابدأ بخطة واضحة</span>
+      </a>
+      <a class="card" routerLink="/track/projects" style="display:block">
+        <div class="track-icon" style="background:#65a30d">🏗</div>
+        <h3>مشاريع تطبيقية كاملة</h3>
+        <p>من To-Do API لمتجر Full-Stack لشات Real-time بـ SignalR، خطوة بخطوة من الصفر للنهاية.</p>
+        <span class="chip green">حوّل الفهم لخبرة</span>
+      </a>
+      <a class="card" routerLink="/glossary" style="display:block">
+        <div class="track-icon" style="background:#7c3aed">📚</div>
+        <h3>قاموس المصطلحات</h3>
+        <p>أي مصطلح تقني يقابلك مشروح ببساطة: يعني إيه وليه مهم، مع رابط لدرسه.</p>
+        <span class="chip">افهم أي كلمة</span>
+      </a>
       <a class="card" routerLink="/interview" style="display:block">
         <div class="track-icon" style="background:#f59e0b">🎯</div>
         <h3>أسئلة الانترفيو حسب خبرتك</h3>

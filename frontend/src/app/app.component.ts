@@ -22,6 +22,10 @@ import { ProgressService } from './core/progress.service';
           <a routerLink="/track/architecture" routerLinkActive="active">المعمارية</a>
           <a routerLink="/ai-tools" routerLinkActive="active">أدوات AI</a>
           <a routerLink="/security" routerLinkActive="active">السيكيورتي</a>
+          <a routerLink="/paths" routerLinkActive="active">مسارات التعلم</a>
+          <a routerLink="/track/projects" routerLinkActive="active">المشاريع</a>
+          <a routerLink="/track/devops" routerLinkActive="active">النشر</a>
+          <a routerLink="/glossary" routerLinkActive="active">القاموس</a>
           <a routerLink="/interview" routerLinkActive="active">أسئلة الانترفيو</a>
           @if (auth.isAdmin()) {
             <a routerLink="/admin" routerLinkActive="active">الأدمن</a>
